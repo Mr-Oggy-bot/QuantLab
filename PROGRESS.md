@@ -216,3 +216,20 @@ Shared mean pilot -> `MEAN PILOT ACCEPTED`, run
 20261205T180338166537Z_m1_3_sv_mean_v1. Mutations -> `ALL MUTANTS DETECTED`.
 Full evidence and elevated leveraged-null rate: M1_3_ACCEPTANCE_REPORT.md.
 M1 overall remains open; M1.4 regime switching may start after this commit.
+
+
+## M1.4 regime generator and forward evaluation oracle preregistered
+
+Implemented only after SV gate 164dd22. Statistical validation and mutations
+NOT EXECUTED at preregistration; M1_4_SPECIFICATION.md fixes thresholds.
+
+
+### M1.4 regime-switching subgate met locally
+
+`python -m ruff check src tests` -> `All checks passed!`;
+`python -m ruff format --check src tests` -> `47 files already formatted`;
+`python -m pytest -q -p no:cacheprovider` -> `155 passed in 55.95s`.
+Regime mean pilot -> `MEAN PILOT ACCEPTED`, run
+20261205T181651701068Z_m1_4_regime_mean_v1; mutations -> `ALL MUTANTS DETECTED`.
+Evidence and filtering limits: M1_4_ACCEPTANCE_REPORT.md. Overall M1 open;
+M1.5 structural breaks next only after this commit.

@@ -196,12 +196,64 @@ class StochasticVolatilityConfig(_Frozen):
         return self
 
 
+class RegimeMarketConfig(_Frozen):
+    generator: Literal["regime_market"] = "regime_market"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=500)
+    n_signals: int = Field(ge=1, le=1000)
+    transition: tuple[tuple[float, ...], ...]
+    initial_probabilities: tuple[float, ...]
+    regime_means: tuple[tuple[float, ...], ...]
+    regime_covariances: tuple[tuple[tuple[float, ...], ...], ...]
+    signal_coefficients: tuple[tuple[float, ...], ...]
+    signal_decay: float = Field(default=1, ge=0, le=1)
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+
+    @model_validator(mode="after")
+    def validate_regime(self):
+        import numpy as np
+
+        p = np.asarray(self.transition)
+        k = len(self.transition)
+        n = self.n_assets
+        if p.shape != (k, k) or not 1 <= k <= 8 or not np.isfinite(p).all() or np.any(p < 0):
+            raise ValueError("transition must be finite nonnegative square, 1<=states<=8")
+        if not np.allclose(p.sum(axis=1), 1, rtol=0, atol=1e-12):
+            raise ValueError("transition rows must sum to one")
+        initial = np.asarray(self.initial_probabilities)
+        if (
+            initial.shape != (k,)
+            or not np.isfinite(initial).all()
+            or np.any(initial < 0)
+            or abs(initial.sum() - 1) > 1e-12
+        ):
+            raise ValueError("initial probabilities invalid")
+        for values in (self.regime_means, self.signal_coefficients):
+            a = np.asarray(values)
+            if a.shape != (k, n) or not np.isfinite(a).all():
+                raise ValueError("regime mean/coefficient dimensions invalid")
+        c = np.asarray(self.regime_covariances)
+        if c.shape != (k, n, n) or not np.isfinite(c).all():
+            raise ValueError("regime covariance dimensions invalid")
+        if self.n_periods * n * (4 * self.n_signals + 10) * 8 + 4 * k * n * n * 8 > 2_000_000_000:
+            raise ValueError("regime working arrays exceed 2GB guard")
+        for covariance in c:
+            if not np.array_equal(covariance, covariance.T):
+                raise ValueError("regime covariance must be symmetric")
+            try:
+                np.linalg.cholesky(covariance)
+            except np.linalg.LinAlgError as error:
+                raise ValueError("regime covariance must be positive definite") from error
+        return self
+
+
 MarketConfig = Annotated[
     NullMarketConfig
     | PlantedSignalConfig
     | FactorMarketConfig
     | GarchMarketConfig
-    | StochasticVolatilityConfig,
+    | StochasticVolatilityConfig
+    | RegimeMarketConfig,
     Field(discriminator="generator"),
 ]
 

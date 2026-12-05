@@ -58,6 +58,28 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "regime_market": DGPTruthSpecification(
+        "regime_market",
+        "1.0.0",
+        ("returns", "signals"),
+        ("regimes", "regime age", "coefficients"),
+        "F_t=sigma(observable history); latent regimes excluded",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "posterior predictive mixture of state/age conditional means",
+        "within-state covariance plus posterior between-state mean variation",
+        (
+            "direct/state-dependent signals may cancel marginally; "
+            "persistent regimes convey indirect information"
+        ),
+        "costs unspecified; net truth unresolved",
+        (
+            "known-parameter forward oracle exact for decay=1; "
+            "state-age filtering otherwise unresolved"
+        ),
+    ),
     "stochastic_volatility": DGPTruthSpecification(
         "stochastic_volatility",
         "1.0.0",

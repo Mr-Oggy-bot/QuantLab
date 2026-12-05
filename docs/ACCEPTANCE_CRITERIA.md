@@ -131,3 +131,7 @@ not silently asserted nominal calibration.
 
 M1.3 stochastic volatility execution subgate: met locally, supported by
 M1_3_ACCEPTANCE_REPORT.md. Overall M1 and M1.4 onward remain open.
+
+
+M1.4 regime-switching execution subgate: met locally,
+M1_4_ACCEPTANCE_REPORT.md. Overall M1 and M1.5 onward remain open.

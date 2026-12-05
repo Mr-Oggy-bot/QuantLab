@@ -1,0 +1,220 @@
+{
+  "preregistration_id": "m1_4_regime_mean_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "alpha": 0.05,
+  "binomial_quantiles": [
+    0.0005,
+    0.9995
+  ],
+  "seed_root": 1341470,
+  "per_configuration_limit_seconds": 1800,
+  "cases": [
+    {
+      "market": {
+        "generator": "regime_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "transition": [
+          [
+            0.95,
+            0.05
+          ],
+          [
+            0.1,
+            0.9
+          ]
+        ],
+        "initial_probabilities": [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        "regime_means": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "regime_covariances": [
+          [
+            [
+              0.0001
+            ]
+          ],
+          [
+            [
+              0.0004
+            ]
+          ]
+        ],
+        "signal_coefficients": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ]
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "regime_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "transition": [
+          [
+            0.95,
+            0.05
+          ],
+          [
+            0.1,
+            0.9
+          ]
+        ],
+        "initial_probabilities": [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        "regime_means": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "regime_covariances": [
+          [
+            [
+              0.0001
+            ]
+          ],
+          [
+            [
+              0.0004
+            ]
+          ]
+        ],
+        "signal_coefficients": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ]
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    },
+    {
+      "market": {
+        "generator": "regime_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "transition": [
+          [
+            0.6666666666666666,
+            0.3333333333333333
+          ],
+          [
+            0.6666666666666666,
+            0.3333333333333333
+          ]
+        ],
+        "initial_probabilities": [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        "regime_means": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "regime_covariances": [
+          [
+            [
+              0.0001
+            ]
+          ],
+          [
+            [
+              0.0004
+            ]
+          ]
+        ],
+        "signal_coefficients": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ]
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "regime_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "transition": [
+          [
+            0.6666666666666666,
+            0.3333333333333333
+          ],
+          [
+            0.6666666666666666,
+            0.3333333333333333
+          ]
+        ],
+        "initial_probabilities": [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        "regime_means": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "regime_covariances": [
+          [
+            [
+              0.0001
+            ]
+          ],
+          [
+            [
+              0.0004
+            ]
+          ]
+        ],
+        "signal_coefficients": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ]
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    }
+  ]
+}

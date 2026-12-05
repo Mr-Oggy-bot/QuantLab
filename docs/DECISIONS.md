@@ -196,3 +196,17 @@ conditional-law tests, complete Linux suite, preregistered six-case mean pilot,
 mutation failures and ledger rederivation support the subgate. Retain the elevated
 leveraged-null pilot result. No tolerance changed. Shared mean-pilot failure
 receipts are tested; unresolved observable variance filtering stays unresolved.
+
+
+**D-032 ? 2026-12-05 ? M1.4 hidden-state truth.** Distinguish regime-only
+coefficients from observable-information prediction; opposite signs can cancel
+marginal mean predictability. Exact forward oracle is evaluation-only for
+decay=1; age filtering with decay remains unresolved rather than approximated
+silently. Initial age zero and stationary-limit statements are labelled.
+
+
+**D-033 ? 2026-12-05 ? M1.4 accepted.** Complete Linux suite, independent
+transition/duration/covariance/filter checks, preregistered pilot, mutations and
+ledger rederivation support the subgate. Preserve unresolved state-age filtering
+and distinction between raw regime coefficients and observable predictability.
+No research strategy or true-parameter filtered feature export is introduced.

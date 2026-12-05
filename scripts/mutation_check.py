@@ -20,6 +20,34 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "regime_covariance_wrong_orientation",
+        "src/quantlab/simulation/regime_market.py",
+        '"ti,ji->tj"',
+        '"ti,ij->tj"',
+        ["tests/test_regime_market.py::test_regime_cross_asset_covariance_and_expected_durations"],
+    ),
+    (
+        "regime_transition_ignores_current_state",
+        "src/quantlab/simulation/regime_market.py",
+        "p[states[t - 1]]",
+        "p[0]",
+        ["tests/test_regime_market.py::test_regime_transition_counts_occupancy_and_covariance"],
+    ),
+    (
+        "regime_omits_signal_decay",
+        "src/quantlab/simulation/regime_market.py",
+        "cfg.signal_decay ** age[:, None]",
+        "np.ones_like(age[:, None])",
+        ["tests/test_regime_market.py::test_regime_decay_and_nonunique_stationarity"],
+    ),
+    (
+        "regime_forward_filter_uses_future_emission",
+        "src/quantlab/evaluation/regime_filter.py",
+        "data.returns[t]",
+        "data.returns[min(t + 1, len(data.returns) - 1)]",
+        ["tests/test_regime_market.py::test_forward_oracle_scalar_bayes_and_prefix"],
+    ),
+    (
         "sv_future_driver_in_current_log_variance",
         "src/quantlab/simulation/stochastic_volatility.py",
         "cfg.leverage * g[t - 1]",

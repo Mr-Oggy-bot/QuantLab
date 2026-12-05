@@ -100,3 +100,14 @@ M1.3 validation passed locally; its leveraged-null rejection rate is elevated in
 the finite pilot (see report and uncertainty intervals), though inside the fixed
 preregistered band. Observable SV variance filtering is unresolved; no oracle
 variance is exposed to models. Student nu=8 lacks finite eighth moments.
+
+
+M1.4 draft forward oracle supports decay=1; exact state-age filtering for other
+decay values remains unresolved. Research never receives regime labels or
+true-parameter filtered features. Coefficient patterns do not by themselves
+establish observable mean predictability. Validation pending.
+
+
+M1.4 validation met its targeted gate. Exact state-age filtering under decay!=1
+remains unresolved; no approximate truth label is substituted. The known-parameter
+forward filter is an evaluation oracle, not a fitted research strategy.
