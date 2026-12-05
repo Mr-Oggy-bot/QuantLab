@@ -17,7 +17,6 @@ import hashlib  # noqa: E402
 import json  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
-import tracemalloc  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 from quantlab.backtest import ENGINE_VERSION  # noqa: E402
@@ -65,7 +64,6 @@ def main() -> int:
             + "\n"
         )
     start, cpu = time.perf_counter(), time.process_time()
-    tracemalloc.start()
     records = []
     try:
         with (d / "backtests.jsonl").open("x", encoding="utf-8") as out:
@@ -80,7 +78,6 @@ def main() -> int:
         if git_state(ROOT)["source_sha256"] != provenance["source_sha256"]:
             raise RuntimeError("source changed during the campaign")
         results = analyse(spec, records)
-        _, peak = tracemalloc.get_traced_memory()
         manifest = dict(
             schema_version="campaign-1",
             run_id=run_id,
@@ -96,7 +93,7 @@ def main() -> int:
             results=results,
             wall_seconds=time.perf_counter() - start,
             cpu_seconds=time.process_time() - cpu,
-            peak_traced_python_bytes=peak,
+            peak_memory="NOT MEASURED (tracemalloc removed: ~25x slowdown, D-M3-07)",
         )
         with (d / "manifest.json").open("x", encoding="utf-8") as f:
             json.dump(manifest, f, indent=2, allow_nan=True, default=str)
