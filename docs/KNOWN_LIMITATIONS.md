@@ -65,3 +65,13 @@ M1.1 boundary enforces API separation, not protection against malicious Python
 reflection or a producer forging observable values. Factors are oracle-only;
 factor recovery conditional on known realized factors does not identify PCA
 rotations. Unspecified economic rules/costs yield unresolved truth labels.
+
+
+M1.1 pilot is a targeted scalar-asset regression benchmark, not pooled-asset
+inference or search calibration. T=252 null rejection rate .0779 is elevated
+(see report and manifest) and merits a new preregistered follow-up; the fixed
+99.9% binomial gate was met without changing thresholds. Weak-effect power
+is limited. Costs remain unspecified. Human independent audit, remote CI and
+cross-machine verification remain NOT EXECUTED. Calibration manifests use a
+separate calibration-1 schema; the single-market CLI verifier does not consume
+them. Ledger verification is recorded separately in results/m1_1.

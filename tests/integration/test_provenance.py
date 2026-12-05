@@ -55,3 +55,21 @@ def test_manifest_v2_records_execution_and_source(tmp_path):
     assert len(m.dataset_sha256) == 64 and len(m.git["source_sha256"]) == 64
     assert m.environment["all_distributions"]["numpy"]
     assert "PCG64" in m.rng
+
+
+def test_official_rejects_import_from_other_repository(tmp_path, monkeypatch):
+    import quantlab.reproducibility.runner as runner
+
+    monkeypatch.setattr(
+        runner,
+        "git_state",
+        lambda root: {"commit": "test-commit", "dirty": False, "source_sha256": "test"},
+    )
+    with pytest.raises(ValueError, match="import source"):
+        run_from_file(
+            REPO_ROOT / "configs/m0_null_market_smoke.toml",
+            tmp_path / "runs",
+            repo_root=tmp_path,
+            official=True,
+        )
+    assert not (tmp_path / "runs").exists()

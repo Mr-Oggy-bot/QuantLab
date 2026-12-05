@@ -112,3 +112,13 @@ Before execution, corrected the Student covariance-SE derivation to include
 Pilot configs/m1_1_pilot.json uses 385 replications from worst-case MC precision,
 paired null/planted nuisance levels, serial execution and one BLAS thread.
 No new dependency, no factor-PCA identifiability claim.
+
+
+**D-023 ? 2026-12-05 ? M1.1 acceptance and limits.** Gate met from full
+regression suite, independent algebra, targeted size/power/coverage pilot,
+mutation failures and ledger rederivation. Preserve elevated small-sample null
+rate and weak-effect power; no thresholds changed. M1_1_ACCEPTANCE_REPORT.md
+records exact evidence. Overall M1 stays open. Official execution additionally
+requires importing project source from the recorded repository. Summary IC
+calculation now processes one signal at a time to bound temporary memory;
+generator arrays and M0 stream versions are unchanged.

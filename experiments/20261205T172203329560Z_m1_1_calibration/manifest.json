@@ -1,0 +1,3925 @@
+{
+  "schema_version": "calibration-1",
+  "run_id": "20261205T172203329560Z_m1_1_calibration",
+  "kind": "statistical_calibration",
+  "preregistration_id": "m1_1_targeted_pilot_v1",
+  "configuration": {
+    "preregistration_id": "m1_1_targeted_pilot_v1",
+    "generator_version": "1.0.0",
+    "replication_precision": {
+      "confidence": 0.95,
+      "worst_case_halfwidth": 0.05
+    },
+    "base": {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    "vary_one_factor": {
+      "T": [
+        252,
+        2520
+      ],
+      "N": [
+        20,
+        50
+      ],
+      "K": [
+        50,
+        200
+      ],
+      "phi": [
+        0.0,
+        0.9,
+        0.98
+      ],
+      "ic": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "innovation": [
+        "student_t"
+      ],
+      "dependence": [
+        0.0,
+        0.8
+      ]
+    },
+    "paired_power_control": {
+      "ic": 0.1,
+      "note": "Repeat each nuisance-factor level with null and planted IC, deduplicating exact cases"
+    },
+    "seed_root": 61431,
+    "alpha": 0.05,
+    "null_size_binomial_band": [
+      0.0005,
+      0.9995
+    ],
+    "coverage_binomial_band": [
+      0.0005,
+      0.9995
+    ],
+    "minimum_large_sample_power": 0.8,
+    "pilot_wall_seconds_per_configuration": 1800,
+    "pilot_cpu_seconds_per_configuration": 1800,
+    "planned_final_cpu_seconds_maximum": 86400,
+    "execution": "serial; BLAS threads fixed at 1; scalar asset-0 estimator only; no pooled-independent-assets inference"
+  },
+  "config_sha256": "b2cad6ea884df113b80c6dded9468fbce56a5775220976ec6f3f3bc6e3b7aba3",
+  "generator": "factor_market@1.0.0",
+  "git": {
+    "source_sha256": "f2be59f092386da302207ba5925fd323cc015a1ee10f6814895765f91fa82f76",
+    "source_files": {
+      ".github/workflows/ci.yml": "105528c4f1102e87c3f2ca22f62a02fc1b915c45bd63516e790aecc30e6f36ae",
+      ".gitignore": "f1eb830cd195ecc8e0c68648f6d5d1c793fba228b510d9138cecfffd5264d92b",
+      "AGENTS.md": "2754f2db72229d9dc33aadfe17e35420a3480778b8215ec639c54369fca49d92",
+      "LICENSE": "db53c495ba8c140815c3ff36630228441945e6d1613ccac211ec8114fcfa5ab9",
+      "PROGRESS.md": "fcec31352bfbf2879b57427d83e8ab6bc818ac42c635187250e453899f14755c",
+      "README.md": "4cf30ca279aec86affb98153f3cedb0d13d00b7d6c3490bc4c5d837cf5f47379",
+      "configs/m0_null_market_fat_tails.toml": "33f41050a805545b5175dc28707bcaa1b8406a65f0db4fe34492db5cc68066ef",
+      "configs/m0_null_market_smoke.toml": "2a42f719bfd8a11e5c08ece81162ea671dd0f9b33604f7abecbb7816b3833307",
+      "configs/m0_planted_signal_smoke.toml": "91d541f59cfaebe9b177537020e98ed741f2239b9a2262883658b637e08a01b1",
+      "configs/m1_1_pilot.json": "b2cad6ea884df113b80c6dded9468fbce56a5775220976ec6f3f3bc6e3b7aba3",
+      "docs/ACCEPTANCE_CRITERIA.md": "5c402560df9c09956da1c17a02d5d3c13dd0b8114842563bed749730f987b663",
+      "docs/DECISIONS.md": "5c8d2158bb6a46327b9ea42228f66bfb28d90db601ea253609ca0a47873a0f6a",
+      "docs/EXPERIMENTAL_CAMPAIGNS.md": "ecd8f57da319a3f894770e3b50706472810e8ef96a8bba23b04909b11de06c68",
+      "docs/HYPOTHESIS_TRUTH_REGISTRY.md": "603e0c761868765b6a96e02411aa4c802494ce45731ee84c478cd6b930a81b71",
+      "docs/KNOWN_LIMITATIONS.md": "2a1bf2cdd64991ba500138842160df84ed3161a772dc85f96501d683dd7061fc",
+      "docs/LICENSING.md": "b89be36ec03275b09adb8bc395deaaac7db0cae9aff5f03011fe2c7882bd38b2",
+      "docs/LITERATURE_REVIEW_PLAN.md": "f7fdb1fb7d8a7d7e9e2b393b1dcfa080f79431ec66210cd548bd4f3f8697304b",
+      "docs/M0_REMEDIATION_REPORT.md": "749c9fdf7cb17de85996c77acf8af218417d22335932ee2f7184c3ccee1db982",
+      "docs/M1_1_SPECIFICATION.md": "157d94141deb8600dcd87cabc2d6c1087022323454c731080195fd10db72900b",
+      "docs/MATHEMATICAL_SPECIFICATION.md": "1a4c2ccca4b1c0b9426716585a9b9b73da357991fdb0081177d6992f09febc14",
+      "docs/PRD.md": "e3aa1eb7406efe8a0e74311ed12a5b2d14d1388c793eadc0b9013a5fedd1cb52",
+      "docs/RESEARCH_CHARTER.md": "27c8f1e038d63ac427259b5ce01a861b2377b037275cb8189be4df3a63be6c10",
+      "docs/RESEARCH_PROTOCOL.md": "ce18b3928705471ea07ea4b159879c82dc0b3ae9417caa90b30db506974a303e",
+      "docs/TECHNICAL_DESIGN.md": "2f2d8a0a7aeef830d6d91a7b44d20fa09fcc411dbc8e65c8d5107f9d6f1f85d4",
+      "docs/THREAT_MODEL.md": "20391619cf8b4d995cd3a00abe2efe3e7e49138c1bc8f0bd6b133f7052ae8034",
+      "pyproject.toml": "219b4506dd47c643c38e0dde02378d66a418aed8b1ec6b62107633d4ea3cf94b",
+      "requirements-lock.txt": "39e0ed1b3293a7086046b4b9e661fb80c6683066fac94c745121e4fb1b6154c4",
+      "scripts/m1_1_pilot.py": "321c94194301a20998c75047b5df2b02359e3e18d778323407e7a0d51bdaea62",
+      "scripts/mutation_check.py": "c548b24e6b77c535dfbb82b87f8584d2a0fcf8831857c9521e7c19202b96f80e",
+      "src/quantlab/__init__.py": "ec1340d7baaf03cad3f907f4dffce66d22dbeb3a963a3691d7dbdebd6c8b7359",
+      "src/quantlab/__main__.py": "67b2312ff1f23deca17403277050e00d5c7a8481f2ac413a2ef684083b8ec3dc",
+      "src/quantlab/evaluation/__init__.py": "8b604c76cba881f2e175ea9fb767dd5353e6ce475b77819cb1290ccd303010c8",
+      "src/quantlab/evaluation/calibration.py": "bb21193e2679e427102f213f17a98a95baca22620445985984b3ce13b84a27c9",
+      "src/quantlab/evaluation/oracle.py": "cf230bc8fe328a0253702da8561607fb8385a0fd78742f9e32d32a92a1b175ca",
+      "src/quantlab/evaluation/truth.py": "8013a796e9324d564e7f49321d134a55fba7a42b46f0bcdda14b98c87142fa38",
+      "src/quantlab/observations.py": "465ec22c04f3286fc0d73032af5529f9620781c253b3a0b1a079f96f2a037344",
+      "src/quantlab/reproducibility/__init__.py": "dd991ffec8ecefce01791fda5a0a902b20823105473e58c5464826355d03ec13",
+      "src/quantlab/reproducibility/config.py": "aaa0d08456a4fee89cca88e99aff5bd9897fe4428ae4097b805c5847740c6c62",
+      "src/quantlab/reproducibility/manifest.py": "d16ffcd40a0cbc6041280500a523fd2e187ca9887b1db64544cd281c0250b4bf",
+      "src/quantlab/reproducibility/runner.py": "a6a206a83a4f70419677379c5f090ce4fdcbfd00ccf530e1d1da46fd8abf54f4",
+      "src/quantlab/research/__init__.py": "26a53b399276bac7cbbc659e77c8994be8b97fe7ec2f480459ca735c5c87c1a7",
+      "src/quantlab/research/features.py": "033293a54e035344746fa0617828937251ef4655718f1975886d4cef3357db00",
+      "src/quantlab/simulation/__init__.py": "6d1471bbc2b115f9da5167ea51a82e062052dca209ca4c9b285be4c399513459",
+      "src/quantlab/simulation/base.py": "e8a3483bd781336eb93610a68521bd91de20887996174103e441956791227b50",
+      "src/quantlab/simulation/factor_market.py": "bdaa77005d22a39ebc3a8a8d6cbbf7b6506dff853a5ad6b2c11d15cf4c194465",
+      "src/quantlab/simulation/null_market.py": "cfcb190066eca6fefa127589353269c20424749cdc71ebdf3c33afc01d298c43",
+      "src/quantlab/simulation/planted_signal.py": "0cee8ba035b7ead1cd55b7149bcfd7015ee4ad0caa31d2e3e4df787cef1e7135",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/conftest.py": "b90cfb3712d83b1e26ba48c5608843c47530d019fa98f55adfdde2b2d947dd76",
+      "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/integration/test_provenance.py": "3d09b97981300c1c3766ff4c9d55743c53fefe694688be606841256e7432aa1b",
+      "tests/integration/test_run_and_verify.py": "19baac15e87d2140703742a9f2c24606d08fcf5f44785383013dcb78de943906",
+      "tests/leakage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/leakage/test_timing.py": "840adc6f512ee0cc7788b66d7cff1b86b1ffbc023da66f58ff9723019b9af65e",
+      "tests/mathematical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/mathematical/test_closed_forms.py": "4b93f9690910346821019f586d22cd83b0fde2a0d56a4d0ea588704efc7339b8",
+      "tests/property_based/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/property_based/test_generator_properties.py": "5252c1ae037967055842f03602a269a86dbbbd0e721d55027c6f486961f0333c",
+      "tests/statistical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/statistical/test_null_market.py": "187b2ad56037c530590dcd0706f7ac79a1cb4059169accf1300a67e7eb24f45b",
+      "tests/statistical/test_planted_signal.py": "d1522dbf37c6fa85594a3aa4b680beb9a6afd231249be5603211d0d8e36dd0e7",
+      "tests/test_calibration.py": "1ddbc4722f9c2b0c088fa8dda38802026b3f9fa8d2a2501f83763e910a550bc8",
+      "tests/test_factor_market.py": "00a215b29d12a32602d91bd7612edc8ef4846d18f86533144369b4e4d6ce5840",
+      "tests/test_truth_and_boundary.py": "1b62f45ec0ba5b7b347fe0b171cf57c068ec8c242fe5350632c3f61450076841",
+      "tests/unit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/unit/test_config.py": "e015db2ff3a9fdc4439b8dc21bacc4aa9329cefc0036e733cddf25d69eeb062c",
+      "tests/unit/test_determinism.py": "b05669171e31a9654ee00f88dbcf7e0deb9bdd22fd90d9d113d2400ed782d511"
+    },
+    "commit": "159d55e5e18db8c992302432a967716b1b49447e",
+    "dirty": true,
+    "note": null
+  },
+  "environment": {
+    "quantlab_version": "0.0.1",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.4"
+    },
+    "all_distributions": {
+      "Pygments": "2.21.0",
+      "annotated-types": "0.8.0",
+      "colorama": "0.4.6",
+      "hypothesis": "6.170.28",
+      "iniconfig": "2.3.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pytest": "9.2.0",
+      "quantlab": "0.0.1",
+      "ruff": "0.17.6",
+      "scipy": "1.18.1",
+      "sortedcontainers": "2.4.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "rng": "PCG64; SeedSequence.spawn(4)",
+  "classification": "exploratory",
+  "replications": 385,
+  "cases": [
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 252,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 2520,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 20,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 50,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 50,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 200,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.0,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.9,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.98,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.02,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.05,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "student_t",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.0
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.0,
+      "innovation": "gaussian",
+      "dependence": 0.8
+    },
+    {
+      "T": 252,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 2520,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 20,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 50,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 50,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 200,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.0,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.9,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.98,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "student_t",
+      "dependence": 0.3
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.0
+    },
+    {
+      "T": 756,
+      "N": 5,
+      "K": 10,
+      "phi": 0.5,
+      "ic": 0.1,
+      "innovation": "gaussian",
+      "dependence": 0.8
+    }
+  ],
+  "validated_configs": [
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 252,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 2520,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 20,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.008421052631578947,
+        0.008842105263157894,
+        0.009263157894736843,
+        0.00968421052631579,
+        0.010105263157894737,
+        0.010526315789473684,
+        0.010947368421052633,
+        0.01136842105263158,
+        0.011789473684210527,
+        0.012210526315789474,
+        0.01263157894736842,
+        0.013052631578947368,
+        0.013473684210526317,
+        0.013894736842105264,
+        0.014315789473684212,
+        0.01473684210526316,
+        0.015157894736842106,
+        0.015578947368421053,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 50,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.00816326530612245,
+        0.008326530612244898,
+        0.008489795918367347,
+        0.008653061224489797,
+        0.008816326530612244,
+        0.008979591836734694,
+        0.009142857142857144,
+        0.009306122448979591,
+        0.009469387755102041,
+        0.00963265306122449,
+        0.009795918367346938,
+        0.009959183673469388,
+        0.010122448979591837,
+        0.010285714285714287,
+        0.010448979591836735,
+        0.010612244897959184,
+        0.010775510204081632,
+        0.010938775510204082,
+        0.011102040816326531,
+        0.01126530612244898,
+        0.011428571428571429,
+        0.011591836734693878,
+        0.011755102040816326,
+        0.011918367346938775,
+        0.012081632653061225,
+        0.012244897959183675,
+        0.012408163265306122,
+        0.012571428571428572,
+        0.01273469387755102,
+        0.01289795918367347,
+        0.013061224489795919,
+        0.013224489795918368,
+        0.013387755102040816,
+        0.013551020408163266,
+        0.013714285714285714,
+        0.013877551020408163,
+        0.014040816326530613,
+        0.014204081632653062,
+        0.01436734693877551,
+        0.01453061224489796,
+        0.014693877551020407,
+        0.014857142857142857,
+        0.015020408163265307,
+        0.015183673469387756,
+        0.015346938775510204,
+        0.015510204081632653,
+        0.0156734693877551,
+        0.01583673469387755,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 50,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 200,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.0,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.9,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.98,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0002030184390508356,
+        0.00023584369590803103,
+        0.00027060911240511966,
+        0.00030665553157577057,
+        0.00034358000362005213
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0005080800757838485,
+        0.0005902295547651742,
+        0.0006772345358451188,
+        0.0007674453928962596,
+        0.0008598536915820727
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "student_t",
+      "student_t_df": 8.0
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.0,
+          0.003
+        ],
+        [
+          0.0,
+          -0.003
+        ],
+        [
+          0.0,
+          0.003
+        ],
+        [
+          0.0,
+          -0.003
+        ],
+        [
+          0.0,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00894427190999916,
+          0.003
+        ],
+        [
+          0.00894427190999916,
+          -0.003
+        ],
+        [
+          0.00894427190999916,
+          0.003
+        ],
+        [
+          0.00894427190999916,
+          -0.003
+        ],
+        [
+          0.00894427190999916,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 252,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 2520,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 20,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.008421052631578947,
+        0.008842105263157894,
+        0.009263157894736843,
+        0.00968421052631579,
+        0.010105263157894737,
+        0.010526315789473684,
+        0.010947368421052633,
+        0.01136842105263158,
+        0.011789473684210527,
+        0.012210526315789474,
+        0.01263157894736842,
+        0.013052631578947368,
+        0.013473684210526317,
+        0.013894736842105264,
+        0.014315789473684212,
+        0.01473684210526316,
+        0.015157894736842106,
+        0.015578947368421053,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.001053681029226466,
+        0.001087963650075916,
+        0.0011227945573471306,
+        0.0011581242825004698,
+        0.001193908543822842,
+        0.0012301076741066987,
+        0.0012666861056971719,
+        0.0013036119102031107,
+        0.0013408563890542496,
+        0.0013783937105554644,
+        0.0014162005889411227,
+        0.0014542560010268367,
+        0.00149254093629455,
+        0.0015310381765633798,
+        0.001569732101748922,
+        0.001608608518569611,
+        0.0016476545094028087,
+        0.0016868582988156312,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 50,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.00816326530612245,
+        0.008326530612244898,
+        0.008489795918367347,
+        0.008653061224489797,
+        0.008816326530612244,
+        0.008979591836734694,
+        0.009142857142857144,
+        0.009306122448979591,
+        0.009469387755102041,
+        0.00963265306122449,
+        0.009795918367346938,
+        0.009959183673469388,
+        0.010122448979591837,
+        0.010285714285714287,
+        0.010448979591836735,
+        0.010612244897959184,
+        0.010775510204081632,
+        0.010938775510204082,
+        0.011102040816326531,
+        0.01126530612244898,
+        0.011428571428571429,
+        0.011591836734693878,
+        0.011755102040816326,
+        0.011918367346938775,
+        0.012081632653061225,
+        0.012244897959183675,
+        0.012408163265306122,
+        0.012571428571428572,
+        0.01273469387755102,
+        0.01289795918367347,
+        0.013061224489795919,
+        0.013224489795918368,
+        0.013387755102040816,
+        0.013551020408163266,
+        0.013714285714285714,
+        0.013877551020408163,
+        0.014040816326530613,
+        0.014204081632653062,
+        0.01436734693877551,
+        0.01453061224489796,
+        0.014693877551020407,
+        0.014857142857142857,
+        0.015020408163265307,
+        0.015183673469387756,
+        0.015346938775510204,
+        0.015510204081632653,
+        0.0156734693877551,
+        0.01583673469387755,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.001032985769789351,
+        0.0010460657995249977,
+        0.0010592385045162238,
+        0.0010725004699900966,
+        0.0010858484254137445,
+        0.0010992792384027625,
+        0.0011127899088141141,
+        0.0011263775630307137,
+        0.0011400394484423829,
+        0.0011537729281257793,
+        0.0011675754757241071,
+        0.0011814446705259345,
+        0.0011953781927411971,
+        0.0012093738189714568,
+        0.0012234294178706507,
+        0.0012375429459919162,
+        0.0012517124438155517,
+        0.0012659360319527877,
+        0.00128021190751975,
+        0.0012945383406758031,
+        0.0013089136713203377,
+        0.0013233363059420031,
+        0.0013378047146143889,
+        0.0013523174281321916,
+        0.001366873035281976,
+        0.0013814701802417513,
+        0.0013961075601037014,
+        0.0014107839225145579,
+        0.0014254980634282642,
+        0.001440248824965749,
+        0.001455035093376798,
+        0.0014698557970992095,
+        0.0014847099049105838,
+        0.0014995964241683018,
+        0.001514514399133411,
+        0.0015294629093743446,
+        0.0015444410682465522,
+        0.0015594480214443146,
+        0.0015744829456211776,
+        0.0015895450470756124,
+        0.0016046335604986584,
+        0.0016197477477804712,
+        0.0016348868968728497,
+        0.0016500503207049417,
+        0.00166523735614949,
+        0.0016804473630370948,
+        0.0016956797232160988,
+        0.0017109338396558305,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 50,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 200,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.0,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.9,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.98,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ],
+        [
+          0.00547722557505166,
+          -0.003
+        ],
+        [
+          0.00547722557505166,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001020001980588293,
+        0.0011849221088495244,
+        0.0013595899560105793,
+        0.0015406937962286257,
+        0.001726209135591044
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "student_t",
+      "student_t_df": 8.0
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.0,
+          0.003
+        ],
+        [
+          0.0,
+          -0.003
+        ],
+        [
+          0.0,
+          0.003
+        ],
+        [
+          0.0,
+          -0.003
+        ],
+        [
+          0.0,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.0008587046857760458,
+        0.0010492902844351992,
+        0.001243163121016122,
+        0.0014389951600707596,
+        0.0016360830286900711
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    },
+    {
+      "generator": "factor_market",
+      "n_periods": 756,
+      "n_assets": 5,
+      "n_signals": 10,
+      "loadings": [
+        [
+          0.00894427190999916,
+          0.003
+        ],
+        [
+          0.00894427190999916,
+          -0.003
+        ],
+        [
+          0.00894427190999916,
+          0.003
+        ],
+        [
+          0.00894427190999916,
+          -0.003
+        ],
+        [
+          0.00894427190999916,
+          0.003
+        ]
+      ],
+      "factor_covariance": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "idiosyncratic_volatility": [
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_coefficients": [
+        0.001243163121016122,
+        0.001381698559415515,
+        0.0015341236434966233,
+        0.0016966991126265965,
+        0.0018667748886377505
+      ],
+      "signal_persistence": 0.5,
+      "innovation": "gaussian",
+      "student_t_df": null
+    }
+  ],
+  "peak_working_set_bytes": 126099456,
+  "dataset_sha256": "a3da6f143a29e24238aa4abe386e5a273a289fa68e2a3553a72e6fb59df2237c",
+  "summaries": [
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 20,
+      "rejection_rate": 0.05194805194805195,
+      "rejection_interval": [
+        0.033876901560548414,
+        0.0788720294656328
+      ],
+      "coverage": 0.948051948051948,
+      "coverage_interval": [
+        0.9211279705343672,
+        0.9661230984394517
+      ],
+      "bias": -3.803580583367135e-06,
+      "rmse": 0.00037873946916257257,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 0,
+      "wall_seconds": 2.09299060000194,
+      "cpu_seconds": 1.71875,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "74fe2e2eccc9065d58188d66c17a7a572fe06bdad65103253738e25ea2d5b57d"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 30,
+      "rejection_rate": 0.07792207792207792,
+      "rejection_interval": [
+        0.05512499898962604,
+        0.10905877661474757
+      ],
+      "coverage": 0.922077922077922,
+      "coverage_interval": [
+        0.8909412233852524,
+        0.944875001010374
+      ],
+      "bias": -6.908693980536055e-05,
+      "rmse": 0.0006733393379053145,
+      "case": {
+        "T": 252,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 1,
+      "wall_seconds": 3.07503689999794,
+      "cpu_seconds": 2.390625,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "1abf7d6864d3e2a74460cccfad23af54083c72d89e36f81e7a45bbe0e050a72f"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 18,
+      "rejection_rate": 0.046753246753246755,
+      "rejection_interval": [
+        0.02977539815397592,
+        0.07268656395656681
+      ],
+      "coverage": 0.9532467532467532,
+      "coverage_interval": [
+        0.9273134360434332,
+        0.9702246018460241
+      ],
+      "bias": 1.3081362632737737e-06,
+      "rmse": 0.00019906536623971955,
+      "case": {
+        "T": 2520,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 2,
+      "wall_seconds": 20.34965270000248,
+      "cpu_seconds": 15.40625,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "c2d535dbd8ff43c0f3bc2ef3c41812b9dd10beaab393cf1848daa1eafe72758f"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 20,
+      "rejection_rate": 0.05194805194805195,
+      "rejection_interval": [
+        0.033876901560548414,
+        0.0788720294656328
+      ],
+      "coverage": 0.948051948051948,
+      "coverage_interval": [
+        0.9211279705343672,
+        0.9661230984394517
+      ],
+      "bias": 3.720748727781917e-05,
+      "rmse": 0.0003752431624860598,
+      "case": {
+        "T": 756,
+        "N": 20,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 3,
+      "wall_seconds": 12.416149699998641,
+      "cpu_seconds": 8.3125,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "f5a19556abacaa0502d0d8ada6e007729b4abd534d8615f14b0483ad75cd67eb"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 15,
+      "rejection_rate": 0.03896103896103896,
+      "rejection_interval": [
+        0.023750769152538084,
+        0.06328073958454693
+      ],
+      "coverage": 0.961038961038961,
+      "coverage_interval": [
+        0.9367192604154531,
+        0.976249230847462
+      ],
+      "bias": 6.550574365614216e-06,
+      "rmse": 0.0003499521598287604,
+      "case": {
+        "T": 756,
+        "N": 50,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 4,
+      "wall_seconds": 17.052814599999692,
+      "cpu_seconds": 12.46875,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "aa8870c30a6c673c1e6b83ea7f912d0993aa6656b5175e822f2e1139933d1753"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 16,
+      "rejection_rate": 0.04155844155844156,
+      "rejection_interval": [
+        0.02574011945336068,
+        0.06643487374154358
+      ],
+      "coverage": 0.9584415584415584,
+      "coverage_interval": [
+        0.9335651262584564,
+        0.9742598805466393
+      ],
+      "bias": -2.915544493132463e-05,
+      "rmse": 0.00037687813637986853,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 50,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 5,
+      "wall_seconds": 11.657873500000278,
+      "cpu_seconds": 9.0,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "67dd8ad18b5eae97947250eb35a933dcde61e63e4627209cdf262119c872145a"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 22,
+      "rejection_rate": 0.05714285714285714,
+      "rejection_interval": [
+        0.03803581218200766,
+        0.08500008775981203
+      ],
+      "coverage": 0.9428571428571428,
+      "coverage_interval": [
+        0.914999912240188,
+        0.9619641878179923
+      ],
+      "bias": -3.3811628924818046e-05,
+      "rmse": 0.0003817354697599018,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 200,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 6,
+      "wall_seconds": 26.258830599999783,
+      "cpu_seconds": 19.25,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "0e01d8cbf091e84d646d8e28e4d072eece1cd192b60611a988a93d39b49f33c4"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 23,
+      "rejection_rate": 0.05974025974025974,
+      "rejection_interval": [
+        0.04013456696019005,
+        0.08804481743944889
+      ],
+      "coverage": 0.9402597402597402,
+      "coverage_interval": [
+        0.9119551825605511,
+        0.9598654330398099
+      ],
+      "bias": 2.9714894042797366e-05,
+      "rmse": 0.00038160575074226553,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.0,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 7,
+      "wall_seconds": 5.019057699999394,
+      "cpu_seconds": 3.75,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "abcc0332ba490ab2bd540deb90d3defd46931338d3a2988e127136133fe44657"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 18,
+      "rejection_rate": 0.046753246753246755,
+      "rejection_interval": [
+        0.02977539815397592,
+        0.07268656395656681
+      ],
+      "coverage": 0.9532467532467532,
+      "coverage_interval": [
+        0.9273134360434332,
+        0.9702246018460241
+      ],
+      "bias": -2.9439345656817453e-05,
+      "rmse": 0.00037987259498735063,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.9,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 8,
+      "wall_seconds": 6.415096499997162,
+      "cpu_seconds": 5.34375,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "d6c742f60282a02d16208e16bee42a9161523caac10a9ee41799d92c6329540c"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 19,
+      "rejection_rate": 0.04935064935064935,
+      "rejection_interval": [
+        0.031818474318846594,
+        0.07578697224951539
+      ],
+      "coverage": 0.9506493506493506,
+      "coverage_interval": [
+        0.9242130277504846,
+        0.9681815256811533
+      ],
+      "bias": 2.7877343352422592e-05,
+      "rmse": 0.00041847643420010175,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.98,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 9,
+      "wall_seconds": 7.646425299997645,
+      "cpu_seconds": 5.03125,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "5cc001033c7bf6e6da26a55a00221be368c466895c47d596a4a08c2ab91990dc"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0002030184390508356,
+      "rejections": 35,
+      "rejection_rate": 0.09090909090909091,
+      "rejection_interval": [
+        0.06609232357467827,
+        0.12380887431879155
+      ],
+      "coverage": 0.9194805194805195,
+      "coverage_interval": [
+        0.8879759157934672,
+        0.9426968241443399
+      ],
+      "bias": -5.293568281841633e-06,
+      "rmse": 0.00038883399288798526,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.02,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 10,
+      "wall_seconds": 6.691113400000177,
+      "cpu_seconds": 5.53125,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "73c78f993a9b04e4202caf0964406eae4e8b5d2b6d4d2fe3b020f0c2631a1fc0"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0005080800757838485,
+      "rejections": 120,
+      "rejection_rate": 0.3116883116883117,
+      "rejection_interval": [
+        0.26747330681326525,
+        0.3596240699948398
+      ],
+      "coverage": 0.948051948051948,
+      "coverage_interval": [
+        0.9211279705343672,
+        0.9661230984394517
+      ],
+      "bias": 6.668428003937885e-06,
+      "rmse": 0.00037894520862938,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.05,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 11,
+      "wall_seconds": 6.213270200001716,
+      "cpu_seconds": 4.921875,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "6847e759ae26301546a37da115aad323c8d78086c71d14330612cc0fba9e6a40"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 302,
+      "rejection_rate": 0.7844155844155845,
+      "rejection_interval": [
+        0.740635642886107,
+        0.8225759052450998
+      ],
+      "coverage": 0.9636363636363636,
+      "coverage_interval": [
+        0.939894528082278,
+        0.9782174476384563
+      ],
+      "bias": -1.8820742230258713e-06,
+      "rmse": 0.00035753211376768346,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 12,
+      "wall_seconds": 2.8372468000015942,
+      "cpu_seconds": 2.265625,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "dbf929a0bdce218a9e088643c4461bc72e4497c60fab69ef152e7b190f240894"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 13,
+      "rejection_rate": 0.033766233766233764,
+      "rejection_interval": [
+        0.019837533404388638,
+        0.0569070064170579
+      ],
+      "coverage": 0.9662337662337662,
+      "coverage_interval": [
+        0.9430929935829421,
+        0.9801624665956113
+      ],
+      "bias": 2.6591478734044974e-05,
+      "rmse": 0.00036522799390680146,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "student_t",
+        "dependence": 0.3
+      },
+      "case_index": 13,
+      "wall_seconds": 4.499404800000775,
+      "cpu_seconds": 3.546875,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "7cf04f0455c6d693f83c495c4a0183d656c8a4e2f8e0972858d2bb2fb74e32eb"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 18,
+      "rejection_rate": 0.046753246753246755,
+      "rejection_interval": [
+        0.02977539815397592,
+        0.07268656395656681
+      ],
+      "coverage": 0.9532467532467532,
+      "coverage_interval": [
+        0.9273134360434332,
+        0.9702246018460241
+      ],
+      "bias": 4.97486102407558e-05,
+      "rmse": 0.0003121835383478515,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.0
+      },
+      "case_index": 14,
+      "wall_seconds": 3.9282202999966103,
+      "cpu_seconds": 3.265625,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "5d0fd8f06cdb7e1804e8ddebc833057130e9780734cb03b54936f2a4b5ceb430"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 26,
+      "rejection_rate": 0.06753246753246753,
+      "rejection_interval": [
+        0.04649942910003746,
+        0.09711040867305917
+      ],
+      "coverage": 0.9324675324675324,
+      "coverage_interval": [
+        0.9028895913269408,
+        0.9535005708999624
+      ],
+      "bias": 2.4231462577889837e-05,
+      "rmse": 0.0004775293788478005,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.0,
+        "innovation": "gaussian",
+        "dependence": 0.8
+      },
+      "case_index": 15,
+      "wall_seconds": 1.484584600002563,
+      "cpu_seconds": 1.46875,
+      "size_within_preregistered_band": true,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "8ffadd71221f1c2e3a410ae974a51b492ab91a8059d0b800bb44a5efec906d01"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 142,
+      "rejection_rate": 0.36883116883116884,
+      "rejection_interval": [
+        0.3221529125118249,
+        0.41810112236830355
+      ],
+      "coverage": 0.9428571428571428,
+      "coverage_interval": [
+        0.914999912240188,
+        0.9619641878179923
+      ],
+      "bias": 5.7442428372178e-06,
+      "rmse": 0.0006511674479152417,
+      "case": {
+        "T": 252,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 16,
+      "wall_seconds": 0.5933037999966473,
+      "cpu_seconds": 0.59375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "f68bfd8304ff615f3af20799152b2ca4194562fd746ee64229b58ab7cf3751d8"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 385,
+      "rejection_rate": 1.0,
+      "rejection_interval": [
+        0.9901207581302036,
+        1.0
+      ],
+      "coverage": 0.9506493506493506,
+      "coverage_interval": [
+        0.9242130277504846,
+        0.9681815256811533
+      ],
+      "bias": 5.465889119327062e-06,
+      "rmse": 0.0002112864910179873,
+      "case": {
+        "T": 2520,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 17,
+      "wall_seconds": 11.457887100001244,
+      "cpu_seconds": 9.34375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "3e84a9e4244293e36de8fce7fe36f02c731364cd6093bbf1b4bca2bf36425bae"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 308,
+      "rejection_rate": 0.8,
+      "rejection_interval": [
+        0.7571681619359494,
+        0.8369042929421728
+      ],
+      "coverage": 0.9506493506493506,
+      "coverage_interval": [
+        0.9242130277504846,
+        0.9681815256811533
+      ],
+      "bias": -1.659649319146403e-06,
+      "rmse": 0.0003539086285587226,
+      "case": {
+        "T": 756,
+        "N": 20,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 18,
+      "wall_seconds": 10.931321000000025,
+      "cpu_seconds": 8.421875,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "7c0cc53ba2a1f4c50f2e6465a67762230d96d47e478fb5911ff9ae9f2328d1bf"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 306,
+      "rejection_rate": 0.7948051948051948,
+      "rejection_interval": [
+        0.751647408894484,
+        0.8321380770679998
+      ],
+      "coverage": 0.9376623376623376,
+      "coverage_interval": [
+        0.9089223154159103,
+        0.9577548157266316
+      ],
+      "bias": 1.896384600950994e-05,
+      "rmse": 0.00038830312350704536,
+      "case": {
+        "T": 756,
+        "N": 50,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 19,
+      "wall_seconds": 17.09261979999792,
+      "cpu_seconds": 13.375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "28501cdd3a2ea741fa67e42b398f5efe7b36aa221653b5dc91ded88ed73bae54"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 316,
+      "rejection_rate": 0.8207792207792208,
+      "rejection_interval": [
+        0.7793572408916455,
+        0.8558630896490308
+      ],
+      "coverage": 0.9532467532467532,
+      "coverage_interval": [
+        0.9273134360434332,
+        0.9702246018460241
+      ],
+      "bias": 1.4826994328450208e-05,
+      "rmse": 0.00036611360328612407,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 50,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 20,
+      "wall_seconds": 11.202249000001757,
+      "cpu_seconds": 9.375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "6ec64a9ff3a55fe56d7cab9b440d820497b0adda249d1f80d13c3cb0c7d2e5df"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 294,
+      "rejection_rate": 0.7636363636363637,
+      "rejection_interval": [
+        0.7187240840230271,
+        0.8033395884456258
+      ],
+      "coverage": 0.9454545454545454,
+      "coverage_interval": [
+        0.9180572364001953,
+        0.9640503481158043
+      ],
+      "bias": -3.833367108431289e-06,
+      "rmse": 0.000383009223881192,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 200,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 21,
+      "wall_seconds": 25.85318819999884,
+      "cpu_seconds": 21.140625,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "74af46c519d4cdf731c4a49fa3c076ed64a767bd1dbbf6c16f47116577d4933f"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 307,
+      "rejection_rate": 0.7974025974025974,
+      "rejection_interval": [
+        0.7544065175481389,
+        0.834522452872164
+      ],
+      "coverage": 0.9532467532467532,
+      "coverage_interval": [
+        0.9273134360434332,
+        0.9702246018460241
+      ],
+      "bias": -1.723390427338812e-06,
+      "rmse": 0.0003627244023745296,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.0,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 22,
+      "wall_seconds": 6.469687000000704,
+      "cpu_seconds": 5.03125,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "51a90476d4afe6495f2a2f4990496111021a06955a0e1b8b0c64afc9259bfa37"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 300,
+      "rejection_rate": 0.7792207792207793,
+      "rejection_interval": [
+        0.7351441082201531,
+        0.8177804709954153
+      ],
+      "coverage": 0.9402597402597402,
+      "coverage_interval": [
+        0.9119551825605511,
+        0.9598654330398099
+      ],
+      "bias": 1.8998461930569205e-05,
+      "rmse": 0.00038736914704131384,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.9,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 23,
+      "wall_seconds": 7.283730800001649,
+      "cpu_seconds": 5.234375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "d403644ce8c5172f778790a9011f05daa0cc7a6dde892d77786d97d3099f3ce4"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 287,
+      "rejection_rate": 0.7454545454545455,
+      "rejection_interval": [
+        0.699665061539695,
+        0.7863942197242232
+      ],
+      "coverage": 0.9662337662337662,
+      "coverage_interval": [
+        0.9430929935829421,
+        0.9801624665956113
+      ],
+      "bias": 2.3787207822768266e-05,
+      "rmse": 0.0003798457917694184,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.98,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.3
+      },
+      "case_index": 24,
+      "wall_seconds": 6.359108100001322,
+      "cpu_seconds": 4.453125,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "abf6decd16e5aee913e45326d70e35899b716b07c34fcc63fecbb62a153d9294"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001020001980588293,
+      "rejections": 287,
+      "rejection_rate": 0.7454545454545455,
+      "rejection_interval": [
+        0.699665061539695,
+        0.7863942197242232
+      ],
+      "coverage": 0.9454545454545454,
+      "coverage_interval": [
+        0.9180572364001953,
+        0.9640503481158043
+      ],
+      "bias": -1.6691427009054086e-05,
+      "rmse": 0.00040161461246007794,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "student_t",
+        "dependence": 0.3
+      },
+      "case_index": 25,
+      "wall_seconds": 6.820358299999498,
+      "cpu_seconds": 5.4375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "d694c1bce9b5abc2c61785384e7ab0ac9b72af11a909d67dd18d92abb98e9efe"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0008587046857760458,
+      "rejections": 310,
+      "rejection_rate": 0.8051948051948052,
+      "rejection_interval": [
+        0.7626992047656397,
+        0.8416602190281212
+      ],
+      "coverage": 0.9402597402597402,
+      "coverage_interval": [
+        0.9119551825605511,
+        0.9598654330398099
+      ],
+      "bias": 3.308627813086067e-06,
+      "rmse": 0.00031245512470787245,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.0
+      },
+      "case_index": 26,
+      "wall_seconds": 6.77552199999991,
+      "cpu_seconds": 4.90625,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "0f6c31443e893420f903b6c112d18ce5f3b11f9d795bb48638173e21ae7d90b8"
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001243163121016122,
+      "rejections": 300,
+      "rejection_rate": 0.7792207792207793,
+      "rejection_interval": [
+        0.7351441082201531,
+        0.8177804709954153
+      ],
+      "coverage": 0.9246753246753247,
+      "coverage_interval": [
+        0.8939148445817151,
+        0.9470448642717304
+      ],
+      "bias": 1.1271716308220835e-05,
+      "rmse": 0.0004911419010671133,
+      "case": {
+        "T": 756,
+        "N": 5,
+        "K": 10,
+        "phi": 0.5,
+        "ic": 0.1,
+        "innovation": "gaussian",
+        "dependence": 0.8
+      },
+      "case_index": 27,
+      "wall_seconds": 6.432904299999791,
+      "cpu_seconds": 5.34375,
+      "size_within_preregistered_band": null,
+      "coverage_within_preregistered_band": true,
+      "replication_ledger_sha256": "ca5598ef1363085d512626d6906a21ce7e7850f0298937577cbe2a624cce9d05"
+    }
+  ],
+  "wall_seconds": 254.9834805999999,
+  "cpu_seconds": 196.375,
+  "status": "completed"
+}

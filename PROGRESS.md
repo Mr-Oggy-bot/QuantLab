@@ -164,3 +164,15 @@ factor generator, independent algebraic/reference tests and targeted pilot
 are implemented. M1.1 validation and pilot: NOT EXECUTED at preregistration.
 No later generator started. Statistical thresholds fixed in M1_1_SPECIFICATION.md
 and configs/m1_1_pilot.json before execution.
+
+
+### M1.1 heterogeneous factor subgate met locally
+
+`python -m ruff check src tests` -> `All checks passed!`;
+`python -m ruff format --check src tests` -> `38 files already formatted`;
+`python -m pytest -q -p no:cacheprovider` -> `112 passed in 104.46s (0:01:44)`.
+`python scripts/mutation_check.py` -> `ALL MUTANTS DETECTED`.
+`python scripts/m1_1_pilot.py` -> `CALIBRATION ACCEPTED`, run
+20261205T172203329560Z_m1_1_calibration. Results, intervals, timings, the elevated
+small-sample null result and limitations: docs/M1_1_ACCEPTANCE_REPORT.md.
+M1 overall remains open. Next permitted subgate after commit: M1.2 GARCH.

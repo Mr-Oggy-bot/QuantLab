@@ -1,0 +1,4 @@
+COMMAND: python -m ruff format --check src tests
+38 files already formatted
+
+EXIT: 0; elapsed_seconds: 0.1492203999987396

@@ -1,0 +1,4 @@
+COMMAND: python -m ruff check src tests
+All checks passed!
+
+EXIT: 0; elapsed_seconds: 0.17585089999920456

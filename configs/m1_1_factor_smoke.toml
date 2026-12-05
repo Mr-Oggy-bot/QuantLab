@@ -1,0 +1,14 @@
+name = "m1_1_factor_smoke"
+description = "Heterogeneous two-factor synthetic null smoke; descriptive only."
+seed = 77132
+[market]
+generator = "factor_market"
+n_periods = 2520
+n_assets = 3
+n_signals = 10
+loadings = [[1.0, 0.2], [0.4, 1.1], [-0.2, 0.8]]
+factor_covariance = [[0.0001, 0.00002], [0.00002, 0.0002]]
+idiosyncratic_volatility = [0.005, 0.01, 0.02]
+means = [0.0, 0.0, 0.0]
+signal_coefficients = [0.0, 0.0, 0.0]
+signal_persistence = 0.5

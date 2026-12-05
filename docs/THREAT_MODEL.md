@@ -36,3 +36,17 @@ Original retained; only C:/Projects/QuantLab is to receive new evidence.
 T18: MIT selected for original code; third-party/data terms are separately tracked;
 Yahoo Finance/yfinance excluded pending verification. Bounded credential scanning
 cannot establish that every possible secret is absent.
+
+
+## M1.1 controls and residual threats
+
+T1/T15: exact observable-only research contract, no oracle imports in feature
+pipeline; deliberately shifted future values, exposed coefficients and oracle
+state, and timestamps trigger tests. This is an API boundary, not a hostile-code
+sandbox. A malicious producer can forge legitimate-shaped observable values.
+T9/T10: fixed size/coverage bands, power criterion, independent scalar factor
+reference and mutation logs; small-sample elevated size remains a recorded finding.
+T16: information-relative truth statuses distinguish unresolved from false; return
+lags inherit predictive information under persistent planted signals. Economic
+truth requires rule/benchmark/cost assumptions. No ordinary-correlation causality
+claim. Oracle factor recovery does not establish latent-factor identifiability.

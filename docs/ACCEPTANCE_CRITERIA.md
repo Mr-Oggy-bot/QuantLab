@@ -109,3 +109,14 @@ Met locally: docs/M0_REMEDIATION_REPORT.md records current-session checks,
 clean install, all historical smoke comparisons, immutable-history checks,
 provenance extension, MIT decision, budget policy and retained-copy relocation.
 CI and independent human review remain unexecuted, not claimed.
+
+
+## Owner-authorized M1 execution subgates (2026-12-05)
+
+These subgate names follow the authorization, distinct from the original
+overall-M1 numbered checklist above. Never mark overall M1 complete from M1.1.
+
+* M1.1 heterogeneous factors: met locally, docs/M1_1_ACCEPTANCE_REPORT.md and
+  preserved results/m1_1 logs, calibration manifest and per-hypothesis ledger.
+* M1.2 GARCH through M1.8 execution disturbances: not started at this gate.
+* Overall M1 registry, independent audit and final deliverables: open.

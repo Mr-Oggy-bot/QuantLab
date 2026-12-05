@@ -1,5 +1,6 @@
 """Versioned information-relative truth, with explicit unresolved states."""
 
+import math
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -117,7 +118,12 @@ def planted_truth(
     sigma=1.0,
     zero_costs_explicit=False,
 ):
-    if not (-1 < rho < 1 and 0 <= phi < 1 and sigma > 0):
+    if not (
+        all(math.isfinite(v) for v in (rho, phi, sigma))
+        and -1 < rho < 1
+        and 0 <= phi < 1
+        and sigma > 0
+    ):
         raise ValueError("truth query outside stationary parameter domain")
     info = (predictor,)
     if category in (Category.GROSS, Category.NET):

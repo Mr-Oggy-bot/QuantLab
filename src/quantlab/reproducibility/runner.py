@@ -18,6 +18,7 @@ from typing import Any
 
 import numpy as np
 
+import quantlab
 from quantlab.reproducibility.config import ExperimentConfig, canonical_json, load_config
 from quantlab.reproducibility.manifest import (
     ExperimentManifest,
@@ -35,13 +36,14 @@ from quantlab.simulation.base import array_sha256
 
 def predictive_ic_matrix(market: SyntheticMarket) -> np.ndarray:
     """Sample Pearson IC per (asset, signal): corr(signals[t,i,k], returns[t+1,i]), shape (N,K)."""
-    s = np.stack([market.predictive_pairs(k)[0] for k in range(market.signals.shape[2])], axis=2)
-    r = market.predictive_pairs(0)[1]
-    sc = s - s.mean(axis=0)
-    rc = r - r.mean(axis=0)
-    num = np.einsum("tnk,tn->nk", sc, rc)
-    den = np.sqrt(np.einsum("tnk,tnk->nk", sc, sc) * np.einsum("tn,tn->n", rc, rc)[:, None])
-    return num / den
+    result = np.empty((market.returns.shape[1], market.signals.shape[2]))
+    for k in range(market.signals.shape[2]):
+        s, r = market.predictive_pairs(k)
+        sc, rc = s - s.mean(axis=0), r - r.mean(axis=0)
+        num = np.einsum("tn,tn->n", sc, rc)
+        den = np.sqrt(np.einsum("tn,tn->n", sc, sc) * np.einsum("tn,tn->n", rc, rc))
+        result[:, k] = num / den
+    return result
 
 
 def describe_market(market: SyntheticMarket) -> dict[str, Any]:
@@ -91,6 +93,10 @@ def run_experiment(
     provenance = git_state(repo_root or Path.cwd())
     if official and (not provenance["commit"] or provenance["dirty"] is not False):
         raise ValueError("official campaigns require a committed, clean working tree")
+    if official and not Path(quantlab.__file__).resolve().is_relative_to(
+        (repo_root or Path.cwd()).resolve() / "src"
+    ):
+        raise ValueError("official campaigns must import source from the recorded repository")
     market = generate(cfg.market, cfg.seed)
     created = utc_now()
     cfg_hash = cfg.sha256()

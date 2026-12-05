@@ -20,6 +20,13 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "research_feature_replaced_with_future_return",
+        "src/quantlab/research/features.py",
+        "return data.predictive_pairs(signal_index)",
+        "return data.returns[1:], data.returns[1:]",
+        ["tests/test_truth_and_boundary.py::test_boundary_rejects_oracle_and_copies_only_observable_fields"],
+    ),
+    (
         "factor_covariance_wrong_cholesky_orientation",
         "src/quantlab/simulation/factor_market.py",
         "@ np.linalg.cholesky(q).T",

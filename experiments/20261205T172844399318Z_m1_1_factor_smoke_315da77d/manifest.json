@@ -1,0 +1,275 @@
+{
+  "classification": "exploratory",
+  "config": {
+    "data_partition": "synthetic_ground_truth",
+    "description": "Heterogeneous two-factor synthetic null smoke; descriptive only.",
+    "market": {
+      "factor_covariance": [
+        [
+          0.0001,
+          2e-05
+        ],
+        [
+          2e-05,
+          0.0002
+        ]
+      ],
+      "generator": "factor_market",
+      "idiosyncratic_volatility": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "innovation": "gaussian",
+      "loadings": [
+        [
+          1.0,
+          0.2
+        ],
+        [
+          0.4,
+          1.1
+        ],
+        [
+          -0.2,
+          0.8
+        ]
+      ],
+      "means": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_assets": 3,
+      "n_periods": 2520,
+      "n_signals": 10,
+      "signal_coefficients": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_persistence": 0.5,
+      "student_t_df": null
+    },
+    "name": "m1_1_factor_smoke",
+    "seed": 77132
+  },
+  "config_sha256": "315da77db8f5f97892fb2072756f281cb369359f54aea957b72827286366cae9",
+  "cpu_seconds": 0.15625,
+  "created_utc": "2026-12-05T17:28:44.399318+00:00",
+  "data_partition": "synthetic_ground_truth",
+  "dataset_sha256": "cca1627e577899e9f112ad129191613274c6630088e28c74bce8ecd7e1e65c17",
+  "description": "Heterogeneous two-factor synthetic null smoke; descriptive only.",
+  "environment": {
+    "all_distributions": {
+      "Pygments": "2.21.0",
+      "annotated-types": "0.8.0",
+      "colorama": "0.4.6",
+      "hypothesis": "6.170.28",
+      "iniconfig": "2.3.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pytest": "9.2.0",
+      "quantlab": "0.0.1",
+      "ruff": "0.17.6",
+      "scipy": "1.18.1",
+      "sortedcontainers": "2.4.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    },
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "quantlab_version": "0.0.1",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "execution_seconds": 0.4583229999989271,
+  "experiment_name": "m1_1_factor_smoke",
+  "generator": "factor_market",
+  "generator_version": "1.0.0",
+  "git": {
+    "commit": "159d55e5e18db8c992302432a967716b1b49447e",
+    "dirty": true,
+    "note": null,
+    "source_files": {
+      ".github/workflows/ci.yml": "105528c4f1102e87c3f2ca22f62a02fc1b915c45bd63516e790aecc30e6f36ae",
+      ".gitignore": "f1eb830cd195ecc8e0c68648f6d5d1c793fba228b510d9138cecfffd5264d92b",
+      "AGENTS.md": "2754f2db72229d9dc33aadfe17e35420a3480778b8215ec639c54369fca49d92",
+      "LICENSE": "db53c495ba8c140815c3ff36630228441945e6d1613ccac211ec8114fcfa5ab9",
+      "PROGRESS.md": "fcec31352bfbf2879b57427d83e8ab6bc818ac42c635187250e453899f14755c",
+      "README.md": "4cf30ca279aec86affb98153f3cedb0d13d00b7d6c3490bc4c5d837cf5f47379",
+      "configs/m0_null_market_fat_tails.toml": "33f41050a805545b5175dc28707bcaa1b8406a65f0db4fe34492db5cc68066ef",
+      "configs/m0_null_market_smoke.toml": "2a42f719bfd8a11e5c08ece81162ea671dd0f9b33604f7abecbb7816b3833307",
+      "configs/m0_planted_signal_smoke.toml": "91d541f59cfaebe9b177537020e98ed741f2239b9a2262883658b637e08a01b1",
+      "configs/m1_1_factor_smoke.toml": "bc4c5ed22fc57a9af27f2a9e801fec17e44a844d92ee240363aa0fb8706cde7b",
+      "configs/m1_1_pilot.json": "b2cad6ea884df113b80c6dded9468fbce56a5775220976ec6f3f3bc6e3b7aba3",
+      "docs/ACCEPTANCE_CRITERIA.md": "5c402560df9c09956da1c17a02d5d3c13dd0b8114842563bed749730f987b663",
+      "docs/DECISIONS.md": "5c8d2158bb6a46327b9ea42228f66bfb28d90db601ea253609ca0a47873a0f6a",
+      "docs/EXPERIMENTAL_CAMPAIGNS.md": "ecd8f57da319a3f894770e3b50706472810e8ef96a8bba23b04909b11de06c68",
+      "docs/HYPOTHESIS_TRUTH_REGISTRY.md": "603e0c761868765b6a96e02411aa4c802494ce45731ee84c478cd6b930a81b71",
+      "docs/KNOWN_LIMITATIONS.md": "2a1bf2cdd64991ba500138842160df84ed3161a772dc85f96501d683dd7061fc",
+      "docs/LICENSING.md": "b89be36ec03275b09adb8bc395deaaac7db0cae9aff5f03011fe2c7882bd38b2",
+      "docs/LITERATURE_REVIEW_PLAN.md": "f7fdb1fb7d8a7d7e9e2b393b1dcfa080f79431ec66210cd548bd4f3f8697304b",
+      "docs/M0_REMEDIATION_REPORT.md": "749c9fdf7cb17de85996c77acf8af218417d22335932ee2f7184c3ccee1db982",
+      "docs/M1_1_SPECIFICATION.md": "157d94141deb8600dcd87cabc2d6c1087022323454c731080195fd10db72900b",
+      "docs/MATHEMATICAL_SPECIFICATION.md": "1a4c2ccca4b1c0b9426716585a9b9b73da357991fdb0081177d6992f09febc14",
+      "docs/PRD.md": "e3aa1eb7406efe8a0e74311ed12a5b2d14d1388c793eadc0b9013a5fedd1cb52",
+      "docs/RESEARCH_CHARTER.md": "27c8f1e038d63ac427259b5ce01a861b2377b037275cb8189be4df3a63be6c10",
+      "docs/RESEARCH_PROTOCOL.md": "ce18b3928705471ea07ea4b159879c82dc0b3ae9417caa90b30db506974a303e",
+      "docs/TECHNICAL_DESIGN.md": "2f2d8a0a7aeef830d6d91a7b44d20fa09fcc411dbc8e65c8d5107f9d6f1f85d4",
+      "docs/THREAT_MODEL.md": "20391619cf8b4d995cd3a00abe2efe3e7e49138c1bc8f0bd6b133f7052ae8034",
+      "pyproject.toml": "219b4506dd47c643c38e0dde02378d66a418aed8b1ec6b62107633d4ea3cf94b",
+      "requirements-lock.txt": "39e0ed1b3293a7086046b4b9e661fb80c6683066fac94c745121e4fb1b6154c4",
+      "scripts/m1_1_pilot.py": "321c94194301a20998c75047b5df2b02359e3e18d778323407e7a0d51bdaea62",
+      "scripts/mutation_check.py": "e31550fa3d159a1758f7fc43fb1894b1c5a5a5566f2ee44173db3065610a268f",
+      "src/quantlab/__init__.py": "ec1340d7baaf03cad3f907f4dffce66d22dbeb3a963a3691d7dbdebd6c8b7359",
+      "src/quantlab/__main__.py": "67b2312ff1f23deca17403277050e00d5c7a8481f2ac413a2ef684083b8ec3dc",
+      "src/quantlab/evaluation/__init__.py": "8b604c76cba881f2e175ea9fb767dd5353e6ce475b77819cb1290ccd303010c8",
+      "src/quantlab/evaluation/calibration.py": "bb21193e2679e427102f213f17a98a95baca22620445985984b3ce13b84a27c9",
+      "src/quantlab/evaluation/oracle.py": "cf230bc8fe328a0253702da8561607fb8385a0fd78742f9e32d32a92a1b175ca",
+      "src/quantlab/evaluation/truth.py": "1177991b74218e6394d6ed68b16022969f130a80cf4cc9f778bb8dedc60b4593",
+      "src/quantlab/observations.py": "465ec22c04f3286fc0d73032af5529f9620781c253b3a0b1a079f96f2a037344",
+      "src/quantlab/reproducibility/__init__.py": "dd991ffec8ecefce01791fda5a0a902b20823105473e58c5464826355d03ec13",
+      "src/quantlab/reproducibility/config.py": "aaa0d08456a4fee89cca88e99aff5bd9897fe4428ae4097b805c5847740c6c62",
+      "src/quantlab/reproducibility/manifest.py": "d16ffcd40a0cbc6041280500a523fd2e187ca9887b1db64544cd281c0250b4bf",
+      "src/quantlab/reproducibility/runner.py": "64268eb2044461a29b5bf84370496f295ce2457d9a033b3544657016e9082046",
+      "src/quantlab/research/__init__.py": "26a53b399276bac7cbbc659e77c8994be8b97fe7ec2f480459ca735c5c87c1a7",
+      "src/quantlab/research/features.py": "033293a54e035344746fa0617828937251ef4655718f1975886d4cef3357db00",
+      "src/quantlab/simulation/__init__.py": "1b4df85e6d4dfeaadf8ef06456f0d734fb378065fbcea455c93061e0a7da4760",
+      "src/quantlab/simulation/base.py": "e8a3483bd781336eb93610a68521bd91de20887996174103e441956791227b50",
+      "src/quantlab/simulation/factor_market.py": "bdaa77005d22a39ebc3a8a8d6cbbf7b6506dff853a5ad6b2c11d15cf4c194465",
+      "src/quantlab/simulation/null_market.py": "cfcb190066eca6fefa127589353269c20424749cdc71ebdf3c33afc01d298c43",
+      "src/quantlab/simulation/planted_signal.py": "0cee8ba035b7ead1cd55b7149bcfd7015ee4ad0caa31d2e3e4df787cef1e7135",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/conftest.py": "b90cfb3712d83b1e26ba48c5608843c47530d019fa98f55adfdde2b2d947dd76",
+      "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/integration/test_provenance.py": "927e64ed014d1deb1d4ca83363c2b6c01b65c064b87cd7f448774c148c9f6c1c",
+      "tests/integration/test_run_and_verify.py": "19baac15e87d2140703742a9f2c24606d08fcf5f44785383013dcb78de943906",
+      "tests/leakage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/leakage/test_timing.py": "840adc6f512ee0cc7788b66d7cff1b86b1ffbc023da66f58ff9723019b9af65e",
+      "tests/mathematical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/mathematical/test_closed_forms.py": "4b93f9690910346821019f586d22cd83b0fde2a0d56a4d0ea588704efc7339b8",
+      "tests/property_based/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/property_based/test_generator_properties.py": "5252c1ae037967055842f03602a269a86dbbbd0e721d55027c6f486961f0333c",
+      "tests/statistical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/statistical/test_null_market.py": "187b2ad56037c530590dcd0706f7ac79a1cb4059169accf1300a67e7eb24f45b",
+      "tests/statistical/test_planted_signal.py": "d1522dbf37c6fa85594a3aa4b680beb9a6afd231249be5603211d0d8e36dd0e7",
+      "tests/test_calibration.py": "1ddbc4722f9c2b0c088fa8dda38802026b3f9fa8d2a2501f83763e910a550bc8",
+      "tests/test_factor_market.py": "00a215b29d12a32602d91bd7612edc8ef4846d18f86533144369b4e4d6ce5840",
+      "tests/test_truth_and_boundary.py": "1b62f45ec0ba5b7b347fe0b171cf57c068ec8c242fe5350632c3f61450076841",
+      "tests/unit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/unit/test_config.py": "e015db2ff3a9fdc4439b8dc21bacc4aa9329cefc0036e733cddf25d69eeb062c",
+      "tests/unit/test_determinism.py": "b05669171e31a9654ee00f88dbcf7e0deb9bdd22fd90d9d113d2400ed782d511"
+    },
+    "source_sha256": "d1f4aef163de775f83a17340b001381441dd9a98712ea233a065c583f482cb96"
+  },
+  "ground_truth": {
+    "conditional_covariance": [
+      [
+        0.000141,
+        0.00010760000000000003,
+        2.7200000000000004e-05
+      ],
+      [
+        0.00010760000000000001,
+        0.0003756000000000001,
+        0.00017000000000000004
+      ],
+      [
+        2.7200000000000007e-05,
+        0.00017000000000000004,
+        0.0005256
+      ]
+    ],
+    "conditional_mean": "means + signal_coefficients * signals[t,:,0]",
+    "mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "null_mean_under_F_t": true,
+    "signal_coefficients": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "signal_ic": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "truth_registry_version": "1.0.0",
+    "unconditional_covariance": [
+      [
+        0.000141,
+        0.00010760000000000003,
+        2.7200000000000004e-05
+      ],
+      [
+        0.00010760000000000001,
+        0.0003756000000000001,
+        0.00017000000000000004
+      ],
+      [
+        2.7200000000000007e-05,
+        0.00017000000000000004,
+        0.0005256
+      ]
+    ]
+  },
+  "outputs": {
+    "returns": {
+      "content_sha256": "a73d1c4aff49edd3806ff4a68c840d06f1c17a35b10ebf825c9a24de4e350c68",
+      "dtype": "float64",
+      "path": "data/returns.npy",
+      "shape": [
+        2520,
+        3
+      ]
+    },
+    "signals": {
+      "content_sha256": "386c16bcc2cc5d6d9d7019ee4776580f34c675d07dbcd8e3326da289d390acab",
+      "dtype": "float64",
+      "path": "data/signals.npy",
+      "shape": [
+        2520,
+        3,
+        10
+      ]
+    }
+  },
+  "rng": "numpy.random.Generator(PCG64); SeedSequence.spawn(4); roles in simulation/base.py",
+  "run_id": "20261205T172844399318Z_m1_1_factor_smoke_315da77d",
+  "schema_version": "2",
+  "seed": 77132,
+  "status": "completed",
+  "summary_statistics": {
+    "approx_null_se_of_mean_ic": 0.011503375297914687,
+    "kind": "descriptive_only",
+    "largest_abs_mean_ic_signal": 5,
+    "largest_abs_mean_ic_value": 0.019195894325893356,
+    "mean_ic_by_signal_max": 0.019195894325893356,
+    "mean_ic_by_signal_min": -0.018491957325846187,
+    "mean_lag1_return_autocorrelation": -0.0008103098719840583,
+    "mean_pairwise_return_correlation": 0.3150277301303974,
+    "n_assets": 3,
+    "n_periods": 2520,
+    "n_signals": 10,
+    "pooled_return_mean": -7.616325424967956e-05,
+    "pooled_return_std": 0.018541875502773128
+  }
+}
