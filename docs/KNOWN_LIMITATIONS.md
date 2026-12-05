@@ -203,3 +203,6 @@ are exploratory; no final campaign, real data or sealed partition was accessed.
   committed frozen dataset scope. There is no real sealed access evidence. The
   Windows base Python launcher is currently broken, so M2 validation uses the
   approved WSL2 oracle environment.
+- Synthetic mutation checks cover specific injected failures. They do not certify
+  unseen provider data or future feature operators. The paired campaign measures
+  deliberate release misalignment only. Real-source transfer remains unverified.

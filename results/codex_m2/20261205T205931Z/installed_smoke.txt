@@ -1,0 +1,4 @@
+COMMAND: /tmp/quantlab-m2-final.1hRvTc/clean/bin/python -I -c import quantlab.data.features, quantlab.data.providers, quantlab.data.storage; print("M2 installed imports verified")
+COMMIT: ae100c07ef727a476a62e62339f563cf18595096
+M2 installed imports verified
+EXIT: 0

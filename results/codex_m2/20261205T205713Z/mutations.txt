@@ -1,0 +1,182 @@
+COMMAND: timeout 1800s /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_mutations.py
+COMMIT: 72e98f956d937e78dd94fa193f002884d6322f54
+[
+  {
+    "mutant": "future_return",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_future_return_leakage"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________ test_future_return_leakage __________________________\n\n    def test_future_return_leakage():\n        result = label(3, 0.2)\n        view = TemporalIndex([result]).at(date(2))\n        assert view.history(\"return\", \"A\") == ()\n        with pytest.raises(Unavailable):\n            view.require(\"return\", \"A\", date(3))\n        assert TemporalIndex([result]).at(date(3)).require(\"return\", \"A\", date(3)) == result\n>       with pytest.raises(ValueError, match=\"label starts\"):\nE       Failed: DID NOT RAISE ValueError\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:107: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_future_return_leakage\n1 failed in 0.15s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "centered_window",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_centered_rolling_window"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_centered_rolling_window _________________________\n\n    def test_centered_rolling_window():\n        source = Input(\"return\")\n        compiler = FeatureCompiler(TemporalIndex([label(1, 0.1), label(2, 0.2), label(3, 0.9)]))\n        assert compiler.evaluate(\n            Window(source, \"rolling_return\", 2), date(2), \"A\"\n        ).value == pytest.approx(0.32)\n>       with pytest.raises(ValueError, match=\"noncausal\"):\nE       Failed: DID NOT RAISE ValueError\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:117: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_centered_rolling_window\n1 failed in 0.17s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "full_sample_fit",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_full_sample_normalization"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________ test_full_sample_normalization ________________________\n\n    def test_full_sample_normalization():\n        rows = [macro(0, 0, 0), macro(1, 1, 2), macro(2, 2, 4), macro(3, 3, 100)]\n        compiler = FeatureCompiler(TemporalIndex(rows))\n        inp = Input(\"macro\")\n>       with pytest.raises(Unavailable, match=\"normalization fit\"):\nE       AssertionError: Regex pattern did not match.\nE         Expected regex: 'normalization fit'\nE         Actual message: 'dependency exceeds its decision cutoff'\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:127: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_full_sample_normalization\n1 failed in 0.15s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "latest_revision",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_retrospective_revision"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_retrospective_revision __________________________\n\n    def test_retrospective_revision():\n        original, revised = macro(1, 3, 1), macro(1, 4, 99, revised=True)\n        index = TemporalIndex([revised, original])\n>       assert index.at(date(3)).require(\"macro\", \"macro\", date(1)) == original\nE       AssertionError: assert MacroObservat...', value=99.0) == MacroObservat...l', value=1.0)\nE         \nE         Use -v to get more diff\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:137: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_retrospective_revision\n1 failed in 0.16s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "timezone_offset_ignored",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_timezone_fold_and_gap"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________ test_timezone_fold_and_gap __________________________\n\n    def test_timezone_fold_and_gap():\n        zone = \"America/New_York\"\n        a = parse_local(\"2020-11-01T01:30:00-04:00\", zone)\n        b = parse_local(\"2020-11-01T01:30:00-05:00\", zone)\n        assert a.isoformat() == \"2020-11-01T05:30:00+00:00\"\n        assert b - a == timedelta(hours=1)\n>       with pytest.raises(ValueError, match=\"disagrees\"):\nE       Failed: DID NOT RAISE ValueError\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:147: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_timezone_fold_and_gap\n1 failed in 0.16s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "publication_advanced_one_period",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_future_publication_and_explicit_missing"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_future_publication_and_explicit_missing _________________\n\n    def test_future_publication_and_explicit_missing():\n        delayed = macro(2, 4, 7)\n        missing = macro(4, 5, None)\n        index = TemporalIndex([delayed, missing])\n>       assert index.at(date(3)).history(\"macro\", \"macro\") == ()\nE       AssertionError: assert (MacroObserva..., value=7.0),) == ()\nE         \nE         Left contains one more item: MacroObservation(series='macro', clock=Clock(observation=datetime.datetime(2020, 1, 3, 0, 0, tzinfo=datetime.timezone....aaaaaaaaaaaaaaaaaa', locator='fixture', terms='synthetic'), kind='macro', units='index', vintage='original', value=7.0)\nE         Use -v to get more diff\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:157: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_future_publication_and_explicit_missing\n1 failed in 0.15s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "survivor_only_universe",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_surviving_assets_do_not_replace_historical_members"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n___________ test_surviving_assets_do_not_replace_historical_members ____________\n\n    def test_surviving_assets_do_not_replace_historical_members():\n        rows = [\n            member(\"A\", 0, 0, 0, True),\n            member(\"B\", 0, 0, 0, True),\n            member(\"B\", 2, 2, 2, False),\n            member(\"C\", 2, 2, 2, True),\n        ]\n        index = TemporalIndex(rows)\n        observed = [\n            tuple(row.instrument for row in index.at(date(i)).universe(\"example\") if row.member)\n            for i in (1, 2)\n        ]\n>       assert observed == [(\"A\", \"B\"), (\"A\", \"C\")]\nE       AssertionError: assert [('A', 'C'), ('A', 'C')] == [('A', 'B'), ('A', 'C')]\nE         \nE         At index 0 diff: ('A', 'C') != ('A', 'B')\nE         Use -v to get more diff\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:177: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_surviving_assets_do_not_replace_historical_members\n1 failed in 0.15s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "ignored_split",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_corporate_action_return_and_momentum"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________ test_corporate_action_return_and_momentum ___________________\n\n    def test_corporate_action_return_and_momentum():\n        previous, current = bar(\"A\", 0, 100), bar(\"A\", 1, 50)\n        split = CorporateAction(\n            series=\"A\",\n            action_id=\"split\",\n            action=\"split\",\n            amount=2,\n            clock=clock(0, 0, 1),\n            provenance=SOURCE,\n        )\n        cash = CorporateAction(\n            series=\"A\",\n            action_id=\"cash\",\n            action=\"cash_dividend\",\n            amount=2,\n            currency=\"USD\",\n            clock=clock(0, 0, 1),\n            provenance=SOURCE,\n        )\n        coverage = ActionCoverage(series=\"A\", start=date(0), clock=clock(1, 1), provenance=SOURCE)\n        rows = [previous, current, split, cash, coverage]\n        index = TemporalIndex(rows)\n        value, lineage = realized_return(previous, current, index.at(date(1)))\n>       assert value == pytest.approx(0.02)\nE       assert -0.48 == 0.02 \u00b1 2.0e-08\nE         \nE         comparison failed\nE         Obtained: -0.48\nE         Expected: 0.02 \u00b1 2.0e-08\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:204: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_corporate_action_return_and_momentum\n1 failed in 0.15s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "stale_cross_section",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_cross_section_timestamp_mismatch"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_cross_section_timestamp_mismatch _____________________\n\n    def test_cross_section_timestamp_mismatch():\n        rows = [member(\"A\", 0, 0, 0, True), member(\"B\", 0, 0, 0, True), bar(\"A\", 1, 10), bar(\"B\", 0, 5)]\n        feature = CrossSection(Input(\"bar\"), \"example\")\n>       with pytest.raises(Unavailable, match=\"different reference\"):\nE       Failed: DID NOT RAISE Unavailable\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:216: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_cross_section_timestamp_mismatch\n1 failed in 0.14s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "premature_index_membership",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_retrospective_index_membership"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________ test_retrospective_index_membership ______________________\n\n    def test_retrospective_index_membership():\n        announced = member(\"A\", 0, 0, 2, True)\n        late = member(\"B\", 0, 3, 1, True)\n        index = TemporalIndex([announced, late])\n>       assert index.at(date(1)).universe(\"example\") == ()\nE       AssertionError: assert (UniverseMemb...member=True),) == ()\nE         \nE         Left contains one more item: UniverseMembership(series='example', clock=Clock(observation=datetime.datetime(2020, 1, 1, 0, 0, tzinfo=datetime.timez...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', locator='fixture', terms='synthetic'), kind='membership', instrument='A', member=True)\nE         Use -v to get more diff\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:247: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_retrospective_index_membership\n1 failed in 0.14s\n",
+    "stderr": ""
+  },
+  {
+    "mutant": "training_reads_delayed_label",
+    "detected": true,
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_training_test_contamination"
+    ],
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________________ test_training_test_contamination _______________________\n\n    def test_training_test_contamination():\n        late_label = label(3, 0.4, delay=1)\n>       with pytest.raises(Unavailable, match=\"training cutoff\"):\nE       Failed: DID NOT RAISE Unavailable\n\n../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py:254: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m2-validation.phmgCK/tests/test_m2_temporal.py::test_training_test_contamination\n1 failed in 0.15s\n",
+    "stderr": ""
+  }
+]
+M2 MUTANTS DETECTED: 11/11
+EXIT: 0

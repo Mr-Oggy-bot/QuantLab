@@ -51,6 +51,11 @@ not sufficient. Tests of statistical procedures must show both size and power.
   missingness reports. Partition boundaries approved by a human and committed **before**
   inspecting returns.
 
+Local M2 Track A evidence is recorded in [M2 acceptance audit](M2_ACCEPTANCE_AUDIT.md).
+The milestone stays open pending an actual permitted ALFRED vintage demonstration
+and owner-approved committed real-return partitions. Fixture-only verification
+does not satisfy either real-data criterion.
+
 ## M3 — Accounting and backtesting
 
 * Two independent P&L implementations agree to 1e-12 on randomized portfolios. Closed-form

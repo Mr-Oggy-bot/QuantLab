@@ -1,0 +1,56 @@
+COMMAND: timeout 1800s /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_campaign.py
+COMMIT: 72e98f956d937e78dd94fa193f002884d6322f54
+{
+  "run_id": "20261205T205712505913Z_m2_alignment_v1",
+  "commit": "72e98f956d937e78dd94fa193f002884d6322f54",
+  "registration_sha256": "95314c74af74f9a1fe0066fa7044bb4c9c2101e65e034e21dd20faffa2e5008c",
+  "partition": "synthetic_ground_truth",
+  "registered_at": "2026-12-05T20:57:12.505913+00:00",
+  "dataset_version": "4e9a232b291b1961a862936af1b82bd30b010a058313e265bebdc6f4683e4e22",
+  "raw_receipt": "51002b1bf734cfb8a242df0526a7f35dac397350aa18078e989d60161fcae7e9",
+  "measurements": {
+    "naive": {
+      "pearson_ic": 1.0,
+      "ols_intercept": 0.0,
+      "ols_slope": 0.01,
+      "mean_signed_return": 0.01,
+      "conditional_p": 0.02857142857142857
+    },
+    "point_in_time": {
+      "pearson_ic": 0.0,
+      "ols_intercept": 0.0,
+      "ols_slope": 0.0,
+      "mean_signed_return": 0.0,
+      "conditional_p": 1.0
+    },
+    "benchmark": {
+      "pearson_ic": 0.5,
+      "ols_intercept": 0.0,
+      "ols_slope": 0.005,
+      "mean_signed_return": 0.005,
+      "conditional_p": 0.4857142857142857
+    }
+  },
+  "rankings": {
+    "naive": [
+      "naive",
+      "benchmark"
+    ],
+    "point_in_time": [
+      "benchmark",
+      "point_in_time"
+    ]
+  },
+  "null_assignments": 70,
+  "null_rejections": 2,
+  "extreme_alternative_rejections": 2,
+  "extreme_alternatives": 2,
+  "oracle_matches": true,
+  "passed": true,
+  "elapsed_seconds": 0.02739292299999363,
+  "python_peak_bytes": 33772791,
+  "python": "3.12.3",
+  "command": "python scripts/m2_campaign.py"
+}
+M2 ALIGNMENT PILOT ACCEPTED
+EXIT: 0

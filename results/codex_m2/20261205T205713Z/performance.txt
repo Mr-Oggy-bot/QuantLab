@@ -1,0 +1,15 @@
+COMMAND: timeout 1800s /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_performance.py
+COMMIT: 72e98f956d937e78dd94fa193f002884d6322f54
+{
+  "rows": 10000,
+  "lookups": 1000,
+  "fixture_seconds": 0.7525218819999964,
+  "publish_seconds": 1.6106105920000005,
+  "index_seconds": 1.6329453680000086,
+  "lookup_seconds": 0.12592606699999465,
+  "python_peak_bytes": 85842209,
+  "version_bytes": 4606097,
+  "version": "9710f94e403360b4ecf763cb14b524133c49886d421e55eac6060d0103ecc33b"
+}
+M2 PERFORMANCE LOOKUPS VERIFIED
+EXIT: 0

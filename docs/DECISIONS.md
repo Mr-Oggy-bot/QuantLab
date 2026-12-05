@@ -342,3 +342,11 @@ Keep acquisition and evaluation evidence under the branch-specific M2 ledger.
 The deliberately label-dependent revision is a leakage challenge. Its apparent
 significance is descriptive under the fixture design. Explicit prior-session
 close links permit market windows over a verified overnight adjacency.
+
+**D-051, 2026-12-06. Retain the synthetic result and keep M2 open.** The ALFRED
+fixture parser now rejects internal vintage gaps and terminal windows that end
+before collection. Uncovered periods cannot silently inherit a past archived
+value. Keep the original pilot at its pre-registered code commit and the final
+regression at `ae100c0`. Real ALFRED retention rights and owner-approved partition
+boundaries remain acceptance dependencies. The audit records the initial failed
+wheel build and successful installation in a clean virtual environment.

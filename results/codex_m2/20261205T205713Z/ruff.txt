@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests
+COMMIT: 72e98f956d937e78dd94fa193f002884d6322f54
+All checks passed!
+EXIT: 0

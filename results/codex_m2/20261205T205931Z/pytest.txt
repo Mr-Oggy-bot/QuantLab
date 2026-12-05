@@ -1,0 +1,37 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest
+COMMIT: ae100c07ef727a476a62e62339f563cf18595096
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/quantlab-m2-final.1hRvTc/repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.28
+collected 218 items
+
+tests/integration/test_m2_datasets.py ...                                [  1%]
+tests/integration/test_provenance.py .....                               [  3%]
+tests/integration/test_run_and_verify.py .......                         [  6%]
+tests/leakage/test_timing.py ...                                         [  8%]
+tests/mathematical/test_closed_forms.py ...............                  [ 15%]
+tests/property_based/test_generator_properties.py .....                  [ 17%]
+tests/statistical/test_null_market.py ................                   [ 24%]
+tests/statistical/test_planted_signal.py ..........                      [ 29%]
+tests/test_calibration.py .                                              [ 29%]
+tests/test_correlated_predictive.py .......                              [ 33%]
+tests/test_execution_costs.py ............                               [ 38%]
+tests/test_factor_market.py ..............                               [ 44%]
+tests/test_final_leakage_audit.py ..                                     [ 45%]
+tests/test_garch_market.py .............                                 [ 51%]
+tests/test_hypothesis_registry.py ...                                    [ 53%]
+tests/test_m2_temporal.py ...............                                [ 60%]
+tests/test_pilot_evidence.py .                                           [ 60%]
+tests/test_regime_market.py ...............                              [ 67%]
+tests/test_resampling.py ...........                                     [ 72%]
+tests/test_stochastic_volatility.py ............                         [ 77%]
+tests/test_structural_break.py .........                                 [ 82%]
+tests/test_truth_and_boundary.py ........                                [ 85%]
+tests/unit/test_config.py .....................                          [ 95%]
+tests/unit/test_determinism.py ..........                                [100%]
+
+============================= 218 passed in 25.24s =============================
+EXIT: 0

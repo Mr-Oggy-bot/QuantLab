@@ -29,3 +29,6 @@ The 2 GB allocation guard is retained; passing small pilots is not a 16 GB stres
 Source: results/m1_final/evidence_audit.json and experiments/<run_id>/manifest.json.
 Full regression: python -m pytest -q -p no:cacheprovider -> 200 passed in 80.77s (0:01:20),
 results/m1_final/pytest.txt. Runtime excludes shell startup as specified in each log.
+
+The M2 result for immutable local datasets and as-of query cost is recorded in
+[M2 performance report](M2_PERFORMANCE_REPORT.md).

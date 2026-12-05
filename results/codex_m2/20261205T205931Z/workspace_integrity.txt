@@ -1,0 +1,3 @@
+COMMAND: git diff --exit-code c158af4 HEAD -- experiments results
+COMMIT: ae100c07ef727a476a62e62339f563cf18595096
+EXIT: 0

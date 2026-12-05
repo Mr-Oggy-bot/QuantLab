@@ -359,3 +359,22 @@ receipt mechanism and constrained feature compiler are implemented. An initial
 `python -m pytest -q tests/test_m2_temporal.py tests/integration/test_m2_datasets.py`
 on the isolated Linux source copy returned `17 passed in 0.46s`. Full M2
 validation, the preregistered pilot and actual ALFRED vintage acceptance remain open.
+
+### M2 local acceptance evidence, 2026-12-06
+
+At `ae100c0`, approved WSL2 `python -m ruff check src tests` returned `All checks passed!`,
+`python -m ruff format --check src tests` returned `72 files already formatted`,
+and `python -m pytest` returned `218 passed in 25.24s`. The disposable-mutant run
+`timeout 1800s python scripts/m2_mutations.py` returned `M2 MUTANTS DETECTED: 11/11`.
+A fresh WSL2 virtual environment built and installed the package, imported the M2
+modules, and `python -m pip check` returned `No broken requirements found.`
+Commands and outputs are in `results/codex_m2/20261205T205931Z`.
+
+Commit `72e98f9` ran `timeout 1800s python scripts/m2_campaign.py` and returned
+`M2 ALIGNMENT PILOT ACCEPTED`, run `20261205T205712505913Z_m2_alignment_v1`.
+`timeout 1800s python scripts/m2_performance.py` returned `M2 PERFORMANCE LOOKUPS VERIFIED`.
+The paired results, initial build failure and replay details are retained in
+`docs/M2_ACCEPTANCE_AUDIT.md`, `docs/M2_POINT_IN_TIME_VALIDATION.md` and
+`docs/M2_PERFORMANCE_REPORT.md`. The run receipt and ledger hashes were checked.
+M2 remains open. Actual ALFRED history and human-approved real-return partitions
+are pending, and the proposed M3 interface awaits integration review.
