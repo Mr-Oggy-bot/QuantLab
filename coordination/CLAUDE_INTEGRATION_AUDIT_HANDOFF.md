@@ -51,7 +51,9 @@ Scenario 10 is covered by `test_s10_*` (abstention vs liquidation). Scenario 14 
 | `python audit_lab/run_subject.py results/audit/windows_integration_head_013b0e7.txt integration/m2-m5` | `72 passed, 4 xfailed` |
 | WSL clean clone of `af2a77c`: `python audit_lab/run_subject.py … 013b0e7` | `72 passed, 4 xfailed` |
 | WSL clean clone of `013b0e7`: `python -m pytest -q -p no:cacheprovider` | `355 passed in 30.11s` |
-| `python -m ruff check audit_lab`; `python -m ruff format --check audit_lab` | `All checks passed!`; `already formatted` (Windows) |
+| `python -m ruff check audit_lab`; `python -m ruff format --check audit_lab` | `All checks passed!`; `12 files already formatted` (Windows) |
+| WSL clean clone of `250a11a` (audit branch): `python -m pytest -q -p no:cacheprovider` | `306 passed in 26.59s` (`results/audit/linux_audit_branch_250a11a_pytest.txt`) |
+| Windows venv, audit worktree: `python -m pytest -q -p no:cacheprovider` | `2 failed, 304 passed`. Both failures are `ModuleNotFoundError` for the test-only oracles `statsmodels` and `arch`, which are absent from the Windows venv. They are environment failures; WSL is the reference environment. |
 
 ## Not done / limits
 
