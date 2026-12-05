@@ -108,6 +108,16 @@ class Dataset(Contract):
     manifest: DatasetManifest
     records: tuple[FinancialRecord, ...]
 
+    @model_validator(mode="after")
+    def validate_partition(self) -> Self:
+        if self.manifest.partition == "macro_snapshot" and any(
+            row.kind not in {"treasury_yield", "macro"} for row in self.records
+        ):
+            raise ValueError(
+                "macro snapshots can contain only macro observations and Treasury yields"
+            )
+        return self
+
 
 def assess_quality(rows: tuple[FinancialRecord, ...], policy: QualityPolicy) -> QualityReport:
     missing, irregular, outliers = Counter(), Counter(), Counter()

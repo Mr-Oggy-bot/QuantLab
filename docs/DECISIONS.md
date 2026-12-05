@@ -334,3 +334,11 @@ Propose calendar partition cutoffs without inspecting real returns. The owner
 must approve an exact source, frozen range and boundary commit before acquisition
 of real return outcomes. Confirmation uses a separate hash-pinned vault and an
 exclusive prior-access receipt. The source register records reviewed primary terms.
+
+**D-050, 2026-12-06. Paired synthetic alignment pilot.** Freeze the deterministic
+binary return and release fixture, ranking checks, permutation null and two-point
+extreme alternative before execution in `campaigns/m2_alignment_v1/prereg.toml`.
+Keep acquisition and evaluation evidence under the branch-specific M2 ledger.
+The deliberately label-dependent revision is a leakage challenge. Its apparent
+significance is descriptive under the fixture design. Explicit prior-session
+close links permit market windows over a verified overnight adjacency.

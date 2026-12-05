@@ -11,6 +11,7 @@ from quantlab.data.records import (
     InstrumentMetadata,
     PriceBar,
     TotalReturn,
+    TradingSession,
     UniverseMembership,
     utc,
 )
@@ -26,7 +27,12 @@ class TemporalIndex:
         versions = set()
         for record in records:
             key = (record.kind, record.series, record.dimension)
-            version = (*key, record.clock.observation, record.clock.availability)
+            reference = (
+                None
+                if isinstance(record, (CorporateAction, TradingSession))
+                else record.clock.observation
+            )
+            version = (*key, reference, record.clock.availability)
             if version in versions:
                 raise ValueError("duplicate or conflicting observation version")
             versions.add(version)
@@ -101,6 +107,14 @@ class TemporalView:
             raise Unavailable("instrument metadata unavailable at decision")
         return row
 
+    def session(self, venue: str, session_id: str) -> TradingSession:
+        """Return the known schedule, including an announced future opening or cancellation."""
+        rows = self.history("session", venue, session_id)
+        row = max(rows, key=lambda item: item.clock.availability, default=None)
+        if not isinstance(row, TradingSession):
+            raise Unavailable("session schedule unavailable at decision")
+        return row
+
     def actions(
         self, instrument: str, start: datetime, end: datetime
     ) -> tuple[CorporateAction, ...]:
@@ -127,7 +141,7 @@ def realized_return(
         current.series,
         current.currency,
         current.venue,
-    ) or current.start != start:
+    ) or current.preceding_close != start:
         raise ValueError("return requires consecutive raw bars of the same instrument and currency")
     for bar in (previous, current):
         if view.require("bar", bar.series, bar.clock.observation) != bar:

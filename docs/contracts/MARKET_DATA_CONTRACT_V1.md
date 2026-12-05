@@ -24,6 +24,8 @@ instants and raw prices use currency per share. Volume uses shares. A close
 decision cannot earn the bar ending at that close. M3 must specify when the
 order can fill and which price is available at that fill. A realized `TotalReturn`
 may be used for evaluation or reconciliation, independently of order execution.
+For disjoint trading sessions, `PriceBar.previous_close` explicitly links a bar
+to the prior session close. A missing link cannot establish overnight adjacency.
 
 M1 `Observations`, `SyntheticMarket.predictive_pairs` and array contracts stay
 intact. M2 `TemporalView` exposes a fixed decision cutoff over calendar records.

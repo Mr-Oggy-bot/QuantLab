@@ -220,6 +220,26 @@ def test_cross_section_timestamp_mismatch():
     assert len(result.witness.children) == 4
 
 
+def test_overnight_bars_require_a_preceding_close_link():
+    previous = bar("A", 0, 100)
+    fields = previous.model_dump(exclude={"clock", "start", "previous_close"})
+    current = PriceBar(
+        **fields, start=date(1) - timedelta(hours=6), clock=clock(1, 1), previous_close=date(0)
+    )
+    unlinked = PriceBar(**fields, start=current.start, clock=current.clock)
+    coverage = ActionCoverage(series="A", start=date(0), clock=clock(1, 1), provenance=SOURCE)
+    assert (
+        realized_return(
+            previous, current, TemporalIndex([previous, current, coverage]).at(date(1))
+        )[0]
+        == 0
+    )
+    with pytest.raises(ValueError, match="consecutive"):
+        realized_return(
+            previous, unlinked, TemporalIndex([previous, unlinked, coverage]).at(date(1))
+        )
+
+
 def test_retrospective_index_membership():
     announced = member("A", 0, 0, 2, True)
     late = member("B", 0, 3, 1, True)
@@ -275,6 +295,12 @@ def test_invalid_chronology_and_conflicting_vintage():
         provenance=SOURCE,
     )
     assert TemporalIndex([session]).at(date(0)).require("session", "X", date(0), "one") == session
+    cancelled = TradingSession(
+        **session.model_dump(exclude={"clock", "cancelled"}), clock=clock(1, 1, 2), cancelled=True
+    )
+    sessions = TemporalIndex([session, cancelled])
+    assert sessions.at(date(0)).session("X", "one") == session
+    assert sessions.at(date(1)).session("X", "one") == cancelled
     metadata = InstrumentMetadata(
         series="A", venue="X", currency="USD", active=True, clock=clock(0, 0, 2), provenance=SOURCE
     )

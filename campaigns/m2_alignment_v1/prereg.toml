@@ -1,0 +1,20 @@
+id = "m2_alignment_v1"
+classification = "exploratory"
+partition = "synthetic_ground_truth"
+budget_seconds = 1800
+randomness = "none; exhaustively enumerate all balanced label assignments"
+analysis_code = "commit containing this registration and scripts/m2_campaign.py"
+
+[design]
+return_sign = [1, 1, 1, 1, -1, -1, -1, -1]
+original = [1, 1, -1, -1, 1, 1, -1, -1]
+benchmark = [1, 1, 1, -1, 1, -1, -1, -1]
+return_scale = 0.01
+
+[criteria]
+alpha = 0.05
+null = "Conditional on each fixed balanced signal, the four positive labels are exchangeable across eight decisions."
+alternative = "The absolute association is larger than expected under exchangeability."
+power_design = "Equal mixture of perfect positive and negative association."
+metric = "Pearson IC, OLS intercept and slope, mean signed simple return, exact two-sided conditional p-value, absolute-IC ranking."
+success = "Eligible candidate is orthogonal and below the benchmark in absolute IC; naive candidate is perfectly correlated and above benchmark. Exact null rejection count matches the independent hypergeometric calculation at alpha; both extreme alternatives reject."

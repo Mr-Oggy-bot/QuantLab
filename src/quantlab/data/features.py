@@ -256,7 +256,8 @@ class FeatureCompiler:
         rows, values, units = _rows(expression.source, view, instrument, size)
         if expression.source.kind in {"bar", "return"}:
             for left, right in pairwise(rows):
-                if left.clock.observation != right.start:
+                predecessor = right.preceding_close if right.kind == "bar" else right.start
+                if left.clock.observation != predecessor:
                     raise Unavailable("market window has a gap or overlap")
         witnesses = tuple(_leaf(row, view) for row in rows)
         if expression.operation == "rolling_return":

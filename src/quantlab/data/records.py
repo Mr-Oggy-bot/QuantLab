@@ -99,6 +99,7 @@ class Record(Contract):
 class PriceBar(Record):
     kind: Literal["bar"] = "bar"
     start: Instant
+    previous_close: Instant | None = None
     venue: Text
     currency: Currency
     open: Positive
@@ -111,9 +112,15 @@ class PriceBar(Record):
     def validate_bar(self) -> Self:
         if self.start >= self.clock.observation:
             raise ValueError("bar start must precede its end")
+        if self.previous_close is not None and self.previous_close > self.start:
+            raise ValueError("previous session close must be at or before bar start")
         if not self.low <= min(self.open, self.close) <= max(self.open, self.close) <= self.high:
             raise ValueError("inconsistent raw OHLC")
         return self
+
+    @property
+    def preceding_close(self) -> datetime:
+        return self.previous_close if self.previous_close is not None else self.start
 
 
 class TotalReturn(Record):
