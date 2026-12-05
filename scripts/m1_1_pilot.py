@@ -21,6 +21,7 @@ from quantlab.reproducibility.manifest import environment_snapshot, git_state, u
 from quantlab.simulation import generate
 
 ROOT = Path(__file__).resolve().parents[1]
+ACTIVE_RUN = None
 
 
 def make_config(case):
@@ -48,6 +49,7 @@ def make_config(case):
 
 
 def main():
+    global ACTIVE_RUN
     spec_path = ROOT / "configs/m1_1_pilot.json"
     spec = json.loads(spec_path.read_text())
     replications = math.ceil(stats.norm.ppf(0.975) ** 2 / (4 * 0.05**2))
@@ -59,8 +61,10 @@ def main():
     stamp = utc_now().strftime("%Y%m%dT%H%M%S%fZ")
     directory = ROOT / "experiments" / f"{stamp}_m1_1_calibration"
     directory.mkdir(exist_ok=False)
+    ACTIVE_RUN = directory
     provenance = git_state(ROOT)
     manifest = {
+        "schema_version": "calibration-1",
         "run_id": directory.name,
         "kind": "statistical_calibration",
         "preregistration_id": spec["preregistration_id"],
@@ -199,4 +203,20 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as error:
+        import traceback
+
+        if ACTIVE_RUN is not None:
+            record = {
+                "event": "calibration_failed",
+                "run_id": ACTIVE_RUN.name,
+                "error": repr(error),
+                "traceback": traceback.format_exc(),
+            }
+            with (ACTIVE_RUN / "failure.json").open("x", encoding="utf-8") as f:
+                json.dump(record, f, indent=2)
+            with (ROOT / "experiments/ledger.jsonl").open("a", encoding="utf-8") as f:
+                f.write(canonical_json(record) + "\n")
+        raise

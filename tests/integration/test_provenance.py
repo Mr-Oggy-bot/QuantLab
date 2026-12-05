@@ -36,7 +36,7 @@ def test_official_rejects_dirty_before_generation(tmp_path):
 
 def test_legacy_manifests_still_readable():
     paths = list((REPO_ROOT / "experiments").glob("*/manifest.json"))
-    legacy = [p for p in paths if json.loads(p.read_text())["schema_version"] == "1"]
+    legacy = [p for p in paths if json.loads(p.read_text()).get("schema_version") == "1"]
     assert legacy
     for path in legacy:
         assert load_manifest(path).schema_version == "1"
