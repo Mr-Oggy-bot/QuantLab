@@ -1,0 +1,149 @@
+{
+  "config": {
+    "data_partition": "synthetic_ground_truth",
+    "description": "M0 smoke run: null market with scaled multivariate Student-t innovations (df=5).",
+    "market": {
+      "cross_correlation": 0.3,
+      "generator": "null_market",
+      "innovation": "student_t",
+      "mean_return": 0.0,
+      "n_assets": 20,
+      "n_periods": 2520,
+      "n_signals": 50,
+      "signal_persistence": 0.0,
+      "student_t_df": 5.0,
+      "volatility": 0.01
+    },
+    "name": "m0_null_market_fat_tails",
+    "seed": 20261206
+  },
+  "config_sha256": "e968951bb4db75a94e936ee172781d78ac5bce5da9348618e23089729f9b0a69",
+  "created_utc": "2026-12-05T16:36:02.575967+00:00",
+  "data_partition": "synthetic_ground_truth",
+  "description": "M0 smoke run: null market with scaled multivariate Student-t innovations (df=5).",
+  "environment": {
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "python_implementation": "CPython",
+    "quantlab_version": "0.0.1"
+  },
+  "experiment_name": "m0_null_market_fat_tails",
+  "generator": "null_market",
+  "generator_version": "0.1.0",
+  "git": {
+    "commit": null,
+    "dirty": true,
+    "note": "no git commit available: code state is NOT pinned"
+  },
+  "ground_truth": {
+    "has_predictive_signal": false,
+    "linear_rule_expected_pnl": 0.0,
+    "linear_rule_pnl_std": 0.00223606797749979,
+    "marginal_distribution": "scaled_student_t(df=5.0)",
+    "null_hypothesis": "For all t, r_{t+1} is independent of F_t = sigma(r_u, s_u: u <= t); E[r_{t+1,i} | F_t] = mu for every asset i.",
+    "pairwise_return_correlation": 0.3,
+    "predictive_ic_pearson": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "return_autocorrelation_all_lags": 0.0,
+    "return_excess_kurtosis": 6.0,
+    "return_mean": 0.0,
+    "return_std": 0.01,
+    "signal_autocorrelation_lag1": 0.0
+  },
+  "outputs": {
+    "returns": {
+      "content_sha256": "5851dcf1f9ea22a910f02e216254ccad0a6bf1f66aa8fdd0c93b57ad5fedf63a",
+      "dtype": "float64",
+      "path": "data/returns.npy",
+      "shape": [
+        2520,
+        20
+      ]
+    },
+    "signals": {
+      "content_sha256": "74f8696da05f34f03544f927534195188949ae22e2fd25aae60776e95476884a",
+      "dtype": "float64",
+      "path": "data/signals.npy",
+      "shape": [
+        2520,
+        20,
+        50
+      ]
+    }
+  },
+  "run_id": "20261205T163602575967Z_m0_null_market_fat_tails_e968951b",
+  "schema_version": "1",
+  "seed": 20261206,
+  "status": "completed",
+  "summary_statistics": {
+    "approx_null_se_of_mean_ic": 0.004455238095399737,
+    "kind": "descriptive_only",
+    "largest_abs_mean_ic_signal": 48,
+    "largest_abs_mean_ic_value": 0.007953272919112981,
+    "mean_ic_by_signal_max": 0.007953272919112981,
+    "mean_ic_by_signal_min": -0.007751053746390658,
+    "mean_lag1_return_autocorrelation": 0.0005446336265221352,
+    "mean_pairwise_return_correlation": 0.3061894829418393,
+    "n_assets": 20,
+    "n_periods": 2520,
+    "n_signals": 50,
+    "pooled_return_mean": 2.145549715085583e-05,
+    "pooled_return_std": 0.010061969236122589
+  }
+}

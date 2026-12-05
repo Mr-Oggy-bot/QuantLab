@@ -1,0 +1,130 @@
+"""Experiment manifests: what was run, with which configuration, seed, code and environment.
+
+Integrity rules enforced here:
+* A manifest file is created with exclusive mode ("x"): an existing manifest is never
+  overwritten. Re-running an experiment creates a new run_id.
+* Every run is appended to ``<experiments_dir>/ledger.jsonl`` (append-only).
+* Output arrays are identified by content hashes (dtype + shape + bytes), which are
+  independent of file-format details.
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import importlib.metadata as _md
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict
+
+import quantlab
+from quantlab.reproducibility.config import canonical_json
+
+SCHEMA_VERSION = "1"
+_TRACKED_PACKAGES = ("numpy", "scipy", "pydantic")
+
+
+class OutputRecord(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    content_sha256: str
+    shape: list[int]
+    dtype: str
+    path: str | None = None  # relative to the run directory; None if not persisted
+
+
+class ExperimentManifest(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    schema_version: Literal["1"] = SCHEMA_VERSION
+    run_id: str
+    created_utc: str
+    experiment_name: str
+    description: str
+    data_partition: str
+    config: dict[str, Any]
+    config_sha256: str
+    seed: int
+    generator: str
+    generator_version: str
+    ground_truth: dict[str, Any]
+    outputs: dict[str, OutputRecord]
+    summary_statistics: dict[str, Any]
+    environment: dict[str, Any]
+    git: dict[str, Any]
+    status: Literal["completed"] = "completed"
+
+
+def utc_now() -> _dt.datetime:
+    return _dt.datetime.now(_dt.UTC)
+
+
+def environment_snapshot() -> dict[str, Any]:
+    pkgs = {}
+    for name in _TRACKED_PACKAGES:
+        try:
+            pkgs[name] = _md.version(name)
+        except _md.PackageNotFoundError:  # pragma: no cover
+            pkgs[name] = None
+    return {
+        "quantlab_version": quantlab.__version__,
+        "python": sys.version.split()[0],
+        "python_implementation": platform.python_implementation(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "packages": pkgs,
+    }
+
+
+def git_state(start: Path) -> dict[str, Any]:
+    """Commit hash and dirty flag, or an explicit record that they are unavailable."""
+
+    def _git(*args: str) -> str | None:
+        try:
+            out = subprocess.run(
+                ["git", *args], cwd=start, capture_output=True, text=True, timeout=10, check=False
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout.strip() if out.returncode == 0 else None
+
+    commit = _git("rev-parse", "HEAD")
+    status = _git("status", "--porcelain")
+    return {
+        "commit": commit,
+        "dirty": None if status is None else bool(status),
+        "note": None if commit else "no git commit available: code state is NOT pinned",
+    }
+
+
+def write_manifest(manifest: ExperimentManifest, run_dir: Path) -> Path:
+    run_dir.mkdir(parents=True, exist_ok=True)
+    path = run_dir / "manifest.json"
+    with path.open("x", encoding="utf-8") as fh:  # refuse to overwrite
+        json.dump(manifest.model_dump(mode="json"), fh, indent=2, sort_keys=True, allow_nan=False)
+        fh.write("\n")
+    return path
+
+
+def append_ledger(experiments_dir: Path, manifest: ExperimentManifest, event: str) -> None:
+    experiments_dir.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "event": event,
+        "run_id": manifest.run_id,
+        "logged_utc": utc_now().isoformat(),
+        "experiment_name": manifest.experiment_name,
+        "config_sha256": manifest.config_sha256,
+        "seed": manifest.seed,
+        "generator": f"{manifest.generator}@{manifest.generator_version}",
+        "outputs": {k: v.content_sha256 for k, v in manifest.outputs.items()},
+    }
+    with (experiments_dir / "ledger.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(canonical_json(entry) + "\n")
+
+
+def load_manifest(path: str | Path) -> ExperimentManifest:
+    with Path(path).open(encoding="utf-8") as fh:
+        return ExperimentManifest.model_validate(json.load(fh))

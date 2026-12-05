@@ -1,0 +1,16 @@
+# M0 smoke: null market with multivariate Student-t(5) innovations (fat tails, common scale shock).
+name = "m0_null_market_fat_tails"
+description = "M0 smoke run: null market with scaled multivariate Student-t innovations (df=5)."
+seed = 20261206
+
+[market]
+generator = "null_market"
+n_periods = 2520
+n_assets = 20
+n_signals = 50
+mean_return = 0.0
+volatility = 0.01
+cross_correlation = 0.3
+signal_persistence = 0.0
+innovation = "student_t"
+student_t_df = 5.0

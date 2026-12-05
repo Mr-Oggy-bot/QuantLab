@@ -1,0 +1,18 @@
+﻿{
+    "files_reviewed":  56,
+    "oversize_files":  [
+
+                       ],
+    "credential_pattern_files":  [
+
+                                 ],
+    "personal_path_files":  [
+                                ".\\AGENTS.md",
+                                ".\\PROGRESS.md",
+                                ".\\README.md",
+                                ".\\docs\\DECISIONS.md",
+                                ".\\results\\m0\\environment.txt"
+                            ],
+    "personal_path_review":  "Existing documentation records local setup paths intentionally. No credentials found by this bounded pattern scan; not proof of absence.",
+    "excluded":  "git status --ignored reviewed: build/cache/egg-info and experiment arrays excluded; no restricted datasets or venv staged"
+}

@@ -1,0 +1,33 @@
+$ python -m quantlab verify experiments/20261205T163601812681Z_m0_null_market_smoke_fd9bac18/manifest.json
+[PASS] config_hash_matches
+[PASS] seed_matches_config
+[PASS] generator_version_matches
+[PASS] regenerated_returns_hash_matches
+[PASS] on_disk_returns_hash_matches
+[PASS] regenerated_signals_hash_matches
+[PASS] on_disk_signals_hash_matches
+[PASS] ground_truth_matches
+VERIFIED
+exit: 0
+$ python -m quantlab verify experiments/20261205T163602575967Z_m0_null_market_fat_tails_e968951b/manifest.json
+[PASS] config_hash_matches
+[PASS] seed_matches_config
+[PASS] generator_version_matches
+[PASS] regenerated_returns_hash_matches
+[PASS] on_disk_returns_hash_matches
+[PASS] regenerated_signals_hash_matches
+[PASS] on_disk_signals_hash_matches
+[PASS] ground_truth_matches
+VERIFIED
+exit: 0
+$ python -m quantlab verify experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/manifest.json
+[PASS] config_hash_matches
+[PASS] seed_matches_config
+[PASS] generator_version_matches
+[PASS] regenerated_returns_hash_matches
+[PASS] on_disk_returns_hash_matches
+[PASS] regenerated_signals_hash_matches
+[PASS] on_disk_signals_hash_matches
+[PASS] ground_truth_matches
+VERIFIED
+exit: 0

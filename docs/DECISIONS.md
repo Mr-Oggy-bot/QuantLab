@@ -1,0 +1,67 @@
+# Decision Log (ADRs)
+
+Format: ID — date — decision — rationale — status. Entries are append-only. Superseded
+decisions are marked, never deleted.
+
+**D-001 — 2026-12-05 — Python 3.12.10 (not 3.15).** The `py` launcher's default is 3.15,
+which the scientific stack (numpy/scipy/arch/cvxpy wheels) may not support. 3.12 is
+installed and has broad wheel coverage. `requires-python = ">=3.12,<3.13"` until
+compatibility with newer versions is verified. *Accepted.*
+
+**D-002 — 2026-12-05 — Minimal M0 dependencies:** numpy, scipy, pydantic (runtime); pytest,
+hypothesis, ruff (dev). pandas/polars, statsmodels, arch, cvxpy, duckdb, pyarrow and sympy
+are deferred to the milestones that need them. *Accepted.*
+
+**D-003 — 2026-12-05 — Virtual environment outside OneDrive** at
+`C:\Users\wibblebonk\.venvs\quantlab`. A venv inside a synced folder causes sync churn and
+file locks. **Recommendation pending human decision:** move the repository itself out of
+OneDrive (sync conflicts could corrupt append-only ledgers; see THREAT_MODEL T17). *Venv
+accepted; repo location open.*
+
+**D-004 — 2026-12-05 — Windows-native primary, WSL2 optional.** WSL (Ubuntu-24.04) exists
+but is not used in M0. CI is defined for ubuntu and windows (not yet executed). *Accepted.*
+
+**D-005 — 2026-12-05 — RNG: `SeedSequence(seed).spawn(4)` + PCG64, fixed stream roles,
+time-major single draws.** This gives independence between components and prefix stability
+(no future dependence). Roles are append-only. *Accepted.*
+
+**D-006 — 2026-12-05 — Timing convention:** `returns[t]` is realised over `(t-1,t]` and
+`signals[t]` is known at the close of `t`. The only legal pair is `(s_t, r_{t+1})`.
+*Accepted.*
+
+**D-007 — 2026-12-05 — No empty scaffolding.** Subpackages from the suggested layout are
+created when their milestone starts. This avoids importable-but-empty modules that look
+implemented. *Accepted.*
+
+**D-008 — 2026-12-05 — Config: TOML + frozen pydantic models with `extra="forbid"`.
+Manifests: exclusive-create JSON + append-only JSONL ledger. Outputs are identified by array
+content hash.** TOML is in the standard library (`tomllib`). Content hashes avoid npz/zip
+timestamp nondeterminism. *Accepted.*
+
+**D-009 — 2026-12-05 — Git initialised, no commit made.** Commits are left to the human
+owner. Until the first commit, manifests record `git.commit = null` with an explicit
+"code state is NOT pinned" note. The three M0 smoke manifests therefore do not pin code.
+After the first commit they should be re-run (new run_ids; the old runs stay). *Pending
+human action.*
+
+**D-010 — 2026-12-05 — Licence unset.** Choosing a licence (MIT/Apache-2.0/proprietary) is
+the owner's decision. *Pending human decision.*
+
+**D-011 — 2026-12-05 — Multivariate-t innovations** (common χ² mixing) instead of independent
+univariate t's mixed through a Cholesky factor. Exact scaled-t marginals and exact
+correlation `c`. Tail dependence is a side effect and is documented. *Accepted.*
+
+**D-012 — 2026-12-05 — Added per-signal Bonferroni null test after mutation testing.** The
+pooled p-value calibration test missed a mutant with IC = 0.1 confined to one of 50 signals.
+The new test detects single-signal leaks of |IC| ≳ 0.017 at the tested size. *Accepted.*
+
+**D-013 — 2026-12-05 — Planted-market ground truth is information-set-relative.** With φ > 0,
+returns are autocorrelated (`ρ²φ`), so past-return rules have a true edge. Campaign truth
+functions must account for this. *Accepted; implementation in M5.*
+
+**D-014 — 2026-12-05 — Homogeneous assets in M0** (scalar μ, σ). Heterogeneous parameters
+are deferred to M1. *Accepted.*
+
+**D-015 — 2026-12-05 — GPU not used.** nvidia-smi was blocked by permissions in this session.
+WMI reports the RTX 4060 Laptop GPU (its AdapterRAM field caps at 4 GB, so the 8 GB VRAM is
+unverified). No research question in M0–M3 needs a GPU. *Accepted.*

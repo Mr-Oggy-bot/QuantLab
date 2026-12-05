@@ -1,0 +1,44 @@
+# Known Limitations (as of M0)
+
+## Generators
+1. **Too-easy null.** The M0 null has i.i.d. returns: no volatility clustering, no regime
+   changes, no time-varying correlation. A procedure calibrated only on it may be
+   badly oversized on realistic data. M1 adds GARCH, SV, regime and bootstrap nulls.
+2. **Signals are independent Gaussian AR(1) processes**, independent of return innovations.
+   Real predictors (valuation ratios, yields) have innovations correlated with returns, which
+   causes Stambaugh bias. M0 cannot expose that failure mode.
+3. **Homogeneous assets** (same μ, σ, pairwise c). No factor structure, no sector blocks, no
+   heterogeneous volatilities.
+4. **Constant, linear predictive relation.** No decay, no regime dependence, no
+   nonlinearity, no cross-asset predictability, no capacity or price-impact feedback.
+5. **Multivariate-t tail dependence** via the common mixing variable is a modelling choice.
+   Assets are dependent even when uncorrelated.
+6. **Student-t ν > 4 only.** Infinite-kurtosis regimes are excluded by design.
+7. **Rank-IC ground truth exists only for Gaussian innovations.**
+8. **No calendar, no prices, no costs, no execution.** Returns are abstract per-period
+   excess returns.
+
+## Validation
+9. Generator tests run at fixed seeds. They detect gross errors, but a subtle bias below
+   the detection limits is not excluded. Example: a single-signal predictive leak with
+   |IC| < ~0.017 at T = 5000, N = 12.
+10. The golden-hash determinism test is a regression pin computed from the code itself.
+    It is not evidence of correctness.
+11. Cross-machine and cross-OS determinism is **not verified**. It was verified only across
+    two virtual environments on one machine with identical package versions.
+12. Mutation testing was manual: 4–5 mutants. There is no systematic mutation-testing tool.
+
+## Reproducibility and provenance
+13. **No git commit exists.** All M0 manifests record `git.commit = null`, so the code
+    state is not pinned (D-009).
+14. CI workflow file exists but has **never been executed** (no remote repository).
+15. Manifest `environment` records the numpy/scipy/pydantic versions only, not the full
+    dependency lock. A lock file (`pip freeze` snapshot) is added in M1.
+16. Repository is in a OneDrive-synced folder (D-003, T17).
+
+## Research
+17. No research claim of any kind is made at M0. The smoke-run summary statistics are
+    descriptive, single-seed and carry no inferential weight.
+18. All literature references are unverified (LITERATURE_REVIEW_PLAN.md).
+19. Data-source licences are unverified.
+20. Novelty candidates NC1–NC5 are unassessed against prior work.

@@ -1,0 +1,108 @@
+"""Typed, validated experiment configuration.
+
+Configurations are written as TOML files under ``configs/`` and parsed into frozen
+pydantic models. Unknown keys are rejected (``extra="forbid"``) so that a typo can
+never silently fall back to a default value.
+
+The canonical JSON form of a configuration (sorted keys, no whitespace) is hashed
+with SHA-256; that hash identifies the configuration in every manifest.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import tomllib
+from pathlib import Path
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+MAX_SEED = 2**63 - 1
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class _MarketBase(_Frozen):
+    """Parameters shared by all M0 synthetic markets (homogeneous assets)."""
+
+    n_periods: int = Field(ge=10, le=1_000_000, description="T: number of periods")
+    n_assets: int = Field(ge=1, le=5_000, description="N: number of assets")
+    n_signals: int = Field(ge=1, le=1_000, description="K: number of candidate signals")
+    mean_return: float = Field(default=0.0, description="mu: per-period mean return")
+    volatility: float = Field(gt=0.0, le=1.0, description="sigma: per-period return std")
+    cross_correlation: float = Field(
+        default=0.0, ge=0.0, lt=1.0, description="c: constant pairwise innovation correlation"
+    )
+    signal_persistence: float = Field(
+        default=0.0, ge=0.0, lt=1.0, description="phi: AR(1) coefficient of every signal"
+    )
+    innovation: Literal["gaussian", "student_t"] = "gaussian"
+    student_t_df: float | None = Field(
+        default=None, description="nu: degrees of freedom; required (>4) iff innovation=student_t"
+    )
+
+    @model_validator(mode="after")
+    def _check_innovation(self) -> _MarketBase:
+        if self.innovation == "student_t":
+            if self.student_t_df is None or not self.student_t_df > 4.0:
+                raise ValueError("student_t innovations require student_t_df > 4 (finite kurtosis)")
+        elif self.student_t_df is not None:
+            raise ValueError("student_t_df must be omitted for gaussian innovations")
+        # Memory guard: the signal tensor is T*N*K float64 values.
+        if self.n_periods * self.n_assets * self.n_signals > 250_000_000:
+            raise ValueError("T*N*K exceeds 2.5e8 (~2 GB of float64); refuse on a 16 GB machine")
+        return self
+
+
+class NullMarketConfig(_MarketBase):
+    generator: Literal["null_market"] = "null_market"
+
+
+class PlantedSignalConfig(_MarketBase):
+    generator: Literal["planted_signal"] = "planted_signal"
+    signal_ic: float = Field(
+        gt=-1.0, lt=1.0, description="rho: population Corr(s_{t,i,k*}, r_{t+1,i})"
+    )
+    planted_signal_index: int = Field(default=0, ge=0, description="k*: index of planted signal")
+
+    @model_validator(mode="after")
+    def _check_index(self) -> PlantedSignalConfig:
+        if self.planted_signal_index >= self.n_signals:
+            raise ValueError("planted_signal_index must be < n_signals")
+        return self
+
+
+MarketConfig = Annotated[NullMarketConfig | PlantedSignalConfig, Field(discriminator="generator")]
+
+
+class ExperimentConfig(_Frozen):
+    """A complete, self-describing experiment specification."""
+
+    name: str = Field(min_length=1, max_length=120, pattern=r"^[A-Za-z0-9_\-]+$")
+    description: str = Field(min_length=1)
+    seed: int = Field(ge=0, le=MAX_SEED)
+    data_partition: Literal["synthetic_ground_truth"] = Field(
+        default="synthetic_ground_truth",
+        description="M0 permits only synthetic data. Real-data partitions arrive in M2.",
+    )
+    market: MarketConfig
+
+    def canonical_json(self) -> str:
+        return canonical_json(self.model_dump(mode="json"))
+
+    def sha256(self) -> str:
+        return hashlib.sha256(self.canonical_json().encode("utf-8")).hexdigest()
+
+
+def canonical_json(obj: Any) -> str:
+    """Deterministic JSON: sorted keys, compact separators, no NaN/Infinity."""
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def load_config(path: str | Path) -> ExperimentConfig:
+    with Path(path).open("rb") as fh:
+        raw = tomllib.load(fh)
+    return ExperimentConfig.model_validate(raw)

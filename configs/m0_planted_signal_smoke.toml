@@ -1,0 +1,17 @@
+# M0 smoke: planted signal. Signal k*=0 has population predictive IC rho=0.03; k=1..49 are decoys.
+name = "m0_planted_signal_smoke"
+description = "M0 smoke run: one planted signal with population IC 0.03 among 50 candidates."
+seed = 20261207
+
+[market]
+generator = "planted_signal"
+n_periods = 2520
+n_assets = 20
+n_signals = 50
+mean_return = 0.0
+volatility = 0.01
+cross_correlation = 0.3
+signal_persistence = 0.9
+innovation = "gaussian"
+signal_ic = 0.03
+planted_signal_index = 0

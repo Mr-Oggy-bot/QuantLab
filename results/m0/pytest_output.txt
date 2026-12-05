@@ -1,0 +1,17 @@
+........................................................................ [ 86%]
+...........                                                              [100%]
+============================ slowest 12 durations =============================
+21.74s call     tests/mathematical/test_closed_forms.py::test_spearman_of_bivariate_normal_by_quadrature[0.9]
+13.57s call     tests/mathematical/test_closed_forms.py::test_spearman_of_bivariate_normal_by_quadrature[-0.6]
+11.92s call     tests/mathematical/test_closed_forms.py::test_spearman_of_bivariate_normal_by_quadrature[0.05]
+10.92s call     tests/mathematical/test_closed_forms.py::test_spearman_of_bivariate_normal_by_quadrature[0.3]
+4.23s call     tests/statistical/test_null_market.py::test_marginal_distribution_ks_calibration_across_seeds[student_t]
+3.58s call     tests/statistical/test_null_market.py::test_marginal_distribution_ks_calibration_across_seeds[gaussian]
+1.22s call     tests/statistical/test_null_market.py::test_predictive_ic_pvalues_calibrated_under_null[iid_signals_t_returns]
+1.12s call     tests/statistical/test_null_market.py::test_predictive_ic_pvalues_calibrated_under_null[persistent_signals_gaussian_returns]
+0.95s call     tests/statistical/test_planted_signal.py::test_linear_rule_pnl_moments[0.0]
+0.89s call     tests/integration/test_run_and_verify.py::test_verify_detects_tampered_data
+0.88s call     tests/statistical/test_planted_signal.py::test_linear_rule_pnl_moments[0.003]
+0.84s call     tests/integration/test_run_and_verify.py::test_rerun_appends_not_replaces
+83 passed in 92.34s (0:01:32)
+pytest exit: 0

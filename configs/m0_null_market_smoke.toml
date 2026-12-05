@@ -1,0 +1,15 @@
+# M0 smoke: null market. No signal has predictive power (H0 holds exactly by construction).
+name = "m0_null_market_smoke"
+description = "M0 smoke run: null market, gaussian innovations, 10y daily-like horizon, 20 assets, 50 decoy signals."
+seed = 20261205
+
+[market]
+generator = "null_market"
+n_periods = 2520
+n_assets = 20
+n_signals = 50
+mean_return = 0.0
+volatility = 0.01
+cross_correlation = 0.3
+signal_persistence = 0.9
+innovation = "gaussian"

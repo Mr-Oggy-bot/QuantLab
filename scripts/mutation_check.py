@@ -1,0 +1,103 @@
+"""Manual mutation check: inject known generator bugs and confirm the test suite catches them.
+
+Usage:  python scripts/mutation_check.py [WORKDIR]
+
+Each mutant is applied to a fresh copy of src/ + tests/ in WORKDIR (default: a temp dir).
+The repository itself is never modified. Exit code 0 iff every mutant is detected
+(i.e. at least one selected test fails).
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+
+MUTANTS = [
+    (
+        "lookahead_planted_uses_contemporaneous_signal",
+        "src/quantlab/simulation/planted_signal.py",
+        "lagged[0] = s_pre[:, k]\n    lagged[1:] = signals[:-1, :, k]",
+        "lagged[:] = signals[:, :, k]",
+        ["tests/leakage", "tests/statistical/test_planted_signal.py"],
+    ),
+    (
+        "null_leaks_ic_0.10_on_signal_0",
+        "src/quantlab/simulation/null_market.py",
+        "returns = cfg.mean_return + cfg.volatility * eps",
+        "returns = cfg.mean_return + cfg.volatility * eps; "
+        "returns[1:] += 0.1 * cfg.volatility * signals[:-1, :, 0]",
+        ["tests/statistical/test_null_market.py"],
+    ),
+    (
+        "null_leaks_ic_0.03_on_last_signal",
+        "src/quantlab/simulation/null_market.py",
+        "returns = cfg.mean_return + cfg.volatility * eps",
+        "returns = cfg.mean_return + cfg.volatility * eps; "
+        "returns[1:] += 0.03 * cfg.volatility * signals[:-1, :, -1]",
+        ["tests/statistical/test_null_market.py"],
+    ),
+    (
+        "student_t_missing_unit_variance_scaling",
+        "src/quantlab/simulation/base.py",
+        "np.sqrt((df - 2.0) / df) / np.sqrt(w / df)",
+        "1.0 / np.sqrt(w / df)",
+        ["tests/statistical/test_null_market.py"],
+    ),
+    (
+        "cholesky_factor_not_transposed",
+        "src/quantlab/simulation/base.py",
+        "z = z @ constant_correlation_cholesky(n_assets, cross_correlation).T",
+        "z = z @ constant_correlation_cholesky(n_assets, cross_correlation)",
+        ["tests/statistical/test_null_market.py"],
+    ),
+    (
+        "ar1_innovation_scale_wrong",
+        "src/quantlab/simulation/base.py",
+        "b = np.sqrt(1.0 - phi * phi)",
+        "b = 1.0",
+        ["tests/statistical/test_null_market.py", "tests/unit/test_determinism.py"],
+    ),
+]
+
+
+def main() -> int:
+    work = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="qlmut_"))
+    all_detected = True
+    for name, rel, old, new, tests in MUTANTS:
+        d = work / name
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        for item in ("src", "tests", "configs"):
+            shutil.copytree(REPO / item, d / item)
+        shutil.copy(REPO / "pyproject.toml", d / "pyproject.toml")
+        f = d / rel
+        text = f.read_text()
+        assert text.count(old) == 1, f"mutation anchor not unique/absent: {name}"
+        f.write_text(text.replace(old, new))
+        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(d / "src"), str(d)])}
+        res = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *tests],
+            cwd=d,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        failed = [ln.split(" - ")[0] for ln in res.stdout.splitlines() if ln.startswith("FAILED")]
+        detected = res.returncode != 0 and bool(failed)
+        all_detected &= detected
+        print(f"[{'DETECTED' if detected else 'SURVIVED'}] {name}: {len(failed)} failing test(s)")
+        for ln in failed:
+            print(f"    {ln}")
+    print("ALL MUTANTS DETECTED" if all_detected else "SOME MUTANTS SURVIVED")
+    return 0 if all_detected else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

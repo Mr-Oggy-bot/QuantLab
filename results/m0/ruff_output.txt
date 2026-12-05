@@ -1,0 +1,4 @@
+$ python -m ruff check src tests
+All checks passed!
+$ python -m ruff format --check src tests
+26 files already formatted

@@ -1,0 +1,25 @@
+# Threat Model (threats to research validity)
+
+"Adversaries" here are mostly unintentional: bugs, convenient shortcuts, optimistic humans,
+and coding agents optimising for green tests. Status is as of M0.
+
+| # | Threat | Mechanism | Mitigation | Status |
+|---|---|---|---|---|
+| T1 | Look-ahead in synthetic data | Signal built from contemporaneous/future returns | Separate RNG streams; prefix-stability property test; cross-correlogram test; mutation-tested | **Mitigated (M0)** |
+| T2 | Look-ahead in real data | Joining on observation date rather than availability date; revised data | Availability timestamps; vintage data; leakage tests | Open (M2) |
+| T3 | Holdout contamination | Repeated peeking; tuning on sealed data | Sealing mechanism, pre-registration, access ledger (RESEARCH_PROTOCOL §1) | Designed; open (M2/M6) |
+| T4 | Data snooping / multiple testing | Uncounted trials | Append-only search ledger; ledger-derived trial counts | Designed; open (M5/M6) |
+| T5 | Retrospective threshold change | Moving goalposts after seeing results | Pre-registration hashes in ledger; changes become new exploratory experiments | Designed; open |
+| T6 | Survivorship bias | Universe built from today's constituents | Do not claim PIT universes; fixed ex-ante ETF lists; state residual bias | Policy set; open (M2) |
+| T7 | Overlapping labels | Train/test leakage via label horizons | Purging and embargo (property-tested) | Open (M3/M6) |
+| T8 | Accounting bugs | Wrong P&L timing, costs, compounding | Independent oracle implementation; closed-form cases | Open (M3) |
+| T9 | Invalid statistical test | Wrong size under dependence/heavy tails | Size/power calibration on synthetic DGPs before use | Partly (M0 generator tests are calibrated); open (M6) |
+| T10 | Vacuous tests | Tests that cannot fail | Mutation testing; power checks inside the suite | **Partially mitigated**: M0 mutation run found and closed one gap |
+| T11 | Synthetic-to-real overreach | Treating simulator results as market facts | Charter language rules; dossier limitation sections | Policy set |
+| T12 | Non-reproducibility | Unpinned code, dependency drift, BLAS/GPU nondeterminism | Manifests (config hash, env, git), golden hash, `verify` | Partly: **git commit not yet pinned** (no commit made) |
+| T13 | Silent data mutation | Editing arrays/manifests after the fact | Read-only arrays; exclusive-create manifests; content hashes; `verify` detects tampering (tested) | **Mitigated (M0)** for synthetic runs |
+| T14 | Agent goal-hacking | An agent loosening tolerances or thresholds to pass | AGENTS.md rules; tolerance changes require a justification comment + ADR; review of test diffs | Policy set; relies on review |
+| T15 | Ground-truth leakage into inference | Inference code reads the generator's truth | Architectural rule: inference APIs never receive `ground_truth` | Rule set; enforce with an import-lint test in M5 |
+| T16 | Misdefined truth | "True hypothesis" ill-defined for derived expressions/information sets | Information-set-relative truth function (MATH SPEC §7.2) | Open (M5) |
+| T17 | Storage corruption | OneDrive sync conflicts on append-only files | Move the repo outside OneDrive (recommended); hashes detect corruption | Open: human decision D-003 |
+| T18 | Licence violation | Using data against provider terms | Licence register with terms checked at acquisition | Open (M2) |

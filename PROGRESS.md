@@ -1,0 +1,132 @@
+# PROGRESS
+
+## Status
+
+| Milestone | Status | Date |
+|---|---|---|
+| **M0** Specification and environment | **Gate met**. Evidence below. Two caveats: no git commit (D-009); CI not executed | 2026-12-05 |
+| M1 Synthetic generators and oracles | Not started. Plan below | — |
+| M2–M11 | Not started | — |
+
+No research claim has been made.
+
+## Environment (observed 2026-12-05)
+
+| Item | Observed |
+|---|---|
+| OS | Windows 11 Home Single Language 10.0.26300 |
+| CPU | 13th Gen Intel Core i7-13620H, 10 cores / 16 threads |
+| RAM | 15.70 GB total (2.47 GB free at inspection time) |
+| Disk | 491 GB free on C: |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU (driver 32.0.16.1091) per WMI. `nvidia-smi` refused (insufficient permissions). VRAM unverified: WMI's 32-bit field reports 4 GB, a known cap. Not used. |
+| Python | 3.12.10 (also present: 3.15, the `py` default; not used, D-001) |
+| Git | 2.55.0.windows.5. Repo initialised, **no commits** |
+| WSL2 | Ubuntu-24.04 and docker-desktop distros installed (stopped). Not used |
+| venv | `C:\Users\wibblebonk\.venvs\quantlab` (outside OneDrive, D-003) |
+| Packages | numpy 2.5.5, scipy 1.18.1, pydantic 2.14.4, pytest 9.2.0, hypothesis 6.170.28, ruff 0.17.6. Full freeze: `results/m0/environment.txt` |
+
+## M0 evidence
+
+**E1 — Test suite.** `python -m pytest -p no:cacheprovider --durations=12 -q`
+→ `83 passed in 92.34s`, exit 0. Full output: `results/m0/pytest_output.txt`.
+The earlier run of 82 tests also passed. Test 83 (`test_no_single_signal_predicts_under_null`)
+was added after mutation testing found a gap (E4).
+
+**E2 — Lint.** `ruff check src tests` → "All checks passed!".
+`ruff format --check` → "26 files already formatted". See `results/m0/ruff_output.txt`.
+
+**E3 — Clean-environment install.** Built a wheel (`pip wheel --no-deps .`) and installed it
+into a fresh `py -3.12` venv. That venv contained only quantlab and its declared deps
+(numpy, scipy, pydantic + transitive). Ran `python -I -m quantlab run
+configs/m0_planted_signal_smoke.toml --no-data` and `verify` in that venv → `VERIFIED`. The
+returns content hash `879e4a3c…57ed90` matched the dev-venv run exactly. Same machine and same
+package versions, so this is **not** a cross-machine check.
+
+**E4 — Mutation check.** `python scripts/mutation_check.py` → `ALL MUTANTS DETECTED`
+(6/6). Output: `results/m0/mutation_output.txt`. Mutants: look-ahead in the planted signal;
+null leaking IC 0.10 into signal 0; null leaking IC 0.03 into the last signal; missing t
+unit-variance scaling; untransposed Cholesky factor; wrong AR(1) innovation scale.
+**Negative finding, kept on record:** in the first round, the IC-0.10 leak mutant
+*survived* the null tests (15/15 passed). The pooled p-value calibration test dilutes a leak
+confined to one of 50 signals. Fixed by adding a per-signal Bonferroni test (D-012). Residual
+detection limit: |IC| ≳ 0.017 at the tested size.
+
+**E5 — Smoke experiments** (`python -m quantlab run configs/<name>.toml`). Each was
+re-verified after the final code formatting (`results/m0/verify_output.txt`: 3 × VERIFIED,
+all 8 checks PASS).
+
+| run_id | Generator | Notable descriptive statistics (single seed, no inference) |
+|---|---|---|
+| `20261205T163601812681Z_m0_null_market_smoke_fd9bac18` | null_market@0.1.0 | pooled std 0.009992 (true 0.01); mean pairwise corr 0.295 (true 0.3); largest \|mean IC\| over 50 null signals = 0.01335 (signal 43), ≈ 3.0 null SEs |
+| `20261205T163602575967Z_m0_null_market_fat_tails_e968951b` | null_market@0.1.0 (t₅) | pooled std 0.010062; mean pairwise corr 0.306; largest \|mean IC\| = 0.00795 (≈ 1.8 SE) |
+| `20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63` | planted_signal@0.1.0 | planted signal 0 is the top-ranked of 50 with mean IC 0.0362 (true 0.03; ≈ 1.4 SE from truth) |
+
+Observations. These are illustrations, not findings.
+* In the Gaussian null run, the best of 50 *useless* signals reached ≈ 3.0 SE. A naive
+  "t > 2" rule would have declared a discovery. This is exactly the selection effect C1 will
+  quantify over many seeds. The SE ignores the max-over-50 selection, which is the point.
+* The same run's mean lag-1 return autocorrelation is −0.0175. Allowing for cross-asset
+  correlation (c = 0.3), that is roughly −2.4 of its standard errors: a single-seed
+  fluctuation, consistent with the zero-autocorrelation test passing at T = 20 000. Recorded,
+  not interpreted.
+* These manifests have `git.commit = null`: the code state is not pinned (D-009).
+
+## M0 gate checklist
+
+See `docs/ACCEPTANCE_CRITERIA.md §M0`. M0.1–M0.9 are all met with the evidence above.
+Caveats: M0.7 provenance lacks a commit hash until the owner commits. CI is defined but not
+executed.
+
+## Files created in M0
+
+`pyproject.toml`, `.gitignore`, `README.md`, `AGENTS.md`, `PROGRESS.md`,
+`.github/workflows/ci.yml`; `src/quantlab/{__init__,__main__}.py`,
+`src/quantlab/reproducibility/{__init__,config,manifest,runner}.py`,
+`src/quantlab/simulation/{__init__,base,null_market,planted_signal}.py`;
+`configs/m0_{null_market_smoke,null_market_fat_tails,planted_signal_smoke}.toml`;
+`tests/conftest.py` + `tests/{unit,integration,mathematical,property_based,leakage,statistical}/test_*.py`;
+`scripts/mutation_check.py`; `docs/` (11 documents); `experiments/` (3 runs + `ledger.jsonl`);
+`results/m0/` (evidence logs).
+
+## Human decisions required
+
+1. **First git commit** (D-009). After it, re-run the three smoke configs so manifests pin
+   code. The old runs stay.
+2. **Move the repo out of OneDrive** (D-003 / T17)?
+3. **Licence** (D-010).
+4. **Definition of "edge"**, gross or net of costs, for C1 (MATH SPEC §7.1).
+5. Approve the **campaign factor levels and the 24 CPU-hour budget** per campaign
+   (EXPERIMENTAL_CAMPAIGNS.md).
+6. Data policy: exclude `yfinance`/Yahoo pending a ToS review (LIT PLAN §6)?
+7. VS Code: select the interpreter `C:\Users\wibblebonk\.venvs\quantlab\Scripts\python.exe`.
+   The IDE currently flags pydantic as "not installed", which means it is using a
+   different interpreter.
+
+## M1 implementation plan (not started)
+
+Order matters: each generator lands with spec + ground truth + tests + mutants before the
+next one starts.
+
+1. **Infrastructure.** Manifest schema v2: full `pip freeze` hash, BLAS thread env vars,
+   `supersedes`. Commit a lock file. Add `statsmodels`, `arch` as **test-only oracles** (ADR).
+2. **Heterogeneous factor null**: `r = μ_i + B_i f_t + σ_i η_{t,i}`, with known covariance
+   `BΣ_fB' + D`. Tests: covariance recovery and eigen-structure.
+3. **GARCH(1,1) null** (Gaussian/t). Ground truth: stationarity `α+β<1`, unconditional
+   variance `ω/(1-α-β)`, the squared-return ACF `ρ_1 = α(1-αβ-β²)/(1-2αβ-β²)` with
+   `ρ_h = ρ_1(α+β)^{h-1}`, and the kurtosis condition. Oracle: `arch` parameter recovery over
+   ≥ 200 seeds, CI coverage reported.
+4. **Log-normal stochastic volatility**: closed-form moments and squared-return ACF.
+5. **Markov regime switching** (means, vols, correlations, **signal IC per regime**, which
+   feeds C2). Ground truth: P, stationary distribution, expected durations `1/(1-p_ii)`.
+   Oracle: transition counts on the simulated latent path.
+6. **Structural-break wrapper** (known break dates; parameter jumps).
+7. **Correlated-innovation predictive regression** (Stambaugh setting). Oracle: the
+   first-order OLS bias approximation vs Monte Carlo.
+8. **Block bootstraps** (moving, stationary) of an input return matrix, with signals redrawn
+   independently ("real-returns null"). Validated on AR inputs with known ACF: preserved below
+   block length, attenuated beyond.
+9. **Cost/liquidity disturbance process** (log-AR(1) spreads with regime levels).
+10. Extend `mutation_check.py` with ≥ 2 mutants per generator. Update MATH SPEC §8+,
+    KNOWN_LIMITATIONS and ACCEPTANCE M1 evidence.
+
+Exit gate: ACCEPTANCE_CRITERIA.md §M1, executed and recorded here.

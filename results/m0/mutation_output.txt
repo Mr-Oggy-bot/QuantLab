@@ -1,0 +1,26 @@
+[DETECTED] lookahead_planted_uses_contemporaneous_signal: 6 failing test(s)
+    FAILED tests/leakage/test_timing.py::test_cross_correlogram_matches_causal_structure
+    FAILED tests/statistical/test_planted_signal.py::test_planted_ic_recovered_and_decoys_null[0.1]
+    FAILED tests/statistical/test_planted_signal.py::test_planted_ic_recovered_and_decoys_null[-0.25]
+    FAILED tests/statistical/test_planted_signal.py::test_spearman_ic_gaussian_closed_form_distinguishes_from_pearson
+    FAILED tests/statistical/test_planted_signal.py::test_linear_rule_pnl_moments[0.0]
+    FAILED tests/statistical/test_planted_signal.py::test_linear_rule_pnl_moments[0.003]
+[DETECTED] null_leaks_ic_0.10_on_signal_0: 1 failing test(s)
+    FAILED tests/statistical/test_null_market.py::test_no_single_signal_predicts_under_null
+[DETECTED] null_leaks_ic_0.03_on_last_signal: 1 failing test(s)
+    FAILED tests/statistical/test_null_market.py::test_no_single_signal_predicts_under_null
+[DETECTED] student_t_missing_unit_variance_scaling: 2 failing test(s)
+    FAILED tests/statistical/test_null_market.py::test_per_asset_mean_and_std[student_t6]
+    FAILED tests/statistical/test_null_market.py::test_marginal_distribution_ks_calibration_across_seeds[student_t]
+[DETECTED] cholesky_factor_not_transposed: 6 failing test(s)
+    FAILED tests/statistical/test_null_market.py::test_per_asset_mean_and_std[gaussian]
+    FAILED tests/statistical/test_null_market.py::test_per_asset_mean_and_std[student_t6]
+    FAILED tests/statistical/test_null_market.py::test_pairwise_correlation[gaussian-0.3]
+    FAILED tests/statistical/test_null_market.py::test_pairwise_correlation[gaussian-0.8]
+    FAILED tests/statistical/test_null_market.py::test_pairwise_correlation[student_t-0.3]
+    FAILED tests/statistical/test_null_market.py::test_pairwise_correlation[student_t-0.8]
+[DETECTED] ar1_innovation_scale_wrong: 2 failing test(s)
+    FAILED tests/statistical/test_null_market.py::test_signal_ar1_structure
+    FAILED tests/unit/test_determinism.py::test_golden_hash_pins_numpy_stream
+ALL MUTANTS DETECTED
+exit: 0

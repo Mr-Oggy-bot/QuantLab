@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# Generated data arrays are reproducible from manifests (config + seed) and are not versioned.
+# Manifests and summaries ARE versioned: never delete or rewrite them (see AGENTS.md).
+experiments/**/data/
+results/**/*.npy
+results/**/*.parquet
+datasets/raw/
+datasets/cache/
+*.npy
+*.npz
+
+# Sealed holdout material must never enter version control in plaintext (see RESEARCH_PROTOCOL.md).
+sealed/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local credentials, environments and restricted acquisitions
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+venv/
+env/
+datasets/restricted/
+*.parquet
+*.h5
+*.hdf5
