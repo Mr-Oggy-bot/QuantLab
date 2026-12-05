@@ -326,3 +326,52 @@ Orders are share quantities; buys are scaled by a common factor to keep cash ≥
 silent renormalisation of infeasible targets. Dividends: cash per pre-action share,
 applied before same-day splits (aligned with the M2 contract). Spec:
 docs/M3_EXECUTION_SPECIFICATION.md; contract: docs/contracts/EXECUTION_CONTRACT_V1.md.
+
+
+**D-M3-03, 2026-12-06. Accounting oracle arithmetic and tolerance reading.** The
+independent oracle uses 60-digit `decimal` arithmetic. Exact `Fraction` was tried first;
+it did not finish a 60-period, 4-asset run within 120 s because denominators compound.
+ACCEPTANCE §M3 "agree to 1e-12" is applied as an **absolute** 1e-12 with initial capital
+1 (equivalently 1e-12 relative to initial capital). An absolute 1e-12 at capital 1e6 is
+below float64 resolution (≈2e-10) and is not claimed. This reading needs human review;
+no tolerance was loosened after observing a failure.
+
+**D-M3-04, 2026-12-06. Defects found by the independent checks, fixed before any
+campaign.** (a) Float cash residue (~1e-17) after a binding cash constraint produced
+~1e-18-share "dust" buys. These would each pay a full fixed fee. Scaled buys with
+notional ≤ 1e-12·NAV are now cancelled, and the spec and oracle state this rule.
+(b) Sharpe of an exactly constant series returned ≈1.2e17 because the float sd was
+≈2e-18. Constant input now yields an undefined (NaN) Sharpe and zero volatility.
+Both were found by tests (oracle comparison seed 38; Hypothesis), not by inspection.
+
+**D-M3-05, 2026-12-06. Inference for performance.** Metric functions return point
+values only. The naive i.i.d. t-test and the Newey–West test exist to *measure* what a
+researcher would conclude; they are not certified. Campaign decisions use independent
+seeds as the unit (paired, common random numbers) with a preregistered Bonferroni
+rule. No Sharpe CI is reported as reliable. The M1.6 naive stress calibration failure
+remains recorded and is not relabelled.
+
+**D-M3-06, 2026-12-06. Fault injection isolation.** Phantom Alpha defects live only in
+`quantlab/backtest/defects.py`, imported only by `quantlab/evaluation/phantom_alpha.py`
+(AST-tested). The engine exposes a `_execute_orders` hook solely so a labelled subclass
+can inject cost omission; no flag or switch in production code enables a defect.
+
+**D-M3-07, 2026-12-06. Campaign runtime: no tracemalloc; budget-only amendment.**
+`tracemalloc` slowed the Phantom Alpha runner about 25×, so it was removed. Peak memory
+is recorded as "NOT MEASURED" rather than estimated. v1 (3600 s budget) could not
+complete under machine load. `configs/m3_phantom_alpha_v2.json` changes only the
+wall-clock budget, to 7200 s, and was committed (a272307) before any v1 or v2 outcome
+was analysed. All refused, aborted and budget-infeasible attempts are retained with
+ledger events. Lesson for M5: compute budgets are part of the preregistration and need
+a measured throughput under realistic load.
+
+**D-M3-08, 2026-12-06. Phantom Alpha v2 outcome recorded as exploratory synthetic
+evidence.** Run `20261205T213529655911Z_m3_phantom_alpha_pilot_v2` completed within its
+amended budget (2978 s wall). All 16 preregistered primaries were decided *supported*
+at the fixed Bonferroni α = 0.05/16. The decisions were recomputed independently from
+`backtests.jsonl` (`scripts/m3_verify_phantom_alpha.py`, scipy only), and the means
+are identical. H1, H2 and H4 act as positive controls: their sign is mechanically
+determined per seed. H3 and H5 are the informative results. No threshold, hypothesis
+or analysis was changed after the outcomes were seen. Secondary results stay "no
+decision", including the unexpected return-momentum instantaneous Sharpe change. The
+evidence covers only this synthetic design and says nothing about real strategies.

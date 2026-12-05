@@ -1,0 +1,6 @@
+$ python -m ruff check src tests
+All checks passed!
+$ python -m ruff format --check src tests
+84 files already formatted
+$ python -m ruff check scripts/m3_*.py
+All checks passed!

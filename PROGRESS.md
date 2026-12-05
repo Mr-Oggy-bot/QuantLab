@@ -341,3 +341,26 @@ Windows oracle failures, small-sample size issues, arch CI undercoverage and
 M1.6 naive stress calibration failure remain recorded. No global inference
 calibration, economic profitability, novelty, human audit, other-machine check
 or remote CI success is claimed. Git commits are local; no push.
+
+
+## M3 provisional checkpoint (parallel Track B, agents/claude-m3), 2026-12-06
+
+D-M3-01 authorises parallel M3 work on synthetic data. M2 integration and final M3
+acceptance remain open. Full report: docs/M3_PROVISIONAL_AUDIT.md.
+
+* Windows: `python -m ruff check src tests` -> `All checks passed!`;
+  `python -m ruff format --check src tests` -> `84 files already formatted`;
+  `python -m pytest -q -p no:cacheprovider` -> `2 failed, 304 passed in 173.06s (0:02:53)`.
+  The two failures are the statsmodels and arch oracles, which are missing on Windows by policy.
+* `python scripts/m3_mutation_check.py` -> `ALL MUTANTS DETECTED` (12/12).
+* Linux clean-clone pytest: recorded in the evidence commit that follows this one.
+* Phantom Alpha v2 run `20261205T213529655911Z_m3_phantom_alpha_pilot_v2`: 16/16
+  preregistered primaries supported, 13 of them positive controls. An independent
+  recomputation matched. Preserved findings:
+  * The planted signal-tilt net Sharpe is only +0.050.
+  * Cost omission yields 152/200 spurious discoveries.
+  * Look-ahead reverses the strategy ranking.
+  * An unexpected secondary result: the return-momentum Sharpe changes under delay 0 (negative-Sharpe artefact).
+  * Three v1 attempts are retained: one refused, two aborted.
+* Read-only reviews of Codex M2 (e5f7866), M4 (0986e77) and M5 (29787c5):
+  docs/independent_review/M2_M3_M4_M5_INTEGRATION_REVIEW.md.

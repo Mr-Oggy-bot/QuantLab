@@ -185,3 +185,21 @@ variance/state-age filters, horizon/asset truth queries, periodic-regime station
 reference naming, infinite-moment cases and real-market execution transfer remain
 limited. No novelty or graph classification improvement was measured. All pilots
 are exploratory; no final campaign, real data or sealed partition was accessed.
+
+### M3 provisional checkpoint (agents/claude-m3), 2026-12-06
+
+* M3 is validated on M1 synthetic panels only. No M2 adapter exists. Final M3 acceptance
+  is not claimed (D-M3-01).
+* Unresolved interface policies:
+  * The weight-sum tolerance differs between M4 (1e-9) and M3 (1 + 1e-12, never renormalised).
+  * Abstention, liquidation and zero exposure have no shared definition. M3 `None` means
+    no new orders, with pending orders standing. There is no per-asset abstention.
+* The oracle tolerance is read as 1e-12 absolute at initial capital 1. This reading needs human review (D-M3-03).
+* Not modelled: rf or cash accrual, financing, borrowing and short selling, delisting
+  cash-out, pay-date dividend timing, multi-currency, calibrated market impact.
+* Phantom Alpha v2 is a single synthetic parameter point (Gaussian, N = 10, φ = 0.9,
+  10 bp costs) with long-only strategies. H3 had no prior power calculation.
+  Campaign peak memory was NOT MEASURED (D-M3-07).
+* The Windows `statsmodels` and `arch` oracle tests fail by policy and run only in WSL.
+* Eighteen failure modes are not covered by the M3 mutants. They are listed in
+  docs/independent_review/M2_M3_M4_M5_INTEGRATION_REVIEW.md §B.

@@ -1,0 +1,16 @@
+$ python -m pytest
+
+tests\backtest\test_metrics.py:175: ModuleNotFoundError
+______________ test_arch_independent_same_innovations_recursion _______________
+
+    @pytest.mark.oracle
+    def test_arch_independent_same_innovations_recursion():
+        # Mandatory acceptance oracle: import errors must fail, never skip silently.
+>       from arch.univariate import GARCH
+E       ModuleNotFoundError: No module named 'arch'
+
+tests\test_garch_market.py:128: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/backtest/test_metrics.py::test_newey_west_matches_statsmodels - ...
+FAILED tests/test_garch_market.py::test_arch_independent_same_innovations_recursion
+2 failed, 304 passed in 173.06s (0:02:53)
