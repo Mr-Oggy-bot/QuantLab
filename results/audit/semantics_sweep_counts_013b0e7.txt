@@ -1,0 +1,9 @@
+QUANTLAB C:\Users\wibblebonk\AppData\Local\Temp\claude\s\696678568741\scratchpad\subjects\013b0e7\src\quantlab
+FRESHNESS {'ok': 129, 'stale_returned': 136, 'stale_rejected': 0, 'unavailable_ok': 35}
+LOT grid points 396 mismatches 6
+  MISS nav=100 price=1 lot=1 w=29/100 oracle=29.0 engine=28.0
+  MISS nav=100 price=1 lot=1 w=57/100 oracle=57.0 engine=56.0
+  MISS nav=100 price=1 lot=1 w=58/100 oracle=58.0 engine=57.0
+  MISS nav=100 price=0.5 lot=2 w=29/100 oracle=58.0 engine=56.0
+  MISS nav=100 price=0.5 lot=2 w=57/100 oracle=114.0 engine=112.0
+  MISS nav=100 price=0.5 lot=2 w=58/100 oracle=116.0 engine=114.0

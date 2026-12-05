@@ -1,0 +1,11 @@
+BASE c158af4 files=134  NEW 013b0e7 files=403  added=269
+RESULT PASS
+BASE e5f7866 files=154  NEW 013b0e7 files=403  added=249
+RESULT PASS
+BASE 0986e77 files=170  NEW 013b0e7 files=403  added=233
+RESULT PASS
+BASE 29787c5 files=379  NEW 013b0e7 files=403  added=24
+RESULT PASS
+BASE 8e5a451 files=156  NEW 013b0e7 files=403  added=247
+  MOVED experiments/ledger.jsonl -> experiments/claude_m3/ledger-at-8e5a451.jsonl identical
+RESULT PASS

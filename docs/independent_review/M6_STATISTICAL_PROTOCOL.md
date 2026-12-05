@@ -1,5 +1,12 @@
 # M6 statistical falsification: proposed research protocol (design only; implementation not authorised)
 
+> Refined 2026-12-06 in RESEARCH_PREP_REFINEMENT.md. It covers:
+> - stationary-bootstrap validity per null family;
+> - freeze and embargo conditions;
+> - Romano–Wolf requirements (centring, studentisation, k ≤ 20, B ≥ 999);
+> - power tables;
+> - a corrected replication count.
+
 ## 0. Problems this protocol must answer (recorded evidence)
 
 | Failure | Evidence | What it shows |

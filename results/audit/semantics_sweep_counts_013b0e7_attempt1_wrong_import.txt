@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "C:\Projects\QuantLab-Audit\audit_lab\tests\test_remediation_semantics.py", line 67, in _freshness_counts
+    m2 = pytest.importorskip("quantlab.data.temporal", reason="M2 not present in this subject")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Lib\site-packages\_pytest\outcomes.py", line 271, in importorskip
+    raise skipped
+Skipped: M2 not present in this subject
+SUBJECT 013b0e7 (extracted snapshot); command: python -c _freshness_counts/_lot_sweep

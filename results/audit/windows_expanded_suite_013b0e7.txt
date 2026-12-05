@@ -1,0 +1,24 @@
+SUBJECT_BASE 013b0e7a5fa17f1671868b326b0690006561581c
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT c8fa3bc0b97e14f8fa62c4b644b69bf3b69f566d (audit_lab dirty)
+PYTHON 3.12.10 win32
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest audit_lab/tests -p no:cacheprovider -q -rxXs
+
+...............................x............................x........... [ 57%]
+....x.x.....xx..x.x....x..x....x..x...................                   [100%]
+=========================== short test summary info ===========================
+XFAIL audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_is_rejected_or_flagged - AUD-M2-01: no staleness bound; stale window not rejected
+XFAIL audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_reaches_exact_grid_target - AUD-M3-01: floor(x/lot) loses a lot on a float grid point
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_is_permutation_invariant - AUD-M5-01: score is not invariant to instrument order
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_search_is_equivariant_to_relabelling_signals - AUD-M5-02: proposals depend on the column name signal0
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_score_invariant_under_all_24_instrument_permutations - AUD-M5-01: score is not invariant to instrument order
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_score_matches_a_documented_panel_aggregation - AUD-M5-01: score is no documented panel aggregation
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments - AUD-M5-01/03: coverage judged on instrument 0 only
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m502_search_source_is_name_blind - AUD-M5-02: search hard-codes the name signal0
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversal_never_yields_a_positive_assessment_objective - AUD-M5-05: assessment objective is sign-free
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m503_masked_copy_cannot_outrank_its_source_on_common_rows - AUD-M5-03: no common-eligible-row ranking
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_no_stale_window_is_returned_unflagged - AUD-M2-01: no staleness bound or flag
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_reaches_every_exact_grid_target - AUD-M3-01: floor(x/lot) loses a lot on float grid points
+114 passed, 12 xfailed in 32.49s
+
+EXIT: 0; elapsed_seconds: 33.6

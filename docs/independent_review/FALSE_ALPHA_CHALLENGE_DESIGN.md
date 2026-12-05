@@ -56,6 +56,11 @@ Notation:
 
 ## 4. Preregistered success criteria (to be fixed in the preregistration before any run)
 
+> Refined in RESEARCH_PREP_REFINEMENT.md:
+> - the error-control criterion applies to N1–N3 only (N4 is report-only, §1);
+> - ρ = 0.02 is a declared low-power cell (§5);
+> - the power ratio is evaluated at ρ = 0.05 with 10 instruments.
+
 Proposed values, to be reviewed by a human before freezing:
 
 * **Error control.** On every null family N1–N4, the upper Wilson bound of the arm's
@@ -69,6 +74,12 @@ Proposed values, to be reviewed by a human before freezing:
   power", and the power ratio is reported. Any other combination is "not achieved".
 
 ## 5. Replication counts from Monte Carlo uncertainty
+
+> **Correction (2026-12-06, RESEARCH_PREP_REFINEMENT.md §6).** The R ≈ 500 claim below is
+> wrong. Under the "Wilson upper ≤ 0.08" rule, a procedure with true FWER 0.05 passes one
+> family with probability 0.768 at R = 500 (exact binomial), and N1–N3 jointly with ≈ 0.45.
+> The revised recommendation is R = 1000 per error-control null family (≈ 0.92 jointly). N4
+> is reported without pass/fail. The original text is kept below.
 
 * The Wilson half-width at p = 0.05 is about 1.96 √(p(1−p)/R):
   - R = 200 gives ≈ 0.030;

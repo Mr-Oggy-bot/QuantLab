@@ -1,0 +1,3 @@
+RUN 20261205T221000051047Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RUN 20261205T221251135091Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RESULT PASS

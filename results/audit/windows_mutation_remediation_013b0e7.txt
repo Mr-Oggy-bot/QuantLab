@@ -1,0 +1,11 @@
+SUBJECT 013b0e7
+PYTHON C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe
+MUTANT freshness_ignores_availability: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today
+MUTANT freshness_strict_availability_boundary: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation
+MUTANT lot_overbuys_one_lot: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_guard_never_overbuys_and_never_overdraws
+MUTANT sortino_downside_subset: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f13_sortino_uses_full_sample_downside_deviation
+MUTANT newey_west_bandwidth_off_by_one: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f14_newey_west_bartlett_weights_hand_case
+MUTANT embargo_before_test_fold: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f15_purged_kfold_matches_double_loop_oracle
+MUTANT adapter_single_precision_index: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f9_total_return_index_drift_within_forward_error_bound
+MUTANT m5_score_last_instrument: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation
+RESULT killed 8/8
