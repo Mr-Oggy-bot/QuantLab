@@ -210,3 +210,15 @@ transition/duration/covariance/filter checks, preregistered pilot, mutations and
 ledger rederivation support the subgate. Preserve unresolved state-age filtering
 and distinction between raw regime coefficients and observable predictability.
 No research strategy or true-parameter filtered feature export is introduced.
+
+
+**D-034 ? 2026-12-05 ? M1.5 causal structural parameter paths.** Interpolate
+B,Q,d,mu,C, deriving covariance; transition return laws by independent mixtures
+with preserved covariance. Future schedule does not alter prior draws. No
+breakpoint/path export to research. Preregister M1_5_SPECIFICATION.md.
+
+
+**D-035 ? 2026-12-05 ? M1.5 accepted.** Full Linux suite, independent
+parameter/timing/covariance/degradation oracles, fixed mean pilot, mutations and
+ledger rederivation support the subgate. Interpolation cache is included in the
+conservative memory guard. No criterion loosened; no economic claim.

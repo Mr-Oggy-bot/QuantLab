@@ -135,3 +135,7 @@ M1_3_ACCEPTANCE_REPORT.md. Overall M1 and M1.4 onward remain open.
 
 M1.4 regime-switching execution subgate: met locally,
 M1_4_ACCEPTANCE_REPORT.md. Overall M1 and M1.5 onward remain open.
+
+
+M1.5 structural-break execution subgate: met locally, M1_5_ACCEPTANCE_REPORT.md.
+Overall M1 and M1.6 onward remain open.

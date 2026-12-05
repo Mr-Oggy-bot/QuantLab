@@ -233,3 +233,19 @@ Regime mean pilot -> `MEAN PILOT ACCEPTED`, run
 20261205T181651701068Z_m1_4_regime_mean_v1; mutations -> `ALL MUTANTS DETECTED`.
 Evidence and filtering limits: M1_4_ACCEPTANCE_REPORT.md. Overall M1 open;
 M1.5 structural breaks next only after this commit.
+
+
+## M1.5 structural breaks preregistered
+
+Started after regime gate 61254f5. Model/validation thresholds are specified
+before execution. Tests and pilot NOT EXECUTED at preregistration.
+
+
+### M1.5 structural-break subgate met
+
+`python -m ruff check src tests` -> `All checks passed!`; `python -m ruff
+format --check src tests` -> `49 files already formatted`; `python -m pytest
+-q -p no:cacheprovider` -> `165 passed in 74.70s (0:01:14)`. Mean pilot ->
+`MEAN PILOT ACCEPTED`, run 20261205T182658006356Z_m1_5_break_mean_v1; mutations
+-> `ALL MUTANTS DETECTED`. Full evidence: M1_5_ACCEPTANCE_REPORT.md. M1.6 next
+after this commit. Overall M1 remains open.

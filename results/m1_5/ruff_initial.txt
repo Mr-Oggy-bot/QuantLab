@@ -1,0 +1,4 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', '-m', 'ruff', 'check', 'src', 'tests']
+All checks passed!
+
+EXIT: 0; elapsed_seconds: 4.777508800001669

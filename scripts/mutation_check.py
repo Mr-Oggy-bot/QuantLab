@@ -20,6 +20,27 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "structural_break_omitted",
+        "src/quantlab/simulation/structural_break.py",
+        "and t >= cfg.breaks[event_index].at",
+        "and t < 0 and t >= cfg.breaks[event_index].at",
+        ["tests/test_structural_break.py::test_post_break_signal_rule_degradation"],
+    ),
+    (
+        "structural_break_gradual_becomes_abrupt",
+        "src/quantlab/simulation/structural_break.py",
+        "weight = min(1.0, weight)",
+        "weight = 1.0",
+        ["tests/test_structural_break.py::test_break_independent_scalar_reference_and_prefix"],
+    ),
+    (
+        "structural_break_one_period_early",
+        "src/quantlab/simulation/structural_break.py",
+        "and t >= cfg.breaks[event_index].at",
+        "and t + 1 >= cfg.breaks[event_index].at",
+        ["tests/test_structural_break.py::test_break_independent_scalar_reference_and_prefix"],
+    ),
+    (
         "regime_covariance_wrong_orientation",
         "src/quantlab/simulation/regime_market.py",
         '"ti,ji->tj"',

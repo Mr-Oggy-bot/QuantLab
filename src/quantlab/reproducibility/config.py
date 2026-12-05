@@ -247,13 +247,89 @@ class RegimeMarketConfig(_Frozen):
         return self
 
 
+class BreakFactorParameters(_Frozen):
+    loadings: tuple[tuple[float, ...], ...]
+    factor_covariance: tuple[tuple[float, ...], ...]
+    idiosyncratic_volatility: tuple[float, ...]
+    means: tuple[float, ...]
+    signal_coefficients: tuple[float, ...]
+    innovation: Literal["gaussian", "student_t"] = "gaussian"
+    student_t_df: float | None = None
+
+
+class BreakEvent(_Frozen):
+    at: int = Field(ge=1, le=1_000_000)
+    transition_periods: int = Field(default=0, ge=0, le=1_000_000)
+    target: BreakFactorParameters
+
+
+class StructuralBreakConfig(_Frozen):
+    generator: Literal["structural_break"] = "structural_break"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=500)
+    n_signals: int = Field(ge=1, le=1000)
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+    initial: BreakFactorParameters
+    breaks: tuple[BreakEvent, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_breaks(self):
+        if len(self.breaks) > 16:
+            raise ValueError("at most 16 controlled break events")
+        q = None
+        end = 0
+        for params in [self.initial, *[event.target for event in self.breaks]]:
+            # Reuse only validation, never draw/reseed nested markets.
+            cfg = FactorMarketConfig(
+                n_periods=10,
+                n_assets=self.n_assets,
+                n_signals=1,
+                loadings=params.loadings,
+                factor_covariance=params.factor_covariance,
+                idiosyncratic_volatility=params.idiosyncratic_volatility,
+                means=params.means,
+                signal_coefficients=params.signal_coefficients,
+                innovation=params.innovation,
+                student_t_df=params.student_t_df,
+            )
+            dimension = len(cfg.factor_covariance)
+            if q is not None and q != dimension:
+                raise ValueError("factor dimension cannot change across breaks")
+            q = dimension
+        for event in self.breaks:
+            if event.at < end:
+                raise ValueError("breaks must be sorted and nonoverlapping")
+            end = event.at + max(1, event.transition_periods)
+        unique = min(
+            self.n_periods,
+            1
+            + len(self.breaks)
+            + sum(min(e.transition_periods, max(0, self.n_periods - e.at)) for e in self.breaks),
+        )
+        estimated = 8 * (
+            self.n_periods
+            * (
+                4 * self.n_assets * self.n_signals
+                + 2 * self.n_assets**2
+                + 4 * self.n_assets * q
+                + 20 * self.n_assets
+                + 32
+            )
+            + unique * (self.n_assets * q + q * q + 4 * self.n_assets + self.n_assets**2 + 256)
+        )
+        if estimated > 2_000_000_000:
+            raise ValueError("break working arrays exceed 2GB guard")
+        return self
+
+
 MarketConfig = Annotated[
     NullMarketConfig
     | PlantedSignalConfig
     | FactorMarketConfig
     | GarchMarketConfig
     | StochasticVolatilityConfig
-    | RegimeMarketConfig,
+    | RegimeMarketConfig
+    | StructuralBreakConfig,
     Field(discriminator="generator"),
 ]
 

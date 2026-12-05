@@ -1,0 +1,252 @@
+{
+  "preregistration_id": "m1_5_break_mean_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "alpha": 0.05,
+  "binomial_quantiles": [
+    0.0005,
+    0.9995
+  ],
+  "seed_root": 1531470,
+  "per_configuration_limit_seconds": 1800,
+  "cases": [
+    {
+      "market": {
+        "generator": "structural_break",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "initial": {
+          "loadings": [
+            [
+              1.0
+            ]
+          ],
+          "factor_covariance": [
+            [
+              5e-05
+            ]
+          ],
+          "idiosyncratic_volatility": [
+            0.007071067811865475
+          ],
+          "means": [
+            0.0
+          ],
+          "signal_coefficients": [
+            0.0
+          ]
+        },
+        "breaks": [
+          {
+            "at": 1260,
+            "transition_periods": 0,
+            "target": {
+              "loadings": [
+                [
+                  0.7
+                ]
+              ],
+              "factor_covariance": [
+                [
+                  0.0001
+                ]
+              ],
+              "idiosyncratic_volatility": [
+                0.008
+              ],
+              "means": [
+                0.0
+              ],
+              "signal_coefficients": [
+                0.0
+              ],
+              "innovation": "student_t",
+              "student_t_df": 6
+            }
+          }
+        ]
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "structural_break",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "initial": {
+          "loadings": [
+            [
+              1.0
+            ]
+          ],
+          "factor_covariance": [
+            [
+              5e-05
+            ]
+          ],
+          "idiosyncratic_volatility": [
+            0.007071067811865475
+          ],
+          "means": [
+            0.0
+          ],
+          "signal_coefficients": [
+            0.001
+          ]
+        },
+        "breaks": [
+          {
+            "at": 1260,
+            "transition_periods": 0,
+            "target": {
+              "loadings": [
+                [
+                  0.7
+                ]
+              ],
+              "factor_covariance": [
+                [
+                  0.0001
+                ]
+              ],
+              "idiosyncratic_volatility": [
+                0.008
+              ],
+              "means": [
+                0.0
+              ],
+              "signal_coefficients": [
+                0.001
+              ],
+              "innovation": "student_t",
+              "student_t_df": 6
+            }
+          }
+        ]
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    },
+    {
+      "market": {
+        "generator": "structural_break",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "initial": {
+          "loadings": [
+            [
+              1.0
+            ]
+          ],
+          "factor_covariance": [
+            [
+              5e-05
+            ]
+          ],
+          "idiosyncratic_volatility": [
+            0.007071067811865475
+          ],
+          "means": [
+            0.0
+          ],
+          "signal_coefficients": [
+            0.0
+          ]
+        },
+        "breaks": [
+          {
+            "at": 1260,
+            "transition_periods": 400,
+            "target": {
+              "loadings": [
+                [
+                  0.7
+                ]
+              ],
+              "factor_covariance": [
+                [
+                  0.0001
+                ]
+              ],
+              "idiosyncratic_volatility": [
+                0.008
+              ],
+              "means": [
+                0.0
+              ],
+              "signal_coefficients": [
+                0.0
+              ],
+              "innovation": "student_t",
+              "student_t_df": 6
+            }
+          }
+        ]
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "structural_break",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "initial": {
+          "loadings": [
+            [
+              1.0
+            ]
+          ],
+          "factor_covariance": [
+            [
+              5e-05
+            ]
+          ],
+          "idiosyncratic_volatility": [
+            0.007071067811865475
+          ],
+          "means": [
+            0.0
+          ],
+          "signal_coefficients": [
+            0.001
+          ]
+        },
+        "breaks": [
+          {
+            "at": 1260,
+            "transition_periods": 400,
+            "target": {
+              "loadings": [
+                [
+                  0.7
+                ]
+              ],
+              "factor_covariance": [
+                [
+                  0.0001
+                ]
+              ],
+              "idiosyncratic_volatility": [
+                0.008
+              ],
+              "means": [
+                0.0
+              ],
+              "signal_coefficients": [
+                0.001
+              ],
+              "innovation": "student_t",
+              "student_t_df": 6
+            }
+          }
+        ]
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    }
+  ]
+}

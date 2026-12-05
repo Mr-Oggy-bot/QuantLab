@@ -1,0 +1,1015 @@
+{
+  "schema_version": "calibration-1",
+  "run_id": "20261205T182658006356Z_m1_5_break_mean_v1",
+  "status": "completed",
+  "acceptance_criteria_met": true,
+  "classification": "exploratory",
+  "configuration": {
+    "preregistration_id": "m1_5_break_mean_v1",
+    "mc_confidence": 0.95,
+    "mc_worst_halfwidth": 0.05,
+    "alpha": 0.05,
+    "binomial_quantiles": [
+      0.0005,
+      0.9995
+    ],
+    "seed_root": 1531470,
+    "per_configuration_limit_seconds": 1800,
+    "cases": [
+      {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.0
+      },
+      {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.001,
+        "minimum_power_lower": 0.8
+      },
+      {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.0
+      },
+      {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.001,
+        "minimum_power_lower": 0.8
+      }
+    ]
+  },
+  "config_sha256": "c2c83c6dc8d8d976aecd92a6c877edeb63bb7fce2a97362995c2f4287069825e",
+  "git": {
+    "source_sha256": "077a62d32465a9ca761143cfce8967f2f5d49fb3184fdcecb05c23ad003d13b6",
+    "source_files": {
+      ".gitattributes": "dc6c025aa5b411a2726baea5534771f78a86690529262e4c8662fea94660b4df",
+      ".github/workflows/ci.yml": "f7882b66903364cf96e28cd0e26549ad71f9dac74ede1204e087af2380c20bbc",
+      ".github/workflows/linux-statistical.yml": "c0dd5da29f482504eda25afddadb94bc007f82b1c0aa3ba4e3f08fb38c560fa8",
+      ".gitignore": "f1eb830cd195ecc8e0c68648f6d5d1c793fba228b510d9138cecfffd5264d92b",
+      "AGENTS.md": "2754f2db72229d9dc33aadfe17e35420a3480778b8215ec639c54369fca49d92",
+      "LICENSE": "db53c495ba8c140815c3ff36630228441945e6d1613ccac211ec8114fcfa5ab9",
+      "PROGRESS.md": "dd99c56aecf4caf9ad7ea63c66e7441ee3aa2b417cdf998a664dc1ada7dbcfb5",
+      "README.md": "4cf30ca279aec86affb98153f3cedb0d13d00b7d6c3490bc4c5d837cf5f47379",
+      "configs/m0_null_market_fat_tails.toml": "33f41050a805545b5175dc28707bcaa1b8406a65f0db4fe34492db5cc68066ef",
+      "configs/m0_null_market_smoke.toml": "2a42f719bfd8a11e5c08ece81162ea671dd0f9b33604f7abecbb7816b3833307",
+      "configs/m0_planted_signal_smoke.toml": "91d541f59cfaebe9b177537020e98ed741f2239b9a2262883658b637e08a01b1",
+      "configs/m1_1_factor_smoke.toml": "bc4c5ed22fc57a9af27f2a9e801fec17e44a844d92ee240363aa0fb8706cde7b",
+      "configs/m1_1_pilot.json": "b2cad6ea884df113b80c6dded9468fbce56a5775220976ec6f3f3bc6e3b7aba3",
+      "configs/m1_2_arch_pilot.json": "24a1ea319456ba496eaba88fde12c2d9cc5a1bc299de5b4de4d83ab2786aa13f",
+      "configs/m1_2_garch_smoke.toml": "9a18e9636dfa59aa5452f705457d10c2654428656eb04699b1b12f608cd9a2d6",
+      "configs/m1_2_mean_pilot.json": "87d053903171b603af33f8898dd29e2fc0d04020a418e910e978b7868408870f",
+      "configs/m1_3_sv_mean.json": "411bdc376400d7d4fe75e8766dd80ba811b5252a04a0a8f58f3c248df6fd911a",
+      "configs/m1_3_sv_smoke.toml": "0b6b4a516e69f5be798437c14d1bc5ab7df74d08f55160cfb13f6ded4b5229fc",
+      "configs/m1_4_regime_mean.json": "1d7ca465343bb40a7f9207bf352d5b94a5f019a78ba90baea37f2babc3c0e764",
+      "configs/m1_4_regime_smoke.toml": "ce0f937464d43d4776814cfd2c58f79752b729778740e32582af90a3b733364d",
+      "configs/m1_5_break_mean.json": "46a4e1fc5272399cabea49d8aebb9fe836e39ba45e0bfeae27ab451f37898606",
+      "docs/ACCEPTANCE_CRITERIA.md": "41d5a8806931dab31e518524d80d52ffa0e7a3284ac07bc57a9cff7c230b23ed",
+      "docs/DECISIONS.md": "d5a34aee8546d13f379ee08a970741ae349bf475ea3d494d68429f917c205381",
+      "docs/EXPERIMENTAL_CAMPAIGNS.md": "ecd8f57da319a3f894770e3b50706472810e8ef96a8bba23b04909b11de06c68",
+      "docs/HYPOTHESIS_TRUTH_REGISTRY.md": "603e0c761868765b6a96e02411aa4c802494ce45731ee84c478cd6b930a81b71",
+      "docs/KNOWN_LIMITATIONS.md": "525391dd83ba0d6924dc4aa907e8238aba5d1a7e91915d95c08b80343a252a41",
+      "docs/LICENSING.md": "b89be36ec03275b09adb8bc395deaaac7db0cae9aff5f03011fe2c7882bd38b2",
+      "docs/LITERATURE_REVIEW_PLAN.md": "f7fdb1fb7d8a7d7e9e2b393b1dcfa080f79431ec66210cd548bd4f3f8697304b",
+      "docs/M0_REMEDIATION_REPORT.md": "749c9fdf7cb17de85996c77acf8af218417d22335932ee2f7184c3ccee1db982",
+      "docs/M1_1_ACCEPTANCE_REPORT.md": "7cb497d959cc565cc5d6ac854f63703585dee4eed6a0080a8f3c746bdbc749ed",
+      "docs/M1_1_SPECIFICATION.md": "157d94141deb8600dcd87cabc2d6c1087022323454c731080195fd10db72900b",
+      "docs/M1_2_ACCEPTANCE_REPORT.md": "d15222d7adead7b9013b2efaa0d05cea331694993b57c3d84fe2be55028dcf04",
+      "docs/M1_2_SPECIFICATION.md": "03ffebd2909079c8bb127305353dc30d141be4e3367794b2580689cbd7282823",
+      "docs/M1_3_ACCEPTANCE_REPORT.md": "1f72424a5a3593bd006e004c1d45d84a84b821bbe081fb17068d4b26053a70ae",
+      "docs/M1_3_SPECIFICATION.md": "68a8c16a0ea0af2244d6e06c515fe7222356e48c367a3e0d4db21a8803a9a0ce",
+      "docs/M1_4_ACCEPTANCE_REPORT.md": "554f60a29c217db8393d763a4eeb09d14d11386a33e7d49674ccf9545f3a1106",
+      "docs/M1_4_SPECIFICATION.md": "a3ed7aff4d70b5f900598ec4a478cf0d3aab97bffeb71f0a15ab48af78e23227",
+      "docs/M1_5_SPECIFICATION.md": "d15e516df30ebbf7547082b868c8e85356227ccb5ecdb0b21bff2e9e3b5c1eda",
+      "docs/M1_INDEPENDENT_AUDIT_CHECKLIST.md": "636357da463e703cbe78f8da3fe156c862942f94e74721e44fb59b51ab2de6cc",
+      "docs/MATHEMATICAL_SPECIFICATION.md": "1a4c2ccca4b1c0b9426716585a9b9b73da357991fdb0081177d6992f09febc14",
+      "docs/PRD.md": "e3aa1eb7406efe8a0e74311ed12a5b2d14d1388c793eadc0b9013a5fedd1cb52",
+      "docs/RESEARCH_CHARTER.md": "27c8f1e038d63ac427259b5ce01a861b2377b037275cb8189be4df3a63be6c10",
+      "docs/RESEARCH_PROTOCOL.md": "ce18b3928705471ea07ea4b159879c82dc0b3ae9417caa90b30db506974a303e",
+      "docs/TECHNICAL_DESIGN.md": "2f2d8a0a7aeef830d6d91a7b44d20fa09fcc411dbc8e65c8d5107f9d6f1f85d4",
+      "docs/THREAT_MODEL.md": "087cecc01bc4bc06637b2bb72160aa05a96b4ea68e653094d09d98dac5e0efc8",
+      "pyproject.toml": "e8d03488e8de2e26dcdd1042fc432739978507ff27472d89fdc4cb3704aae518",
+      "requirements-linux-oracle.txt": "5e25313ee68cbdca705df8c08e1331d24ec74b57eb1f75901c260b9d89004f94",
+      "requirements-lock.txt": "a8bc7ff8a316323139cb3100275ae48c94df0dd37dd0552658d1d5ece2b3b0d7",
+      "scripts/cross_platform_check.py": "74c495a11f1fb539dc7c29f70c99a4577239e0508471f5f1911b4c5727f0838a",
+      "scripts/linux_environment.py": "54af4be52e6b55acb2825eea607410fb38a2a15ba7a0d4026aeda94896a45fba",
+      "scripts/m1_1_pilot.py": "321c94194301a20998c75047b5df2b02359e3e18d778323407e7a0d51bdaea62",
+      "scripts/m1_2_arch_pilot.py": "947b6c3ef09acdb4e907ff39388cdc3f159e3d30aa97b72aee7dc129af5bc9cd",
+      "scripts/m1_2_mean_pilot.py": "00fb2d4c36aefea1596a46774b3124a318d671f412e2f7cabc5d672018984a07",
+      "scripts/mean_pilot.py": "81c817b9d6ed4871f9d24e3e72b576dcad2f41d4b7f000fbd16046045559df9e",
+      "scripts/mutation_check.py": "28ac6d3f24312004899ad13a6459db80f26a90f5f4ca6e875b8d54116b5be9ab",
+      "src/quantlab/__init__.py": "ec1340d7baaf03cad3f907f4dffce66d22dbeb3a963a3691d7dbdebd6c8b7359",
+      "src/quantlab/__main__.py": "67b2312ff1f23deca17403277050e00d5c7a8481f2ac413a2ef684083b8ec3dc",
+      "src/quantlab/evaluation/__init__.py": "8b604c76cba881f2e175ea9fb767dd5353e6ce475b77819cb1290ccd303010c8",
+      "src/quantlab/evaluation/calibration.py": "bb21193e2679e427102f213f17a98a95baca22620445985984b3ce13b84a27c9",
+      "src/quantlab/evaluation/mean_pilot.py": "2a12c6491a9d98ce2000f5f7cd220f7a628ccb9d5a6c8c2dd71e5052ec441b2b",
+      "src/quantlab/evaluation/oracle.py": "cf230bc8fe328a0253702da8561607fb8385a0fd78742f9e32d32a92a1b175ca",
+      "src/quantlab/evaluation/regime_filter.py": "aea71b7ed3073b53e7da74ccc140b266e7c1b632800774a3305acc90cabf9b29",
+      "src/quantlab/evaluation/truth.py": "4f10e949070067e632f64ccf5c8ed3566b1458182fa957a869c283a93431ce59",
+      "src/quantlab/observations.py": "465ec22c04f3286fc0d73032af5529f9620781c253b3a0b1a079f96f2a037344",
+      "src/quantlab/reproducibility/__init__.py": "dd991ffec8ecefce01791fda5a0a902b20823105473e58c5464826355d03ec13",
+      "src/quantlab/reproducibility/config.py": "a8af5c6fb5f6c5a5cf9061789a3d66e476a92725605bc5e1f49c44140675085c",
+      "src/quantlab/reproducibility/manifest.py": "d16ffcd40a0cbc6041280500a523fd2e187ca9887b1db64544cd281c0250b4bf",
+      "src/quantlab/reproducibility/runner.py": "33977e4a063247ed4b62c44b9ab8e1295f3960370e48c37b68ba63cbe5b84dec",
+      "src/quantlab/research/__init__.py": "26a53b399276bac7cbbc659e77c8994be8b97fe7ec2f480459ca735c5c87c1a7",
+      "src/quantlab/research/features.py": "033293a54e035344746fa0617828937251ef4655718f1975886d4cef3357db00",
+      "src/quantlab/simulation/__init__.py": "194bce26190d7e70b70de4d47f97146a29179e03d0cc816b5d24c61c73f266e5",
+      "src/quantlab/simulation/base.py": "e8a3483bd781336eb93610a68521bd91de20887996174103e441956791227b50",
+      "src/quantlab/simulation/factor_market.py": "bdaa77005d22a39ebc3a8a8d6cbbf7b6506dff853a5ad6b2c11d15cf4c194465",
+      "src/quantlab/simulation/garch_market.py": "8a1b0137d69148ea62d89e24cb453f550c88e04bd6424699e203f1b8e386970c",
+      "src/quantlab/simulation/null_market.py": "cfcb190066eca6fefa127589353269c20424749cdc71ebdf3c33afc01d298c43",
+      "src/quantlab/simulation/planted_signal.py": "0cee8ba035b7ead1cd55b7149bcfd7015ee4ad0caa31d2e3e4df787cef1e7135",
+      "src/quantlab/simulation/regime_market.py": "3ad81a251ba2995247ae5e7f487b69f920ff43950140fd5515b7aa5123ca11d7",
+      "src/quantlab/simulation/stochastic_volatility.py": "8e186b3f3b06bbe04beb9fc61e5b74465db800e31213211e2bb6a06cbcf70a00",
+      "src/quantlab/simulation/structural_break.py": "cd0e415265a43959b762f9bbb98758da8937d64cd591b2b7baf69b84caf4650a",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/conftest.py": "b90cfb3712d83b1e26ba48c5608843c47530d019fa98f55adfdde2b2d947dd76",
+      "tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/integration/test_provenance.py": "927e64ed014d1deb1d4ca83363c2b6c01b65c064b87cd7f448774c148c9f6c1c",
+      "tests/integration/test_run_and_verify.py": "19baac15e87d2140703742a9f2c24606d08fcf5f44785383013dcb78de943906",
+      "tests/leakage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/leakage/test_timing.py": "840adc6f512ee0cc7788b66d7cff1b86b1ffbc023da66f58ff9723019b9af65e",
+      "tests/mathematical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/mathematical/test_closed_forms.py": "4b93f9690910346821019f586d22cd83b0fde2a0d56a4d0ea588704efc7339b8",
+      "tests/property_based/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/property_based/test_generator_properties.py": "5252c1ae037967055842f03602a269a86dbbbd0e721d55027c6f486961f0333c",
+      "tests/statistical/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/statistical/test_null_market.py": "187b2ad56037c530590dcd0706f7ac79a1cb4059169accf1300a67e7eb24f45b",
+      "tests/statistical/test_planted_signal.py": "d1522dbf37c6fa85594a3aa4b680beb9a6afd231249be5603211d0d8e36dd0e7",
+      "tests/test_calibration.py": "1ddbc4722f9c2b0c088fa8dda38802026b3f9fa8d2a2501f83763e910a550bc8",
+      "tests/test_factor_market.py": "00a215b29d12a32602d91bd7612edc8ef4846d18f86533144369b4e4d6ce5840",
+      "tests/test_garch_market.py": "8b3a7bd8e9375b277c9a73bf311ff1b8ca01822f460855774f9fb2e59e7d3013",
+      "tests/test_pilot_evidence.py": "357e31597a8350c2ad7f4f1e54552d22e989af557937f048b5f85e23cbf37e0b",
+      "tests/test_regime_market.py": "7972b6c2cf6458184fe60fc9636fafb75647724229607c754d7a094b2ef7d564",
+      "tests/test_stochastic_volatility.py": "3c22478e71aaaccb9b3af084eeb77e3d4dba23e21c9a6affd23430cfc63a722e",
+      "tests/test_structural_break.py": "05c525c3f4c0166abb1c46ce6bb92aa602ecfc81e87607d464787a810d639e56",
+      "tests/test_truth_and_boundary.py": "1b62f45ec0ba5b7b347fe0b171cf57c068ec8c242fe5350632c3f61450076841",
+      "tests/unit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/unit/test_config.py": "e015db2ff3a9fdc4439b8dc21bacc4aa9329cefc0036e733cddf25d69eeb062c",
+      "tests/unit/test_determinism.py": "b05669171e31a9654ee00f88dbcf7e0deb9bdd22fd90d9d113d2400ed782d511"
+    },
+    "commit": "61254f5066ef1e2481ba23ddce13e8e4689d7898",
+    "dirty": true,
+    "note": null
+  },
+  "environment": {
+    "quantlab_version": "0.0.1",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.4"
+    },
+    "all_distributions": {
+      "Pygments": "2.21.0",
+      "annotated-types": "0.8.0",
+      "arch": "9.0.0",
+      "formulaic": "1.2.2",
+      "hypothesis": "6.170.28",
+      "iniconfig": "2.3.1",
+      "interface_meta": "2.0.1",
+      "narwhals": "2.30.0",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "patsy": "1.0.3",
+      "pip": "24.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "quantlab": "0.0.1",
+      "ruff": "0.17.6",
+      "scipy": "1.18.1",
+      "sortedcontainers": "2.4.0",
+      "statsmodels": "0.15.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "wrapt": "2.5.2"
+    },
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "rng": "per-generator PCG64 roles in generator source",
+  "dataset_sha256": "351055a77cd7b3a188050009f65bd79607c08cb6a6a9edf1f17a04995b1fea52",
+  "wall_seconds": 26.965037605000003,
+  "cpu_seconds": 23.520165118,
+  "peak_working_set_bytes": 109305856,
+  "summaries": [
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 15,
+      "rejection_rate": 0.03896103896103896,
+      "rejection_interval": [
+        0.023750769152538084,
+        0.06328073958454693
+      ],
+      "coverage": 0.961038961038961,
+      "coverage_interval": [
+        0.9367192604154531,
+        0.976249230847462
+      ],
+      "bias": -1.8252971782682662e-05,
+      "rmse": 0.00019935779739732053,
+      "case": 0,
+      "definition": {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.0
+      },
+      "config": {
+        "name": "case_0",
+        "description": "m1_5_break_mean_v1",
+        "seed": 0,
+        "data_partition": "synthetic_ground_truth",
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "signal_persistence": 0.0,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ],
+            "innovation": "gaussian",
+            "student_t_df": null
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6.0
+              }
+            }
+          ]
+        }
+      },
+      "size_gate": true,
+      "coverage_gate": true,
+      "power_gate": null,
+      "wall_seconds": 3.8994890759999983,
+      "cpu_seconds": 3.8619092849999994
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001,
+      "rejections": 384,
+      "rejection_rate": 0.9974025974025974,
+      "rejection_interval": [
+        0.9854359262485253,
+        0.9995413474238592
+      ],
+      "coverage": 0.9402597402597402,
+      "coverage_interval": [
+        0.9119551825605511,
+        0.9598654330398099
+      ],
+      "bias": 1.0969517041960457e-05,
+      "rmse": 0.00020580493621883835,
+      "case": 1,
+      "definition": {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.001,
+        "minimum_power_lower": 0.8
+      },
+      "config": {
+        "name": "case_1",
+        "description": "m1_5_break_mean_v1",
+        "seed": 0,
+        "data_partition": "synthetic_ground_truth",
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "signal_persistence": 0.0,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ],
+            "innovation": "gaussian",
+            "student_t_df": null
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 0,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6.0
+              }
+            }
+          ]
+        }
+      },
+      "size_gate": null,
+      "coverage_gate": true,
+      "power_gate": true,
+      "wall_seconds": 4.020774377999999,
+      "cpu_seconds": 3.938464648
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.0,
+      "rejections": 9,
+      "rejection_rate": 0.023376623376623377,
+      "rejection_interval": [
+        0.012346295739932619,
+        0.04382430625023696
+      ],
+      "coverage": 0.9766233766233766,
+      "coverage_interval": [
+        0.9561756937497631,
+        0.9876537042600674
+      ],
+      "bias": -5.185370609695248e-06,
+      "rmse": 0.00019327393799443922,
+      "case": 2,
+      "definition": {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.0
+      },
+      "config": {
+        "name": "case_2",
+        "description": "m1_5_break_mean_v1",
+        "seed": 0,
+        "data_partition": "synthetic_ground_truth",
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "signal_persistence": 0.0,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.0
+            ],
+            "innovation": "gaussian",
+            "student_t_df": null
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.0
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6.0
+              }
+            }
+          ]
+        }
+      },
+      "size_gate": true,
+      "coverage_gate": true,
+      "power_gate": null,
+      "wall_seconds": 7.685004924000001,
+      "cpu_seconds": 7.806681583
+    },
+    {
+      "replications": 385,
+      "true_slope": 0.001,
+      "rejections": 384,
+      "rejection_rate": 0.9974025974025974,
+      "rejection_interval": [
+        0.9854359262485253,
+        0.9995413474238592
+      ],
+      "coverage": 0.922077922077922,
+      "coverage_interval": [
+        0.8909412233852524,
+        0.944875001010374
+      ],
+      "bias": -2.047103860213645e-06,
+      "rmse": 0.00022007548715003033,
+      "case": 3,
+      "definition": {
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ]
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6
+              }
+            }
+          ]
+        },
+        "true_slope": 0.001,
+        "minimum_power_lower": 0.8
+      },
+      "config": {
+        "name": "case_3",
+        "description": "m1_5_break_mean_v1",
+        "seed": 0,
+        "data_partition": "synthetic_ground_truth",
+        "market": {
+          "generator": "structural_break",
+          "n_periods": 2520,
+          "n_assets": 1,
+          "n_signals": 10,
+          "signal_persistence": 0.0,
+          "initial": {
+            "loadings": [
+              [
+                1.0
+              ]
+            ],
+            "factor_covariance": [
+              [
+                5e-05
+              ]
+            ],
+            "idiosyncratic_volatility": [
+              0.007071067811865475
+            ],
+            "means": [
+              0.0
+            ],
+            "signal_coefficients": [
+              0.001
+            ],
+            "innovation": "gaussian",
+            "student_t_df": null
+          },
+          "breaks": [
+            {
+              "at": 1260,
+              "transition_periods": 400,
+              "target": {
+                "loadings": [
+                  [
+                    0.7
+                  ]
+                ],
+                "factor_covariance": [
+                  [
+                    0.0001
+                  ]
+                ],
+                "idiosyncratic_volatility": [
+                  0.008
+                ],
+                "means": [
+                  0.0
+                ],
+                "signal_coefficients": [
+                  0.001
+                ],
+                "innovation": "student_t",
+                "student_t_df": 6.0
+              }
+            }
+          ]
+        }
+      },
+      "size_gate": null,
+      "coverage_gate": true,
+      "power_gate": true,
+      "wall_seconds": 7.91244133,
+      "cpu_seconds": 7.806705524999998
+    }
+  ]
+}

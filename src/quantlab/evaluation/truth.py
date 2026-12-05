@@ -58,6 +58,22 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "structural_break": DGPTruthSpecification(
+        "structural_break",
+        "1.0.0",
+        ("returns", "signals"),
+        ("breakpoints", "parameter paths", "innovation family"),
+        "F_t=sigma(observable history); breakpoint schedule excluded from research API",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu[t+1]+C[t+1]*s_t",
+        "B[t+1] Q[t+1] B[t+1]' + diag(d[t+1]^2)",
+        "time-varying direct signal and persistent-signal inherited return dependence",
+        "costs unspecified; net unresolved",
+        "deterministic hidden schedule; independent innovations; common factor dimension",
+    ),
     "regime_market": DGPTruthSpecification(
         "regime_market",
         "1.0.0",

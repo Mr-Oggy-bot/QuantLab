@@ -111,3 +111,13 @@ establish observable mean predictability. Validation pending.
 M1.4 validation met its targeted gate. Exact state-age filtering under decay!=1
 remains unresolved; no approximate truth label is substituted. The known-parameter
 forward filter is an evaluation oracle, not a fitted research strategy.
+
+
+M1.5 draft models controlled deterministic parameter schedules; gradual law changes
+are mixtures, not a continuous change in degrees of freedom. Breaks are hidden
+from research; there is no fitted break detector or production backtester.
+
+
+M1.5 targeted validation passed. It is a controlled break family, not a fitted
+break detector or model of arbitrary real structural change. Preserve the
+gradual-case low observed rejection rate and coverage values in its report.
