@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from quantlab.backtest.contracts import BacktestResult, MarketPanel, StrategyView, readonly
+from quantlab.backtest.contracts import BacktestResult, MarketPanel, StrategyView
 from quantlab.backtest.engine import BacktestEngine
 
 
@@ -32,13 +32,13 @@ class LookAheadEngine(BacktestEngine):
         p = self.panel
         return StrategyView(
             t=t,
-            close=readonly(p.close[:end]),
-            open=None if p.open is None else readonly(p.open[:end]),
-            dividend=readonly(p.dividend[:end]),
-            split_factor=readonly(p.split_factor[:end]),
-            total_returns=readonly(self._returns[:end]),
-            features=readonly(p.features[:end]),
-            tradable=readonly(p.tradable[:end], np.bool_),
+            close=p.close[:end],
+            open=None if p.open is None else p.open[:end],
+            dividend=p.dividend[:end],
+            split_factor=p.split_factor[:end],
+            total_returns=self._returns[:end],
+            features=p.features[:end],
+            tradable=p.tradable[:end],
             portfolio=honest.portfolio,
         )
 

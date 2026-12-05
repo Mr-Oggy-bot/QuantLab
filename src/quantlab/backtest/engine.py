@@ -10,7 +10,8 @@ from __future__ import annotations
 import heapq
 import itertools
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import NamedTuple
 
 import numpy as np
 
@@ -43,13 +44,14 @@ PHASE_SAME_CLOSE_FILL = 5
 PHASE_MARK = 6
 
 
-@dataclass(order=True)
-class Event:
+class Event(NamedTuple):
+    """Ordered as a tuple: (period, phase, sequence) decide; sequence is unique."""
+
     period: int
     phase: int
     sequence: int
-    kind: str = field(compare=False)
-    payload: object = field(compare=False, default=None)
+    kind: str
+    payload: object = None
 
 
 class EventQueue:
@@ -87,22 +89,26 @@ class BacktestEngine:
         self.panel = panel
         self.conditions = conditions
         self.config = config
-        self._returns = panel.total_returns()
+        self._returns = readonly(panel.total_returns())
 
     # -- information boundary -------------------------------------------------------
     def _view(self, t: int, portfolio: Portfolio) -> StrategyView:
-        """F_t only: rows 0..t, copied read-only. No execution conditions or truth."""
+        """F_t only: rows 0..t. No execution conditions or truth.
+
+        Slices are zero-copy views of non-writeable panel arrays, so they are themselves
+        non-writeable and cannot be made writeable (tested).
+        """
         p = self.panel
         end = t + 1
         return StrategyView(
             t=t,
-            close=readonly(p.close[:end]),
-            open=None if p.open is None else readonly(p.open[:end]),
-            dividend=readonly(p.dividend[:end]),
-            split_factor=readonly(p.split_factor[:end]),
-            total_returns=readonly(self._returns[:end]),
-            features=readonly(p.features[:end]),
-            tradable=readonly(p.tradable[:end], np.bool_),
+            close=p.close[:end],
+            open=None if p.open is None else p.open[:end],
+            dividend=p.dividend[:end],
+            split_factor=p.split_factor[:end],
+            total_returns=self._returns[:end],
+            features=p.features[:end],
+            tradable=p.tradable[:end],
             portfolio=PortfolioSnapshot(
                 portfolio.cash, readonly(portfolio.q), portfolio.value(p.close[t])
             ),

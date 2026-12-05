@@ -116,6 +116,8 @@ def test_strategy_view_is_causal_and_observable_only():
         assert not arr.flags.writeable
         with pytest.raises(ValueError):
             arr[0] = 0
+        with pytest.raises(ValueError):  # a strategy cannot re-enable writes on the view
+            arr.flags.writeable = True
     np.testing.assert_array_equal(view.features, m.signals[:8])
 
 
