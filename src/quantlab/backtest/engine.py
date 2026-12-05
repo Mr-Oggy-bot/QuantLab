@@ -128,6 +128,10 @@ class BacktestEngine:
             lot_size=self.config.lot_size,
         )
 
+    def _execute_orders(self, portfolio, quantities, ctx):
+        """Fill hook (spec §4); overridden only by labelled fault-injection subclasses."""
+        return execute_orders(portfolio, quantities, ctx)
+
     def _is_decision_period(self, t: int) -> bool:
         k = t - self.config.first_decision
         return k >= 0 and k % self.config.rebalance_every == 0
@@ -201,7 +205,9 @@ class BacktestEngine:
                 batch: OrderBatch = ev.payload  # type: ignore[assignment]
                 pending.remove(batch)
                 event = "open" if ev.kind == "fill_open" else "close"
-                fills = execute_orders(port, batch.quantities, self._fill_context(batch, event))
+                fills = self._execute_orders(
+                    port, batch.quantities, self._fill_context(batch, event)
+                )
                 period_trades.extend(fills)
                 trades.extend(fills)
             elif ev.kind == "decision":
