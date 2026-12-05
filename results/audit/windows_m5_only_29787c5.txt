@@ -1,0 +1,16 @@
+SUBJECT_BASE 29787c56e318f37e55aad8ec1c43cc3513ef1648
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT af2a77c18af13f48e7f653995d5afa1e8e4c1559
+PYTHON 3.12.10 win32
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest audit_lab/tests -p no:cacheprovider -q -rxXs
+
+.............x..............x.x....                                      [100%]
+=========================== short test summary info ===========================
+XFAIL audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_is_rejected_or_flagged - AUD-M2-01: no staleness bound; stale window not rejected
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_is_permutation_invariant - AUD-M5-01: score is not invariant to instrument order
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_search_is_equivariant_to_relabelling_signals - AUD-M5-02: proposals depend on the column name signal0
+SKIPPED [1] audit_lab\tests\test_metamorphic_cross_component.py:13: M3 not present in this subject
+SKIPPED [1] audit_lab\tests\test_oracle_m3_execution.py:15: M3 not present in this subject
+32 passed, 2 skipped, 3 xfailed in 1.71s
+
+EXIT: 0; elapsed_seconds: 2.3

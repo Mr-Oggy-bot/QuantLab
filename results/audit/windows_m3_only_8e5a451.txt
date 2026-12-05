@@ -1,0 +1,17 @@
+SUBJECT_BASE 8e5a45177a3952189d08a957dac3fa61f3466ce7
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT af2a77c18af13f48e7f653995d5afa1e8e4c1559
+PYTHON 3.12.10 win32
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest audit_lab/tests -p no:cacheprovider -q -rxXs
+
+.......ss.s.........................x....                                [100%]
+=========================== short test summary info ===========================
+XFAIL audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_reaches_exact_grid_target - AUD-M3-01: floor(x/lot) loses a lot on a float grid point
+SKIPPED [1] audit_lab\tests\test_oracle_m2_temporal.py:11: M2 not present in this subject
+SKIPPED [1] audit_lab\tests\test_oracle_m5_discovery.py:15: M5 not present in this subject
+SKIPPED [1] audit_lab\tests\test_metamorphic_cross_component.py:103: M4 not present in this subject
+SKIPPED [1] audit_lab\tests\test_metamorphic_cross_component.py:117: M4 not present in this subject
+SKIPPED [1] audit_lab\tests\test_metamorphic_cross_component.py:134: M2 not present in this subject
+37 passed, 5 skipped, 1 xfailed in 0.80s
+
+EXIT: 0; elapsed_seconds: 1.4

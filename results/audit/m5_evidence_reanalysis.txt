@@ -1,0 +1,27 @@
+COMMAND: python audit_lab/analysis_m5_evidence.py <git archive 013b0e7 experiments/codex_m5/20261205T221251135091Z_m5_recovery_v1>
+SOURCE_COMMIT: 013b0e7 (M5 replay run, identical scientific records to the initial run per M5 audit)
+case A: selected=48 distinct_expr=28 distinct_seed_expr=29 direct_recovery=0 (bare signal0: 0, distinct seed-expr 0) false_leads=6 (distinct seed-expr 2)
+      4 x ["input", "signal0", []]
+      4 x ["mean", 3, [["input", "signal0", []]]]
+      3 x ["sub", null, [["input", "signal0", []], ["input", "signal1", []]]]
+case B: selected=48 distinct_expr=15 distinct_seed_expr=19 direct_recovery=26 (bare signal0: 16, distinct seed-expr 4) false_leads=0 (distinct seed-expr 0)
+     16 x ["input", "signal0", []]
+     10 x ["neg", null, [["input", "signal0", []]]]
+      4 x ["add", null, [["input", "signal0", []], ["input", "signal0", []]]]
+case C: selected=48 distinct_expr=14 distinct_seed_expr=17 direct_recovery=24 (bare signal0: 16, distinct seed-expr 4) false_leads=0 (distinct seed-expr 0)
+     16 x ["input", "signal0", []]
+      9 x ["input", "signal1", []]
+      8 x ["neg", null, [["input", "signal0", []]]]
+case D: selected=48 distinct_expr=7 distinct_seed_expr=10 direct_recovery=25 (bare signal0: 16, distinct seed-expr 4) false_leads=0 (distinct seed-expr 0)
+     16 x ["input", "signal0", []]
+     16 x ["input", "signal1", []]
+      9 x ["neg", null, [["input", "signal0", []]]]
+case E: selected=48 distinct_expr=14 distinct_seed_expr=17 direct_recovery=22 (bare signal0: 15, distinct seed-expr 4) false_leads=0 (distinct seed-expr 0)
+     15 x ["input", "signal0", []]
+      7 x ["neg", null, [["input", "signal0", []]]]
+      6 x ["mean", 3, [["input", "signal0", []]]]
+case F: selected=48 distinct_expr=23 distinct_seed_expr=23 direct_recovery=0 (bare signal0: 0, distinct seed-expr 0) false_leads=0 (distinct seed-expr 0)
+      8 x ["where", null, [["gt", null, [["volatility", 4, [["input", "return", []]]], ["volatility", 12, [["input", "return", []]]]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]
+      7 x ["input", "signal1", []]
+      4 x ["add", null, [["input", "signal1", []], ["input", "signal1", []]]]
+generation at which bare signal0 was evaluated (count over trials): {2: 96, 15: 2, 28: 8}

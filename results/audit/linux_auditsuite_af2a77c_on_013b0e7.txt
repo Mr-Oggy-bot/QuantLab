@@ -1,0 +1,15 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec', '/bin/bash', '-c', 'set -e; rm -rf /home/wibblebonk/m3-verify/af2a77c; mkdir -p /home/wibblebonk/m3-verify; git clone -q --no-checkout /mnt/c/Projects/QuantLab /home/wibblebonk/m3-verify/af2a77c; cd /home/wibblebonk/m3-verify/af2a77c; git -c advice.detachedHead=false checkout -q af2a77c; echo CLONE_HEAD $(git rev-parse HEAD); env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUTF8=1 PYTHONPATH=/home/wibblebonk/m3-verify/af2a77c/src /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/run_subject.py results/audit/linux_inner.txt 013b0e7']
+CLONE_HEAD af2a77c18af13f48e7f653995d5afa1e8e4c1559
+........................x............................x...............x.x [ 94%]
+....                                                                     [100%]
+=========================== short test summary info ============================
+XFAIL audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_is_rejected_or_flagged - AUD-M2-01: no staleness bound; stale window not rejected
+XFAIL audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_reaches_exact_grid_target - AUD-M3-01: floor(x/lot) loses a lot on a float grid point
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_is_permutation_invariant - AUD-M5-01: score is not invariant to instrument order
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_search_is_equivariant_to_relabelling_signals - AUD-M5-02: proposals depend on the column name signal0
+72 passed, 4 xfailed in 1.89s
+
+EXIT: 0; elapsed_seconds: 2.5
+
+
+EXIT: 0; elapsed_seconds: 18.078534899999795
