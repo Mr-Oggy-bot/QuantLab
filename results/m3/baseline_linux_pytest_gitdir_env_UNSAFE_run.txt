@@ -1,0 +1,25 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab-Claude', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', 'GIT_DIR=/mnt/c/Projects/QuantLab/.git/worktrees/QuantLab-Claude', 'GIT_WORK_TREE=/mnt/c/Projects/QuantLab-Claude', 'GIT_CONFIG_COUNT=2', 'GIT_CONFIG_KEY_0=core.filemode', 'GIT_CONFIG_VALUE_0=false', 'GIT_CONFIG_KEY_1=core.autocrlf', 'GIT_CONFIG_VALUE_1=true', '/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider']
+F....................................................................... [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+________________ test_source_state_includes_uncommitted_source _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_source_state_includes_unc0')
+
+    def test_source_state_includes_uncommitted_source(tmp_path):
+        subprocess.run(["git", "init", str(tmp_path)], check=True, capture_output=True)
+        p = tmp_path / "source.py"
+        p.write_text("x=1")
+        first = git_state(tmp_path)
+        p.write_text("x=2")
+        second = git_state(tmp_path)
+>       assert first["source_sha256"] != second["source_sha256"]
+E       AssertionError: assert 'df13428117183de17cabef7cf08ed65dfa118809912ef2b347b19e59921d5321' != 'df13428117183de17cabef7cf08ed65dfa118809912ef2b347b19e59921d5321'
+
+tests/integration/test_provenance.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_provenance.py::test_source_state_includes_uncommitted_source
+1 failed, 199 passed in 163.78s (0:02:43)
+
+EXIT: 1; elapsed_seconds: 167.940574799999

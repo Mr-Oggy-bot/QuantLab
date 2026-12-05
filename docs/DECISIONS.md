@@ -308,3 +308,21 @@ in M1_FINAL_AUDIT.md. Preserve failed calibrations and Windows policy failures.
 External human audit, remote CI and another-machine reproduction remain unexecuted;
 local acceptance is not a claim that these occurred. No threshold other than the
 explicitly approved bootstrap correction changed; no M2 implementation begins here.
+
+
+**D-M3-01, 2026-12-06. Owner-authorised parallel M3 track before the M2 gate.**
+AGENTS.md §8 forbids starting milestone N+1 before N's gate. The owner explicitly
+authorised Track B: M3 accounting/execution/backtesting is developed in parallel with
+M2 on branch `agents/claude-m3`, against deterministic M1 synthetic markets only. M3 may
+reach a *synthetic-data implementation checkpoint*; final M3 acceptance still requires
+the verified M2 data infrastructure and is not claimed. No real or sealed data is read.
+ADRs from this track use the `D-M3-xx` namespace to avoid collisions with M2 numbering.
+
+**D-M3-02, 2026-12-06. Execution timing conventions.** Decisions at CLOSE(t) fill at
+CLOSE(t+d) (`close`, d ≥ 0) or OPEN(t+1+d) (`next_open`). `close, d=0` is the M0/M1
+convention and is labelled an idealisation ("instantaneous"); M3 research reports use
+d ≥ 1. `next_open` is rejected for data without opens rather than inventing open prices.
+Orders are share quantities; buys are scaled by a common factor to keep cash ≥ 0; no
+silent renormalisation of infeasible targets. Dividends: cash per pre-action share,
+applied before same-day splits (aligned with the M2 contract). Spec:
+docs/M3_EXECUTION_SPECIFICATION.md; contract: docs/contracts/EXECUTION_CONTRACT_V1.md.

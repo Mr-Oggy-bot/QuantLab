@@ -1,0 +1,28 @@
+﻿COMMAND: wsl.exe -d Ubuntu-24.04 --cd /mnt/c/Projects/QuantLab-Claude --exec /usr/bin/env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUTF8=1 /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider
+...F.................................................................... [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+________________ test_manifest_v2_records_execution_and_source _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_manifest_v2_records_execu0')
+
+    def test_manifest_v2_records_execution_and_source(tmp_path):
+        result = run_from_file(
+            REPO_ROOT / "configs/m0_null_market_smoke.toml",
+            tmp_path,
+            repo_root=REPO_ROOT,
+            persist_data=False,
+        )
+        m = result.manifest
+        assert m.schema_version == "2" and m.classification == "exploratory"
+        assert m.execution_seconds > 0 and m.cpu_seconds >= 0
+>       assert len(m.dataset_sha256) == 64 and len(m.git["source_sha256"]) == 64
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: object of type 'NoneType' has no len()
+
+tests/integration/test_provenance.py:55: TypeError
+=========================== short test summary info ============================
+FAILED tests/integration/test_provenance.py::test_manifest_v2_records_execution_and_source
+1 failed, 199 passed in 36.26s
+EXIT: 1
