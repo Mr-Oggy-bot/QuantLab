@@ -402,3 +402,22 @@ verification and small synthetic campaigns under D-052. This enables independent
 work while Claude Code completes M3. Formal acceptance and realized economic
 evaluation remain gated. M2 retains its pending source and partition criteria.
 The specification and integration handoff are committed before implementation.
+
+### M4 provisional mathematical checkpoint, 2026-12-06
+
+`bac8b6c` records D-052. `836c5f4` implements the models and commits the synthetic
+pilot design before execution. In the approved WSL2 checkout, `python -m ruff
+check src tests` returned `All checks passed!`, `python -m ruff format --check src
+tests` returned `78 files already formatted`, and `python -m pytest` returned
+`236 passed in 25.41s`. `python -m pytest -q tests/test_m4_arch.py` returned
+`3 passed in 1.25s`. `timeout 90s python scripts/m4_mutations.py` returned
+`M4 MUTANTS DETECTED: 11/11`. Initial EGARCH prefix failure and recovery are
+recorded in the audit.
+
+`timeout 185s python scripts/m4_pilot.py` returned `M4 PILOT RECORDED` for
+`20261205T214058649935Z_m4_baselines_v1`. Clean replay reproduced all 499
+non-timing records. Preserve dependent-null Diebold–Mariano over-rejection,
+weak GARCH parameter recovery on some paths, and negative shrinkage findings.
+See [M4 provisional audit](docs/M4_PROVISIONAL_AUDIT.md). **M4 PROVISIONALLY
+IMPLEMENTED.** M2 and M3 prerequisites, actual M3 integration and formal M4
+acceptance remain open.

@@ -1,0 +1,5 @@
+Original run: 20261205T214058649935Z_m4_baselines_v1
+Replay run: 20261205T214212270187Z_m4_baselines_v1
+Code: 836c5f4384a7d90d0e7493d27002ed3afa8d0130
+Hypothesis ledger hashes verified
+NON-TIMING HYPOTHESIS RECORDS MATCH: True (499 original, 499 replay)

@@ -1,0 +1,193 @@
+COMMAND: timeout 90s /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m4_mutations.py
+COMMIT: 836c5f4384a7d90d0e7493d27002ed3afa8d0130
+[
+  {
+    "module": "alpha",
+    "mutation": "realization <= fit_cutoff",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_regression_excludes_future_targets_from_fit"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________ test_regression_excludes_future_targets_from_fit _______________\n\n    def test_regression_excludes_future_targets_from_fit():\n        signal = np.arange(18, dtype=float) ** 2 % 7\n        control = np.arange(18, dtype=float) % 4\n        returns = np.r_[12, 1 + 2 * signal[:-1] + 3 * control[:-1]]\n        data = observations(returns, signal, control)\n        result = incremental_predictability(data, 0, asset=0, controls=(1,), fit_cutoff=9)\n        tamper = returns.copy()\n        tamper[10:] += 9999\n        changed = incremental_predictability(\n            observations(tamper, signal, control), 0, asset=0, controls=(1,), fit_cutoff=9\n        )\n        assert result.fit_count == 9\n        assert result.origin[0] == 9\n        np.testing.assert_allclose(result.coefficients, [1, 3, 2], rtol=0, atol=1e-12)\n>       np.testing.assert_array_equal(result.coefficients, changed.coefficients)\nE       AssertionError: \nE       Arrays are not equal\nE       \nE       Mismatched elements: 3 / 3 (100%)\nE       Mismatch at indices:\nE        [0]: 1.0000000000000004 (ACTUAL), 3496.7943444730104 (DESIRED)\nE        [1]: 3.0000000000000004 (ACTUAL), 1930.8277634961428 (DESIRED)\nE        [2]: 2.0 (ACTUAL), 1338.6272493573256 (DESIRED)\nE       Max absolute difference among violations: 3495.79434447\nE       Max relative difference among violations: 0.99971402\nE        ACTUAL: array([1., 3., 2.])\nE        DESIRED: array([3496.794344, 1930.827763, 1338.627249])\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:119: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_regression_excludes_future_targets_from_fit\n1 failed in 0.85s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "alpha",
+    "mutation": "origin + h",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_information_coefficients_and_horizon_alignment"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_information_coefficients_and_horizon_alignment ______________\n\n    def test_information_coefficients_and_horizon_alignment():\n        x = np.array([1, 3, 2, 3, 0, 4, 1, 2, 3])\n        y = np.r_[99, 2 * x[:-1]]\n        data = observations(y, x)\n        scores = signal_decay(data, 0, 0, (1, 2))\n        assert scores[1].count == scores[2].count == 7\n>       assert scores[1].pearson == pytest.approx(1.0)\nE       assert -0.37114412654444906 == 1.0 \u00b1 1.0e-06\nE         \nE         comparison failed\nE         Obtained: -0.37114412654444906\nE         Expected: 1.0 \u00b1 1.0e-06\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:95: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_information_coefficients_and_horizon_alignment\n1 failed in 0.90s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "alpha",
+    "mutation": "if len({item.observation for item in values.values()}) != 1:",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_alpha_cross_section_rejects_stale_row"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________ test_alpha_cross_section_rejects_stale_row __________________\n\n    def test_alpha_cross_section_rejects_stale_row():\n        a = label(2, 0.2)\n        b = label(1, 0.1).model_copy(update={\"series\": \"B\"})\n        index = TemporalIndex([a, b, member(\"A\", 0, 0, 0, True), member(\"B\", 0, 0, 0, True)])\n>       with pytest.raises(Unavailable, match=\"matched reference\"):\nE       Failed: DID NOT RAISE Unavailable\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:85: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_alpha_cross_section_rejects_stale_row\n1 failed in 0.87s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "volatility",
+    "mutation": "(residual < 0)",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_variance_recurrence_asymmetry_and_positivity"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________ test_variance_recurrence_asymmetry_and_positivity _______________\n\n    def test_variance_recurrence_asymmetry_and_positivity():\n        past = [0.4, -0.4, 0.0]\n        expected = [0.2]\n        for residual in past:\n            expected.append(\n                0.01\n                + 0.2 * residual**2\n                + (0.1 * residual**2 if residual < 0 else 0)\n                + 0.6 * expected[-1]\n            )\n>       assert variance_path(\"gjr\", past, (0.01, 0.2, 0.1, 0.6), 0.2) == pytest.approx(expected)\nE       assert array([0.2   ...88 , 0.09928]) == approx([0.2 \u00b1...99 \u00b1 1.0e-07])\nE         \nE         comparison failed. Mismatched elements: 3 / 4:\nE         Max absolute difference: 0.016000000000000014\nE         Max relative difference: 0.08988764044943827\nE         Index | Obtained            | Expected                     \nE         1     | 0.17800000000000002 | 0.162 \u00b1 1.6e-07              \nE         2     | 0.14880000000000002 | 0.1552 \u00b1 1.6e-07             \nE         3     | 0.09928000000000001 | 0.10311999999999999 \u00b1 1.0e-07\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:141: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_variance_recurrence_asymmetry_and_positivity\n1 failed in 0.98s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "volatility",
+    "mutation": "h = regressors[test, -1]",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_forecasts_have_common_origins_and_survive_future_amendment"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_forecasts_have_common_origins_and_survive_future_amendment ________\n\n    def test_forecasts_have_common_origins_and_survive_future_amendment():\n        x = np.sin(np.arange(168) * 0.91) * 0.03 + np.cos(np.arange(168) * 0.11) * 0.015\n        frozen = 100\n        models = (\"historical\", \"ewma\", \"har\", \"ridge\", \"garch\", \"gjr\", \"egarch\")\n        result = forecast_variances(observations(x), asset=0, fit_cutoff=frozen, models=models)\n        changed = x.copy()\n        changed[120:] *= 1.4\n        revised = forecast_variances(observations(changed), asset=0, fit_cutoff=frozen, models=models)\n        for key, row in result.items():\n>           assert row.failure is None, (key, row.failure)\nE           AssertionError: ('historical', 'nonfinite variance forecast')\nE           assert 'nonfinite variance forecast' is None\nE            +  where 'nonfinite variance forecast' = VarianceForecast(method='historical', origins=array([100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112,\\n...34018158e-07, forecast_seconds=4.139199999997345e-05, floored=0, fit_cutoff=100, failure='nonfinite variance forecast').failure\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:180: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_forecasts_have_common_origins_and_survive_future_amendment\n1 failed in 0.94s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "volatility",
+    "mutation": "lrv += 2 *",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_variance_losses_calibration_and_bartlett_oracle"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_variance_losses_calibration_and_bartlett_oracle _____________\n\n    def test_variance_losses_calibration_and_bartlett_oracle():\n        q, h = [0.0, 2.0, 4.0], [1.0, 2.0, 3.0]\n        diag = variance_diagnostics(q, h)\n        assert diag[\"qlike\"] == pytest.approx((log(2) + 1 + log(3) + 4 / 3) / 3)\n        assert diag[\"mse\"] == diag[\"mae\"] == pytest.approx(2 / 3)\n        assert diag[\"bias\"] == 0\n        assert diag[\"calibration_slope\"] == 2\n        comparison = diebold_mariano([2, 4, 5, 6], [1, 2, 4, 4], bandwidth=1)\n        # d=(1,2,1,2), gamma(0)=1/4, gamma(1)=-3/16 for divisor n.\n>       assert comparison.long_run_variance == 1 / 16\nE       assert 0.25 == (1 / 16)\nE        +  where 0.25 = ForecastComparison(count=4, bandwidth=1, mean_difference=1.5, long_run_variance=0.25, statistic=6.0, pvalue=1.973175290075389e-09).long_run_variance\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:201: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_variance_losses_calibration_and_bartlett_oracle\n1 failed in 0.83s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "fixed_income",
+    "mutation": "t * (t + 1 / m)",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_bond_closed_form_and_derivatives"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_bond_closed_form_and_derivatives _____________________\n\n    def test_bond_closed_form_and_derivatives():\n        bond = CashFlows.bullet(100, 0.05, 12, 2)\n        y = 0.039\n        a = bond_analytics(bond, y)\n        factor = (1 + y / 2) ** -12\n        reference = 2.5 * (1 - factor) / (y / 2) + 100 * factor\n        assert a.price == pytest.approx(reference, rel=0, abs=1e-10)\n        assert bond_analytics(bond, 0.05).price == pytest.approx(100, rel=0, abs=1e-10)\n        assert yield_to_maturity(bond, a.price) == pytest.approx(y, rel=0, abs=1e-10)\n    \n        def scalar(rate):\n            return sum(\n                c / (1 + rate / 2) ** (2 * t) for c, t in zip(bond.amounts, bond.times, strict=True)\n            )\n    \n        e = 1e-4\n        p0, p1, p2 = scalar(y), scalar(y + e), scalar(y - e)\n        first = (p1 - p2) / (2 * e)\n        second = (p1 + p2 - 2 * p0) / (e * e)\n        assert -a.modified * a.price == pytest.approx(first, rel=1e-6)\n>       assert a.convexity * a.price == pytest.approx(second, rel=1e-6)\nE       assert 3073.7232516081585 == 3342.64710204...4 \u00b1 0.00334265\nE         \nE         comparison failed\nE         Obtained: 3073.7232516081585\nE         Expected: 3342.6471020447934 \u00b1 0.00334265\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:226: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_bond_closed_form_and_derivatives\n1 failed in 0.88s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "fixed_income",
+    "mutation": "curvature = first - np.exp(-x)",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_nelson_siegel_recovers_independent_spots"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_nelson_siegel_recovers_independent_spots _________________\n\n    def test_nelson_siegel_recovers_independent_spots():\n        t = np.array([0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 7.0, 10.0, 20.0, 30.0])\n        beta, decay = (0.04, -0.025, 0.018), 1.6\n    \n        def spot(n):\n            x = n / decay\n            first = (1 - exp(-x)) / x\n            return beta[0] + beta[1] * first + beta[2] * (first - exp(-x))\n    \n        fit = fit_nelson_siegel(t, list(map(spot, t)))\n        assert fit.decay == pytest.approx(decay, rel=0, abs=1e-6)\n>       assert fit.beta == pytest.approx(beta, rel=0, abs=1e-8)\nE       assert (0.0399999999...0000000718701) == approx((0.04 ...18 \u00b1 1.0e-08))\nE         \nE         comparison failed. Mismatched elements: 1 / 3:\nE         Max absolute difference: 0.036000000007187005\nE         Max relative difference: 1.9999999996007214\nE         Index | Obtained             | Expected       \nE         2     | -0.01800000000718701 | 0.018 \u00b1 1.0e-08\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:266: AssertionError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_nelson_siegel_recovers_independent_spots\n1 failed in 0.83s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "portfolio",
+    "mutation": "constraint > 1e-9",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_mean_variance_and_explicit_constraints"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_mean_variance_and_explicit_constraints __________________\n\n    def test_mean_variance_and_explicit_constraints():\n        cov = np.array([[0.2, 0.03], [0.03, 0.1]])\n        mu = np.array([0.07, 0.04])\n        system = np.block([[3 * cov, np.ones((2, 1))], [np.ones((1, 2)), np.zeros((1, 1))]])\n        expected = np.linalg.solve(system, [*mu, 1])[:2]\n        assert mean_variance(cov, mu, 3).weights == pytest.approx(expected, abs=1e-8)\n        assert minimum_variance(cov, lower=(0.6, 0.0)).weights == pytest.approx([0.6, 0.4], abs=1e-8)\n>       with pytest.raises(ValueError, match=\"feasibility\"):\nE       Failed: DID NOT RAISE ValueError\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:289: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_mean_variance_and_explicit_constraints\n1 failed in 0.79s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "portfolio",
+    "mutation": "eigen[0] < -tolerance",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_mean_variance_and_explicit_constraints"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_mean_variance_and_explicit_constraints __________________\n\n    def test_mean_variance_and_explicit_constraints():\n        cov = np.array([[0.2, 0.03], [0.03, 0.1]])\n        mu = np.array([0.07, 0.04])\n        system = np.block([[3 * cov, np.ones((2, 1))], [np.ones((1, 2)), np.zeros((1, 1))]])\n        expected = np.linalg.solve(system, [*mu, 1])[:2]\n        assert mean_variance(cov, mu, 3).weights == pytest.approx(expected, abs=1e-8)\n        assert minimum_variance(cov, lower=(0.6, 0.0)).weights == pytest.approx([0.6, 0.4], abs=1e-8)\n        with pytest.raises(ValueError, match=\"feasibility\"):\n            equal_weight(cov, upper=(0.4, 0.8))\n        with pytest.raises(ValueError, match=\"infeasible\"):\n            minimum_variance(cov, upper=0.4)\n>       with pytest.raises(ValueError, match=\"semidefinite\"):\nE       Failed: DID NOT RAISE ValueError\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:293: Failed\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_mean_variance_and_explicit_constraints\n1 failed in 0.86s\n",
+    "stderr": "",
+    "exit": 1
+  },
+  {
+    "module": "portfolio",
+    "mutation": "gross = min(target / sqrt(variance), max_gross)",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/tmp/quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_shrinkage_risk_budgets_and_volatility_target"
+    ],
+    "detected": true,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________ test_shrinkage_risk_budgets_and_volatility_target _______________\n\n    def test_shrinkage_risk_budgets_and_volatility_target():\n        values = np.array([[1.0, 0.0], [0.0, 1.0], [-1.0, -1.0]])\n        sample = np.cov(values, rowvar=False)\n        assert shrink_covariance(values, 0.5) == pytest.approx((sample + np.diag(np.diag(sample))) / 2)\n        cov = [[1.0, 0.0], [0.0, 4.0]]\n        parity = risk_parity(cov, budgets=(0.8, 0.2))\n        analytic = np.array([sqrt(0.8), sqrt(0.2) / 2])\n        assert parity.weights == pytest.approx(analytic / analytic.sum(), abs=1e-9)\n        scaled = volatility_target(cov, parity.weights, 0.5)\n        assert sqrt(scaled.variance) == pytest.approx(0.5)\n        assert scaled.cash + scaled.weights.sum() == pytest.approx(1.0)\n>       assert volatility_target(cov, parity.weights, 10, max_gross=0.5).cash == 0.5\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py:308: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nquantlab/research/portfolio.py:207: in volatility_target\n    lo, hi = _bounds(len(matrix), lower, max_gross if upper is None else upper, gross)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nn = 2, lower = 0.0, upper = 0.5, budget = 11.18033988749895\n\n    def _bounds(n, lower, upper, budget):\n        lo = np.broadcast_to(np.asarray(lower, dtype=float), (n,))\n        hi = np.broadcast_to(np.asarray(upper, dtype=float), (n,))\n        if (\n            not np.isfinite(lo).all()\n            or not np.isfinite(hi).all()\n            or (lo < 0).any()\n            or (lo > hi).any()\n            or lo.sum() > budget + 1e-12\n            or hi.sum() < budget - 1e-12\n        ):\n>           raise ValueError(\"portfolio bounds or full-investment budget are infeasible\")\nE           ValueError: portfolio bounds or full-investment budget are infeasible\n\nquantlab/research/portfolio.py:54: ValueError\n=========================== short test summary info ============================\nFAILED ../quantlab-m4-validation.kUBt1e/tests/test_m4_research.py::test_shrinkage_risk_budgets_and_volatility_target\n1 failed in 0.89s\n",
+    "stderr": "",
+    "exit": 1
+  }
+]
+M4 MUTANTS DETECTED: 11/11
+EXIT: 0

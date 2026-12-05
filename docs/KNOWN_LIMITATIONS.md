@@ -217,3 +217,20 @@ are exploratory; no final campaign, real data or sealed partition was accessed.
 - The bond design prices hypothetical cash flows, and portfolio optimization
   produces target weights. Realized accounting and economic comparisons depend
   on the accepted M3 engine.
+
+## M4 provisional implementation limits, 2026-12-06
+
+- The registered dependent-null forecast-comparison calibration failed with the
+  chosen HAC bandwidth and both sensitivity bandwidths. Report those p-values
+  only within the synthetic calibration study. The iid pilot size remains
+  inconclusive. Fixture-specific QLIKE rankings do not establish a general winner.
+- Forecasts use one-step daily squared-innovation targets. Parametric fits can
+  hit a boundary, and unstable log-variance paths abstain after the valid prefix.
+  Predictive regression and conditional IC measure observable linear or rank
+  associations within the stated information set.
+- The bond analytics price hypothetical fixed cash flows. Nelson–Siegel can be
+  weakly identified near flat curves and is validated on a controlled tenor grid.
+  Target portfolio weights assume the supplied expected returns and covariance.
+  A box excluding the exact risk-budgeting optimum causes an explicit failure.
+- M2 real-data criteria and M3 integration remain open. M4 execution-dependent
+  acceptance, market-data fit and economic performance are pending.

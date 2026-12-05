@@ -1,0 +1,5 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/test_m4_arch.py
+COMMIT: 836c5f4384a7d90d0e7493d27002ed3afa8d0130
+...                                                                      [100%]
+3 passed in 1.25s
+EXIT: 0

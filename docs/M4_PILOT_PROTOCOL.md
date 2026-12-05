@@ -5,6 +5,17 @@ This is one exploratory synthetic pilot, executed serially with one BLAS thread.
 No real, discovery or sealed data enters the pilot. Comparisons describe the
 registered cases. Outcomes of every seed and configured model are recorded.
 
+From a clean checkout of the commit containing the run's design, with QuantLab
+installed in the approved WSL2 environment, execute:
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+timeout 185s python scripts/m4_pilot.py
+```
+
+The runner appends a registration event before evaluation and preserves the
+per-hypothesis JSONL, run manifest and completion event under `experiments/codex_m4`.
+
 - **Alpha recovery.** Use paired M1 null and planted Gaussian markets with
   independent signals over time, one planted signal and one observable noise
   control. Fit the nested models through the declared cutoff. Compare the

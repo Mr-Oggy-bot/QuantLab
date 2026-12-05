@@ -1,0 +1,4 @@
+{"commit":"836c5f4384a7d90d0e7493d27002ed3afa8d0130","event":"registered","partition":"synthetic_ground_truth","registration_sha256":"aa02ec0c0fd4bd9678038c96c1ff14f99a33c340e92564567e7c87d7010bf4d6","run_id":"20261205T214058649935Z_m4_baselines_v1","started_at":"2026-12-05T21:40:58.649935+00:00"}
+{"event":"completed","failures":0,"manifest_sha256":"52a6ff6fd70c2a4af021ba9f9f247d741f16bcdaccc59ec87f97a552d6c928d0","run_id":"20261205T214058649935Z_m4_baselines_v1"}
+{"commit":"836c5f4384a7d90d0e7493d27002ed3afa8d0130","event":"registered","partition":"synthetic_ground_truth","registration_sha256":"aa02ec0c0fd4bd9678038c96c1ff14f99a33c340e92564567e7c87d7010bf4d6","run_id":"20261205T214212270187Z_m4_baselines_v1","started_at":"2026-12-05T21:42:12.270187+00:00"}
+{"event":"completed","failures":0,"manifest_sha256":"b6300ba6d75256ff8b73307c107e50eca9fdda2216a6c7f95b1ecbbfdfa7c44c","run_id":"20261205T214212270187Z_m4_baselines_v1"}

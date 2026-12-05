@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff format --check src tests
+COMMIT: 836c5f4384a7d90d0e7493d27002ed3afa8d0130
+78 files already formatted
+EXIT: 0

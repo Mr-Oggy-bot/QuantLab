@@ -366,3 +366,12 @@ Execution, accounting, profitability claims, data acquisition exceptions and
 formal M2/M3/M4 acceptance are outside this authorization. Preserve the sequential
 gate for other work. Keep work on `agents/codex-m4`, review committed M3 contracts
 without editing that branch, and run bounded single-thread pilots.
+
+**D-M4-01, 2026-12-06. Scope the provisional baseline models.** Use a common
+one-step squared-return proxy, fixed chronological training, positive variance
+guards and explicit continuation abstention after a filter failure. Use finite
+rights-safe synthetic inputs, hypothetical full cash-flow prices and long-only
+target weights. The M3 contract review pins the no-leverage vector boundary for
+the future adapter. Keep the original pilot configuration and the failed
+dependent-null HAC calibration. Optional model families and real-market
+execution remain outside the validated scope. No new dependency was introduced.
