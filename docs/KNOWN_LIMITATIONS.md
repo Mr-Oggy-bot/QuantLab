@@ -83,3 +83,9 @@ below nominal in the pilot; no calibrated research-CI claim is made. GARCH h0 is
 deterministic; higher stationary moments/ACF are limiting properties. Cross-OS
 comparison succeeded for recorded configurations on one machine, not other CPUs.
 Linux CI is defined but remote execution is NOT EXECUTED.
+
+
+Early Git commits normalized some evidence line endings despite raw-byte digests.
+Original working evidence is intact; the byte-fidelity remediation retains those
+original bytes in new Git objects using -text attributes. Earlier commits still
+have this archival limitation; do not erase the recorded mismatch audit.

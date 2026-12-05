@@ -190,3 +190,12 @@ Independent arch recursion -> `1 passed, 12 deselected in 2.43s`.
 20261205T174900664493Z_m1_2_arch_parameter_pilot. Finite-sample undercoverage
 retained, not relabelled calibrated. All details: docs/M1_2_ACCEPTANCE_REPORT.md.
 Linux CI defined, remote execution NOT EXECUTED. Overall M1 open; M1.3 next after commit.
+
+
+### Git byte-fidelity remediation after M1.2
+
+`PROTECTED EVIDENCE GIT BYTE MISMATCHES: 14`; all differences were CRLF conversion
+(results/m1_2/git_byte_fidelity_audit.json). Working evidence remained unchanged.
+.gitattributes disables evidence conversion; original raw bytes are restaged
+without editing any manifest, ledger or prior result file. Verification below
+must establish raw Git objects match before M1.3 starts.

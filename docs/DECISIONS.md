@@ -171,3 +171,13 @@ gates, mutation failures and Windows/Linux array comparison support the subgate.
 M1_2_ACCEPTANCE_REPORT.md records commands and manifests. Keep finite-sample
 CI undercoverage and deterministic-initialization limits. Windows Application
 Control remains intact and its failures remain evidence. Remote CI unexecuted.
+
+
+**D-029 ? 2026-12-05 ? Preserve original evidence bytes in Git.** Audit found
+Git core.autocrlf normalized protected file line endings in stored objects while
+leaving original working files unchanged. Set experiments/** and results/** to
+-text in .gitattributes. Re-stage original, unmodified bytes, checking every
+protected working-file hash before/after. This changes only Git storage
+representation, not experiment contents or files; no manifest/ledger is opened
+for writing. Keep the old commits and mismatch audit. New Git objects must match
+raw evidence hashes for reproducible checkout.

@@ -1,0 +1,89 @@
+{
+  "mismatches": [
+    {
+      "path": "experiments/20261205T163601812681Z_m0_null_market_smoke_fd9bac18/manifest.json",
+      "working_sha256": "722901ae61b9afbcddbcb9693217867387786110860186e5698a10ba3d3d4613",
+      "git_sha256": "83573b88678dd95e3c67be309a1a91e3d065d8fa4c35eabe878ce9d51097117f",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T163602575967Z_m0_null_market_fat_tails_e968951b/manifest.json",
+      "working_sha256": "d54404f47e3af0a10d8d5ea8b04e5c49648870ac9d24101ca3f429570f6d7fdd",
+      "git_sha256": "4a3a84049688889af517a8a226998377859718531bbd2324de32f48bf9e5f2c6",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/manifest.json",
+      "working_sha256": "33ac68c26818848f07ae049abb7bb0c95626f817875a295b824f6bf042401359",
+      "git_sha256": "e0ceb7caa1908f9b1d3873260c22c264a90ec8d24b0668be45ff18d9941a4d3a",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T170851636744Z_m0_null_market_smoke_fd9bac18/manifest.json",
+      "working_sha256": "68db393f97100272680b4b5132d804abd204056f4a5d4879599492fa1339a81a",
+      "git_sha256": "8821377c3ab7ac0058e5921023f43bfd9cefbb2f3b43e41d67a4c690232933da",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T170852685556Z_m0_null_market_fat_tails_e968951b/manifest.json",
+      "working_sha256": "dcb75b04bb05b564b57ec19cc8e7cb42b2b30b201c07604eba065b9386eb080d",
+      "git_sha256": "1dedfa977a8292a36e505784a2b251ba44c9828229af8e75026389978012c857",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T170853533279Z_m0_planted_signal_smoke_6f7bec63/manifest.json",
+      "working_sha256": "6ee5c467e083d8270f5844f34a244a26e035fe5d7830dcbe863241ce9af702c9",
+      "git_sha256": "0008ec9c1f8f16017508a09639707c73b3915a90040bde1de6035c62ebccc6f8",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T172203329560Z_m1_1_calibration/hypotheses.jsonl",
+      "working_sha256": "a3da6f143a29e24238aa4abe386e5a273a289fa68e2a3553a72e6fb59df2237c",
+      "git_sha256": "5b4f351028264c42957d9e5e98f5c570eda3e147d55a38ad5381982623180515",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T172203329560Z_m1_1_calibration/manifest.json",
+      "working_sha256": "13878e4f1fc9da442a1b2027aef291fea86ca42517124a640bb13576d48804e5",
+      "git_sha256": "53437497ad9914df73a17271fff4784699a9a28f8e3e23a5c6cf3fbe51719f08",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T172844399318Z_m1_1_factor_smoke_315da77d/manifest.json",
+      "working_sha256": "853eca50f73439bc92b991f59533ba067bbd427eda34c107a9413e964fe2fdc8",
+      "git_sha256": "1e03e8692d265d601c81f3d126e58c6713628128e6e806e4d2ec454eb4f2db4f",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T174029205735Z_m1_2_mean_partial/hypotheses.jsonl",
+      "working_sha256": "c30af9cbe98dffbee12b33ca50f262614941288369fb41f6f24f7d1faf8abc2f",
+      "git_sha256": "5e79c2a5e18ed01ef67e9e2e8a5bc9f109980c5a691082b9ece76c4dd6f2b1c2",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T174029205735Z_m1_2_mean_partial/manifest.json",
+      "working_sha256": "43834674875746cd30340b77278af03df5d06c323a4e2504288f380c077656ad",
+      "git_sha256": "27474dd6a4b6c91e8be69845f9319f840f095a939b17660ce9b930fd8df403ee",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T174946261954Z_windows_linux_comparison/windows.json",
+      "working_sha256": "ead1e90ad3ab2cab6df6d514e29d43ca8f3f3f04b6c2371d79e4ea4c2fe8cc38",
+      "git_sha256": "4af263ac04b701a3565264d2f30580b7690784b83b3fa00e7b7d595fc4146654",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/20261205T175200330341Z_m1_2_garch_smoke_a5f75d00/manifest.json",
+      "working_sha256": "df45a06ee5ebd495e714dd80402126ce626c97c3e23203226a3252f585ea12c1",
+      "git_sha256": "7d29a7c65eb7b24f3b4856980dd0f318b0581a9d406f1061583801e377e5fe96",
+      "only_crlf_conversion": true
+    },
+    {
+      "path": "experiments/ledger.jsonl",
+      "working_sha256": "bdcba723540944f0788a1f453b4e6fba79d4f983d816b94d6eb18b4666268ec3",
+      "git_sha256": "4b6f125fad14430ae0ef9c2d4adcb60ba320c4efee2955f537e8e5470c61bc41",
+      "only_crlf_conversion": true
+    }
+  ],
+  "tracked_files_checked": 17
+}

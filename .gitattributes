@@ -1,0 +1,3 @@
+# Evidence is byte-addressed. Never normalize or filter its contents.
+experiments/** -text
+results/** -text
