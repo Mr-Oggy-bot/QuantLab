@@ -93,8 +93,10 @@ python audit_lab/mutation_remediation.py results/audit/mutation_<SHA>.txt <SHA> 
 python audit_lab/analysis_m5_signflip.py <new M5 run dir extracted from <SHA>>       # 6 directional claims
 ```
 
-For step 2, the WSL wrapper replaces only a bare `python` argument. Run the subject runner
-inside the clean clone, as done for `af2a77c` in the integration audit.
+For step 2, the WSL wrapper replaces only a bare `python` argument, and its stdout file holds
+the result line. Use a relative inner OUTFILE such as `results/audit/inner.txt`, not `/tmp/...`:
+Git Bash rewrites `/tmp` into a Windows path, as happened in this session's run. The inner
+header then landed in a stray directory inside the disposable clone.
 
 Then:
 7. Confirm that each strict xfail in §1 XPASSes and that every guard still passes. Investigate
@@ -111,7 +113,7 @@ Then:
 | Command | Result line | File |
 |---|---|---|
 | `python audit_lab/run_subject.py … 013b0e7` (suite dirty; header records it) | `114 passed, 12 xfailed in 32.49s` | `results/audit/windows_expanded_suite_013b0e7.txt` |
-| WSL clean clone of the committed suite on `013b0e7` | see §5 | `results/audit/linux_expanded_suite_*.txt` |
+| WSL clean clone of `bdd18bf`: `python audit_lab/run_subject.py … 013b0e7` | `CLONE_HEAD bdd18bf5…`; `114 passed, 12 xfailed in 9.69s` | `results/audit/linux_expanded_suite_bdd18bf_on_013b0e7.txt` |
 | `python audit_lab/verify_m5_chains.py 013b0e7` | 2 runs × 96 trials × 7,680 events, `problems=0`, `RESULT PASS` | `m5_chain_verification_013b0e7.txt` |
 | `python audit_lab/verify_m5_chains.py 29787c5` | `RESULT PASS` (console only, not saved) | — |
 | `verify_evidence.py` from c158af4, e5f7866, 0986e77, 29787c5, 8e5a451 (`--moved`) to 013b0e7 | `RESULT PASS` ×5 | `evidence_preservation_checkpoints_to_013b0e7.txt` |
@@ -168,8 +170,7 @@ Two of my own tooling errors are kept, not hidden:
 
 - No remediation checkpoint existed, so steps 1–10 of §2 have **not** been executed against
   any fix.
-- The Linux clean-clone run of the expanded suite is recorded in the commit that follows this
-  handoff, if it was completed; otherwise "NOT EXECUTED".
+- Windows full repository test suite was not re-run this session; only the audit suite was.
 - No large Monte Carlo runs: per-replication cost of the challenge is NOT MEASURED.
 - F7 (delisting) remains untestable until an M2 bridge exists. F6 is out of scope.
 - References were checked against bibliographic records, not full texts.
