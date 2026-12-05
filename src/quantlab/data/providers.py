@@ -122,8 +122,8 @@ class AlfredVintageFixture:
         last_end = {}
         for day, vintage, end, value in sorted(intervals):
             revised = day in last_end
-            if revised and last_end[day] >= vintage:
-                raise ValueError("overlapping ALFRED vintage intervals")
+            if revised and (vintage - last_end[day]).days != 1:
+                raise ValueError("ALFRED vintage intervals must be adjacent without overlap")
             last_end[day] = end
             available = _day_end(vintage)
             rows.append(
@@ -141,4 +141,7 @@ class AlfredVintageFixture:
                     provenance=_provenance(snapshot, f"{day.isoformat()}/{vintage.isoformat()}"),
                 )
             )
+        retrieved_day = snapshot.retrieved_at.astimezone(ZoneInfo("America/New_York")).date()
+        if any(end < retrieved_day for end in last_end.values()):
+            raise ValueError("ALFRED vintage history is truncated before the snapshot date")
         return tuple(rows)

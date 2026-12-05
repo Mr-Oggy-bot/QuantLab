@@ -19,6 +19,10 @@ for date-only vintages. The first row is labelled earliest archived and carries
 no assertion that the archive includes the original release. For that fixture,
 the revision clock is the date-bound availability proxy. Publication remains
 unknown at time-of-day precision.
+The fixture adapter refuses vintage histories with internal gaps or a terminal
+interval that ends before the snapshot date. Otherwise the as-of view could
+carry a previously archived value into an uncovered interval. Source-reported
+missing values remain explicit.
 
 An as-of view at decision \(d\) selects records with availability \(a \le d\).
 Within each kind, series, dimension and reference timestamp, the eligible version

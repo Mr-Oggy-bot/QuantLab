@@ -87,13 +87,13 @@ def test_alfred_shape_vintage_changes_and_release_day_cutoff():
         {
             "date": "2020-06-01",
             "realtime_start": "2020-08-15",
-            "realtime_end": "2020-09-02",
+            "realtime_end": "2021-01-10",
             "value": "12.2",
         },
         {
             "date": "2020-09-01",
             "realtime_start": "2020-10-15",
-            "realtime_end": "2021-01-01",
+            "realtime_end": "2021-01-10",
             "value": ".",
         },
     ]
@@ -113,6 +113,18 @@ def test_alfred_shape_vintage_changes_and_release_day_cutoff():
     incomplete = canonical({**result, "count": 4})
     with pytest.raises(ValueError, match="incomplete"):
         parser.parse(receipt("synthetic_alfred", ALFRED_FIXTURE_TERMS, incomplete), incomplete)
+
+    gapped = [dict(item) for item in observations]
+    gapped[0]["realtime_end"] = "2020-08-13"
+    body = canonical({**result, "observations": gapped})
+    with pytest.raises(ValueError, match="adjacent"):
+        parser.parse(receipt("synthetic_alfred", ALFRED_FIXTURE_TERMS, body), body)
+
+    truncated = [dict(item) for item in observations]
+    truncated[1]["realtime_end"] = "2021-01-01"
+    body = canonical({**result, "observations": truncated})
+    with pytest.raises(ValueError, match="truncated"):
+        parser.parse(receipt("synthetic_alfred", ALFRED_FIXTURE_TERMS, body), body)
 
 
 def test_confirmation_claim_is_consumed_before_read_and_unavailable_to_dataset_store(tmp_path):
