@@ -383,3 +383,12 @@ at `0986e77`, preserve earlier evidence and keep the original sequential rule in
 AGENTS.md. This exception does not grant final holdout access, data acquisition,
 confirmed-discovery status or economic acceptance. M6 owns calibrated statistical
 falsification and multiple-testing control. M3 owns execution and accounting.
+
+**D-M5-02, 2026-12-06. Conservative identity and hypothesis-family evidence.**
+Bind semantic input types, horizon and language version to canonical identity.
+Preserve arithmetic grouping and missingness. Charge declared weighted work and
+retain raw, duplicate, invalid and evaluated proposals in the same anchored chain.
+Score only owned observable prefix buffers. Keep M1 generator configuration and
+truth-graph work on the scorer side after selection. The replay keeps the same
+design and thresholds after isolation hardening. Preserve the unsuccessful regime
+screen, null leads and registry abstentions. M6 receives the full family.

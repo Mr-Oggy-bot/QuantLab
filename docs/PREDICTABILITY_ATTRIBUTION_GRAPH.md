@@ -30,3 +30,15 @@ experiment has been executed; no numerical accuracy improvement is invented.
 Novelty remains unverified until a primary literature comparison and preregistered
 comparison against baseline truth labelling are completed. This optional component
 must not delay mandatory generator acceptance.
+
+## M5 prototype and pilot
+
+The scorer-side graph in `quantlab.evaluation.discovery_attribution` attaches
+registry version, generator version, horizon, run evidence and information set to
+each edge. The M5 synthetic pilot distinguishes a primary predictor from inherited
+return predictability, a correlated proxy and an exact copy conditional on the
+primary signal. Regime-specific slopes use a scorer-only information set.
+Unsupported expressions receive an explicit unresolved label. The provisional
+audit records anchor agreement, abstentions and the unsuccessful observable
+regime screen. This prototype establishes its performance on the registered anchor
+set. A broader causal or novelty validation remains open.

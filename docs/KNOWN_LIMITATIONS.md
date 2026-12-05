@@ -234,3 +234,22 @@ are exploratory; no final campaign, real data or sealed partition was accessed.
   A box excluding the exact risk-budgeting optimum causes an explicit failure.
 - M2 real-data criteria and M3 integration remain open. M4 execution-dependent
   acceptance, market-data fit and economic performance are pending.
+
+## M5 provisional discovery limits, 2026-12-06
+
+- Equivalence is limited to a fixed, finite set of rewrites. Numerically related
+  expressions retain separate identities. Distinct input names and empirical
+  matrix rank measure different aspects of complexity.
+- The pilot exposes the planted terminal directly. Repeated searches share paths
+  and are dependent. The observed null leads and failed regime screen constrain
+  claims about discovery under richer or unobserved structures.
+- M1 truth labels cover named relationships. The graph abstains on other
+  expressions and unverified information sets. It has no accepted causal or
+  economic classification contract.
+- Ledger integrity depends on retaining the external manifest anchor. The typed
+  acquisition boundary protects the discovery entry points. Filesystem and
+  Python-process isolation have their own operational controls.
+- Preserve M4's failed dependent-null and inconclusive iid Diebold–Mariano
+  calibration, GARCH estimation limits, Nelson–Siegel identifiability limitations
+  and covariance-shrinkage finding. Source validation, execution integration
+  and formal acceptance remain open. M6 statistical controls are pending.

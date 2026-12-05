@@ -1,0 +1,76 @@
+COMMAND: timeout 155s /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m5_pilot.py
+COMMIT: 4d646ac1a8af5237454ac01acf88f03fd906a672
+{
+  "run_id": "20261205T221000051047Z_m5_recovery_v1",
+  "summary": {
+    "searches": 96,
+    "raw_proposals": 3072,
+    "unique_per_search_sum": 2223,
+    "duplicates": 29,
+    "rejected": 902,
+    "numerical_failures": 0,
+    "selected_classes": {
+      "null": 55,
+      "direct": 97,
+      "unresolved": 104,
+      "redundant": 25,
+      "inherited": 4,
+      "regime_dependent": 3
+    },
+    "case_counts": {
+      "A": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 0,
+        "regime_proxy_screens": 0,
+        "false_leads": 6
+      },
+      "B": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 16,
+        "regime_proxy_screens": 0,
+        "false_leads": 0
+      },
+      "C": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 16,
+        "regime_proxy_screens": 0,
+        "false_leads": 0
+      },
+      "D": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 16,
+        "regime_proxy_screens": 0,
+        "false_leads": 0
+      },
+      "E": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 15,
+        "regime_proxy_screens": 0,
+        "false_leads": 0
+      },
+      "F": {
+        "searches": 16,
+        "selected": 48,
+        "direct_recoveries": 0,
+        "regime_proxy_screens": 0,
+        "false_leads": 0
+      }
+    },
+    "anchor_counts": {
+      "probes": 384,
+      "matched": 352,
+      "abstained": 32
+    },
+    "ledger_events": 7680
+  },
+  "failures": [],
+  "wall_seconds": 17.451823359000002,
+  "cpu_seconds": 5.758094842
+}
+M5 PILOT RECORDED
+EXIT: 0

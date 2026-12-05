@@ -1,0 +1,4 @@
+{"code":"4d646ac1a8af5237454ac01acf88f03fd906a672","created_at":"2026-12-05T22:10:00.051047+00:00","event":"registered","partition":"synthetic_ground_truth","registration_sha256":"318412391adf56d5211934752ccd3b3964329017dc352ec8872089c36bc61f91","run_id":"20261205T221000051047Z_m5_recovery_v1"}
+{"event":"completed","failures":0,"manifest_sha256":"d2ddc4a3b64d95183a2df6b3e54470b5f611a8568913fc72f0cee2f81d3a1292","run_id":"20261205T221000051047Z_m5_recovery_v1"}
+{"code":"3fa2b057e073616a758331f2f0a715f1d53da71e","created_at":"2026-12-05T22:12:51.135091+00:00","event":"registered","partition":"synthetic_ground_truth","registration_sha256":"318412391adf56d5211934752ccd3b3964329017dc352ec8872089c36bc61f91","run_id":"20261205T221251135091Z_m5_recovery_v1"}
+{"event":"completed","failures":0,"manifest_sha256":"40e51f4382faba800c184250bf13bf7e2a0ee5eada8fa4ac3304632c6525053c","run_id":"20261205T221251135091Z_m5_recovery_v1"}

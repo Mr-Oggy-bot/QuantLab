@@ -429,3 +429,20 @@ synthetic research under D-M5-01. Verified M2/M4 evidence and created
 `agents/codex-m5` at `0986e77`. The [M5 mathematical specification](docs/M5_MATHEMATICAL_SPECIFICATION.md)
 and [handoff](coordination/CODEX_M5_HANDOFF.md) define the design. Formal acceptance
 and dependencies remain open.
+
+### M5 provisional discovery checkpoint, 2026-12-06
+
+`da8bcf3` records the authorization and language design. `4d646ac` implements the
+typed discovery engine and commits the registration before the initial pilot.
+`3fa2b05` isolates search buffers and defers oracle metadata until selection is
+frozen. Final WSL2 `python -m ruff check src tests` returned `All checks passed!`,
+`python -m ruff format --check src tests` returned `86 files already formatted`,
+and `python -m pytest` returned `249 passed in 26.67s`. The command
+`timeout 90s python scripts/m5_mutations.py` returned `M5 MUTANTS DETECTED: 12/12`.
+
+`timeout 155s python scripts/m5_pilot.py` returned `M5 PILOT RECORDED` for the
+initial run `20261205T221000051047Z_m5_recovery_v1` and the replay
+`20261205T221251135091Z_m5_recovery_v1`. Scientific trial records matched across
+both 96-trial runs and their chains were verified. Retain the null leads, failed
+regime screen and attribution abstentions in [the M5 audit](docs/M5_PROVISIONAL_AUDIT.md).
+**M5 PROVISIONALLY IMPLEMENTED.** M2/M3 and formal M4/M5 acceptance remain open.
