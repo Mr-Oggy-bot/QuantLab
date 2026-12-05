@@ -375,3 +375,11 @@ target weights. The M3 contract review pins the no-leverage vector boundary for
 the future adapter. Keep the original pilot configuration and the failed
 dependent-null HAC calibration. Optional model families and real-market
 execution remain outside the validated scope. No new dependency was introduced.
+
+**D-M5-01, 2026-12-06. Owner-authorized provisional M5 parallel development.**
+The owner authorizes independent mathematical implementation and bounded synthetic
+experiments while formal M2, M3 and M4 gates remain open. Start `agents/codex-m5`
+at `0986e77`, preserve earlier evidence and keep the original sequential rule in
+AGENTS.md. This exception does not grant final holdout access, data acquisition,
+confirmed-discovery status or economic acceptance. M6 owns calibrated statistical
+falsification and multiple-testing control. M3 owns execution and accounting.

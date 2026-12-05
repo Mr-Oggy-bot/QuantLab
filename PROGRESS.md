@@ -421,3 +421,11 @@ weak GARCH parameter recovery on some paths, and negative shrinkage findings.
 See [M4 provisional audit](docs/M4_PROVISIONAL_AUDIT.md). **M4 PROVISIONALLY
 IMPLEMENTED.** M2 and M3 prerequisites, actual M3 integration and formal M4
 acceptance remain open.
+
+### M5 controlled parallel authorization, 2026-12-06
+
+The owner authorized provisional M5 mathematical implementation and controlled
+synthetic research under D-M5-01. Verified M2/M4 evidence and created
+`agents/codex-m5` at `0986e77`. The [M5 mathematical specification](docs/M5_MATHEMATICAL_SPECIFICATION.md)
+and [handoff](coordination/CODEX_M5_HANDOFF.md) define the design. Formal acceptance
+and dependencies remain open.
