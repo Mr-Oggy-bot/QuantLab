@@ -1,0 +1,45 @@
+id = "m5_recovery_v1"
+classification = "exploratory"
+partition = "synthetic_ground_truth"
+max_wall_seconds = 150
+blas_threads = 1
+
+[design]
+periods = 280
+search_prefix = 176
+assets = 3
+signals = 2
+replications = 2
+seed_root = 51030
+volatility = 0.02
+cross_correlation = 0.12
+planted_ic = 0.38
+persistence = 0.88
+proxy_loading = 0.8
+regime_stay = 0.95
+regime_variances = [0.00007, 0.00065]
+regime_coefficients = [-0.009, 0.009]
+
+[search]
+algorithms = ["random", "exhaustive", "beam", "evolutionary"]
+attempts = 32
+work = 260000
+depth = 5
+beam_width = 4
+minimum_coverage = 0.75
+complexity_penalties = [0.0, 0.015]
+horizon = 1
+assessment_top = 3
+
+[screen]
+minimum_assessment_ic = 0.16
+minimum_assessment_incremental = 0.12
+
+[anchors]
+order = ["signal0", "signal1", "return", "lag_signal0"]
+A = ["null", "null", "null", "null"]
+B = ["direct", "null", "null", "null"]
+C = ["direct", "redundant", "null", "null"]
+D = ["direct", "redundant", "null", "null"]
+E = ["direct", "null", "inherited", "inherited"]
+F = ["regime_dependent", "null", "null", "null"]

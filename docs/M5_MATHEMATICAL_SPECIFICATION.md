@@ -36,7 +36,7 @@ produce invalid cells. The scorer records their impact on coverage and can absta
 | `lag` | Preserve type and shift by a positive number of decision steps | Reads past origins only. Masks warm-up cells. |
 | `mean`, `volatility` | Trailing mean; trailing population standard deviation of returns | Complete trailing window, at least two steps for standard deviation. |
 | `ewmean` | Trailing window with weights proportional to `(1-alpha)^j`, `j=0` at the most recent row | Fixed finite window, `0 < alpha <= 1`. |
-| `momentum` | Compounded simple total return over a trailing window | Return input, with each observation at least −1. |
+| `momentum` | Compounded simple total return or arithmetic excess-return sum over a trailing window | Total-return inputs must be at least −1. |
 | `rank` | Fractional cross-sectional midrank within the same registered panel | Numeric instrument panel, at least two instruments and nonconstant scores. |
 | `risk_adjust` | Divide a return signal by a positive return-risk estimate, giving a score | Both inputs are eligible by the origin. |
 | `spread` | Long-tenor yield minus short-tenor yield | Matching yield units. Intended for paired yields at the same eligible reference observation. |
@@ -55,14 +55,20 @@ point evaluation grouping, missingness, reference-time and validity rules.
 Algebraic identities that can hide unavailable inputs, division by zero or
 rounding changes are excluded. Correlation and sampled numerical equivalence
 are recorded as evidence, without collapsing the expressions into one identity.
-The key also binds the horizon. Per-tree depth, operator count, unique input
-count, maximum trailing lookback and deterministic work are explicit. Penalized
+The key also binds the language version, input types and horizon. Per-tree depth,
+operator count, distinct input count, maximum trailing lookback and deterministic
+work are explicit. The centered rank of contemporaneous observable inputs is
+reported as an empirical linear dimension. Penalized
 ranking adds coverage and work to an exploratory predictive objective.
 
 ## Search and attribution
 
 Use random generation, bounded exhaustive enumeration over the declared finite
 grammar, beam search, and evolutionary search with a common grammar and budgets.
+All methods begin with the observable terminals and one return-volatility gate
+when its inputs are present. Enumeration traverses the finite terminal-attachment
+grammar in breadth-first order until its budget. Evolution also recombines two
+scored parents. Beam and evolutionary parent selection use discovery scores only.
 Record raw proposals, canonical duplicates, failed or over-budget candidates,
 and all evaluated scores. An attempt cap bounds proposal generation. A work cap
 uses weighted cell operations, including window length. It lets the algorithms

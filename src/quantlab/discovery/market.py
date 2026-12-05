@@ -1,0 +1,245 @@
+"""Observable discovery input from M1 arrays or synthetic M2 dataset versions."""
+
+from dataclasses import dataclass
+from datetime import datetime
+from types import MappingProxyType
+
+import numpy as np
+
+from quantlab.data.records import utc
+from quantlab.data.storage import DatasetStore, canonical, sha256
+from quantlab.data.temporal import TemporalIndex, Unavailable
+from quantlab.discovery.language import ValueType
+from quantlab.observations import Observations, immutable_array
+
+MAX_CELLS = 200_000
+MAX_INPUTS = 24
+MISSING_REFERENCE = np.iinfo(np.int64).min
+_OBSERVABLE_BUILD = object()
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    spec: ValueType
+    values: np.ndarray
+    references: np.ndarray | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class M2Input:
+    name: str
+    kind: str
+    series: tuple[str, ...]
+    spec: ValueType
+    dimension: str = ""
+
+
+def _check_size(rows, instruments, fields):
+    if not 1 <= rows * instruments <= MAX_CELLS or not 1 <= fields <= MAX_INPUTS:
+        raise ValueError("observable panel exceeds bounded discovery dimensions")
+
+
+class MarketData:
+    __slots__ = ("_fields", "_identity", "_instruments", "_origins", "_source")
+
+    def __init__(self, instruments, origins, fields, source, *, _permit=None):
+        if _permit is not _OBSERVABLE_BUILD:
+            raise TypeError("use a registered observable data adapter")
+        rows, width = len(origins), len(instruments)
+        _check_size(rows, width, len(fields))
+        self._instruments = tuple(instruments)
+        self._origins = immutable_array(np.asarray(origins, dtype=np.int64))
+        self._fields = MappingProxyType(fields.copy())
+        self._source = source
+        receipts = {}
+        for name, field in fields.items():
+            receipts[name] = [
+                field.spec.dimension,
+                field.spec.axis,
+                sha256(field.values.tobytes()),
+                None if field.references is None else sha256(field.references.tobytes()),
+            ]
+        self._identity = sha256(
+            canonical([self._instruments, self._origins.tolist(), source, receipts])
+        )
+
+    @classmethod
+    def from_observations(cls, data: Observations):
+        if type(data) is not Observations:
+            raise TypeError("discovery requires the observable-only M1 contract")
+        rows, width = data.returns.shape
+        _check_size(rows, width, data.signals.shape[2] + 1)
+        times = np.arange(rows, dtype=np.int64)
+        if not (
+            np.array_equal(times, data.return_available)
+            and np.array_equal(times, data.signal_available)
+        ):
+            raise ValueError("synthetic availability differs from its declared origin")
+        if not np.isfinite(data.returns).all() or not np.isfinite(data.signals).all():
+            raise ValueError("synthetic observable fields must be finite")
+
+        def field(spec, values):
+            return Field(spec, immutable_array(np.asarray(values, dtype=float)))
+
+        fields = {"return": field(ValueType("excess", "panel"), data.returns)}
+        for i in range(data.signals.shape[2]):
+            fields[f"signal{i}"] = field(ValueType("score", "panel"), data.signals[:, :, i])
+        return cls(
+            tuple(f"asset{i}" for i in range(width)),
+            times,
+            fields,
+            "M1 synchronous observables",
+            _permit=_OBSERVABLE_BUILD,
+        )
+
+    @classmethod
+    def from_m2(
+        cls,
+        store: DatasetStore,
+        version: str,
+        dates: tuple[datetime, ...],
+        instruments: tuple[str, ...],
+        sources: tuple[M2Input, ...],
+    ):
+        if type(store) is not DatasetStore:
+            raise TypeError("discovery accepts only the M2 version store")
+        _check_size(len(dates), len(instruments), len(sources))
+        if len(set(instruments)) != len(instruments) or not all(instruments):
+            raise ValueError("instrument identifiers must be nonempty and unique")
+        dates = tuple(utc(day) for day in dates)
+        if tuple(sorted(set(dates))) != dates:
+            raise ValueError("calendar decisions must be unique and increasing")
+        dataset = store.read(version)
+        if dataset.manifest.partition != "synthetic_ground_truth":
+            raise PermissionError("M5 discovery currently admits only synthetic M2 datasets")
+        index = TemporalIndex(dataset.records)
+        values = {}
+        for source in sources:
+            spec = source.spec
+            expected = {
+                "bar": ("price", "panel"),
+                "return": ("return", "panel"),
+                "treasury_yield": ("yield", "shared"),
+                "macro": ("score", "shared"),
+            }
+            if (
+                source.kind not in expected
+                or (spec.unit, spec.axis) != expected[source.kind]
+                or len(source.series) != (len(instruments) if spec.axis == "panel" else 1)
+                or source.name in values
+                or (source.name == "return" and source.kind != "return")
+            ):
+                raise ValueError("invalid M2 observable binding")
+            if spec.axis == "panel" and source.series != instruments:
+                raise ValueError("panel source series must match instrument order")
+            if source.kind == "macro" and source.dimension not in {
+                "index",
+                "sign",
+                "score",
+                "dimensionless",
+            }:
+                raise ValueError(
+                    "shared macro score inputs require an explicitly dimensionless unit"
+                )
+            matrix = np.full((len(dates), len(source.series)), np.nan)
+            refs = np.full(matrix.shape, MISSING_REFERENCE, dtype=np.int64)
+            for i, day in enumerate(dates):
+                view = index.at(day)
+                for j, series in enumerate(source.series):
+                    if spec.axis == "panel":
+                        try:
+                            row = view.require(source.kind, series, day)
+                        except Unavailable:
+                            continue
+                        if row.clock.observation != day:
+                            raise ValueError("panel values require an exact same-origin reference")
+                    else:
+                        dimension = source.dimension if source.kind == "treasury_yield" else ""
+                        history = view.history(source.kind, series, dimension)
+                        if not history:
+                            continue
+                        row = history[-1]
+                    if source.kind == "bar" and row.currency != spec.currency:
+                        raise ValueError("price currency differs from the declared type")
+                    if source.kind == "macro" and row.units != source.dimension:
+                        raise ValueError("macro unit change violates the score binding")
+                    if source.kind == "return" and i > 0 and row.start != dates[i - 1]:
+                        raise ValueError("return interval must start at the preceding decision")
+                    if source.kind == "return" and row.basis != "synthetic":
+                        raise ValueError("synthetic discovery requires synthetic return basis")
+                    value = row.close if source.kind == "bar" else row.value
+                    if value is not None:
+                        matrix[i, j] = value
+                        refs[i, j] = _micros(row.clock.observation)
+            values[source.name] = Field(spec, immutable_array(matrix), immutable_array(refs))
+        return cls(
+            instruments,
+            [_micros(t) for t in dates],
+            values,
+            f"M2:{version}",
+            _permit=_OBSERVABLE_BUILD,
+        )
+
+    @property
+    def instruments(self):
+        return self._instruments
+
+    @property
+    def origins(self):
+        return self._origins
+
+    @property
+    def identity(self):
+        return self._identity
+
+    @property
+    def information_set(self):
+        return {
+            "source": self._source,
+            "first_origin": int(self.origins[0]),
+            "last_origin": int(self.origins[-1]),
+            "instruments": self.instruments,
+            "inputs": tuple(sorted(self._fields)),
+            "partition": "synthetic_ground_truth",
+        }
+
+    @property
+    def schema(self):
+        return {name: field.spec for name, field in self._fields.items()}
+
+    def field(self, name):
+        return self._fields[name]
+
+    def prefix(self, count):
+        if type(count) is not int or not 1 <= count <= len(self.origins):
+            raise ValueError("invalid chronological prefix")
+        fields = {
+            name: Field(
+                f.spec, f.values[:count], None if f.references is None else f.references[:count]
+            )
+            for name, f in self._fields.items()
+        }
+        return MarketData(
+            self.instruments, self.origins[:count], fields, self._source, _permit=_OBSERVABLE_BUILD
+        )
+
+    def predictive_rows(self, horizon, *, start=0):
+        if (
+            type(horizon) is not int
+            or horizon < 1
+            or type(start) is not int
+            or start < 0
+            or start + horizon >= len(self.origins)
+        ):
+            raise ValueError("no admissible predictive rows for this horizon and origin range")
+        if "return" not in self._fields:
+            raise ValueError("dataset lacks a matched return label series")
+        # Join by declared decision-grid positions. All labels end at their indexed decision.
+        origin_index = np.arange(start, len(self.origins) - horizon)
+        realization = self.origins[origin_index + horizon]
+        label_index = np.searchsorted(self.origins, realization)
+        return origin_index, self.field("return").values[label_index]
+
+
+def _micros(value):
+    return int(np.datetime64(value.replace(tzinfo=None), "us").astype(np.int64))
