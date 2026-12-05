@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import mutation_check  # noqa: E402
+import mutation_check
 
 HAND = "tests/backtest/test_accounting_handcalc.py::"
 ORACLE = (
@@ -133,7 +133,8 @@ M3_MUTANTS = [
         "m3_simulator_only_information_in_features",
         "src/quantlab/backtest/adapters.py",
         "features=np.asarray(obs.signals),",
-        'features=np.asarray(obs.signals) + market.oracle_state.get("full_spread", np.zeros(r.shape))[:, :, None],',
+        "features=np.asarray(obs.signals)"
+        ' + market.oracle_state.get("full_spread", np.zeros(r.shape))[:, :, None],',
         [TIMING + "test_adapter_panel_ignores_oracle_state_and_truth"],
         "latent spread path leaks into features: oracle-state invariance fails",
     ),

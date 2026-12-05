@@ -31,8 +31,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--replications", type=int, default=None)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--config", default="configs/m3_phantom_alpha_v2.json")
     args = ap.parse_args()
-    spec = json.loads((ROOT / "configs/m3_phantom_alpha.json").read_text(encoding="utf-8"))
+    spec = json.loads((ROOT / args.config).read_text(encoding="utf-8"))
     spec_sha = hashlib.sha256(canonical_json(spec).encode()).hexdigest()
     reps = args.replications or spec["replications"]
     official = reps == spec["replications"]

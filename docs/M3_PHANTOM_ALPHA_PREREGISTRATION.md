@@ -56,3 +56,13 @@ long-only strategies only; Sharpe differences are paired but not adjusted for th
 non-normality of Sharpe estimators (the seed-level t-test relies on R = 200 for the CLT).
 A supported hypothesis shows the *defect's* effect in this synthetic design only; it says
 nothing about any real strategy.
+
+## Amendment v2 (budget only) — 2026-12-06, before any outcome was analysed
+
+`configs/m3_phantom_alpha_v2.json` (`m3_phantom_alpha_pilot_v2`) is v1 with only the
+wall-clock budget raised from 3600 s to 7200 s. Hypotheses, seeds, decision rule,
+replications and analysis code are unchanged. v1 could not complete within its budget:
+one attempt was refused (dirty tree), one aborted (tracemalloc ~25× overhead), and one
+was aborted at 21 seeds (~21 s/seed under concurrent machine load, projected ~4200 s).
+All three directories and ledger events are retained. No v1 summary was computed or
+viewed. The only outcomes seen before v2 are from the R = 2 smoke run, which decides nothing.
