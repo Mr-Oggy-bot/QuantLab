@@ -44,11 +44,11 @@ def main() -> int:
         + ("" if official else "_smoke")
         + (f"_{args.tag}" if args.tag else "")
     )
-    d = ROOT / "experiments" / run_id
-    d.mkdir(exist_ok=False)
-    provenance = git_state(ROOT)
+    provenance = git_state(ROOT)  # checked BEFORE anything is written to the repository
     if official and (provenance["dirty"] or not provenance["commit"]):
         raise SystemExit("preregistered run requires a clean committed working tree")
+    d = ROOT / "experiments" / run_id
+    d.mkdir(exist_ok=False)
     ledger = ROOT / "experiments/ledger.jsonl"
     with ledger.open("a", encoding="utf-8") as f:
         f.write(
