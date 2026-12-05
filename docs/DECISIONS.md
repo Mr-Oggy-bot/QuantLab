@@ -350,3 +350,19 @@ value. Keep the original pilot at its pre-registered code commit and the final
 regression at `ae100c0`. Real ALFRED retention rights and owner-approved partition
 boundaries remain acceptance dependencies. The audit records the initial failed
 wheel build and successful installation in a clean virtual environment.
+
+**M4 planning entry, 2026-12-06.** Draft observable-only forecasting, hypothetical
+bond valuation and target-weight optimization contracts on the separate branch.
+Use the M1 and M2 input boundaries and review the proposed output records with
+M3. The sequential implementation gate in AGENTS.md §8 remains in force pending
+owner direction. This entry records a design proposal and baseline verification.
+
+**D-052, 2026-12-06. Owner-authorized provisional M4 parallel development.**
+The owner explicitly authorized a narrow exception to AGENTS.md §8 while M3 is
+being implemented independently. It covers alpha and predictive regressions,
+volatility forecasts, fixed-income mathematics, target-weight optimization,
+independent numerical verification and small preregistered synthetic campaigns.
+Execution, accounting, profitability claims, data acquisition exceptions and
+formal M2/M3/M4 acceptance are outside this authorization. Preserve the sequential
+gate for other work. Keep work on `agents/codex-m4`, review committed M3 contracts
+without editing that branch, and run bounded single-thread pilots.

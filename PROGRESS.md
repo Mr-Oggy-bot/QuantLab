@@ -378,3 +378,27 @@ The paired results, initial build failure and replay details are retained in
 `docs/M2_PERFORMANCE_REPORT.md`. The run receipt and ledger hashes were checked.
 M2 remains open. Actual ALFRED history and human-approved real-return partitions
 are pending, and the proposed M3 interface awaits integration review.
+
+## M4 branch preservation and specification, 2026-12-06
+
+Verified the clean M2 checkpoint and its evidence bytes, then created
+`agents/codex-m4` from `e5f7866`. M2 retains its independent branch, audit and open
+real-data acceptance criteria. The [M4 research specification](docs/M4_RESEARCH_SPECIFICATION.md)
+and [handoff](coordination/CODEX_M4_HANDOFF.md) define the proposed mathematical
+interfaces and pilot design. AGENTS.md §8 requires recorded M3 gate evidence.
+Provisional M4 implementation and synthetic campaigns await an explicit exception
+or the recorded prerequisite gate. M4 code, campaigns and acceptance checks are
+NOT EXECUTED.
+
+The unchanged `e5f7866` baseline was rerun in an isolated WSL2 checkout with one
+BLAS thread. `python -m ruff check src tests` returned `All checks passed!`,
+`python -m ruff format --check src tests` returned `72 files already formatted`,
+and `python -m pytest` returned `218 passed in 25.26s`.
+
+### M4 controlled parallel authorization, 2026-12-06
+
+The owner authorized provisional M4 mathematical implementation, numerical
+verification and small synthetic campaigns under D-052. This enables independent
+work while Claude Code completes M3. Formal acceptance and realized economic
+evaluation remain gated. M2 retains its pending source and partition criteria.
+The specification and integration handoff are committed before implementation.

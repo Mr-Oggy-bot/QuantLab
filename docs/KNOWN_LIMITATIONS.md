@@ -206,3 +206,14 @@ are exploratory; no final campaign, real data or sealed partition was accessed.
 - Synthetic mutation checks cover specific injected failures. They do not certify
   unseen provider data or future feature operators. The paired campaign measures
   deliberate release misalignment only. Real-source transfer remains unverified.
+
+## M4 planning limits, 2026-12-06
+
+- M4 has proposed mathematical contracts. Model implementation, numerical
+  pilots, forecast-comparison calibration and M3 integration are pending.
+- The initial volatility design uses daily squared innovations or evaluation-only
+  synthetic variance, with separate interpretation for each. Regime and
+  misspecification evidence will depend on the registered synthetic designs.
+- The bond design prices hypothetical cash flows, and portfolio optimization
+  produces target weights. Realized accounting and economic comparisons depend
+  on the accepted M3 engine.
