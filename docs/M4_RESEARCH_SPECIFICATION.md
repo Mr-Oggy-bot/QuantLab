@@ -81,6 +81,11 @@ Fit each parametric model on the same declared training history. Freeze
 parameters for the first comparison and update filter states only as returns
 arrive. Use an identical forecast index and horizon. Any exclusion of an origin
 uses a declared common rule across models and is reported by model and origin.
+Each variance path is filtered forward. A numerical failure preserves the valid
+prefix and marks the remaining origins unavailable. Gaussian likelihood fits use
+training RMS scale, conditional on the training initialization, and then undo the
+scaling. The GJR fit estimates separate nonnegative positive/negative shock
+responses and converts their difference to the leverage coefficient.
 Use the installed WSL2 `arch` reference for one-step recursion and scale checks,
 including asymmetry and aligned origin. Capture convergence flags and retain each
 failure. Use an independently coded scalar recursion at fixed parameters to
@@ -171,6 +176,13 @@ or singular unsupported problem returns an explicit diagnostic.
 Return target weights and diagnostics in declared asset order. M3 determines
 whether and when these targets can be executed, and how realized cash, fees and
 positions evolve.
+
+The optimization feasibility guard is `1e-9` in weight units. The quadratic
+solver checks feasible pairwise exchanges of gradient components after scaling
+the objective, with a `2e-6` residual guard. Risk budgeting checks normalized
+contributions against their requested shares with a `2e-7` guard. Exact risk
+budgeting is solved over positive weights and then checked against the box. A box
+which excludes that allocation makes exact risk budgets infeasible for this solver.
 
 ## Preregistration and acceptance design
 

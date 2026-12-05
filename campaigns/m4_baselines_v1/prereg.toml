@@ -1,0 +1,58 @@
+id = "m4_baselines_v1"
+partition = "synthetic_ground_truth"
+classification = "exploratory"
+wall_budget_seconds = 180
+blas_threads = 1
+alpha = 0.05
+
+[alpha_recovery]
+periods = 480
+cutoff = 239
+sigma = 0.02
+planted_ic = 0.35
+replications = 24
+seed_root = 41000
+horizons = [1, 2, 5]
+
+[volatility]
+periods = 420
+cutoff = 219
+replications = 3
+seed_root = 42000
+regime_variances = [0.00005, 0.00085]
+regime_stay = [0.96, 0.90]
+garch_omega = 0.000006
+garch_alpha = 0.10
+garch_beta = 0.83
+student_df = 6.0
+windows = [1, 5, 22]
+ewma_decay = 0.94
+ridge_penalty = 0.01
+variance_floor = 0.000000000001
+
+[dm_calibration]
+periods = 160
+replications = 64
+seed_root = 43000
+dependence = [0.0, 0.5]
+alternative_shift = 0.35
+bandwidth = 8
+sensitivity_bandwidths = [4, 12]
+min_pilot_power = 0.60
+
+[yield_curve]
+tenors = [0.25, 0.5, 1.0, 2.0, 3.0, 5.0, 7.0, 10.0, 20.0, 30.0]
+decays = [0.7, 1.6, 4.0]
+coefficients = [[0.040, -0.025, 0.018], [0.024, 0.016, -0.019], [0.035, -0.017, -0.009]]
+decay_tolerance = 0.00001
+coefficient_tolerance = 0.0000001
+spot_tolerance = 0.0000000001
+
+[portfolio]
+periods = 64
+replications = 12
+seed_root = 44000
+loadings = [[1.0, 0.0], [0.8, -0.4], [1.2, 0.6], [0.5, 0.7]]
+factor_covariance = [[0.00009, 0.00001], [0.00001, 0.00004]]
+idiosyncratic_volatility = [0.009, 0.012, 0.016, 0.008]
+shrinkages = [0.0, 0.5, 1.0]
