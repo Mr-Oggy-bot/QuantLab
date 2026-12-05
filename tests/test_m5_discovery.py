@@ -271,6 +271,16 @@ def test_label_realization_follows_decision_horizon():
         np.testing.assert_array_equal(label, expected)
 
 
+def test_discovery_prefix_owns_only_its_eligible_buffer():
+    market = _market()
+    prefix = market.prefix(12)
+    for name in prefix.schema:
+        assert not np.shares_memory(prefix.field(name).values, market.field(name).values)
+        assert len(prefix.field(name).values) == 12
+    _, labels = prefix.predictive_rows(1)
+    np.testing.assert_array_equal(labels[-1], market.field("return").values[11])
+
+
 def test_all_searches_retained_and_reproducible(tmp_path):
     data = _market().prefix(20)
     budget = Budget(30, 14000, 4, 0.7, 0.01)

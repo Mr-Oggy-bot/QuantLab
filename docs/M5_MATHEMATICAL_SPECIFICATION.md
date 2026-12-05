@@ -15,7 +15,8 @@ percentage points, or Boolean) and axis (instrument panel, shared series, or
 scalar constant). A hypothesis also fixes a positive horizon in decision steps.
 For horizon `h`, the label is the single-period return ending at decision `t+h`.
 `h=1` is QuantLab's standard next-period predictive alignment. Model discovery
-received only a chronological prefix whose labels have also become available.
+receives only a chronological prefix whose labels have also become available.
+Prefix arrays own their data and have no backing view into the assessment suffix.
 
 Calendar decisions use the M2 eligibility rule before exposing source cells.
 Instrument-panel fields require the same exact reference instant across their

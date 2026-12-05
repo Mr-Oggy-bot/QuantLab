@@ -150,6 +150,15 @@ def _trial(
     started, started_cpu = time.perf_counter(), time.process_time()
     selected = []
     with Ledger(path) as ledger:
+        result = discover(
+            prefix,
+            ledger,
+            algorithm=algorithm,
+            seed=seed,
+            budget=budget,
+            code_version=commit,
+            horizon=opts["horizon"],
+        )
         ledger.append(
             "trial_identity",
             run_id=run_id,
@@ -162,15 +171,6 @@ def _trial(
             discovery_prefix=len(prefix.origins),
             code_version=commit,
             full_dataset=data.identity,
-        )
-        result = discover(
-            prefix,
-            ledger,
-            algorithm=algorithm,
-            seed=seed,
-            budget=budget,
-            code_version=commit,
-            horizon=opts["horizon"],
         )
         for candidate in result.ranked[: opts["assessment_top"]]:
             program = candidate.program

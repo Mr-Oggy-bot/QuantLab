@@ -215,7 +215,9 @@ class MarketData:
             raise ValueError("invalid chronological prefix")
         fields = {
             name: Field(
-                f.spec, f.values[:count], None if f.references is None else f.references[:count]
+                f.spec,
+                immutable_array(f.values[:count]),
+                None if f.references is None else immutable_array(f.references[:count]),
             )
             for name, f in self._fields.items()
         }

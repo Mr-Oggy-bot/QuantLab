@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CASES = (
     (
+        "backed_by_assessment_suffix",
+        "discovery/market.py",
+        (("immutable_array(f.values[:count])", "f.values[:count]"),),
+        "test_discovery_prefix_owns_only_its_eligible_buffer",
+    ),
+    (
         "future_lag",
         "discovery/language.py",
         (("not lower <= parameter <= MAX_WINDOW", "not -MAX_WINDOW <= parameter <= MAX_WINDOW"),),
