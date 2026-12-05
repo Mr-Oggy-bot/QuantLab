@@ -341,6 +341,36 @@ class CorrelatedPredictiveConfig(_Frozen):
         return self
 
 
+class BootstrapMarketConfig(_Frozen):
+    generator: Literal["bootstrap_market"] = "bootstrap_market"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=500)
+    n_signals: int = Field(ge=1, le=1000)
+    source_n_periods: int = Field(ge=2, le=1_000_000)
+    source_persistence: float = Field(default=0.8, ge=0, lt=1)
+    source_volatility: float = Field(default=0.01, gt=0, le=1)
+    cross_correlation: float = Field(default=0.3, ge=0, lt=1)
+    method: Literal["moving_block", "stationary"]
+    block_length: float = Field(ge=1, allow_inf_nan=False)
+    signal_coefficient: float = Field(default=0, allow_inf_nan=False)
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+
+    @model_validator(mode="after")
+    def validate_bootstrap(self):
+        if self.method == "moving_block" and (
+            not self.block_length.is_integer() or self.block_length > self.source_n_periods
+        ):
+            raise ValueError("moving blocks require integer length <=source length")
+        estimated = (
+            self.n_periods * self.n_assets * (4 * self.n_signals + 8)
+            + 4 * self.source_n_periods * self.n_assets
+            + 4 * self.n_assets**2
+        ) * 8
+        if estimated > 2_000_000_000:
+            raise ValueError("bootstrap working arrays exceed 2GB guard")
+        return self
+
+
 MarketConfig = Annotated[
     NullMarketConfig
     | PlantedSignalConfig
@@ -349,7 +379,8 @@ MarketConfig = Annotated[
     | StochasticVolatilityConfig
     | RegimeMarketConfig
     | StructuralBreakConfig
-    | CorrelatedPredictiveConfig,
+    | CorrelatedPredictiveConfig
+    | BootstrapMarketConfig,
     Field(discriminator="generator"),
 ]
 

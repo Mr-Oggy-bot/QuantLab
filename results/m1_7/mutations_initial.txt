@@ -1,0 +1,14 @@
+COMMAND: QUANTLAB_MUTATION_PREFIX=bootstrap_ python scripts/mutation_check.py
+[DETECTED] bootstrap_stationary_incorrect_restart_probability: 1 failing test(s)
+    FAILED tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap
+[DETECTED] bootstrap_stationary_fixed_length_substitution: 1 failing test(s)
+    FAILED tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap
+[DETECTED] bootstrap_stationary_broken_circular_indexing: 1 failing test(s)
+    FAILED tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap
+[DETECTED] bootstrap_moving_wrong_block_length: 1 failing test(s)
+    FAILED tests/test_resampling.py::test_moving_exact_blocks_and_boundaries
+[DETECTED] bootstrap_desynchronized_assets: 1 failing test(s)
+    FAILED tests/test_resampling.py::test_joint_assets_preserve_exact_relation
+ALL MUTANTS DETECTED
+
+EXIT: 0

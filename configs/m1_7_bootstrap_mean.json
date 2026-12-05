@@ -1,0 +1,76 @@
+{
+  "preregistration_id": "m1_7_bootstrap_mean_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "alpha": 0.05,
+  "binomial_quantiles": [
+    0.0005,
+    0.9995
+  ],
+  "seed_root": 1731470,
+  "per_configuration_limit_seconds": 1800,
+  "cases": [
+    {
+      "market": {
+        "generator": "bootstrap_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "source_n_periods": 512,
+        "source_persistence": 0.8,
+        "source_volatility": 0.01,
+        "method": "moving_block",
+        "block_length": 8.0,
+        "signal_coefficient": 0.0
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "bootstrap_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "source_n_periods": 512,
+        "source_persistence": 0.8,
+        "source_volatility": 0.01,
+        "method": "moving_block",
+        "block_length": 8.0,
+        "signal_coefficient": 0.001
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    },
+    {
+      "market": {
+        "generator": "bootstrap_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "source_n_periods": 512,
+        "source_persistence": 0.8,
+        "source_volatility": 0.01,
+        "method": "stationary",
+        "block_length": 8.0,
+        "signal_coefficient": 0.0
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "bootstrap_market",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "source_n_periods": 512,
+        "source_persistence": 0.8,
+        "source_volatility": 0.01,
+        "method": "stationary",
+        "block_length": 8.0,
+        "signal_coefficient": 0.001
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    }
+  ]
+}

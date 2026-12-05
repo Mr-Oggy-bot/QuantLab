@@ -132,3 +132,20 @@ M1.6 stress naive OLS nominal calibration FAILED despite genuine beta=0; the
 generator/diagnostic gate passed because this failure was an explicit preregistered
 objective. See its confidence intervals and bias decomposition. No universal
 bias correction or calibrated stress inference has been implemented.
+
+
+Hypothesis-query API is scoped to named asset-0, one-step constant/stationary
+claims; dynamic structural/HMM claims may abstain despite oracle specifications.
+Attribution Graph novelty and general classification improvement are unverified.
+M1 remains incomplete while bootstrap gate review and execution disturbances await.
+
+
+M1.7 does not claim resampled returns are a universal null. Independent predictor
+streams remove source/predictor coupling; return-history predictability can remain.
+Zero-variance source autocorrelations are undefined, reported as null.
+
+
+M1.7 corrected gate passed with owner approval. Classical moving-block endpoint/
+offset weights differ from circular stationary sampling. Seven MC SE is a simulator
+guard, not an exact tail-probability theorem; achieved precision, deterministic
+proofs and mutations are all required evidence. Return-lag relationships may remain.

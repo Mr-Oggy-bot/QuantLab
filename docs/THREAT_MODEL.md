@@ -57,3 +57,11 @@ the independent third-party oracle. Pinned versions and matched-source numerical
 comparison mitigate environment substitution risks. Finite-sample arch CI
 undercoverage remains a threat if these intervals are later used for research;
 that use needs its own calibration and is not authorized by this generator gate.
+
+
+M1.3?M1.6: latent SV state, hidden regimes, breaks and innovation components remain
+behind the observable-only contract. Forward-only filtering is tested; unsupported
+state-age filtering is explicitly unresolved. Biased estimates and naive inference
+failures are retained separately from genuine predictive truth. Evidence Git
+newline filtering is disabled to preserve raw-byte hashes. Hypothesis-query scope
+and graph novelty limits are explicit; no real-data licence approval is inferred.

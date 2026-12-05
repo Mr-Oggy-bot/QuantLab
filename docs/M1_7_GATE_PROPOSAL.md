@@ -34,3 +34,8 @@ fail. No universal null-market claim. No threshold is adjusted after observation
 Owner review is requested because AGENTS.md ?4 says: "If a tolerance is wrong,
 write the derivation in a code comment, add an ADR and get human review."
 The derivation will also be included beside the oracle code before execution.
+
+
+Owner approval received with additional safeguards (D-040) before implementation.
+All corrected checks subsequently passed; see M1_7_SPECIFICATION.md and
+M1_7_ACCEPTANCE_REPORT.md. The text above is retained as the original proposal.

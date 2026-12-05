@@ -36,3 +36,17 @@ no reference to generator parameters or latent state. This is an operational API
 boundary, not a security sandbox against hostile Python reflection or a malicious
 producer forging correctly shaped features. Causal prefix and correlation tests
 must detect future values that timestamp metadata alone cannot identify.
+
+
+## Conservative query API 1.1.0
+
+`evaluation/hypotheses.py` resolves named asset-0, horizon-one marginal/incremental
+mean hypotheses for supported constant/stationary cases. It distinguishes genuine
+signal prediction, inherited return-lag information, redundant conditional predictors
+and explicitly specified gross rules. Net truth remains unresolved without explicit
+cost assumptions. Unsupported dynamic/filter/economic claims return unresolved,
+never false. A nonexistent or actually planted signal is never labelled junk.
+This scoped API does not claim to classify every arbitrary expression or HMM age
+filter. Generator specifications remain the authority for their analytical laws.
+Focused command `python -m pytest -q tests/test_hypothesis_registry.py -p no:cacheprovider`
+returned `3 passed in 1.06s` in this session; complete review suite follows separately.

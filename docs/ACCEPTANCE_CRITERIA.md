@@ -145,3 +145,18 @@ M1.6 correlated-innovation generator/diagnosis subgate met locally;
 M1_6_ACCEPTANCE_REPORT.md. Naive stress inference calibration explicitly failed.
 M1.7 original qualitative ACF claim is under human review via M1_7_GATE_PROPOSAL.md;
 no resampling results exist yet and no criterion was silently changed.
+
+
+## Owner-approved M1.7 replacement (2026-12-06)
+
+The original M1.3 qualitative ACF cutoff statement above is retained for history
+but replaced for M1.7 acceptance by M1_7_GATE_PROPOSAL.md and the owner's detailed
+conditions recorded in D-040. Stationary bootstrap: exact conditional circular
+covariance attenuation (1-1/L)^h; classic moving blocks: separate finite-source
+lag-product expectations including offset means and boundaries. Independent-path
+MC uncertainty, deterministic tests and mutation evidence are mandatory. This
+correction was approved before any M1.7 experiment; no other criterion changes.
+
+
+M1.7 corrected execution subgate: met under explicit owner approval and all
+D-040 conditions, M1_7_ACCEPTANCE_REPORT.md. Overall M1 and M1.8 remain open.

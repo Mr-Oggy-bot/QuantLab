@@ -1,0 +1,9 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', 'scripts/mean_pilot.py', 'configs/m1_7_bootstrap_mean.json']
+case 0: rate=0.0286; coverage=0.9714
+case 1: rate=0.9948; coverage=0.9636
+case 2: rate=0.0571; coverage=0.9429
+case 3: rate=1.0000; coverage=0.9377
+RUN_ID: 20261205T190125285707Z_m1_7_bootstrap_mean_v1
+MEAN PILOT ACCEPTED
+
+EXIT: 0; elapsed_seconds: 21.895543200000247

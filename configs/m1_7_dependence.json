@@ -1,0 +1,27 @@
+{
+  "preregistration_id": "m1_7_exact_dependence_v1",
+  "n_source": 257,
+  "n_output": 32768,
+  "block_length": 8,
+  "replications": 385,
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "lags": [
+    0,
+    1,
+    4,
+    8,
+    16
+  ],
+  "geometric_survival_k": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "mc_se_multiplier": 7,
+  "max_covariance_mc_se_fraction": 0.0025,
+  "seed_root": 1741470,
+  "per_configuration_limit_seconds": 1800
+}

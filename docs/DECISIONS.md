@@ -243,3 +243,27 @@ Complete suite, independent innovation/OLS identities and preregistered bias
 diagnosis met the gate. Naive stress size/coverage failed and stay failed.
 Do not use those intervals as a calibrated research procedure. No truth label
 changes or tolerance relaxation. Prior unchanged mutation evidence is reused.
+
+
+**D-039 ? 2026-12-06 ? Scoped hypothesis truth API and final planning.**
+Query only named observable information sets, horizon one and asset zero; abstain
+for unsupported dynamic/filter/economic claims. Specify gross rule/benchmark and
+explicit zero costs before a net label. Unknown is not false. Attribution Graph
+novelty and general label-improvement remain unverified. M2 plan is conditional
+on completion of M1; no M2 data or features started.
+
+
+**D-040 ? 2026-12-06 ? Owner approved corrected M1.7 criterion with conditions.**
+Preserve the original claim as historical, derive the exact conditional circular
+stationary-bootstrap expectation, cite Politis/Romano (1994), separate moving-block
+criteria, justify R=385 and seven MC SE with a precision cap, use independent-path
+uncertainty and deterministic oracles, validate restart/geometric/wrap/joint behavior
+and edge cases, and detect incorrect-probability/fixed-length/wrapping mutations.
+M1.7 is permitted to implement; other gates remain unchanged.
+
+
+**D-041 ? 2026-12-06 ? M1.7 corrected gate accepted.** Owner-approved separate
+MBB/stationary exact expectations, independent-path MC precision cap, geometric/
+restart/uniform tests, deterministic Markov proof and five mutation failures passed.
+No other acceptance criterion changed. Preserve original claim and its reason for
+replacement; do not call resampled returns a universal null.

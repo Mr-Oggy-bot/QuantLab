@@ -1,0 +1,68 @@
+{
+  "runs": [
+    {
+      "run_id": "20261205T172203329560Z_m1_1_calibration",
+      "hypotheses": 10780,
+      "wall_seconds": 254.9834805999999,
+      "cpu_seconds": 196.375,
+      "peak_working_set_bytes": 126099456,
+      "classification": "exploratory",
+      "status": "completed"
+    },
+    {
+      "run_id": "20261205T174029205735Z_m1_2_mean_partial",
+      "hypotheses": 1540,
+      "wall_seconds": 72.40899949999948,
+      "cpu_seconds": 58.546875,
+      "peak_working_set_bytes": null,
+      "classification": "exploratory",
+      "status": "completed_partial_mean_benchmark"
+    },
+    {
+      "run_id": "20261205T174900664493Z_m1_2_arch_parameter_pilot",
+      "hypotheses": 770,
+      "wall_seconds": 32.19486269499998,
+      "cpu_seconds": 29.739646994,
+      "peak_working_set_bytes": 160706560,
+      "classification": "exploratory",
+      "status": "completed"
+    },
+    {
+      "run_id": "20261205T180338166537Z_m1_3_sv_mean_v1",
+      "hypotheses": 2310,
+      "wall_seconds": 44.118483548,
+      "cpu_seconds": 42.129015706000004,
+      "peak_working_set_bytes": 107126784,
+      "classification": "exploratory",
+      "status": "completed"
+    },
+    {
+      "run_id": "20261205T181651701068Z_m1_4_regime_mean_v1",
+      "hypotheses": 1540,
+      "wall_seconds": 25.4207971,
+      "cpu_seconds": 22.424394821,
+      "peak_working_set_bytes": 108908544,
+      "classification": "exploratory",
+      "status": "completed"
+    },
+    {
+      "run_id": "20261205T182658006356Z_m1_5_break_mean_v1",
+      "hypotheses": 1540,
+      "wall_seconds": 26.965037605000003,
+      "cpu_seconds": 23.520165118,
+      "peak_working_set_bytes": 109305856,
+      "classification": "exploratory",
+      "status": "completed"
+    },
+    {
+      "run_id": "20261205T183609516704Z_m1_6_bias_v1",
+      "hypotheses": 1540,
+      "wall_seconds": 12.820757175999997,
+      "cpu_seconds": 9.435630767,
+      "peak_working_set_bytes": 108990464,
+      "classification": "exploratory",
+      "status": "completed"
+    }
+  ],
+  "total_hypotheses": 20020
+}

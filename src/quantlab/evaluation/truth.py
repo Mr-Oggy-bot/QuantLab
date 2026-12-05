@@ -58,6 +58,22 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "bootstrap_market": DGPTruthSpecification(
+        "bootstrap_market",
+        "1.0.0",
+        ("returns", "independent signals"),
+        ("source array", "resampling indices", "restart flags"),
+        "observable return/signal history; source indices not research features",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "beta*s_t plus resampled-return history conditional mean",
+        "finite-source conditional mixture",
+        "independent signals remove predictor coupling; return-lag dependence may remain",
+        "costs unspecified; net unresolved",
+        "synthetic fixed source; joint common index path; not a universal null",
+    ),
     "correlated_predictive": DGPTruthSpecification(
         "correlated_predictive",
         "1.0.0",

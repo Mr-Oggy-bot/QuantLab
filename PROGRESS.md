@@ -265,3 +265,29 @@ Bias pilot -> `BIAS BENCHMARK ACCEPTED; NAIVE STRESS CALIBRATION FAILURE RETAINE
 run 20261205T183609516704Z_m1_6_bias_v1. Naive stress nominal size/coverage FAILED,
 preserved in M1_6_ACCEPTANCE_REPORT.md. New-component mutations detected.
 M1.7 awaits human review of its mathematically incorrect original ACF criterion.
+
+
+## Final evidence work while M1.7 criterion review is pending
+
+Conservative hypothesis-query API, unverified Attribution Graph concept, conditional
+exact M2 plan and performance/memory audit prepared. Original manifests remain
+byte-identical; original ledger remains an exact prefix; no data arrays are tracked
+(results/m1_review/protected_evidence_audit.json). M1.7 and M1.8 remain unimplemented
+until the prerequisite review/gates permit advancement. Overall M1 is not complete.
+
+
+## M1.7 owner-approved resampling implementation preregistered
+
+Separate classic moving blocks and circular stationary bootstrap implemented,
+with exact finite-source references, deterministic edge cases and a precision
+cap alongside 7 independent-path MC SE. Tests/pilots NOT EXECUTED at this point.
+
+
+### M1.7 approved corrected gate met
+
+Linux ruff -> `All checks passed!`; format -> `57 files already formatted`;
+full pytest -> `186 passed in 70.60s (0:01:10)`. Separate finite-source dependency
+pilot -> `DEPENDENCE PILOT ACCEPTED`; independent-predictor pilot -> `MEAN PILOT
+ACCEPTED`; five new mutations detected. Runs: 20261205T190112885153Z_m1_7_exact_dependence_v1
+and 20261205T190125285707Z_m1_7_bootstrap_mean_v1. Owner conditions, achieved MC
+precision and all edge tests: M1_7_ACCEPTANCE_REPORT.md. M1.8 next after commit.

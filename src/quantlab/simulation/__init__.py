@@ -1,6 +1,7 @@
 """Synthetic market generators (M0: null market and planted-signal market)."""
 
 from quantlab.reproducibility.config import (
+    BootstrapMarketConfig,
     CorrelatedPredictiveConfig,
     FactorMarketConfig,
     GarchMarketConfig,
@@ -11,6 +12,7 @@ from quantlab.reproducibility.config import (
     StructuralBreakConfig,
 )
 from quantlab.simulation.base import SyntheticMarket
+from quantlab.simulation.bootstrap_market import generate_bootstrap_market
 from quantlab.simulation.correlated_predictive import generate_correlated_predictive
 from quantlab.simulation.factor_market import generate_factor_market
 from quantlab.simulation.garch_market import generate_garch_market
@@ -20,8 +22,9 @@ from quantlab.simulation.regime_market import generate_regime_market
 from quantlab.simulation.stochastic_volatility import generate_stochastic_volatility
 from quantlab.simulation.structural_break import generate_structural_break
 
-REGISTRY_VERSION = "1.5.0"
+REGISTRY_VERSION = "1.6.0"
 GENERATOR_VERSIONS = {
+    "bootstrap_market": "1.0.0",
     "correlated_predictive": "1.0.0",
     "structural_break": "1.0.0",
     "regime_market": "1.0.0",
@@ -33,6 +36,7 @@ GENERATOR_VERSIONS = {
 }
 
 REGISTRY = {
+    "bootstrap_market": generate_bootstrap_market,
     "correlated_predictive": generate_correlated_predictive,
     "structural_break": generate_structural_break,
     "regime_market": generate_regime_market,
@@ -52,7 +56,8 @@ def generate(
     | StochasticVolatilityConfig
     | RegimeMarketConfig
     | StructuralBreakConfig
-    | CorrelatedPredictiveConfig,
+    | CorrelatedPredictiveConfig
+    | BootstrapMarketConfig,
     seed: int,
 ) -> SyntheticMarket:
     """Dispatch on ``cfg.generator`` through the registry."""

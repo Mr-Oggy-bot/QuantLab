@@ -19,6 +19,21 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
+    ("bootstrap_stationary_incorrect_restart_probability","src/quantlab/simulation/resampling.py",
+     "p = 1 / mean_block_length","p = 1 / (1.1 * mean_block_length)",
+     ["tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap"]),
+    ("bootstrap_stationary_fixed_length_substitution","src/quantlab/simulation/resampling.py",
+     "restart[t] = rng.random() < p","restart[t] = (t % int(mean_block_length)) == 0",
+     ["tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap"]),
+    ("bootstrap_stationary_broken_circular_indexing","src/quantlab/simulation/resampling.py",
+     "(indices[t - 1] + 1) % n_source","min(indices[t - 1] + 1, n_source - 1)",
+     ["tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap"]),
+    ("bootstrap_moving_wrong_block_length","src/quantlab/simulation/resampling.py",
+     "for t in range(0, n_output, block_length):","block_length = 1\n    for t in range(0, n_output, block_length):",
+     ["tests/test_resampling.py::test_moving_exact_blocks_and_boundaries"]),
+    ("bootstrap_desynchronized_assets","src/quantlab/simulation/resampling.py",
+     "return source[indices]","return np.column_stack([source[np.roll(indices,j),j] for j in range(source.shape[1])])",
+     ["tests/test_resampling.py::test_joint_assets_preserve_exact_relation"]),
     (
         "correlated_removed_innovation_correlation",
         "src/quantlab/simulation/correlated_predictive.py",
