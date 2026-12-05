@@ -121,3 +121,14 @@ from research; there is no fitted break detector or production backtester.
 M1.5 targeted validation passed. It is a controlled break family, not a fitted
 break detector or model of arbitrary real structural change. Preserve the
 gradual-case low observed rejection rate and coverage values in its report.
+
+
+M1.6 draft is Gaussian, stationary, one-period and linear. Naive OLS is expected
+to be miscalibrated under correlated persistent innovations; its stress failure is
+not a true predictive effect. No bias-corrected inference procedure is introduced.
+
+
+M1.6 stress naive OLS nominal calibration FAILED despite genuine beta=0; the
+generator/diagnostic gate passed because this failure was an explicit preregistered
+objective. See its confidence intervals and bias decomposition. No universal
+bias correction or calibrated stress inference has been implemented.

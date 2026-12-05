@@ -20,6 +20,21 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "correlated_removed_innovation_correlation",
+        "src/quantlab/simulation/correlated_predictive.py",
+        "cfg.innovation_correlation * g[:, :, 0]",
+        "0.0 * g[:, :, 0]",
+        ["tests/test_correlated_predictive.py::test_innovation_covariance_unit_predictor_and_null_forward_mean"],
+    ),
+    (
+        "correlated_future_innovation_in_signal",
+        "src/quantlab/simulation/correlated_predictive.py",
+        "+ v[t]",
+        "+ v[min(t + 1, cfg.n_periods - 1)]",
+        ["tests/test_correlated_predictive.py::test_correlated_exact_reference_and_prefix",
+         "tests/test_correlated_predictive.py::test_innovation_covariance_unit_predictor_and_null_forward_mean"],
+    ),
+    (
         "structural_break_omitted",
         "src/quantlab/simulation/structural_break.py",
         "and t >= cfg.breaks[event_index].at",
@@ -196,7 +211,10 @@ MUTANTS = [
 def main() -> int:
     work = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.mkdtemp(prefix="qlmut_"))
     all_detected = True
-    for name, rel, old, new, tests in MUTANTS:
+    selected = [m for m in MUTANTS if m[0].startswith(os.environ.get("QUANTLAB_MUTATION_PREFIX", ""))]
+    if not selected:
+        raise ValueError("no matching mutants")
+    for name, rel, old, new, tests in selected:
         d = work / name
         if d.exists():
             shutil.rmtree(d)

@@ -322,6 +322,25 @@ class StructuralBreakConfig(_Frozen):
         return self
 
 
+class CorrelatedPredictiveConfig(_Frozen):
+    generator: Literal["correlated_predictive"] = "correlated_predictive"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=5000)
+    n_signals: int = Field(ge=1, le=1000)
+    predictor_persistence: float = Field(ge=0, lt=1)
+    innovation_correlation: float = Field(ge=-1, le=1)
+    return_volatility: float = Field(gt=0, le=1)
+    signal_coefficient: float = Field(default=0, allow_inf_nan=False)
+    mean_return: float = Field(default=0, allow_inf_nan=False)
+    junk_persistence: float = Field(default=0, ge=0, lt=1)
+
+    @model_validator(mode="after")
+    def validate_size(self):
+        if self.n_periods * self.n_assets * (4 * self.n_signals + 12) * 8 > 2_000_000_000:
+            raise ValueError("predictive-regression arrays exceed 2GB guard")
+        return self
+
+
 MarketConfig = Annotated[
     NullMarketConfig
     | PlantedSignalConfig
@@ -329,7 +348,8 @@ MarketConfig = Annotated[
     | GarchMarketConfig
     | StochasticVolatilityConfig
     | RegimeMarketConfig
-    | StructuralBreakConfig,
+    | StructuralBreakConfig
+    | CorrelatedPredictiveConfig,
     Field(discriminator="generator"),
 ]
 

@@ -58,6 +58,25 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "correlated_predictive": DGPTruthSpecification(
+        "correlated_predictive",
+        "1.0.0",
+        ("returns", "signals"),
+        ("u innovations", "v innovations", "beta"),
+        "F_t=sigma(r_u,s_u:u<=t)",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu+beta*x_t",
+        "sigma_u^2",
+        "beta drives genuine prediction; correlated current innovations alone do not",
+        "costs unspecified; net unresolved",
+        (
+            "stationary Gaussian AR predictor, iid joint Gaussian innovations, "
+            "intercept OLS bias identity"
+        ),
+    ),
     "structural_break": DGPTruthSpecification(
         "structural_break",
         "1.0.0",

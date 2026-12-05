@@ -139,3 +139,9 @@ M1_4_ACCEPTANCE_REPORT.md. Overall M1 and M1.5 onward remain open.
 
 M1.5 structural-break execution subgate: met locally, M1_5_ACCEPTANCE_REPORT.md.
 Overall M1 and M1.6 onward remain open.
+
+
+M1.6 correlated-innovation generator/diagnosis subgate met locally;
+M1_6_ACCEPTANCE_REPORT.md. Naive stress inference calibration explicitly failed.
+M1.7 original qualitative ACF claim is under human review via M1_7_GATE_PROPOSAL.md;
+no resampling results exist yet and no criterion was silently changed.

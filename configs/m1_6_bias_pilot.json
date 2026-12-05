@@ -1,0 +1,68 @@
+{
+  "preregistration_id": "m1_6_bias_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "alpha": 0.05,
+  "seed_root": 1631470,
+  "per_configuration_limit_seconds": 1800,
+  "binomial_quantiles": [
+    0.0005,
+    0.9995
+  ],
+  "minimum_power_lower": 0.8,
+  "stress_minimum_rate_lower": 0.05,
+  "cases": [
+    {
+      "market": {
+        "generator": "correlated_predictive",
+        "n_periods": 252,
+        "n_assets": 1,
+        "n_signals": 10,
+        "predictor_persistence": 0.98,
+        "innovation_correlation": 0.0,
+        "return_volatility": 0.01,
+        "signal_coefficient": 0.0
+      },
+      "objective": "control"
+    },
+    {
+      "market": {
+        "generator": "correlated_predictive",
+        "n_periods": 252,
+        "n_assets": 1,
+        "n_signals": 10,
+        "predictor_persistence": 0.98,
+        "innovation_correlation": -0.9,
+        "return_volatility": 0.01,
+        "signal_coefficient": 0.0
+      },
+      "objective": "stress"
+    },
+    {
+      "market": {
+        "generator": "correlated_predictive",
+        "n_periods": 756,
+        "n_assets": 1,
+        "n_signals": 10,
+        "predictor_persistence": 0.5,
+        "innovation_correlation": -0.5,
+        "return_volatility": 0.01,
+        "signal_coefficient": 0.0
+      },
+      "objective": "diagnostic"
+    },
+    {
+      "market": {
+        "generator": "correlated_predictive",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "predictor_persistence": 0.5,
+        "innovation_correlation": 0.0,
+        "return_volatility": 0.01,
+        "signal_coefficient": 0.001
+      },
+      "objective": "power"
+    }
+  ]
+}

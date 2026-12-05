@@ -35,3 +35,9 @@ class Observations:
         if not 0 <= k < self.signals.shape[2]:
             raise IndexError("signal index outside observable schema")
         return self.signals[:-1, :, k], self.returns[1:]
+
+    def signal_successors(self, k):
+        """Availability-aligned (signal_t,signal_(t+1)) for oracle AR diagnostics."""
+        if not 0 <= k < self.signals.shape[2]:
+            raise IndexError("signal index outside schema")
+        return self.signals[:-1, :, k], self.signals[1:, :, k]

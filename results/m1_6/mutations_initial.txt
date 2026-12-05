@@ -1,0 +1,9 @@
+COMMAND: QUANTLAB_MUTATION_PREFIX=correlated_ python scripts/mutation_check.py
+[DETECTED] correlated_removed_innovation_correlation: 1 failing test(s)
+    FAILED tests/test_correlated_predictive.py::test_innovation_covariance_unit_predictor_and_null_forward_mean
+[DETECTED] correlated_future_innovation_in_signal: 2 failing test(s)
+    FAILED tests/test_correlated_predictive.py::test_correlated_exact_reference_and_prefix
+    FAILED tests/test_correlated_predictive.py::test_innovation_covariance_unit_predictor_and_null_forward_mean
+ALL MUTANTS DETECTED
+
+EXIT: 0

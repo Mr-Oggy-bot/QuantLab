@@ -222,3 +222,24 @@ breakpoint/path export to research. Preregister M1_5_SPECIFICATION.md.
 parameter/timing/covariance/degradation oracles, fixed mean pilot, mutations and
 ledger rederivation support the subgate. Interpolation cache is included in the
 conservative memory guard. No criterion loosened; no economic claim.
+
+
+**D-036 ? 2026-12-05 ? M1.6 distinguishes bias from truth.** Correlated
+innovations preserve the beta=0 mean null. Preregister detection of naive-OLS
+miscalibration rather than falsely requiring nominal size in a known stress setting.
+Use an exact pathwise bias decomposition; do not silently apply an unverified
+first-order approximation or claim a biased slope is genuine predictability.
+
+
+**D-037 ? 2026-12-06 ? M1.7 gate correction proposed; awaiting owner review.**
+The old generic ACF preservation/cutoff claim is mathematically false for stationary
+bootstrap and imprecise for moving blocks. M1_7_GATE_PROPOSAL.md derives exact
+conditional finite-source checks with fixed pre-execution uncertainty bounds.
+No bootstrap tests have run and the original gate has not silently been changed.
+
+
+**D-038 ? 2026-12-06 ? M1.6 accepted as a generator and diagnostic.**
+Complete suite, independent innovation/OLS identities and preregistered bias
+diagnosis met the gate. Naive stress size/coverage failed and stay failed.
+Do not use those intervals as a calibrated research procedure. No truth label
+changes or tolerance relaxation. Prior unchanged mutation evidence is reused.

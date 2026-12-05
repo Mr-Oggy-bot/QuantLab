@@ -14,3 +14,4 @@
 {"acceptance_criteria_met":true,"event":"mean_calibration_completed","run_id":"20261205T181651701068Z_m1_4_regime_mean_v1"}
 {"config_sha256":"fd8d220b46a820ab8c07eb5fc49e8844c9318125259307096cd5edc580e19b66","event":"run_completed","experiment_name":"m1_4_regime_smoke","generator":"regime_market@1.0.0","logged_utc":"2026-12-05T18:19:15.612771+00:00","outputs":{"returns":"fce06c89c8fcf4577da4762abfe029a138c5dade32dfd687c3563bd149e49a39","signals":"f45f7c24c9e9366b3c7bfd583b3de41c2c245017ccb7015bbe6ac7294f95f597"},"run_id":"20261205T181915345971Z_m1_4_regime_smoke_fd8d220b","seed":77135}
 {"acceptance_criteria_met":true,"event":"mean_calibration_completed","run_id":"20261205T182658006356Z_m1_5_break_mean_v1"}
+{"acceptance_criteria_met":true,"event":"bias_pilot_completed","run_id":"20261205T183609516704Z_m1_6_bias_v1"}

@@ -249,3 +249,19 @@ format --check src tests` -> `49 files already formatted`; `python -m pytest
 `MEAN PILOT ACCEPTED`, run 20261205T182658006356Z_m1_5_break_mean_v1; mutations
 -> `ALL MUTANTS DETECTED`. Full evidence: M1_5_ACCEPTANCE_REPORT.md. M1.6 next
 after this commit. Overall M1 remains open.
+
+
+## M1.6 correlated innovations preregistered
+
+Started after structural gate 6d5cbc8. Reference tests and targeted bias/size/power
+pilot NOT EXECUTED at preregistration. M1_6_SPECIFICATION.md fixes objectives.
+
+
+### M1.6 generator/bias-diagnosis subgate met
+
+`python -m ruff check src tests` -> `All checks passed!`; format ->
+`51 files already formatted`; full Linux pytest -> `172 passed in 64.74s (0:01:04)`.
+Bias pilot -> `BIAS BENCHMARK ACCEPTED; NAIVE STRESS CALIBRATION FAILURE RETAINED`,
+run 20261205T183609516704Z_m1_6_bias_v1. Naive stress nominal size/coverage FAILED,
+preserved in M1_6_ACCEPTANCE_REPORT.md. New-component mutations detected.
+M1.7 awaits human review of its mathematically incorrect original ACF criterion.
