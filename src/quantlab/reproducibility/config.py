@@ -75,7 +75,59 @@ class PlantedSignalConfig(_MarketBase):
         return self
 
 
-MarketConfig = Annotated[NullMarketConfig | PlantedSignalConfig, Field(discriminator="generator")]
+class FactorMarketConfig(_Frozen):
+    generator: Literal["factor_market"] = "factor_market"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=5_000)
+    n_signals: int = Field(ge=1, le=1_000)
+    loadings: tuple[tuple[float, ...], ...]
+    factor_covariance: tuple[tuple[float, ...], ...]
+    idiosyncratic_volatility: tuple[float, ...]
+    means: tuple[float, ...]
+    signal_coefficients: tuple[float, ...]
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+    innovation: Literal["gaussian", "student_t"] = "gaussian"
+    student_t_df: float | None = None
+
+    @model_validator(mode="after")
+    def validate_factor(self):
+        import numpy as np
+
+        b = np.asarray(self.loadings)
+        q = np.asarray(self.factor_covariance)
+        if b.ndim != 2 or b.shape[0] != self.n_assets or not 1 <= b.shape[1] <= 32:
+            raise ValueError("loadings must be N by q, 1<=q<=32")
+        if q.shape != (b.shape[1], b.shape[1]) or not np.isfinite(q).all():
+            raise ValueError("factor covariance shape/values invalid")
+        if not np.array_equal(q, q.T) or np.linalg.eigvalsh(q).min() <= 0:
+            raise ValueError("factor covariance must be symmetric positive definite")
+        for v in (self.idiosyncratic_volatility, self.means, self.signal_coefficients):
+            if len(v) != self.n_assets or not np.isfinite(v).all():
+                raise ValueError("asset parameter dimensions/values invalid")
+        if not np.isfinite(b).all() or min(self.idiosyncratic_volatility) <= 0:
+            raise ValueError("loadings finite and idiosyncratic volatility positive required")
+        if self.innovation == "student_t":
+            if (
+                self.student_t_df is None
+                or not np.isfinite(self.student_t_df)
+                or self.student_t_df <= 4
+            ):
+                raise ValueError("Student innovations require finite df>4")
+        elif self.student_t_df is not None:
+            raise ValueError("df must be omitted for Gaussian innovations")
+        estimated = (
+            self.n_periods
+            * (4 * self.n_assets * self.n_signals + 6 * self.n_assets + 2 * b.shape[1])
+            * 8
+        )
+        if estimated > 2_000_000_000:
+            raise ValueError("estimated working arrays exceed 2GB memory guard")
+        return self
+
+
+MarketConfig = Annotated[
+    NullMarketConfig | PlantedSignalConfig | FactorMarketConfig, Field(discriminator="generator")
+]
 
 
 class ExperimentConfig(_Frozen):

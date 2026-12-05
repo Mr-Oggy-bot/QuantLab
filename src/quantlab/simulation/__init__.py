@@ -1,17 +1,25 @@
 """Synthetic market generators (M0: null market and planted-signal market)."""
 
-from quantlab.reproducibility.config import NullMarketConfig, PlantedSignalConfig
+from quantlab.reproducibility.config import (
+    FactorMarketConfig,
+    NullMarketConfig,
+    PlantedSignalConfig,
+)
 from quantlab.simulation.base import SyntheticMarket
+from quantlab.simulation.factor_market import generate_factor_market
 from quantlab.simulation.null_market import generate_null_market
 from quantlab.simulation.planted_signal import generate_planted_signal_market
 
 REGISTRY = {
+    "factor_market": generate_factor_market,
     "null_market": generate_null_market,
     "planted_signal": generate_planted_signal_market,
 }
 
 
-def generate(cfg: NullMarketConfig | PlantedSignalConfig, seed: int) -> SyntheticMarket:
+def generate(
+    cfg: NullMarketConfig | PlantedSignalConfig | FactorMarketConfig, seed: int
+) -> SyntheticMarket:
     """Dispatch on ``cfg.generator`` through the registry."""
     return REGISTRY[cfg.generator](cfg, seed)  # type: ignore[operator]
 

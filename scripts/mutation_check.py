@@ -20,6 +20,49 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "factor_covariance_wrong_cholesky_orientation",
+        "src/quantlab/simulation/factor_market.py",
+        "@ np.linalg.cholesky(q).T",
+        "@ np.linalg.cholesky(q)",
+        ["tests/test_factor_market.py"],
+    ),
+    (
+        "factor_hidden_predictive_signal",
+        "src/quantlab/simulation/factor_market.py",
+        "residual_cov = b @ q @ b.T",
+        "returns[1:] += 0.1 * np.std(returns, axis=0) * signals[:-1, :, 0]\n    residual_cov = b @ q @ b.T",
+        ["tests/test_factor_market.py::test_null_no_hidden_predictive_signal"],
+    ),
+    (
+        "factor_future_signal_alignment",
+        "src/quantlab/simulation/factor_market.py",
+        "lagged[1:] = signals[:-1, :, 0]",
+        "lagged[1:] = signals[1:, :, 0]",
+        ["tests/test_factor_market.py::test_independent_exact_gaussian_reference",
+         "tests/test_factor_market.py::test_planted_conditional_mean_and_variance"],
+    ),
+    (
+        "oracle_export_reveals_latent_state",
+        "src/quantlab/evaluation/oracle.py",
+        "return Observations(market.returns, market.signals, times, times)",
+        "return market",
+        ["tests/test_truth_and_boundary.py::test_boundary_rejects_oracle_and_copies_only_observable_fields"],
+    ),
+    (
+        "observable_contract_exposes_coefficients",
+        "src/quantlab/observations.py",
+        "return_available: np.ndarray",
+        "planted_coefficients: object\n    return_available: np.ndarray",
+        ["tests/test_truth_and_boundary.py::test_boundary_rejects_oracle_and_copies_only_observable_fields"],
+    ),
+    (
+        "observable_timestamps_shifted",
+        "src/quantlab/evaluation/oracle.py",
+        "np.arange(market.n_periods)",
+        "np.arange(market.n_periods)-1",
+        ["tests/test_truth_and_boundary.py::test_boundary_rejects_oracle_and_copies_only_observable_fields"],
+    ),
+    (
         "lookahead_planted_uses_contemporaneous_signal",
         "src/quantlab/simulation/planted_signal.py",
         "lagged[0] = s_pre[:, k]\n    lagged[1:] = signals[:-1, :, k]",

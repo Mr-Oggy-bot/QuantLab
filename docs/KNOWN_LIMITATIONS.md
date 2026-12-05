@@ -59,3 +59,9 @@ M0 remediation validation completed locally; evidence in M0_REMEDIATION_REPORT.m
 Dependency-version snapshot added; this is not a cross-platform wheel lock.
 Packaging currently warns that TOML licence-table syntax is deprecated.
 Peak memory not measured for this M0 suite; CI and cross-machine checks pending.
+
+
+M1.1 boundary enforces API separation, not protection against malicious Python
+reflection or a producer forging observable values. Factors are oracle-only;
+factor recovery conditional on known realized factors does not identify PCA
+rotations. Unspecified economic rules/costs yield unresolved truth labels.

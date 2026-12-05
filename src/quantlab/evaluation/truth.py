@@ -1,0 +1,195 @@
+"""Versioned information-relative truth, with explicit unresolved states."""
+
+from dataclasses import dataclass
+from enum import StrEnum
+
+REGISTRY_VERSION = "1.0.0"
+
+
+class Category(StrEnum):
+    MARGINAL = "marginal_statistical"
+    INCREMENTAL = "incremental_statistical"
+    GROSS = "gross_economic"
+    NET = "net_economic"
+
+
+class Status(StrEnum):
+    ANALYTICAL = "analytically_established"
+    NUMERICAL = "numerically_approximated"
+    EMPIRICAL = "empirically_estimated"
+    UNRESOLVED = "unresolved"
+
+
+@dataclass(frozen=True)
+class Truth:
+    hypothesis: str
+    category: Category
+    information: tuple[str, ...]
+    baseline: tuple[str, ...]
+    status: Status
+    holds: bool | None
+    explanation: str
+    horizon: int = 1
+
+    def __post_init__(self):
+        if self.status == Status.UNRESOLVED and self.holds is not None:
+            raise ValueError("unresolved truth cannot have binary label")
+        if self.status != Status.UNRESOLVED and self.holds is None:
+            raise ValueError("established truth requires a label")
+
+
+@dataclass(frozen=True)
+class DGPTruthSpecification:
+    generator: str
+    version: str
+    observable_variables: tuple[str, ...]
+    latent_variables: tuple[str, ...]
+    information_filtration: str
+    available_predictors: tuple[str, ...]
+    prediction_horizon: str
+    decision_timestamp: str
+    execution_timestamp: str
+    conditional_expectation: str
+    conditional_variance: str
+    predictive_dependencies: str
+    transaction_cost_model: str
+    identification_assumptions: str
+
+
+SPECIFICATIONS = {
+    "null_market": DGPTruthSpecification(
+        "null_market",
+        "0.1.0",
+        ("returns", "signals"),
+        ("innovation shocks",),
+        "F_t=sigma(r_u,s_u:u<=t)",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu",
+        "sigma^2 R",
+        "none for centered returns",
+        "none; net economic truth unresolved",
+        "independent return innovations over time and independent signal streams",
+    ),
+    "planted_signal": DGPTruthSpecification(
+        "planted_signal",
+        "0.1.0",
+        ("returns", "signals"),
+        ("innovation shocks", "s_-1"),
+        "F_t=sigma(r_u,s_u:u<=t)",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu+sigma*rho*s_t,k*",
+        "sigma^2(1-rho^2)R",
+        "direct signal and inherited return-lag information",
+        "none; net economic truth unresolved",
+        "independent AR signals and residual shocks",
+    ),
+    "factor_market": DGPTruthSpecification(
+        "factor_market",
+        "1.0.0",
+        ("returns", "signals"),
+        ("common factors", "idio shocks", "s_-1"),
+        "F_t=sigma(r_u,s_u:u<=t); realized factors not observed",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu + C*s_t,0",
+        "B Q B' + diag(d^2)",
+        "cross-sectional shocks do not create temporal mean prediction",
+        "none; net economic truth unresolved",
+        "Q positive definite; fresh factors independent of F_t",
+    ),
+}
+
+
+def planted_truth(
+    rho,
+    phi,
+    predictor,
+    category=Category.MARGINAL,
+    baseline=(),
+    sigma=1.0,
+    zero_costs_explicit=False,
+):
+    if not (-1 < rho < 1 and 0 <= phi < 1 and sigma > 0):
+        raise ValueError("truth query outside stationary parameter domain")
+    info = (predictor,)
+    if category in (Category.GROSS, Category.NET):
+        if predictor != "linear_signal_rule" or (
+            category == Category.NET and not zero_costs_explicit
+        ):
+            return Truth(
+                predictor,
+                category,
+                info,
+                tuple(baseline),
+                Status.UNRESOLVED,
+                None,
+                "Requires specified rule, benchmark and execution costs",
+            )
+        return Truth(
+            predictor,
+            category,
+            info,
+            tuple(baseline),
+            Status.ANALYTICAL,
+            sigma * rho > 0,
+            "E[s_t r_(t+1)] = sigma*rho; zero benchmark; explicit zero costs if net",
+        )
+    if category == Category.MARGINAL and predictor in ("planted_signal", "return_lag"):
+        value = rho if predictor == "planted_signal" else rho * rho * phi
+        return Truth(
+            predictor,
+            category,
+            info,
+            (),
+            Status.ANALYTICAL,
+            value != 0,
+            (
+                "Nonzero covariance establishes conditional-mean dependence; "
+                "zero follows from DGP independence"
+            ),
+        )
+    if (
+        category == Category.INCREMENTAL
+        and predictor == "return_lag"
+        and baseline == ("planted_signal",)
+    ):
+        return Truth(
+            predictor,
+            category,
+            info,
+            baseline,
+            Status.ANALYTICAL,
+            False,
+            "Fresh residual independent of full F_t; signal already determines conditional mean",
+        )
+    if (
+        category == Category.INCREMENTAL
+        and predictor == "planted_signal"
+        and baseline == ("return_lag",)
+    ):
+        return Truth(
+            predictor,
+            category,
+            info,
+            baseline,
+            Status.ANALYTICAL,
+            rho != 0,
+            "Signal has fresh nondegenerate innovation and |rho|,|phi|<1",
+        )
+    return Truth(
+        predictor,
+        category,
+        info,
+        tuple(baseline),
+        Status.UNRESOLVED,
+        None,
+        "No established result for this hypothesis and information set",
+    )

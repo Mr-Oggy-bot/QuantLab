@@ -123,6 +123,7 @@ class SyntheticMarket:
     returns: np.ndarray  # (T, N) float64
     signals: np.ndarray  # (T, N, K) float64
     ground_truth: dict[str, Any] = field(default_factory=dict)
+    oracle_state: dict[str, np.ndarray] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         for arr in (self.returns, self.signals):

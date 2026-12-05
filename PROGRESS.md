@@ -155,3 +155,12 @@ See docs/M0_REMEDIATION_REPORT.md. `python -m ruff check src tests` ->
 verification -> `CLEAN INSTALL VERIFIED; HISTORICAL RETURNS HASH MATCH`.
 All historical smoke output hashes match (smoke_comparison.json); historical
 manifests and ledger prefix preserved. M0 source will be committed before M1.
+
+
+## M1.1 implementation and preregistration
+
+M0 gate commit: 1be966b. Truth registry, explicit observable/oracle contracts,
+factor generator, independent algebraic/reference tests and targeted pilot
+are implemented. M1.1 validation and pilot: NOT EXECUTED at preregistration.
+No later generator started. Statistical thresholds fixed in M1_1_SPECIFICATION.md
+and configs/m1_1_pilot.json before execution.

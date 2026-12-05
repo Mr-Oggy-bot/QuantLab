@@ -1,0 +1,17 @@
+{
+  "preregistration_id": "m1_1_targeted_pilot_v1",
+  "generator_version": "1.0.0",
+  "replication_precision": {"confidence": 0.95, "worst_case_halfwidth": 0.05},
+  "base": {"T": 756, "N": 5, "K": 10, "phi": 0.5, "ic": 0.0, "innovation": "gaussian", "dependence": 0.3},
+  "vary_one_factor": {"T": [252, 2520], "N": [20, 50], "K": [50, 200], "phi": [0.0, 0.9, 0.98], "ic": [0.02, 0.05, 0.10], "innovation": ["student_t"], "dependence": [0.0, 0.8]},
+  "paired_power_control": {"ic": 0.10, "note": "Repeat each nuisance-factor level with null and planted IC, deduplicating exact cases"},
+  "seed_root": 61431,
+  "alpha": 0.05,
+  "null_size_binomial_band": [0.0005, 0.9995],
+  "coverage_binomial_band": [0.0005, 0.9995],
+  "minimum_large_sample_power": 0.8,
+  "pilot_wall_seconds_per_configuration": 1800,
+  "pilot_cpu_seconds_per_configuration": 1800,
+  "planned_final_cpu_seconds_maximum": 86400,
+  "execution": "serial; BLAS threads fixed at 1; scalar asset-0 estimator only; no pooled-independent-assets inference"
+}

@@ -97,3 +97,18 @@ results/experiments output trees; Git dirtiness includes these trees.
 mutation checks, clean install and byte-identical historical output reproduction
 are recorded in M0_REMEDIATION_REPORT.md. Gate met locally; preserve CI and
 cross-machine limitations. Commit M0 remediation before starting M1.
+
+
+**D-021 ? 2026-12-05 ? Truth and operational oracle boundary before M1.1.**
+Information-relative truth has analytical/numerical/empirical/unresolved statuses.
+Research accepts an exact observable-only immutable contract. This is not a hostile
+code sandbox; prefix/independent-reference tests complement metadata validation.
+New oracle_state field does not change M0 arrays or historical ground_truth.
+
+**D-022 ? 2026-12-05 ? M1.1 factor laboratory.** New factor_market@1.0.0,
+with mathematical specification and thresholds in M1_1_SPECIFICATION.md.
+Before execution, corrected the Student covariance-SE derivation to include
+(2*kappa-1)*S_ij^2, not kappa*S_ij^2. No observed results informed thresholds.
+Pilot configs/m1_1_pilot.json uses 385 replications from worst-case MC precision,
+paired null/planted nuisance levels, serial execution and one BLAS thread.
+No new dependency, no factor-PCA identifiability claim.
