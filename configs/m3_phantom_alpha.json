@@ -1,0 +1,71 @@
+{
+  "preregistration_id": "m3_phantom_alpha_pilot_v1",
+  "classification": "exploratory",
+  "data_partition": "synthetic_ground_truth",
+  "description": "Phantom Alpha pilot: how implementation defects manufacture apparent performance on synthetic null and planted-signal markets. Human-readable design and hypotheses: docs/M3_PHANTOM_ALPHA_PREREGISTRATION.md",
+  "replications": 200,
+  "seed_root": 3000000,
+  "seed_rule": "seed = seed_root + rep; the SAME seed drives both DGPs (planted with rho=0 is bit-identical to null_market) and all strategies/variants (common random numbers)",
+  "periods_per_year": 252,
+  "initial_cash": 1.0,
+  "dgps": {
+    "null": {"generator": "null_market", "n_periods": 1260, "n_assets": 10, "n_signals": 3, "mean_return": 0.0, "volatility": 0.01, "cross_correlation": 0.3, "signal_persistence": 0.9, "innovation": "gaussian"},
+    "planted": {"generator": "planted_signal", "n_periods": 1260, "n_assets": 10, "n_signals": 3, "mean_return": 0.0, "volatility": 0.01, "cross_correlation": 0.3, "signal_persistence": 0.9, "innovation": "gaussian", "signal_ic": 0.05, "planted_signal_index": 0}
+  },
+  "execution_conditions": {"fixed_fee": 0.0, "proportional_rate": 0.0005, "half_spread_rate": 0.0005, "volatility_rate": 0.0, "impact_coefficient": 0.0, "liquidity_notional": "inf", "status": "synthetic assumption, not empirical"},
+  "strategies": ["equal_weight", "signal_tilt_k0", "return_momentum"],
+  "variants": {
+    "correct": "close timing, delay 1, costs debited, start-of-period weights",
+    "look_ahead": "as correct but the strategy view at CLOSE(t) includes rows through t+2 (sees r_{t+2}, the first return its delay-1 fill earns)",
+    "cost_omission": "as correct but fees and implicit costs refunded to cash",
+    "instantaneous": "close timing, delay 0 (fills at the close that produced F_t)",
+    "retrospective_weights": "correct run, period returns recomputed with end-of-period weights (costs kept)"
+  },
+  "metrics": {
+    "ann_mean": "periods_per_year * mean(net simple returns)",
+    "sharpe": "sqrt(P) * mean / sd(ddof=1) of net returns, rf = 0",
+    "turnover": "mean per-period traded notional / previous NAV",
+    "ann_cost": "P * mean((fees + implicit)/previous NAV)",
+    "max_drawdown": "including initial capital",
+    "nw_one_sided_p": "Newey-West (Bartlett, L=floor(4(n/100)^(2/9))=7) one-sided p for mean net return > 0",
+    "naive_one_sided_p": "i.i.d. t-test one-sided p for mean net return > 0",
+    "gross_two_sided_p_nw/naive": "two-sided tests of mean gross return (holding P&L / previous NAV) = 0"
+  },
+  "inference": {
+    "unit": "independent seed; paired difference variant - correct within (dgp, strategy, seed)",
+    "test": "one-sided one-sample t on R paired differences, df R-1",
+    "family": "primary hypotheses H1-H5 below, Bonferroni alpha 0.05/16 one-sided",
+    "decision": "supported if p < 0.05/16 in the predicted direction; contradicted if the one-sided p in the opposite direction < 0.05/16; otherwise inconclusive",
+    "rates": "Wilson 95% intervals for rejection / discovery proportions across seeds",
+    "size_band": "binomial 0.0005/0.9995 quantiles of Binomial(R, 0.05) for gross two-sided size checks"
+  },
+  "primary_hypotheses": [
+    {"id": "H1a", "dgp": "null", "strategy": "return_momentum", "variant": "look_ahead", "metric": "sharpe", "direction": "greater"},
+    {"id": "H1b", "dgp": "planted", "strategy": "return_momentum", "variant": "look_ahead", "metric": "sharpe", "direction": "greater"},
+    {"id": "H2a", "dgp": "null", "strategy": "equal_weight", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H2b", "dgp": "null", "strategy": "signal_tilt_k0", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H2c", "dgp": "null", "strategy": "return_momentum", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H2d", "dgp": "planted", "strategy": "equal_weight", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H2e", "dgp": "planted", "strategy": "signal_tilt_k0", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H2f", "dgp": "planted", "strategy": "return_momentum", "variant": "cost_omission", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H3", "dgp": "planted", "strategy": "signal_tilt_k0", "variant": "instantaneous", "metric": "sharpe", "direction": "greater"},
+    {"id": "H4a", "dgp": "null", "strategy": "equal_weight", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H4b", "dgp": "null", "strategy": "signal_tilt_k0", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H4c", "dgp": "null", "strategy": "return_momentum", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H4d", "dgp": "planted", "strategy": "equal_weight", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H4e", "dgp": "planted", "strategy": "signal_tilt_k0", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H4f", "dgp": "planted", "strategy": "return_momentum", "variant": "retrospective_weights", "metric": "ann_mean", "direction": "greater"},
+    {"id": "H5", "comparison": "planted minus null, same seed, correct variant", "strategy": "signal_tilt_k0", "metric": "sharpe", "direction": "greater"}
+  ],
+  "secondary_reported_without_decision": [
+    "all other (dgp, strategy, variant) paired differences, two-sided, both metrics",
+    "instantaneous on null DGP (no predicted direction)",
+    "look_ahead on equal_weight and signal_tilt (predicted ~no effect: neither uses returns; signals independent of returns in null; planted contemporaneous corr rho*phi)",
+    "gross-return size of naive and NW two-sided tests, correct variant, null DGP, against size_band",
+    "spurious positive-discovery rate (one-sided p<0.05, net) by variant on the null DGP, naive and NW",
+    "strategy ranking by Sharpe: share of seeds each strategy ranks first, and mean Kendall tau of each variant's ranking vs correct",
+    "H4 magnitude: equal_weight approximate prediction P*sigma^2*(1-1/N)*(1-c') = 0.0159 per year (c'=0.3 null, 0.29925 planted; neglects O(sigma^3) terms and weight drift)"
+  ],
+  "budget": {"max_wall_seconds": 3600, "blas_threads": 1, "processes": 1},
+  "analysis_code": "scripts/m3_phantom_alpha.py and src/quantlab/evaluation/phantom_alpha.py at the commit recorded in the manifest"
+}

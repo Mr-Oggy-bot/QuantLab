@@ -1,0 +1,2 @@
+preregistered run requires a clean committed working tree
+EXIT: 1

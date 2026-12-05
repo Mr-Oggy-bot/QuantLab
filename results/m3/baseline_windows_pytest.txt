@@ -1,0 +1,17 @@
+........................................................................ [ 36%]
+.....................................F.................................. [ 72%]
+........................................................                 [100%]
+================================== FAILURES ===================================
+______________ test_arch_independent_same_innovations_recursion _______________
+
+    @pytest.mark.oracle
+    def test_arch_independent_same_innovations_recursion():
+        # Mandatory acceptance oracle: import errors must fail, never skip silently.
+>       from arch.univariate import GARCH
+E       ModuleNotFoundError: No module named 'arch'
+
+tests\test_garch_market.py:128: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_garch_market.py::test_arch_independent_same_innovations_recursion
+1 failed, 199 passed in 133.25s (0:02:13)
+EXIT: 1

@@ -1,0 +1,15 @@
+COMMAND: node build/m2-m5-integration/merge.cjs --apply
+master c158af4cbc79d757292cb827b5da5756db6b68a1
+agents/codex-m2 e5f78667e975de520e2ff27060c3e9b21d187eed
+agents/claude-m3 8e5a45177a3952189d08a957dac3fa61f3466ce7
+agents/codex-m4 0986e7728c6bb1d80e9c77f31f602e08220cf6b6
+agents/codex-m5 29787c56e318f37e55aad8ec1c43cc3513ef1648
+git merge-base --is-ancestor c158af4 e5f7866: exit 0
+git merge-base --is-ancestor e5f7866 0986e77: exit 0
+git merge-base --is-ancestor 0986e77 29787c5: exit 0
+git merge-base --is-ancestor c158af4 8e5a451: exit 0
+Root ledger SHA-256 e8f4073613899d0d501a8b0a1f9a60847595dd38edcdbf2305c868404375ee9d; M3 snapshot SHA-256 bfa0843b747add4d0e6daab715b66a5635d05b193638ae4366335acd17f9a9ec; exact prefix, 8 appended records
+29787c5: 379 protected evidence and preregistration blobs, 27 manifests, 192 M5 trial file hashes verified
+8e5a451: 156 protected evidence and preregistration blobs, 24 manifests, 0 M5 trial file hashes verified
+CHECKPOINTS AND HISTORICAL RECEIPTS VERIFIED
+MERGE RESOLUTION: audited append-only document suffixes; immutable root ledger and separate exact M3 snapshot
