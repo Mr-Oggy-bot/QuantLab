@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from fractions import Fraction
 
 import numpy as np
 
@@ -90,7 +91,18 @@ class FillContext:
 
 def _round_lot(x: float, lot: float) -> float:
     """Round a nonnegative quantity down to the lot grid (lot 0 = fractional)."""
-    return x if lot == 0.0 else math.floor(x / lot) * lot
+    if lot == 0.0:
+        return x
+    size, grid = Fraction(str(x)), Fraction(str(lot))
+    return float((size // grid) * grid)
+
+
+def _target_lot(weight: float, nav: float, price: float, projected: float, lot: float) -> float:
+    """Compute the target difference on the decimal input grid before flooring."""
+    w, v, p, q, grid = (Fraction(str(value)) for value in (weight, nav, price, projected, lot))
+    delta = w * v / p - q
+    lots = abs(delta) // grid
+    return float(lots * grid if delta > 0 else -lots * grid)
 
 
 def execute_orders(

@@ -472,3 +472,58 @@ acceptance remain open. Full report: docs/M3_PROVISIONAL_AUDIT.md.
   * Three v1 attempts are retained: one refused, two aborted.
 * Read-only reviews of Codex M2 (e5f7866), M4 (0986e77) and M5 (29787c5):
   docs/independent_review/M2_M3_M4_M5_INTEGRATION_REVIEW.md.
+
+## M2–M5 controlled source integration, 2026-12-06
+
+The clean integration checkout merged the original M3 checkpoint as the second
+parent of `013b0e7`. D-INT-01 and D-INT-02 record the authorization and the
+append-only document and ledger resolutions. Checkpoint verification, original
+refs and protected evidence are recorded in
+[the checkpoint receipt](results/integration/m2_m5/checkpoints.txt).
+
+Before implementing bridges, the combined source ran in a fresh approved WSL2
+clone. `python -m ruff check src tests` returned `All checks passed!`.
+`python -m ruff format --check src tests` returned `107 files already formatted`.
+`python -m pytest` returned `355 passed in 30.82s`; maximum RSS was 282416 KiB
+as reported by `/usr/bin/time`.
+[Baseline logs](results/integration/m2_m5/baseline/)
+
+The bridge adds the witnessed financial contract, audited long-only allocations,
+typed strategy instructions, fixed-cohort discovery and fit binding. The first
+focused run of `python -m pytest -q tests/integration/test_m2_m5.py` returned
+`2 failed, 9 passed in 6.48s` because two test steps omitted required search-budget
+fields. After specifying the fixture budget and adding the pending-order case,
+the focused command returned `12 passed in 3.77s`. The synthetic campaign
+registration must be pinned with the analysis code before executing its cases.
+
+The bridge recheck in approved WSL2 used an overlay in a disposable Linux clone.
+`python -m ruff check src tests` returned `All checks passed!`.
+`python -m ruff format --check src tests` returned `113 files already formatted`.
+`python -m pytest` returned `367 passed in 29.30s` and maximum RSS `285296 KiB`.
+`python scripts/m2_m5_mutations.py` returned `INTEGRATION MUTANTS DETECTED: 12/12`
+after adding an assertion for the unintended sale that survived the first run
+(`11/12`). The initial M5 mutation command refused a renamed edit site.
+The unchanged suite reran after restoring the site and returned
+`M5 MUTANTS DETECTED: 12/12`. Original M1–M4 and independent reference results
+are recorded in the [acceptance audit](docs/INTEGRATION_ACCEPTANCE_AUDIT.md).
+
+`python scripts/m2_m5_evidence.py --historical` checked `402 exact blobs`,
+`192 M5 chains`, and returned `3 matching M1 replays, 7 differing` in WSL2.
+The original `c158af4` clean clone shows the same seven run IDs differing in
+WSL2. The original receipts and all historical outcomes are retained.
+
+Automatic approval review rejected the local analysis commit under AGENTS.md.
+The preregistration commit, end-to-end campaign, integrated replay and clean
+clone of the bridge are **NOT EXECUTED**. See the
+[blocker register](docs/INTEGRATION_BLOCKER_REGISTER.md).
+
+## Independent audit remediation, 2026-12-06
+
+The owner explicitly authorized the local remediation analysis commit. The
+committed Claude audit at `c8fa3bc` was reproduced on `013b0e7` with `--runxfail`,
+returning `4 failed, 72 passed in 2.30s`. The four assertions are now normal
+regressions. The combined focused audit/project recheck returned `147 passed in
+14.99s`. `python scripts/audit_remediation_mutations.py` returned `AUDIT
+REMEDIATION MUTANTS DETECTED: 8/8`.
+[Original reproduction](results/integration/m2_m5/audit-original-013b0e7.txt),
+[Remediation verification logs](results/integration/m2_m5/remediation/preflight/)

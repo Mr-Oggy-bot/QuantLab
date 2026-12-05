@@ -1,0 +1,11 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_m5_evidence.py --historical
+Traceback (most recent call last):
+  File "/tmp/quantlab-integration-verify.dr9hXq2O/clone/scripts/m2_m5_evidence.py", line 107, in <module>
+    historical()
+  File "/tmp/quantlab-integration-verify.dr9hXq2O/clone/scripts/m2_m5_evidence.py", line 52, in historical
+    raise ValueError(f"historical M1 replay disagreement: {report.checks}")
+ValueError: historical M1 replay disagreement: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+Command exited with non-zero status 1
+wall_seconds=0.78 peak_RSS_KiB=113672
+EXIT: 1

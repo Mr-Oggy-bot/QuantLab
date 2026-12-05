@@ -277,6 +277,8 @@ def main():
     git = git_state(ROOT)
     if git["dirty"] is not False or not git["commit"]:
         raise ValueError("pilot requires a clean committed checkout")
+    if git["commit"][:7] not in {"4d646ac", "3fa2b05"}:
+        raise ValueError("historical M5 pilot: reproduce from its original commit and protocol")
     registration = subprocess.check_output(["git", "show", f"HEAD:{REGISTRATION}"], cwd=ROOT)
     opts = tomllib.loads(registration.decode())
     if (

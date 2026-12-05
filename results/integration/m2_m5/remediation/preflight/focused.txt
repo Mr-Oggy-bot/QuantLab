@@ -1,0 +1,8 @@
+SUBJECT preflight
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q audit_lab/tests tests/integration/test_m2_m5.py tests/integration/test_audit_remediation.py tests/test_m5_discovery.py tests/test_m2_temporal.py tests/test_m4_research.py
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+147 passed in 14.99s
+wall_seconds=16.76 peak_RSS_KiB=133352
+EXIT: 0

@@ -2,7 +2,7 @@
 
 import math
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import pairwise
 from statistics import fmean, pstdev
 from typing import Literal
@@ -12,17 +12,45 @@ from quantlab.data.temporal import TemporalIndex, TemporalView, Unavailable, rea
 
 
 @dataclass(frozen=True, slots=True)
+class Freshness:
+    mode: Literal["exact", "carry"]
+    max_age: timedelta | None = None
+
+    def __post_init__(self):
+        if self.mode not in {"exact", "carry"} or (
+            self.max_age is not None and (self.mode != "carry" or self.max_age < timedelta(0))
+        ):
+            raise ValueError("invalid reference freshness policy")
+
+    def require(self, reference: datetime, decision: datetime):
+        age = decision - reference
+        if (
+            age < timedelta(0)
+            or (self.mode == "exact" and age != timedelta(0))
+            or (self.max_age is not None and age > self.max_age)
+        ):
+            raise Unavailable("latest available observation violates the declared freshness policy")
+
+
+def source_freshness(kind: str) -> Freshness:
+    return Freshness("exact" if kind in {"bar", "return"} else "carry")
+
+
+@dataclass(frozen=True, slots=True)
 class Input:
     kind: Literal["bar", "return", "macro", "treasury_yield"]
     series: str | None = None
     dimension: str = ""
     lag: int = 0
+    freshness: Freshness | None = None
 
     def __post_init__(self):
         if self.kind not in {"bar", "return", "macro", "treasury_yield"}:
             raise ValueError("unsupported feature input")
         if type(self.lag) is not int or self.lag < 0:
             raise ValueError("lags must be nonnegative integers")
+        if self.freshness is None:
+            object.__setattr__(self, "freshness", source_freshness(self.kind))
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,10 +120,14 @@ class Witness:
     available: datetime
     children: tuple["Witness", ...] = ()
     provenance: Provenance | None = None
+    freshness: Freshness | None = None
+    latest_reference: datetime | None = None
 
     def verify(self) -> None:
         if self.available > self.decision:
             raise Unavailable("dependency exceeds its decision cutoff")
+        if self.freshness is not None:
+            self.freshness.require(self.latest_reference, self.decision)
         if self.children:
             if self.provenance is not None or self.available != max(
                 c.available for c in self.children
@@ -132,13 +164,22 @@ def _result(
     observation: datetime,
     children: tuple[Witness, ...],
     units: str,
+    freshness: Freshness | None = None,
+    latest_reference: datetime | None = None,
 ) -> FeatureValue:
     if not math.isfinite(value):
         raise ValueError("feature evaluation produced a nonfinite value")
     return FeatureValue(
         value,
         observation,
-        Witness(operation, view.decision, max(child.available for child in children), children),
+        Witness(
+            operation,
+            view.decision,
+            max(child.available for child in children),
+            children,
+            freshness=freshness,
+            latest_reference=latest_reference,
+        ),
         units,
     )
 
@@ -148,6 +189,8 @@ def _rows(node: Input, view: TemporalView, instrument: str, size: int):
     end = len(rows) - node.lag
     if end < size:
         raise Unavailable("insufficient eligible trailing observations")
+    latest = rows[-1].clock.observation
+    node.freshness.require(latest, view.decision)
     selected = rows[end - size : end]
     values = [row.close if row.kind == "bar" else row.value for row in selected]
     if any(value is None for value in values):
@@ -164,7 +207,7 @@ def _rows(node: Input, view: TemporalView, instrument: str, size: int):
     }
     if len(units) != 1:
         raise ValueError("feature window crosses a unit change")
-    return selected, values, units.pop()
+    return selected, values, units.pop(), latest
 
 
 def _zscore(value: float, reference: list[float]) -> float:
@@ -187,9 +230,16 @@ class FeatureCompiler:
         self, expression: Expression, view: TemporalView, instrument: str
     ) -> FeatureValue:
         if type(expression) is Input:
-            rows, values, units = _rows(expression, view, instrument, 1)
+            rows, values, units, latest = _rows(expression, view, instrument, 1)
             return _result(
-                "input", view, values[0], rows[0].clock.observation, (_leaf(rows[0], view),), units
+                "input",
+                view,
+                values[0],
+                rows[0].clock.observation,
+                (_leaf(rows[0], view),),
+                units,
+                expression.freshness,
+                latest,
             )
         if type(expression) is Window:
             return self._window(expression, view, instrument)
@@ -253,7 +303,7 @@ class FeatureCompiler:
 
     def _window(self, expression: Window, view: TemporalView, instrument: str):
         size = expression.size + (expression.operation == "momentum")
-        rows, values, units = _rows(expression.source, view, instrument, size)
+        rows, values, units, latest = _rows(expression.source, view, instrument, size)
         if expression.source.kind in {"bar", "return"}:
             for left, right in pairwise(rows):
                 predecessor = right.preceding_close if right.kind == "bar" else right.start
@@ -275,5 +325,12 @@ class FeatureCompiler:
             for current in values[1:]:
                 value += expression.alpha * (current - value)
         return _result(
-            expression.operation, view, value, rows[-1].clock.observation, witnesses, units
+            expression.operation,
+            view,
+            value,
+            rows[-1].clock.observation,
+            witnesses,
+            units,
+            expression.source.freshness,
+            latest,
         )

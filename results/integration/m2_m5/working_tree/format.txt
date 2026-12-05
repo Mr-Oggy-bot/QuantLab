@@ -1,0 +1,5 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff format --check src tests
+113 files already formatted
+wall_seconds=0.07 peak_RSS_KiB=28704
+EXIT: 0

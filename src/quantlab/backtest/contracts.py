@@ -9,11 +9,15 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import numpy as np
 
+if TYPE_CHECKING:
+    from quantlab.backtest.intents import InstructionRecord
+
 ENGINE_VERSION = "1.0.0"
+TYPED_ENGINE_VERSION = "1.1.0"
 WEIGHT_TOLERANCE = 1e-12
 
 
@@ -41,6 +45,7 @@ class MarketPanel:
     instrument_ids: tuple[str, ...] = ()
     feature_names: tuple[str, ...] = ()
     provenance: dict[str, str] = field(default_factory=dict)
+    execution_marks_only: bool = False
 
     def __post_init__(self) -> None:
         close = np.asarray(self.close, dtype=np.float64)
@@ -232,6 +237,7 @@ class TradeRecord:
     fee: float
     implicit_cost: float
     reason: str
+    cancellation_period: int | None = None
 
 
 @dataclass(frozen=True)
@@ -256,6 +262,7 @@ class BacktestResult:
     config: ExecutionConfig
     initial_cash: float
     engine_version: str = ENGINE_VERSION
+    instructions: tuple[InstructionRecord, ...] = ()
 
     def returns(self) -> np.ndarray:
         """Per-period simple portfolio returns NAV_t / NAV_{t-1} - 1, NAV_{-1} = initial cash."""

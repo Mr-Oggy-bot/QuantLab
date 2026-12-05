@@ -483,3 +483,45 @@ paths and blobs. Git found no source, dependency, specification, agent-rule,
 registry or acceptance-criteria conflicts. The M2 side's Windows tzdata marker
 and existing lock files carry forward. See the checkpoint and merge receipts in
 `results/integration/m2_m5/`.
+
+**D-INT-03, 2026-12-06. Separate historical venue marks from research data.**
+Bind the M2 version and fixed venue, currency, universe and calendar to an
+order-preserving session map. Require raw first-release bars and action coverage.
+Legacy M3 strategies continue to use their original view. Adapted market panels
+require typed instructions and do not expose mark-backed portfolio state to
+strategies. Delayed research data stays at its economic event and enters views
+only as of publication. See UNIFIED_FINANCIAL_CONTRACT.md.
+
+**D-INT-04, 2026-12-06. Make allocation and abstention explicit.** Use the
+existing M4 budget residual bound for a recorded single-coordinate repair,
+subject to all declared box, cash and gross constraints. Keep the legacy M3
+validation tolerance and fill-time cash controls. Typed abstention preserves
+pending orders. Liquidation and cancellation explicitly cancel unfilled orders.
+Zero exposure follows normal scheduling. See NUMERICAL_FEASIBILITY_POLICY.md.
+
+**D-INT-05, 2026-12-06. Freeze the integrated eligible cohort and campaign.**
+Integrated M5 comparisons use a common published-label/observable-control cohort.
+Candidates with missing inputs on that cohort receive an unavailable outcome.
+The M4 strategy verifies the fit-cutoff eligible cohort fingerprint and freezes
+the selected expression. Numerical and accounting checks and case expectations
+are fixed in `campaigns/m2_m5_integration_v1/prereg.toml`. These engineering
+checks produce no discovery error-control claim.
+
+**D-INT-06, 2026-12-06. Retain replay mismatches and the pinning blocker.**
+The original M1 and integrated WSL2 checks identify the same seven hash
+mismatches. Retain the original manifests and observations and leave the
+cross-environment claim open. Automatic approval review rejected the local
+analysis commit under AGENTS.md. Local working-tree evidence supports only the
+scope recorded in INTEGRATION_ACCEPTANCE_AUDIT.md. The registered campaign
+must start from a clean analysis commit authorized by the owner.
+
+**D-INT-07, 2026-12-06. Implement the independent-audit corrections prospectively.**
+Use a fixed panel cohort, equal-instrument time-series IC, and a frozen discovery
+orientation. Trial evidence distinguishes separate estimands and retains raw
+attempts. Search proposals depend on observable types and anonymous bindings.
+Separate market freshness, carry and release rules by source. Close labels match
+close fills by horizon, and idealized fills have no executable classification.
+Forward M3 events use new per-run anchored chains; original ledgers stay exact.
+The owner explicitly authorized the pinned local analysis commit. The new
+preregistered benchmark uses independent paired paths and does not amend prior
+outcomes. See INTEGRATION_AUDIT_REMEDIATION.md.

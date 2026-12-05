@@ -90,3 +90,15 @@ and exact-copy controls demonstrate why marginal association alone is insufficie
 Regime truth is scoped to the named DGP and observed or scorer-only information
 set. Unrecognized or unidentifiable expressions get explicit abstentions. Neither
 a graph edge nor a large selected IC is an established causal relationship.
+
+## Prospective independent-audit remediation
+
+The sections above describe the frozen M5 recovery pilot. New searches use a
+name-neutral grammar and a fixed comparison cohort across instruments. Their
+primary estimand is the equal-instrument mean of within-instrument time-series
+IC. Cross-sectional and pooled Pearson IC are separate descriptive outputs.
+Assessment freezes direction on discovery data and reports an opposing sign
+separately. Discovery has statistical and incremental statistical outputs.
+Gross and net synthetic outcomes require interval-matched M3 accounting.
+The [challenge specification](M5_DISCOVERY_CHALLENGE_SPECIFICATION.md) defines
+the prospective estimator, missingness, warmup and benchmark commitments.

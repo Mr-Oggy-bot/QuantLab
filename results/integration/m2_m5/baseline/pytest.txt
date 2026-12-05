@@ -1,0 +1,50 @@
+CLONE_HEAD 013b0e7a5fa17f1671868b326b0690006561581c
+COMMAND: python -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/quantlab-integration-baseline.JZqWzWbT
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.28
+collected 355 items
+
+tests/backtest/test_accounting_handcalc.py ....................          [  5%]
+tests/backtest/test_defects.py .......                                   [  7%]
+tests/backtest/test_metrics.py .............                             [ 11%]
+tests/backtest/test_oracle_agreement.py ................................ [ 20%]
+...........                                                              [ 23%]
+tests/backtest/test_phantom_alpha_analysis.py ...                        [ 24%]
+tests/backtest/test_splits.py ....                                       [ 25%]
+tests/backtest/test_strategies.py ..                                     [ 25%]
+tests/backtest/test_timing_and_leakage.py ..............                 [ 29%]
+tests/integration/test_m2_datasets.py ...                                [ 30%]
+tests/integration/test_provenance.py .....                               [ 32%]
+tests/integration/test_run_and_verify.py .......                         [ 34%]
+tests/leakage/test_timing.py ...                                         [ 34%]
+tests/mathematical/test_closed_forms.py ...............                  [ 39%]
+tests/property_based/test_generator_properties.py .....                  [ 40%]
+tests/statistical/test_null_market.py ................                   [ 45%]
+tests/statistical/test_planted_signal.py ..........                      [ 47%]
+tests/test_calibration.py .                                              [ 48%]
+tests/test_correlated_predictive.py .......                              [ 50%]
+tests/test_execution_costs.py ............                               [ 53%]
+tests/test_factor_market.py ..............                               [ 57%]
+tests/test_final_leakage_audit.py ..                                     [ 58%]
+tests/test_garch_market.py .............                                 [ 61%]
+tests/test_hypothesis_registry.py ...                                    [ 62%]
+tests/test_m2_temporal.py ...............                                [ 66%]
+tests/test_m4_arch.py ...                                                [ 67%]
+tests/test_m4_research.py ...............                                [ 71%]
+tests/test_m5_discovery.py .............                                 [ 75%]
+tests/test_pilot_evidence.py .                                           [ 75%]
+tests/test_regime_market.py ...............                              [ 80%]
+tests/test_resampling.py ...........                                     [ 83%]
+tests/test_stochastic_volatility.py ............                         [ 86%]
+tests/test_structural_break.py .........                                 [ 89%]
+tests/test_truth_and_boundary.py ........                                [ 91%]
+tests/unit/test_config.py .....................                          [ 97%]
+tests/unit/test_determinism.py ..........                                [100%]
+
+============================= 355 passed in 30.82s =============================
+wall_seconds=31.82 peak_RSS_KiB=282416
+EXIT: 0

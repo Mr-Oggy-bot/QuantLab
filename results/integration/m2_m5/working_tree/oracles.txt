@@ -1,0 +1,6 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/test_garch_market.py tests/test_m4_arch.py tests/backtest/test_metrics.py::test_newey_west_matches_statsmodels
+.................                                                        [100%]
+17 passed in 3.85s
+wall_seconds=4.56 peak_RSS_KiB=192388
+EXIT: 0

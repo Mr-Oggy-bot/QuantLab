@@ -1,0 +1,97 @@
+id = "m2_m5_integration_v1"
+partition = "synthetic_ground_truth"
+classification = "exploratory engineering verification"
+analysis_code = "clean pinned Git commit recorded in the registration event before execution"
+seed = 620105
+assets = 2
+periods = 32
+signals = 2
+fit_cutoff_period = 17
+risk_aversion = 30.0
+initial_cash = 100.0
+held_out_execution = "close with one additional trading session of delay"
+forecast_horizon = 2
+
+[research_design]
+null = "H0 is zero population predictive correlation. Descriptive IC and net P&L only; no rejection rule."
+planted = "H1 has a direct observable predictor. Check the selected expression's M4 fit against independent scalar least squares. No minimum recovery claim."
+missingness = "Use the same eligible label/control cohort for ranking; candidate missingness on that cohort makes the candidate unrankable."
+selection = "Use the first M5 ranked expression with its canonical identity. Fit and freeze at the registered close. All proposals and outcomes remain in ledgers."
+accounting = "Independent 60-digit Decimal replay for cash, positions, NAV and explicit fees. Compare source returns to execution marks."
+arithmetic = "Cash, NAV and cost checks use abs error <= 1e-12 * max(1, reference magnitude). Position and coefficient checks use the same formula. Return reconstruction uses 16 * binary64 epsilon * (1 + abs(return))."
+uncertainty = "One deterministic path per case, paired on common draws where specified. Report null, adverse, refused and inconclusive results; no sampling interval or significance decision."
+failure = "Any violated identity or unexpected refusal is recorded as a failed case. All cases run, and any failure makes the run incomplete for provisional integration."
+
+[search]
+algorithm = "exhaustive"
+attempts = 12
+work = 20000
+depth = 4
+minimum_coverage = 0.65
+complexity_penalty = 0.02
+
+[[cases]]
+id = "pure_null"
+generator = "null_market"
+expected = "complete; report descriptive association and any null selections"
+
+[[cases]]
+id = "planted_direct"
+generator = "planted_signal"
+signal_ic = 0.5
+expected = "eligible fit, Decimal agreement, and comparison with closed-form least squares"
+
+[[cases]]
+id = "delayed_publication"
+generator = "planted_signal"
+signal_ic = 0.5
+bar_hours = 2
+signal_hours = 8
+label_hours = 8
+expected = "execution keeps the original session; inputs and training labels respect separate publication clocks"
+
+[[cases]]
+id = "persistent_predictor"
+generator = "planted_signal"
+signal_ic = 0.5
+signal_persistence = 0.85
+expected = "eligible fit and Decimal agreement; descriptive association"
+
+[[cases]]
+id = "transaction_cost_disturbance"
+generator = "planted_signal"
+signal_ic = 0.5
+fixed_fee = 0.02
+proportional_rate = 0.001
+half_spread_rate = 0.0005
+expected = "same forecasts as direct case; positive charged costs, Decimal agreement after costs"
+
+[[cases]]
+id = "missing_execution_price"
+generator = "null_market"
+expected = "one removed executable bar is refused before strategy construction"
+
+[[cases]]
+id = "instrument_permutation"
+generator = "planted_signal"
+signal_ic = 0.5
+expected = "reverse columns and inputs together; same canonical choice and restored positions/NAV"
+
+[[cases]]
+id = "model_abstention"
+generator = "planted_signal"
+signal_ic = 0.5
+label_hours = 8760
+expected = "no comparable candidate, no eligible fit, no orders, and cash stays at initial NAV"
+
+[[cases]]
+id = "portfolio_boundary"
+generator = "null_market"
+expected = "repair one budget coordinate at both solver limits, record every submitted constraint, reject gross above the limit and negative cash"
+
+[[cases]]
+id = "injected_cross_component_leakage"
+generator = "planted_signal"
+signal_ic = 0.5
+future_pulse = 1000.0
+expected = "later revised predictor cannot change the earlier fit or decision; a cutoff shifted to admit the revision changes the reference signal"

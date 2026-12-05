@@ -1,0 +1,26 @@
+id = "m5_discovery_challenge_v1"
+partition = "synthetic_ground_truth"
+classification = "exploratory descriptive benchmark"
+analysis = "Run from the clean analysis commit recorded before generation."
+seeds = [720401, 720402, 720403, 720404, 720405, 720406]
+periods = 128
+assets = 3
+warmup = 8
+horizon = 1
+shortlist = 3
+minimum_directional_ic = 0.08
+minimum_oracle_alignment = 0.80
+cases = ["interaction", "nonlinear", "redundant", "persistent", "regime", "null", "unstable", "unsupported"]
+baseline = "Same panel estimand and execution-independent ranking restricted to offered predictor terminals and the observable return control."
+comparison = "Exhaustive grammar search vs terminal baseline on paired seeds. Discovery and evaluation have distinct simulated innovations and observations."
+direction = "Freeze the discovery panel-mean IC sign. Report evaluation association above the floor in that sign, opposite sign, or inconclusive."
+recovery = "A directionally stable result with absolute within-asset oracle-driver alignment averaged over the held-out panel above the registered threshold. No recovery eligibility for null, unsupported or unstable cases."
+families = "Report raw selections and distinct seed/arm expression families linked by exact canonical identity and explicit outer sign or nonzero scalar symmetries. Retain all raw identities."
+limits = "Descriptive, no reference null distribution, test, family-wise error rate, calibrated false-discovery claim, or economic evidence."
+
+[search]
+attempts = 144
+work = 2500000
+depth = 4
+minimum_coverage = 0.75
+complexity_penalty = 0.01

@@ -1,13 +1,14 @@
 """Four effort-bounded discovery baselines with complete attempt receipts."""
 
 from collections import deque
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
+from itertools import combinations, combinations_with_replacement
 from math import isfinite
 from random import Random
 
 import numpy as np
 
-from quantlab.discovery.evaluator import _execute
+from quantlab.data.storage import canonical, sha256
 from quantlab.discovery.language import (
     LANGUAGE_VERSION,
     Expr,
@@ -18,7 +19,7 @@ from quantlab.discovery.language import (
 )
 from quantlab.discovery.ledger import Ledger
 from quantlab.discovery.market import MarketData
-from quantlab.research.alpha import information_coefficients
+from quantlab.discovery.scoring import ESTIMAND, Score, _score, comparison_rows
 
 ALGORITHMS = ("random", "exhaustive", "beam", "evolutionary")
 
@@ -50,21 +51,11 @@ class Budget:
 
 
 @dataclass(frozen=True, slots=True)
-class Score:
-    count: int
-    coverage: float
-    pearson: float | None
-    incremental: float | None
-    invalid_operations: int
-    objective: float | None
-    status: str
-    input_rank: int | None = None
-
-
-@dataclass(frozen=True, slots=True)
 class Candidate:
     program: Program
     score: Score
+    discovery_identity: str = ""
+    tie_break: bytes = b""
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,66 +68,12 @@ class SearchResult:
     numerical_failures: int
     work: int
     ranked: tuple[Candidate, ...]
+    eligible_identity: str | None = None
+    horizon: int = 1
+    first_origin: int = 0
 
 
-def _score(program: Program, data: MarketData, budget: Budget, start: int = 0) -> Score:
-    evaluation = _execute(program, data)
-    index, labels = data.predictive_rows(program.horizon, start=start)
-    scores = evaluation.values[index, 0]
-    response = labels[:, 0]
-    control = data.field("return").values[index, 0]
-    mask = np.isfinite(scores) & np.isfinite(response) & np.isfinite(control)
-    n = int(mask.sum())
-    coverage = n / len(index)
-    if n < 5 or coverage < budget.minimum_coverage:
-        return Score(
-            n, coverage, None, None, evaluation.invalid_operations, None, "insufficient_coverage"
-        )
-    x, y, baseline = scores[mask], response[mask], control[mask]
-    marginal = information_coefficients(x, y).pearson
-    if marginal is None:
-        return Score(n, coverage, None, None, evaluation.invalid_operations, None, "constant")
-    # Normalize columns before solving to avoid scale-dependent rank decisions.
-    x, y = x / np.max(np.abs(x)), y / np.max(np.abs(y))
-    maximum = np.max(np.abs(baseline))
-    controls = np.column_stack((np.ones(n), baseline / maximum)) if maximum else np.ones((n, 1))
-    design = np.column_stack((controls, x))
-    if np.linalg.matrix_rank(design) == np.linalg.matrix_rank(controls):
-        incremental = 0.0
-    else:
-        sample = np.column_stack((x, y))
-        parameters = np.linalg.lstsq(controls, sample, rcond=None)[0]
-        residual = sample - controls @ parameters
-        variation = np.linalg.norm(residual, axis=0)
-        epsilon = np.finfo(float).eps * n
-        incremental = (
-            information_coefficients(*residual.T).pearson if np.min(variation) > epsilon else None
-        )
-    complexity = program.complexity
-    penalty = budget.complexity_penalty * (
-        complexity.operators + 0.25 * complexity.lookback + 0.05 * complexity.work_per_cell
-    )
-    objective = coverage * (abs(marginal) + 0.5 * abs(incremental or 0.0)) - penalty
-    inputs = np.column_stack([data.field(name).values[index[mask], 0] for name in program.inputs])
-    inputs = inputs[np.isfinite(inputs).all(axis=1)]
-    input_rank = None
-    if len(inputs) >= 2:
-        scale = np.max(np.abs(inputs), axis=0)
-        scaled = inputs / np.where(scale > 0, scale, 1)
-        input_rank = int(np.linalg.matrix_rank(scaled - scaled.mean(axis=0)))
-    return Score(
-        n,
-        coverage,
-        marginal,
-        incremental,
-        evaluation.invalid_operations,
-        objective,
-        "scored",
-        input_rank,
-    )
-
-
-def _expansions(root, terminals):
+def _expansions(root, terminals, return_fields):
     yield Expr("neg", (root,))
     for step in (1, 2, 4):
         yield Expr("lag", (root,), step)
@@ -145,7 +82,8 @@ def _expansions(root, terminals):
     yield Expr("rank", (root,))
     yield Expr("volatility", (root,), 4)
     yield Expr("momentum", (root,), 4)
-    yield Expr("risk_adjust", (root, Expr("volatility", (Expr("input", (), "return"),), 4)))
+    for field in return_fields:
+        yield Expr("risk_adjust", (root, Expr("volatility", (field,), 4)))
     for other in terminals:
         for op in ("add", "sub", "mul", "div"):
             yield Expr(op, (root, other))
@@ -157,26 +95,48 @@ def _order(candidate):
     return (
         -candidate.score.objective,
         candidate.program.complexity.work_per_cell,
-        candidate.program.key,
+        candidate.tie_break,
     )
 
 
+def _fingerprint(data, name):
+    field = data.field(name)
+    # Preserve each column's time series while making the fingerprint invariant to asset order.
+    profiles = sorted(sha256(np.ascontiguousarray(col).tobytes()) for col in field.values.T)
+    return (field.spec.unit, field.spec.axis, field.spec.currency or "", profiles)
+
+
+def _anonymous_expression(root, bindings):
+    if root.op == "input":
+        return Expr("input", (), bindings[root.parameter])
+    args = tuple(_anonymous_expression(arg, bindings) for arg in root.args)
+    if root.op in {"mul", "add"}:
+        args = tuple(sorted(args, key=lambda child: canonical(expression_object(child))))
+    return Expr(root.op, args, root.parameter)
+
+
 class _Proposals:
-    def __init__(self, terminals, mode, seed, budget):
+    def __init__(self, terminals, schema, mode, seed, budget, terminals_only):
         self.terminals = terminals
         self.mode = mode
         self.rng = Random(seed)
         self.width = budget.beam_width
         self.depth = budget.depth
         self.tail = deque(terminals)
-        primary = Expr("input", (), "signal0")
-        returns = Expr("input", (), "return")
-        if primary in terminals and returns in terminals:
-            short = Expr("volatility", (returns,), 4)
-            long = Expr("volatility", (returns,), 12)
-            self.tail.append(
-                Expr("where", (Expr("gt", (short, long)), primary, Expr("neg", (primary,))))
-            )
+        self.terminals_only = terminals_only
+        self.return_fields = tuple(
+            t for t in terminals if schema[t.parameter].unit in {"return", "excess"}
+        )
+        scores = tuple(t for t in terminals if schema[t.parameter].unit == "score")
+        self.tail.extend(Expr("mul", pair) for pair in combinations_with_replacement(scores, 2))
+        zero = Expr("constant", (), 0)
+        for left, right in combinations(scores, 2):
+            for signal, gate in ((left, right), (right, left)):
+                self.tail.append(
+                    Expr("where", (Expr("gt", (gate, zero)), signal, Expr("neg", (signal,))))
+                )
+        if terminals_only:
+            self.tail = deque(terminals)
         self.enumeration = deque((node, 1) for node in terminals)
         self.current = iter(())
         self.cursors = {}
@@ -189,23 +149,23 @@ class _Proposals:
             if not self.enumeration:
                 break
             node, level = self.enumeration.popleft()
-            self.current = iter((child, level + 1) for child in _expansions(node, self.terminals))
+            self.current = iter((child, level + 1) for child in self.expansions(node))
         return None
 
     def next(self, archive):
         if self.tail:
             return self.tail.popleft(), ()
+        if self.terminals_only:
+            return None
         if self.mode == "random":
             node = self.rng.choice(self.terminals)
             for _ in range(self.rng.randrange(1, self.depth)):
-                node = self.rng.choice(tuple(_expansions(node, self.terminals)))
+                node = self.rng.choice(tuple(self.expansions(node)))
             return node, ()
         if self.mode == "beam":
             for champion in sorted(archive.values(), key=_order)[: self.width]:
                 parent = champion.program
-                cursor = self.cursors.setdefault(
-                    parent.key, _expansions(parent.root, self.terminals)
-                )
+                cursor = self.cursors.setdefault(parent.key, self.expansions(parent.root))
                 node = next(cursor, None)
                 if node is not None:
                     return node, (parent.key,)
@@ -218,9 +178,7 @@ class _Proposals:
                     selected.key,
                     mate.key,
                 )
-            return self.rng.choice(tuple(_expansions(selected.root, self.terminals))), (
-                selected.key,
-            )
+            return self.rng.choice(tuple(self.expansions(selected.root))), (selected.key,)
         item = self._enumerate()
         if item is None:
             return None
@@ -228,6 +186,9 @@ class _Proposals:
         if depth < self.depth:
             self.enumeration.append((node, depth))
         return node, ()
+
+    def expansions(self, root):
+        return _expansions(root, self.terminals, self.return_fields)
 
 
 def discover(
@@ -239,12 +200,15 @@ def discover(
     budget: Budget,
     code_version: str,
     horizon: int = 1,
+    start: int = 0,
+    terminals_only: bool = False,
 ) -> SearchResult:
     if type(data) is not MarketData or type(ledger) is not Ledger:
         raise TypeError("discovery requires a typed observable market and an exclusive ledger")
     if algorithm not in ALGORITHMS or type(seed) is not int or not code_version:
         raise ValueError("invalid search algorithm, seed, or code version")
-    data.predictive_rows(horizon)
+    comparison = comparison_rows(data, horizon, start)
+    origins, _, _, membership = comparison
     info = {
         "dataset": data.identity,
         "information_set": data.information_set,
@@ -253,13 +217,25 @@ def discover(
         "code_version": code_version,
         "horizon": horizon,
         "language_version": LANGUAGE_VERSION,
+        "scoring_version": "panel-direction-v1",
+        "estimand": ESTIMAND,
+        "edge_classes": ("statistical", "incremental_statistical"),
+        "first_origin_index": start,
+        "terminals_only": terminals_only,
     }
-    ledger.append("search_started", **info, budget=asdict(budget))
+    cohort = {
+        instrument: data.origins[origins[membership[:, i]]].tolist()
+        for i, instrument in enumerate(data.instruments)
+    }
+    ledger.append("search_started", **info, budget=asdict(budget), comparison_cohort=cohort)
     schema = data.schema
-    terminals = tuple(
-        Expr("input", (), name) for name, t in sorted(schema.items()) if t.unit != "bool"
+    fields = sorted(
+        (name for name in schema if schema[name].unit != "bool"),
+        key=lambda n: _fingerprint(data, n),
     )
-    proposals = _Proposals(terminals, algorithm, seed, budget)
+    terminals = tuple(Expr("input", (), name) for name in fields)
+    bindings = {name: str(i) for i, name in enumerate(fields)}
+    proposals = _Proposals(terminals, schema, algorithm, seed, budget, terminals_only)
     seen, archive = set(), {}
     attempts = duplicates = rejected = failures = work = 0
     for number in range(1, budget.attempts + 1):
@@ -297,11 +273,14 @@ def discover(
                     outcome["status"] = "over_budget"
                 else:
                     work += cost
-                    score = _score(program, data, budget)
+                    score = _score(program, data, budget, comparison=comparison)
                     outcome.update(status=score.status, evidence=asdict(score), work=cost)
                     failures += int(score.invalid_operations > 0)
                     if score.objective is not None:
-                        archive[program.key] = Candidate(program, score)
+                        tie = _anonymous_expression(program.root, bindings)
+                        archive[program.key] = Candidate(
+                            program, score, data.identity, canonical(expression_object(tie))
+                        )
         except (ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
             rejected += 1
             outcome.update(status="rejected", reason=str(exc))
@@ -315,6 +294,9 @@ def discover(
         failures,
         work,
         tuple(sorted(archive.values(), key=_order)),
+        data.eligible_identity,
+        horizon,
+        start,
     )
     ledger.append(
         "search_finished",
@@ -329,14 +311,24 @@ def discover(
     return stats
 
 
-def assess(candidate: Candidate, data: MarketData, budget: Budget, ledger: Ledger, *, start: int):
-    """Score a frozen hypothesis on a synthetic suffix and retain all outcomes."""
+def assess(
+    candidate: Candidate,
+    data: MarketData,
+    budget: Budget,
+    ledger: Ledger,
+    *,
+    start: int,
+    minimum_ic: float = 0.0,
+):
+    """Assess a frozen discovery direction under a registered descriptive IC floor."""
     if (
         type(data) is not MarketData
         or type(candidate) is not Candidate
         or type(ledger) is not Ledger
     ):
         raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+    if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+        raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
     program = compile_hypothesis(
         Hypothesis(candidate.program.root, candidate.program.horizon),
         data.schema,
@@ -349,12 +341,26 @@ def assess(candidate: Candidate, data: MarketData, budget: Budget, ledger: Ledge
         "information_set": data.information_set,
         "first_origin_index": start,
         "horizon": program.horizon,
+        "frozen_direction": candidate.score.direction,
+        "minimum_directional_ic": minimum_ic,
     }
     ledger.append("assessment_started", **info)
     try:
-        score = _score(program, data, budget, start)
+        score = orient_assessment(candidate, _score(program, data, budget, start), minimum_ic)
     except (ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
         ledger.append("assessment_finished", **info, status="rejected", reason=str(exc))
         raise
     ledger.append("assessment_finished", **info, status=score.status, evidence=asdict(score))
     return score
+
+
+def orient_assessment(candidate: Candidate, score: Score, minimum_ic: float) -> Score:
+    direction = candidate.score.direction
+    oriented = None if score.pearson is None else direction * score.pearson
+    status = "inconclusive"
+    if direction and oriented is not None and abs(oriented) >= minimum_ic and oriented != 0:
+        if oriented < 0:
+            status = "sign_instability"
+        else:
+            status = "positive_predictability" if direction > 0 else "negative_predictability"
+    return replace(score, direction=direction, oriented_pearson=oriented, directional_status=status)

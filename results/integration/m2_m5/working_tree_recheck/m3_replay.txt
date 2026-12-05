@@ -1,0 +1,22 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree_recheck
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m3_verify_phantom_alpha.py experiments/20261205T213529655911Z_m3_phantom_alpha_pilot_v2 configs/m3_phantom_alpha_v2.json
+records 6000 seeds 200 alpha 0.003125
+H1a  mean=+29.7557 sd=0.6421 t=+655.3 p_gt=0 p_lt=1 pos=200/200 skew=+0.144 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H1b  mean=+29.7148 sd=0.6453 t=+651.2 p_gt=0 p_lt=1 pos=200/200 skew=+0.154 -> supported | manifest supported agree=True |dmean|=0 |dt|=1.1e-13
+H2a  mean=+0.00178962 sd=1.069e-05 t=+2368 p_gt=0 p_lt=1 pos=200/200 skew=+0.115 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H2b  mean=+0.118825 sd=0.003946 t=+425.9 p_gt=8.08e-297 p_lt=1 pos=200/200 skew=+0.173 -> supported | manifest supported agree=True |dmean|=0 |dt|=1.1e-13
+H2c  mean=+0.351525 sd=0.003274 t=+1518 p_gt=0 p_lt=1 pos=200/200 skew=+0.196 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H2d  mean=+0.00179052 sd=1.06e-05 t=+2390 p_gt=0 p_lt=1 pos=200/200 skew=+0.114 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H2e  mean=+0.118807 sd=0.003945 t=+425.9 p_gt=8.26e-297 p_lt=1 pos=200/200 skew=+0.173 -> supported | manifest supported agree=True |dmean|=0 |dt|=1.1e-13
+H2f  mean=+0.3511 sd=0.003276 t=+1515 p_gt=0 p_lt=1 pos=200/200 skew=+0.0813 -> supported | manifest supported agree=True |dmean|=0 |dt|=2.3e-13
+H3   mean=+0.123859 sd=0.149 t=+11.75 p_gt=7.2e-25 p_lt=1 pos=168/200 skew=-0.0058 -> supported | manifest supported agree=True |dmean|=0 |dt|=1.8e-15
+H4a  mean=+0.0158479 sd=0.0002042 t=+1097 p_gt=0 p_lt=1 pos=200/200 skew=+0.0896 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H4b  mean=+0.0118954 sd=0.0003584 t=+469.3 p_gt=3.33e-305 p_lt=1 pos=200/200 skew=+0.139 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H4c  mean=+0.0107873 sd=0.0002829 t=+539.2 p_gt=0 p_lt=1 pos=200/200 skew=+0.508 -> supported | manifest supported agree=True |dmean|=0 |dt|=1.1e-13
+H4d  mean=+0.0158651 sd=0.0002035 t=+1103 p_gt=0 p_lt=1 pos=200/200 skew=+0.105 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H4e  mean=+0.0118794 sd=0.0003593 t=+467.5 p_gt=7.19e-305 p_lt=1 pos=200/200 skew=+0.142 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H4f  mean=+0.0107993 sd=0.0002861 t=+533.7 p_gt=0 p_lt=1 pos=200/200 skew=+0.488 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+H5   mean=+1.11538 sd=0.05267 t=+299.5 p_gt=1.94e-266 p_lt=1 pos=200/200 skew=+0.117 -> supported | manifest supported agree=True |dmean|=0 |dt|=0
+max |mean diff| vs manifest 0.0
+wall_seconds=0.91 peak_RSS_KiB=117004
+EXIT: 0

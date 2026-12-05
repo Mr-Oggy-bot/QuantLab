@@ -1,0 +1,4 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m venv /tmp/quantlab-integration-verify.dr9hXq2O/fresh
+wall_seconds=2.70 peak_RSS_KiB=75204
+EXIT: 0

@@ -1,0 +1,5 @@
+CLONE_HEAD 013b0e7a5fa17f1671868b326b0690006561581c
+COMMAND: python -m ruff check src tests
+All checks passed!
+wall_seconds=0.10 peak_RSS_KiB=29244
+EXIT: 0

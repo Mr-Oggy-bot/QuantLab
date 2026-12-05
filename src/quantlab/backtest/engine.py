@@ -19,10 +19,12 @@ from quantlab.backtest.accounting import (
     MIN_TRADE_FRACTION,
     FillContext,
     Portfolio,
-    _round_lot,
+    _target_lot,
     execute_orders,
 )
 from quantlab.backtest.contracts import (
+    ENGINE_VERSION,
+    TYPED_ENGINE_VERSION,
     BacktestResult,
     ExecutionConditions,
     ExecutionConfig,
@@ -33,6 +35,17 @@ from quantlab.backtest.contracts import (
     TradeRecord,
     readonly,
     validate_target_weights,
+)
+from quantlab.backtest.intents import (
+    CancelPending,
+    DecisionView,
+    InstructionRecord,
+    IntentStrategy,
+    Liquidate,
+    NoOrder,
+    TargetAllocation,
+    ZeroExposure,
+    validate_allocation,
 )
 
 PHASE_OPEN_CORPORATE = 0
@@ -71,11 +84,12 @@ class EventQueue:
         return len(self._heap)
 
 
-@dataclass
+@dataclass(eq=False)
 class OrderBatch:
     decision_period: int
     fill_period: int
     quantities: np.ndarray
+    cancelled: bool = False
 
 
 class BacktestEngine:
@@ -153,10 +167,25 @@ class BacktestEngine:
         dq = w * nav / price - projected
         dq[np.abs(dq) * price <= MIN_TRADE_FRACTION * nav] = 0.0
         lot = self.config.lot_size
-        return np.array([math.copysign(_round_lot(abs(x), lot), x) if x else 0.0 for x in dq])
+        if not lot:
+            return dq
+        return np.array(
+            [
+                _target_lot(w[i], nav, price[i], projected[i], lot) if x else 0.0
+                for i, x in enumerate(dq)
+            ]
+        )
 
     # -- main loop ------------------------------------------------------------------
     def run(self, strategy: Strategy) -> BacktestResult:
+        if self.panel.execution_marks_only:
+            raise ValueError("execution marks are restricted to the typed decision interface")
+        return self._run(strategy, typed=False)
+
+    def run_intents(self, strategy: IntentStrategy) -> BacktestResult:
+        return self._run(strategy, typed=True)
+
+    def _run(self, strategy: Strategy | IntentStrategy, *, typed: bool) -> BacktestResult:
         p, cfg = self.panel, self.config
         t_n, n = p.close.shape
         port = Portfolio(cfg.initial_cash, n)
@@ -169,6 +198,7 @@ class BacktestEngine:
         pending: list[OrderBatch] = []
         trades: list[TradeRecord] = []
         decisions: list[int] = []
+        instructions: list[InstructionRecord] = []
         rec = {
             k: np.zeros(t_n)
             for k in (
@@ -209,6 +239,8 @@ class BacktestEngine:
                     b.quantities = b.quantities * p.split_factor[t]
             elif ev.kind in ("fill_open", "fill_close"):
                 batch: OrderBatch = ev.payload  # type: ignore[assignment]
+                if batch.cancelled:
+                    continue
                 pending.remove(batch)
                 event = "open" if ev.kind == "fill_open" else "close"
                 fills = self._execute_orders(
@@ -217,8 +249,46 @@ class BacktestEngine:
                 period_trades.extend(fills)
                 trades.extend(fills)
             elif ev.kind == "decision":
-                w = strategy.target_weights(self._view(t, port))
                 decisions.append(t)
+                if typed:
+                    decision = strategy.decide(DecisionView(t, p.instrument_ids))
+                    if isinstance(decision, (CancelPending, Liquidate)):
+                        for batch in pending:
+                            batch.cancelled = True
+                            trades.extend(
+                                TradeRecord(
+                                    batch.decision_period,
+                                    batch.fill_period,
+                                    "none",
+                                    int(i),
+                                    float(batch.quantities[i]),
+                                    0.0,
+                                    math.nan,
+                                    math.nan,
+                                    0.0,
+                                    0.0,
+                                    "pending_cancelled",
+                                    t,
+                                )
+                                for i in np.flatnonzero(batch.quantities)
+                            )
+                        pending.clear()
+                    audit = None
+                    if isinstance(decision, TargetAllocation):
+                        audit = validate_allocation(decision, p.instrument_ids)
+                        w = np.asarray(audit.submitted)
+                    elif isinstance(decision, (Liquidate, ZeroExposure)):
+                        w = np.zeros(n)
+                    elif isinstance(decision, (NoOrder, CancelPending)):
+                        w = None
+                    else:
+                        raise TypeError("expected a typed execution instruction")
+                    reason = decision.reason if isinstance(decision, NoOrder) else None
+                    instructions.append(
+                        InstructionRecord(t, type(decision).__name__, reason, audit)
+                    )
+                else:
+                    w = strategy.target_weights(self._view(t, port))
                 if w is None:
                     continue
                 w = validate_target_weights(w, n)
@@ -299,4 +369,6 @@ class BacktestEngine:
             decisions=tuple(decisions),
             config=cfg,
             initial_cash=cfg.initial_cash,
+            engine_version=TYPED_ENGINE_VERSION if typed else ENGINE_VERSION,
+            instructions=tuple(instructions),
         )

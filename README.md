@@ -85,3 +85,14 @@ run IDs and limitations are in docs/M1_FINAL_AUDIT.md and the per-generator
 acceptance reports; CI lists independent Linux campaign steps. Rerunning a
 campaign creates new evidence, never overwrites prior runs. Generator registry
 is src/quantlab/simulation/__init__.py; truth query API is evaluation/hypotheses.py.
+
+## Integrated synthetic research
+
+The M2–M5 integration binds feature and label availability to the execution
+calendar. The approved WSL2 environment supports the independent reference
+suite and clean-clone research. The original M5 recovery pilot ranked an
+offered predictor. A separate challenge compares unoffered mechanisms against
+a terminal baseline with frozen direction and independent assessment paths.
+See [verified claims and limits](docs/UPDATED_SCIENTIFIC_CLAIMS.md),
+[reproduction](docs/M5_DISCOVERY_CHALLENGE_SPECIFICATION.md), and
+[the independent audit remediation](docs/INTEGRATION_AUDIT_REMEDIATION.md).

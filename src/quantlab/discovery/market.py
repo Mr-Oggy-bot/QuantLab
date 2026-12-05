@@ -6,6 +6,7 @@ from types import MappingProxyType
 
 import numpy as np
 
+from quantlab.data.features import Freshness, source_freshness
 from quantlab.data.records import utc
 from quantlab.data.storage import DatasetStore, canonical, sha256
 from quantlab.data.temporal import TemporalIndex, Unavailable
@@ -23,6 +24,8 @@ class Field:
     spec: ValueType
     values: np.ndarray
     references: np.ndarray | None = None
+    availability: np.ndarray | None = None
+    freshness: Freshness | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +35,7 @@ class M2Input:
     series: tuple[str, ...]
     spec: ValueType
     dimension: str = ""
+    freshness: Freshness | None = None
 
 
 def _check_size(rows, instruments, fields):
@@ -40,9 +44,17 @@ def _check_size(rows, instruments, fields):
 
 
 class MarketData:
-    __slots__ = ("_fields", "_identity", "_instruments", "_origins", "_source")
+    __slots__ = (
+        "_eligible_identity",
+        "_fields",
+        "_identity",
+        "_instruments",
+        "_labels",
+        "_origins",
+        "_source",
+    )
 
-    def __init__(self, instruments, origins, fields, source, *, _permit=None):
+    def __init__(self, instruments, origins, fields, source, *, labels=None, _permit=None):
         if _permit is not _OBSERVABLE_BUILD:
             raise TypeError("use a registered observable data adapter")
         rows, width = len(origins), len(instruments)
@@ -50,6 +62,7 @@ class MarketData:
         self._instruments = tuple(instruments)
         self._origins = immutable_array(np.asarray(origins, dtype=np.int64))
         self._fields = MappingProxyType(fields.copy())
+        self._labels = labels
         self._source = source
         receipts = {}
         for name, field in fields.items():
@@ -58,10 +71,14 @@ class MarketData:
                 field.spec.axis,
                 sha256(field.values.tobytes()),
                 None if field.references is None else sha256(field.references.tobytes()),
+                None if field.availability is None else sha256(field.availability.tobytes()),
+                _freshness_receipt(field.freshness),
             ]
-        self._identity = sha256(
-            canonical([self._instruments, self._origins.tolist(), source, receipts])
-        )
+        identity = [self._instruments, self._origins.tolist(), source, receipts]
+        if labels is not None:
+            identity.append([sha256(a.tobytes()) for a in labels])
+        self._identity = sha256(canonical(identity))
+        self._eligible_identity = sha256(canonical([*identity[:2], *identity[3:]]))
 
     @classmethod
     def from_observations(cls, data: Observations):
@@ -100,6 +117,8 @@ class MarketData:
         dates: tuple[datetime, ...],
         instruments: tuple[str, ...],
         sources: tuple[M2Input, ...],
+        *,
+        as_of_labels: bool = False,
     ):
         if type(store) is not DatasetStore:
             raise TypeError("discovery accepts only the M2 version store")
@@ -113,15 +132,19 @@ class MarketData:
         if dataset.manifest.partition != "synthetic_ground_truth":
             raise PermissionError("M5 discovery currently admits only synthetic M2 datasets")
         index = TemporalIndex(dataset.records)
+        positions = {day: i for i, day in enumerate(dates)}
         values = {}
         for source in sources:
             spec = source.spec
+            freshness = source.freshness or source_freshness(source.kind)
             expected = {
                 "bar": ("price", "panel"),
                 "return": ("return", "panel"),
                 "treasury_yield": ("yield", "shared"),
                 "macro": ("score", "shared"),
             }
+            if source.kind == "macro" and spec.axis == "panel" and as_of_labels:
+                expected["macro"] = ("score", "panel")
             if (
                 source.kind not in expected
                 or (spec.unit, spec.axis) != expected[source.kind]
@@ -130,8 +153,15 @@ class MarketData:
                 or (source.name == "return" and source.kind != "return")
             ):
                 raise ValueError("invalid M2 observable binding")
-            if spec.axis == "panel" and source.series != instruments:
+            if spec.axis == "panel" and source.kind != "macro" and source.series != instruments:
                 raise ValueError("panel source series must match instrument order")
+            if (
+                source.kind == "macro"
+                and spec.axis == "panel"
+                and source.series
+                != tuple(f"{instrument}:{source.name}" for instrument in instruments)
+            ):
+                raise ValueError("panel signal source must be keyed by stable instrument identity")
             if source.kind == "macro" and source.dimension not in {
                 "index",
                 "sign",
@@ -143,10 +173,11 @@ class MarketData:
                 )
             matrix = np.full((len(dates), len(source.series)), np.nan)
             refs = np.full(matrix.shape, MISSING_REFERENCE, dtype=np.int64)
+            publication = np.full(matrix.shape, MISSING_REFERENCE, dtype=np.int64)
             for i, day in enumerate(dates):
                 view = index.at(day)
                 for j, series in enumerate(source.series):
-                    if spec.axis == "panel":
+                    if spec.axis == "panel" and freshness.mode == "exact":
                         try:
                             row = view.require(source.kind, series, day)
                         except Unavailable:
@@ -159,24 +190,43 @@ class MarketData:
                         if not history:
                             continue
                         row = history[-1]
+                    try:
+                        freshness.require(row.clock.observation, day)
+                    except Unavailable:
+                        continue
                     if source.kind == "bar" and row.currency != spec.currency:
                         raise ValueError("price currency differs from the declared type")
                     if source.kind == "macro" and row.units != source.dimension:
                         raise ValueError("macro unit change violates the score binding")
-                    if source.kind == "return" and i > 0 and row.start != dates[i - 1]:
-                        raise ValueError("return interval must start at the preceding decision")
-                    if source.kind == "return" and row.basis != "synthetic":
-                        raise ValueError("synthetic discovery requires synthetic return basis")
+                    if source.kind == "return":
+                        reference = positions.get(row.clock.observation)
+                        if reference is None or (
+                            reference > 0 and row.start != dates[reference - 1]
+                        ):
+                            raise ValueError("return interval must start at the preceding decision")
+                        if row.basis != "synthetic":
+                            raise ValueError("synthetic discovery requires synthetic return basis")
                     value = row.close if source.kind == "bar" else row.value
                     if value is not None:
                         matrix[i, j] = value
                         refs[i, j] = _micros(row.clock.observation)
-            values[source.name] = Field(spec, immutable_array(matrix), immutable_array(refs))
+                        publication[i, j] = _micros(row.clock.availability)
+            values[source.name] = Field(
+                spec,
+                immutable_array(matrix),
+                immutable_array(refs),
+                immutable_array(publication),
+                freshness,
+            )
+        labels = _m2_labels(dataset.records, dates, instruments) if as_of_labels else None
+        if as_of_labels and "return" not in values:
+            raise ValueError("point-in-time training requires an independent return binding")
         return cls(
             instruments,
             [_micros(t) for t in dates],
             values,
             f"M2:{version}",
+            labels=labels,
             _permit=_OBSERVABLE_BUILD,
         )
 
@@ -193,8 +243,13 @@ class MarketData:
         return self._identity
 
     @property
+    def eligible_identity(self):
+        """Fingerprint the exact available input cohort, independent of unused source suffixes."""
+        return self._eligible_identity
+
+    @property
     def information_set(self):
-        return {
+        info = {
             "source": self._source,
             "first_origin": int(self.origins[0]),
             "last_origin": int(self.origins[-1]),
@@ -202,6 +257,13 @@ class MarketData:
             "inputs": tuple(sorted(self._fields)),
             "partition": "synthetic_ground_truth",
         }
+        if self._labels is not None:
+            info["labels"] = "first-release returns published by cutoff"
+        if any(field.freshness is not None for field in self._fields.values()):
+            info["feature_freshness"] = {
+                name: _freshness_receipt(field.freshness) for name, field in self._fields.items()
+            }
+        return info
 
     @property
     def schema(self):
@@ -218,11 +280,26 @@ class MarketData:
                 f.spec,
                 immutable_array(f.values[:count]),
                 None if f.references is None else immutable_array(f.references[:count]),
+                None if f.availability is None else immutable_array(f.availability[:count]),
+                f.freshness,
             )
             for name, f in self._fields.items()
         }
+        labels = None
+        if self._labels is not None:
+            outcomes, availability = (array[:count] for array in self._labels)
+            known = availability <= self.origins[count - 1]
+            labels = (
+                immutable_array(np.where(known, outcomes, np.nan)),
+                immutable_array(np.where(known, availability, np.iinfo(np.int64).max)),
+            )
         return MarketData(
-            self.instruments, self.origins[:count], fields, self._source, _permit=_OBSERVABLE_BUILD
+            self.instruments,
+            self.origins[:count],
+            fields,
+            self._source,
+            labels=labels,
+            _permit=_OBSERVABLE_BUILD,
         )
 
     def predictive_rows(self, horizon, *, start=0):
@@ -237,11 +314,52 @@ class MarketData:
         if "return" not in self._fields:
             raise ValueError("dataset lacks a matched return label series")
         # Join by declared decision-grid positions. All labels end at their indexed decision.
+        origin_index, label_index = self._matched_indices(horizon, start)
+        values = self.field("return").values if self._labels is None else self._labels[0]
+        return origin_index, values[label_index]
+
+    def predictive_availability(self, horizon, *, start=0):
+        if self._labels is None:
+            raise ValueError("dataset does not record independent label availability")
+        self.predictive_rows(horizon, start=start)  # Validate the declared horizon.
+        _, label_index = self._matched_indices(horizon, start)
+        return self._labels[1][label_index]
+
+    def _matched_indices(self, horizon, start):
         origin_index = np.arange(start, len(self.origins) - horizon)
-        realization = self.origins[origin_index + horizon]
-        label_index = np.searchsorted(self.origins, realization)
-        return origin_index, self.field("return").values[label_index]
+        return origin_index, np.searchsorted(self.origins, self.origins[origin_index + horizon])
+
+
+def _m2_labels(records, dates, instruments):
+    lookup = {key: i for i, key in enumerate(dates)}
+    columns = {key: i for i, key in enumerate(instruments)}
+    outcomes = np.full((len(dates), len(instruments)), np.nan)
+    availability = np.full(outcomes.shape, np.iinfo(np.int64).max, dtype=np.int64)
+    for row in records:
+        if (
+            row.kind != "return"
+            or row.series not in columns
+            or row.clock.observation not in lookup
+            or row.clock.availability > dates[-1]
+            or row.clock.revision is not None
+        ):
+            continue
+        i, j = lookup[row.clock.observation], columns[row.series]
+        if i == 0:  # The anchor's origin precedes the decision grid.
+            continue
+        if row.basis != "synthetic" or row.start != dates[i - 1]:
+            raise ValueError("label must span consecutive closes with synthetic return semantics")
+        timestamp = _micros(row.clock.availability)
+        if timestamp < availability[i, j]:
+            outcomes[i, j], availability[i, j] = row.value, timestamp
+    return immutable_array(outcomes), immutable_array(availability)
 
 
 def _micros(value):
     return int(np.datetime64(value.replace(tzinfo=None), "us").astype(np.int64))
+
+
+def _freshness_receipt(policy):
+    if policy is None:
+        return None
+    return [policy.mode, None if policy.max_age is None else policy.max_age.total_seconds()]

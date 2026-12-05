@@ -272,3 +272,29 @@ are exploratory; no final campaign, real data or sealed partition was accessed.
 * The Windows `statsmodels` and `arch` oracle tests fail by policy and run only in WSL.
 * Eighteen failure modes are not covered by the M3 mutants. They are listed in
   docs/independent_review/M2_M3_M4_M5_INTEGRATION_REVIEW.md §B.
+
+## M2–M5 synthetic bridge scope, 2026-12-06
+
+The bridge requires a synthetic dataset, fixed roster, raw first-release bars,
+one venue and currency, and covered open-only actions. It assigns price and
+cash events to the original session while research uses a separate publication
+clock. The engine assumes venue-side sizing access to the decision close.
+Delisting, variable eligible universes, halts, FX, settlement delay, financing
+and pay-date dividends require further contracts and evidence. Same-close
+execution remains idealized. M4 fit and M5 selection use a fixed eligible cohort
+and the campaign measures only the registered synthetic path. M6 error control
+and formal milestone gates remain open.
+
+The integrated evidence audit found seven pre-existing regenerated hash
+differences in current WSL2. Those same run IDs differ at `c158af4`. The raw
+historical evidence, including failed and inconclusive results, remains exact.
+The preregistered campaign and integrated replay await an authorized analysis
+commit. No statistical discovery control or real-market scope has been added.
+
+The subsequent independent audit remediation requires a fixed comparison cohort,
+and can abstain on a grammar candidate with incomplete inputs. Panel summaries
+retain asset, cross-sectional and pooled definitions with no independence claim.
+The challenge covers specified synthetic mechanisms and an out-of-grammar sine.
+It estimates neither statistical discovery control nor transfer to real data.
+Opening fills require separately defined labels, and no live calendar or cost
+coverage has been approved. Formal acceptance needs an independent re-audit.

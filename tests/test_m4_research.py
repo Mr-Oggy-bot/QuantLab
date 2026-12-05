@@ -79,11 +79,15 @@ def test_alpha_temporal_ranking_and_witness():
 
 
 def test_alpha_cross_section_rejects_stale_row():
+    from quantlab.data.features import Freshness
+
     a = label(2, 0.2)
     b = label(1, 0.1).model_copy(update={"series": "B"})
     index = TemporalIndex([a, b, member("A", 0, 0, 0, True), member("B", 0, 0, 0, True)])
-    with pytest.raises(Unavailable, match="matched reference"):
+    with pytest.raises(Unavailable, match="freshness"):
         cross_sectional_momentum(index, date(2), "example", 1)
+    with pytest.raises(Unavailable, match="matched reference"):
+        cross_sectional_momentum(index, date(2), "example", 1, freshness=Freshness("carry"))
 
 
 def test_information_coefficients_and_horizon_alignment():

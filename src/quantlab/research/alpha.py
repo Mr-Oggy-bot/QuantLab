@@ -6,9 +6,9 @@ from datetime import datetime
 import numpy as np
 from scipy.stats import rankdata
 
-from quantlab.data.features import FeatureCompiler, FeatureValue, Input, Window, Witness
+from quantlab.data.features import FeatureCompiler, FeatureValue, Freshness, Input, Window, Witness
 from quantlab.data.records import TotalReturn, utc
-from quantlab.data.temporal import TemporalIndex, Unavailable, validate_label
+from quantlab.data.temporal import TemporalIndex, Unavailable
 from quantlab.observations import Observations, immutable_array
 from quantlab.research.features import feature_target
 
@@ -29,9 +29,10 @@ def return_signal(
     *,
     mean_reversion: bool = False,
     risk_adjusted: bool = False,
+    freshness: Freshness | None = None,
 ) -> FeatureValue:
     compiler = FeatureCompiler(index)
-    source = Input("return")
+    source = Input("return", freshness=freshness)
     trailing = compiler.evaluate(Window(source, "rolling_return", lookback), decision, instrument)
     value = -trailing.value if mean_reversion else trailing.value
     witnesses = (trailing.witness,)
@@ -48,13 +49,24 @@ def return_signal(
 
 
 def cross_sectional_momentum(
-    index: TemporalIndex, decision: datetime, universe: str, lookback: int, *, risk_adjusted=False
+    index: TemporalIndex,
+    decision: datetime,
+    universe: str,
+    lookback: int,
+    *,
+    risk_adjusted=False,
+    freshness: Freshness | None = None,
 ) -> dict[str, FeatureValue]:
     view = index.at(decision)
     membership = view.universe(universe)
     values = {
         row.instrument: return_signal(
-            index, view.decision, row.instrument, lookback, risk_adjusted=risk_adjusted
+            index,
+            view.decision,
+            row.instrument,
+            lookback,
+            risk_adjusted=risk_adjusted,
+            freshness=freshness,
         )
         for row in membership
         if row.member
@@ -86,13 +98,25 @@ def cross_sectional_momentum(
 
 
 def synthetic_momentum(data: Observations, lookback: int) -> np.ndarray:
-    """Arithmetic excess-return accumulation for each eligible horizon-one decision."""
+    """Legacy values-only entry point. Use indexed momentum when joining to labels."""
+    return synthetic_momentum_indexed(data, lookback).values
+
+
+@dataclass(frozen=True, slots=True)
+class IndexedMomentum:
+    origins: np.ndarray
+    values: np.ndarray
+
+
+def synthetic_momentum_indexed(data: Observations, lookback: int) -> IndexedMomentum:
+    """Arithmetic excess-return accumulation bound to eligible decision origins."""
     signal, _ = feature_target(data, 0)
     if type(lookback) is not int or not 1 <= lookback <= len(signal):
         raise ValueError("lookback must fit the decision history")
     known = data.returns[data.return_available <= data.signal_available[len(signal) - 1]]
     windows = np.lib.stride_tricks.sliding_window_view(known, lookback, axis=0)
-    return immutable_array(windows.sum(axis=-1))
+    origins = data.signal_available[lookback - 1 : len(signal)]
+    return IndexedMomentum(immutable_array(origins), immutable_array(windows.sum(axis=-1)))
 
 
 @dataclass(frozen=True, slots=True)
@@ -183,6 +207,18 @@ def _projection(design, target):
     return coefficients
 
 
+def fit_predictive_line(signal, target) -> np.ndarray:
+    """Fit one intercept and slope on an already matched, eligible cohort."""
+    signal, target = np.asarray(signal, dtype=float), np.asarray(target, dtype=float)
+    if (
+        signal.ndim != 1
+        or signal.shape != target.shape
+        or not (np.isfinite(signal).all() and np.isfinite(target).all())
+    ):
+        raise ValueError("predictive regression needs aligned finite signal and target vectors")
+    return immutable_array(_projection(np.column_stack((np.ones(len(signal)), signal)), target))
+
+
 def incremental_predictability(
     data: Observations, signal: int, *, asset: int, controls: tuple[int, ...], fit_cutoff: int
 ) -> Predictability:
@@ -220,7 +256,6 @@ def temporal_predictability(
     design = []
     for row in rows:
         decision = utc(row.signal.witness.decision)
-        validate_label(row.label, decision, row.label.clock.availability)
         if row.label.start != decision:
             raise ValueError("each target interval must begin at its matched decision")
         inputs = (row.signal, *row.controls)

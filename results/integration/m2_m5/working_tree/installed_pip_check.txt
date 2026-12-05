@@ -1,0 +1,5 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: env -u PYTHONPATH /tmp/quantlab-integration-verify.dr9hXq2O/fresh/bin/python -m pip check
+No broken requirements found.
+wall_seconds=0.38 peak_RSS_KiB=46076
+EXIT: 0

@@ -211,8 +211,10 @@ def test_corporate_action_return_and_momentum():
 
 
 def test_cross_section_timestamp_mismatch():
+    from quantlab.data.features import Freshness
+
     rows = [member("A", 0, 0, 0, True), member("B", 0, 0, 0, True), bar("A", 1, 10), bar("B", 0, 5)]
-    feature = CrossSection(Input("bar"), "example")
+    feature = CrossSection(Input("bar", freshness=Freshness("carry")), "example")
     with pytest.raises(Unavailable, match="different reference"):
         FeatureCompiler(TemporalIndex(rows)).evaluate(feature, date(1), "A")
     result = FeatureCompiler(TemporalIndex([*rows, bar("B", 1, 6)])).evaluate(feature, date(1), "A")

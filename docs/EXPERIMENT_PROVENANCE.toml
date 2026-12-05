@@ -1,0 +1,45 @@
+# Immutable historical anchors. Future campaigns publish separate per-run chains.
+[[ledger]]
+name = "M0/M1 root"
+checkpoint = "c158af4"
+source_path = "experiments/ledger.jsonl"
+retained_path = "experiments/ledger.jsonl"
+run_root = "experiments"
+sha256 = "e8f4073613899d0d501a8b0a1f9a60847595dd38edcdbf2305c868404375ee9d"
+
+[[ledger]]
+name = "M3 historical root snapshot"
+checkpoint = "8e5a451"
+source_path = "experiments/ledger.jsonl"
+retained_path = "experiments/claude_m3/ledger-at-8e5a451.jsonl"
+run_root = "experiments"
+sha256 = "bfa0843b747add4d0e6daab715b66a5635d05b193638ae4366335acd17f9a9ec"
+
+[[ledger]]
+name = "M2 synthetic alignment"
+checkpoint = "e5f7866"
+source_path = "experiments/codex_m2/ledger.jsonl"
+retained_path = "experiments/codex_m2/ledger.jsonl"
+run_root = "experiments/codex_m2"
+sha256 = "9a38db83a24a07a00385488285e1928158dfc394f002a1d59cd89b60868691e3"
+
+[[ledger]]
+name = "M4 baseline pilots"
+checkpoint = "0986e77"
+source_path = "experiments/codex_m4/ledger.jsonl"
+retained_path = "experiments/codex_m4/ledger.jsonl"
+run_root = "experiments/codex_m4"
+sha256 = "06f3256c7765095c702a118d461a165b5cb317c9bdd7dfb4bccd1b77f1d64b37"
+
+[[ledger]]
+name = "Historical M5 synthetic recovery"
+checkpoint = "29787c5"
+source_path = "experiments/codex_m5/ledger.jsonl"
+retained_path = "experiments/codex_m5/ledger.jsonl"
+run_root = "experiments/codex_m5"
+sha256 = "98a392340b350aec95c596c5f831076c80a3a31fc6f3fae9785e0637c3375552"
+
+[new_runs]
+phantom_alpha = "experiments/<run_id>/events.jsonl anchored by that run's manifest"
+integration = "<output>/<run_id>/events.jsonl plus trial chains anchored by scenario receipts"
+discovery_challenge = "<output>/<run_id>/events.jsonl plus trial chains anchored by receipt hashes"

@@ -1,0 +1,17 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pip wheel --disable-pip-version-check --no-deps --timeout 12 --retries 1 --wheel-dir /tmp/quantlab-integration-verify.dr9hXq2O/wheels .
+Processing /tmp/quantlab-integration-verify.dr9hXq2O/clone
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: quantlab
+  Building wheel for quantlab (pyproject.toml): started
+  Building wheel for quantlab (pyproject.toml): finished with status 'done'
+  Created wheel for quantlab: filename=quantlab-0.0.1-py3-none-any.whl size=133377 sha256=57bb75075fc8cb46dfb1febc77ed53460af8178ff47282e0843381b196a72f57
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ut3id4y_/wheels/c9/83/fa/b8037c2d6c0c152f8a731bcc1ea24ad5079896bd988bbc1038
+Successfully built quantlab
+wall_seconds=5.92 peak_RSS_KiB=76448
+EXIT: 0

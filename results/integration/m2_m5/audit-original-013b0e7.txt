@@ -1,0 +1,73 @@
+SUBJECT_BASE 013b0e7a5fa17f1671868b326b0690006561581c
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT c8fa3bc0b97e14f8fa62c4b644b69bf3b69f566d
+PYTHON 3.12.3 linux
+COMMAND /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest audit_lab/tests -p no:cacheprovider -q -rxX --runxfail
+
+........................F............................F...............F.F [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_missing_latest_return_is_rejected_or_flagged _______________
+
+    @pytest.mark.xfail(strict=True, reason="AUD-M2-01: no staleness bound; stale window not rejected")
+    def test_missing_latest_return_is_rejected_or_flagged():
+        idx = TemporalIndex(_returns(late_last=True))
+>       with pytest.raises(Unavailable):
+E       Failed: DID NOT RAISE Unavailable
+
+audit_lab/tests/test_oracle_m2_temporal.py:163: Failed
+_______________ test_f08_lot_rounding_reaches_exact_grid_target ________________
+
+    @pytest.mark.xfail(strict=True, reason="AUD-M3-01: floor(x/lot) loses a lot on a float grid point")
+    def test_f08_lot_rounding_reaches_exact_grid_target():
+        p = panel([1.0, 1.0, 1.0])
+        r = BacktestEngine(
+            p,
+            ExecutionConditions.constant(3, 1),
+            ExecutionConfig(delay=0, initial_cash=100.0, lot_size=1.0),
+        ).run(ScheduleStrategy(np.array([[0.29], [NAN], [NAN]])))
+>       assert r.positions[0, 0] == 29.0
+E       assert np.float64(28.0) == 29.0
+
+audit_lab/tests/test_oracle_m3_execution.py:311: AssertionError
+____________________ test_m5_score_is_permutation_invariant ____________________
+
+    @pytest.mark.xfail(strict=True, reason="AUD-M5-01: score is not invariant to instrument order")
+    def test_m5_score_is_permutation_invariant():
+        r, s = _column_zero_market()
+        perm = [1, 0, 2, 3]
+        a = _score(program(inp("signal0"), market(r, s)), market(r, s), BUDGET)
+        b = _score(
+            program(inp("signal0"), market(r[:, perm], s[:, perm])),
+            market(r[:, perm], s[:, perm]),
+            BUDGET,
+        )
+>       assert a.pearson == pytest.approx(b.pearson, abs=1e-12)
+E       assert -0.008732792582465107 == 0.49675611556020854 ± 1.0e-12
+E         
+E         comparison failed
+E         Obtained: -0.008732792582465107
+E         Expected: 0.49675611556020854 ± 1.0e-12
+
+audit_lab/tests/test_oracle_m5_discovery.py:210: AssertionError
+______________ test_search_is_equivariant_to_relabelling_signals _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_search_is_equivariant_to_0')
+
+    @pytest.mark.xfail(strict=True, reason="AUD-M5-02: proposals depend on the column name signal0")
+    def test_search_is_equivariant_to_relabelling_signals(tmp_path):
+        rng = np.random.default_rng(2)
+        r, s = rng.normal(0, 0.01, (60, 2)), rng.normal(size=(60, 2, 2))
+        a = _proposals(market(r, s), tmp_path, "a")
+        b = _proposals(market(r, s[:, :, ::-1]), tmp_path, "b")
+        swap = {"signal0": "signal1", "signal1": "signal0"}
+>       assert sorted(map(json.dumps, a)) == sorted(json.dumps(_rename(x, swap)) for x in b)
+E       assert ['["ewmean", ..., []]]]', ...] == ['["ewmean", ..., []]]]', ...]
+E         
+E         At index 11 diff: '["where", null, [["gt", null, [["volatility", 4, [["input", "return", []]]], ["volatility", 12, [["input", "return", []]]]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]' != '["where", null, [["gt", null, [["volatility", 4, [["input", "return", []]]], ["volatility", 12, [["input", "return", []]]]]], ["input", "signal1", []], ["neg", null, [["input", "signal1", []]]]]]'
+E         Use -v to get more diff
+
+audit_lab/tests/test_oracle_m5_discovery.py:251: AssertionError
+4 failed, 72 passed in 2.30s
+
+EXIT: 1; elapsed_seconds: 2.8

@@ -1,0 +1,5 @@
+CLONE_HEAD 013b0e7a5fa17f1671868b326b0690006561581c
+COMMAND: python -m ruff format --check src tests
+107 files already formatted
+wall_seconds=0.05 peak_RSS_KiB=30172
+EXIT: 0

@@ -1,0 +1,5 @@
+SOURCE: 013b0e7a5fa17f1671868b326b0690006561581c working_tree_recheck
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests
+All checks passed!
+wall_seconds=0.08 peak_RSS_KiB=30328
+EXIT: 0
