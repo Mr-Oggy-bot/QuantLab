@@ -1,0 +1,10 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--exec', '/bin/bash', '-c', 'set -e; rm -rf /home/wibblebonk/m3-verify/e4e6e02; mkdir -p /home/wibblebonk/m3-verify; git clone -q --no-checkout /mnt/c/Projects/QuantLab /home/wibblebonk/m3-verify/e4e6e02; cd /home/wibblebonk/m3-verify/e4e6e02; git -c advice.detachedHead=false checkout -q e4e6e02; echo CLONE_HEAD $(git rev-parse HEAD); env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUTF8=1 PYTHONPATH=/home/wibblebonk/m3-verify/e4e6e02/src /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider']
+CLONE_HEAD e4e6e02f63282b1c0a1de7015f30f80805d79868
+........................................................................ [ 23%]
+........................................................................ [ 47%]
+........................................................................ [ 70%]
+........................................................................ [ 94%]
+..................                                                       [100%]
+306 passed in 27.59s
+
+EXIT: 0; elapsed_seconds: 49.79790030000004

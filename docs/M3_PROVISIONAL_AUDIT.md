@@ -23,7 +23,10 @@ which has not been done. Branch `agents/claude-m3`; nothing has been merged or p
 | `python -m ruff check scripts/m3_*.py` | `All checks passed!` | same |
 | `python -m pytest -q -p no:cacheprovider` | `2 failed, 304 passed in 173.06s (0:02:53)` | results/m3/final_windows_pytest.txt |
 | `python scripts/m3_mutation_check.py` | `ALL MUTANTS DETECTED` (12/12) | results/m3/mutation_check_windows.txt |
-| Linux clean clone via `scripts/m3_wsl_run.py` | recorded in the evidence commit that follows this one | results/m3/final_linux_pytest.txt |
+| Linux (WSL Ubuntu 24.04) clean clone of `e4e6e02` via `scripts/m3_wsl_run.py`: `python -m pytest -q -p no:cacheprovider` | `306 passed in 27.59s` | results/m3/final_linux_pytest.txt |
+| same clone: `python -m ruff check src tests` | `All checks passed!` | results/m3/final_linux_ruff_check.txt |
+| same clone: `python -m ruff format --check src tests` | `84 files already formatted` | results/m3/final_linux_ruff_format.txt |
+| first Linux ruff attempt (a quoted compound command, which the runner does not support) | `EXIT: 127` (`python` not found); retained, not a code result | results/m3/final_linux_ruff.txt |
 
 The two Windows failures are mandatory oracle tests that fail rather than skip when
 their package is missing. `statsmodels` and `arch` are blocked by Windows Application

@@ -353,7 +353,9 @@ acceptance remain open. Full report: docs/M3_PROVISIONAL_AUDIT.md.
   `python -m pytest -q -p no:cacheprovider` -> `2 failed, 304 passed in 173.06s (0:02:53)`.
   The two failures are the statsmodels and arch oracles, which are missing on Windows by policy.
 * `python scripts/m3_mutation_check.py` -> `ALL MUTANTS DETECTED` (12/12).
-* Linux clean-clone pytest: recorded in the evidence commit that follows this one.
+* Linux clean clone of `e4e6e02` (WSL): `python -m pytest -q -p no:cacheprovider` -> `306 passed in 27.59s`;
+  ruff check -> `All checks passed!`; format check -> `84 files already formatted`
+  (results/m3/final_linux_*.txt; one malformed runner invocation, EXIT 127, retained).
 * Phantom Alpha v2 run `20261205T213529655911Z_m3_phantom_alpha_pilot_v2`: 16/16
   preregistered primaries supported, 13 of them positive controls. An independent
   recomputation matched. Preserved findings:

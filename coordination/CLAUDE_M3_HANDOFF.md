@@ -12,7 +12,7 @@ the M2 worktree until it is committed, and nothing has been merged or pushed.
 | Execution timing spec | `docs/M3_EXECUTION_SPECIFICATION.md` (proposal) |
 | Execution contract | `docs/contracts/EXECUTION_CONTRACT_V1.md` (proposal, aligned to M2 contract @ 72e98f9) |
 | Implementation | provisional checkpoint complete: engine, accounting, decimal oracle, metrics, inference, splits, defects (see docs/M3_PROVISIONAL_AUDIT.md) |
-| Verification | Windows ruff/format pass; pytest `2 failed, 304 passed` (statsmodels and arch missing by policy); mutants 12/12; Linux: evidence commit |
+| Verification | Windows ruff/format pass; pytest `2 failed, 304 passed` (statsmodels and arch missing by policy); mutants 12/12; Linux clean clone of e4e6e02 `306 passed in 27.59s` |
 | Phantom Alpha v2 | run `20261205T213529655911Z_m3_phantom_alpha_pilot_v2`: 16/16 supported (13 positive controls), independently recomputed |
 | Final M3 acceptance | **NOT CLAIMED** — requires verified M2 data integration |
 
