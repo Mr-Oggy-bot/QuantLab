@@ -1,0 +1,77 @@
+{
+  "preregistration_id": "m1_8_cost_economics_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "replications": 385,
+  "seed_root": 1831470,
+  "per_configuration_limit_seconds": 1800,
+  "mean_mc_se_multiplier": 7,
+  "max_mc_se_per_notional": 1.5e-05,
+  "cases": [
+    {
+      "generator": "cost_liquidity",
+      "underlying": {
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "volatility": 0.01,
+        "signal_ic": 0.1,
+        "signal_persistence": 0.5
+      },
+      "fixed_fee_currency": 1e-05,
+      "proportional_rate": 0.0001,
+      "full_spread_mean": 0.0002,
+      "volatility_cost_coefficient": 0.01
+    },
+    {
+      "generator": "cost_liquidity",
+      "underlying": {
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "volatility": 0.01,
+        "signal_ic": 0.1,
+        "signal_persistence": 0.5
+      },
+      "fixed_fee_currency": 1e-05,
+      "proportional_rate": 0.0001,
+      "full_spread_mean": 0.0002,
+      "volatility_cost_coefficient": 0.01,
+      "execution_delay": 3
+    },
+    {
+      "generator": "cost_liquidity",
+      "underlying": {
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "volatility": 0.01,
+        "signal_ic": 0.1,
+        "signal_persistence": 0.5
+      },
+      "fixed_fee_currency": 1e-05,
+      "proportional_rate": 0.0001,
+      "full_spread_mean": 0.0002,
+      "volatility_cost_coefficient": 0.01,
+      "execution_delay": 1,
+      "spread_innovation_std": 0.2,
+      "liquidity_change_at": 1260,
+      "post_change_multiplier": 5
+    },
+    {
+      "generator": "cost_liquidity",
+      "underlying": {
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "volatility": 0.01,
+        "signal_ic": 0.02,
+        "signal_persistence": 0.5
+      },
+      "fixed_fee_currency": 1e-05,
+      "proportional_rate": 0.001,
+      "full_spread_mean": 0.0002,
+      "volatility_cost_coefficient": 0.01
+    }
+  ]
+}

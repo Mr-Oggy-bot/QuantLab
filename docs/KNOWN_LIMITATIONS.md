@@ -149,3 +149,14 @@ M1.7 corrected gate passed with owner approval. Classical moving-block endpoint/
 offset weights differ from circular stationary sampling. Seven MC SE is a simulator
 guard, not an exact tail-probability theorem; achieved precision, deterministic
 proofs and mutations are all required evidence. Return-lag relationships may remain.
+
+
+M1.8 models controlled notional costs without order-book/financing/capacity/impact
+calibration. Unconstrained stationary signal-rule expectations exclude opening
+boundaries; unsupported folded-product laws remain unresolved. Validation pending.
+
+
+M1.8 gate passed under explicit abstract assumptions. Net-oracle claims require
+a rule, benchmark, notional units and supported distribution/timing; opening costs,
+capacity, financing and real market impact remain outside this model. All eight
+subgates are implemented; final overall M1 audit precedes any M2 work.

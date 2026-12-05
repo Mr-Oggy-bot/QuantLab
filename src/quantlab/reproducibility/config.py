@@ -371,6 +371,43 @@ class BootstrapMarketConfig(_Frozen):
         return self
 
 
+class CostLiquidityConfig(_Frozen):
+    generator: Literal["cost_liquidity"] = "cost_liquidity"
+    underlying: PlantedSignalConfig
+    fixed_fee_currency: float = Field(default=0, ge=0, allow_inf_nan=False)
+    proportional_rate: float = Field(default=0, ge=0, allow_inf_nan=False)
+    full_spread_mean: float = Field(default=0, ge=0, allow_inf_nan=False)
+    spread_persistence: float = Field(default=0.8, ge=0, lt=1)
+    spread_innovation_std: float = Field(default=0, ge=0, allow_inf_nan=False)
+    volatility_cost_coefficient: float = Field(default=0, ge=0, allow_inf_nan=False)
+    execution_delay: int = Field(default=0, ge=0, le=10000)
+    liquidity_change_at: int | None = Field(default=None, ge=1)
+    post_change_multiplier: float = Field(default=1, gt=0, allow_inf_nan=False)
+
+    @property
+    def n_periods(self):
+        return self.underlying.n_periods
+
+    @property
+    def n_assets(self):
+        return self.underlying.n_assets
+
+    @property
+    def n_signals(self):
+        return self.underlying.n_signals
+
+    @model_validator(mode="after")
+    def validate_cost_size(self):
+        import math
+
+        v = self.spread_innovation_std**2 / (1 - self.spread_persistence**2)
+        if not math.isfinite(v) or 12 * math.sqrt(v) + v / 2 > 600:
+            raise ValueError("liquidity lognormal envelope exceeds numerical guard")
+        if self.n_periods * self.n_assets * (4 * self.n_signals + 24) * 8 > 2_000_000_000:
+            raise ValueError("liquidity arrays exceed 2GB guard")
+        return self
+
+
 MarketConfig = Annotated[
     NullMarketConfig
     | PlantedSignalConfig
@@ -380,7 +417,8 @@ MarketConfig = Annotated[
     | RegimeMarketConfig
     | StructuralBreakConfig
     | CorrelatedPredictiveConfig
-    | BootstrapMarketConfig,
+    | BootstrapMarketConfig
+    | CostLiquidityConfig,
     Field(discriminator="generator"),
 ]
 

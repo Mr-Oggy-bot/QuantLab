@@ -1,0 +1,15 @@
+COMMAND: QUANTLAB_MUTATION_PREFIX=execution_ python scripts/mutation_check.py
+[DETECTED] execution_signed_costs: 1 failing test(s)
+    FAILED tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders
+[DETECTED] execution_ignored_delay: 1 failing test(s)
+    FAILED tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders
+[DETECTED] execution_same_period_returns: 1 failing test(s)
+    FAILED tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders
+[DETECTED] execution_fee_on_zero_orders: 1 failing test(s)
+    FAILED tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders
+[DETECTED] execution_missing_lognormal_normalization: 2 failing test(s)
+    FAILED tests/test_execution_costs.py::test_liquidity_prefix_underlying_identity_independent_recursion
+    FAILED tests/test_execution_costs.py::test_liquidity_regime_mean_calibration
+ALL MUTANTS DETECTED
+
+EXIT: 0

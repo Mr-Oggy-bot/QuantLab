@@ -17,6 +17,8 @@ def resolve_truth(
     benchmark=None,
     zero_costs_explicit=False,
     signal_index=1,
+    notional_scale=1.0,
+    fill_time=None,
 ):
     """Asset-0, horizon-one stationary/constant-coefficient hypotheses only.
 
@@ -25,6 +27,40 @@ def resolve_truth(
     This deliberate abstention is not a false/null label.
     """
     category = Category(category)
+    if cfg.generator == "cost_liquidity":
+        if category in (Category.MARGINAL, Category.INCREMENTAL):
+            return resolve_truth(
+                cfg.underlying, predictor, category, baseline, signal_index=signal_index
+            )
+        if (
+            predictor == "linear_signal_rule"
+            and rule == "unconstrained_asset0_signal"
+            and benchmark == "zero_excess"
+        ):
+            from quantlab.evaluation.economic_oracles import expected_signal_rule_economics
+
+            result = expected_signal_rule_economics(cfg, notional_scale, fill_time)
+            value = (
+                result["gross_currency"] if category == Category.GROSS else result["net_currency"]
+            )
+            return Truth(
+                predictor,
+                category,
+                (predictor,),
+                tuple(baseline),
+                Status.ANALYTICAL if value is not None else Status.UNRESOLVED,
+                value > 0 if value is not None else None,
+                "Specified abstract delayed signal rule and cost functional; no real-market claim",
+            )
+        return Truth(
+            predictor,
+            category,
+            (predictor,),
+            tuple(baseline),
+            Status.UNRESOLVED,
+            None,
+            "Specify rule, benchmark and execution/cost assumptions",
+        )
     baseline = tuple(baseline)
     g = cfg.generator
     info = (predictor,)

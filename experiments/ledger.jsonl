@@ -17,3 +17,4 @@
 {"acceptance_criteria_met":true,"event":"bias_pilot_completed","run_id":"20261205T183609516704Z_m1_6_bias_v1"}
 {"acceptance_criteria_met":true,"event":"dependence_pilot_completed","run_id":"20261205T190112885153Z_m1_7_exact_dependence_v1"}
 {"acceptance_criteria_met":true,"event":"mean_calibration_completed","run_id":"20261205T190125285707Z_m1_7_bootstrap_mean_v1"}
+{"acceptance_criteria_met":true,"event":"cost_pilot_completed","run_id":"20261205T191414872818Z_m1_8_cost_economics_v1"}

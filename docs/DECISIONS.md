@@ -267,3 +267,16 @@ MBB/stationary exact expectations, independent-path MC precision cap, geometric/
 restart/uniform tests, deterministic Markov proof and five mutation failures passed.
 No other acceptance criterion changed. Preserve original claim and its reason for
 replacement; do not call resampled returns a universal null.
+
+
+**D-042 ? 2026-12-06 ? M1.8 controlled currency cost model.** Explicit close-time
+fills earn next-period returns; fixed fees and absolute-notional rates use distinct
+units. Quote paths are ex-post execution inputs, not future research features.
+Analytical net truth is limited to stated rule/benchmark/distribution assumptions;
+folded-product dependence is derived, not assumed independent. No backtester built.
+
+
+**D-043 ? 2026-12-06 ? M1.8 accepted with controlled assumptions.** Full Linux
+suite, independent bills/units/timing, liquidity moments and numerical folded-law
+integration, four-case independent-path pilot and five mutations support the gate.
+Negative net advantages remain negative; no empirical market-impact claim.

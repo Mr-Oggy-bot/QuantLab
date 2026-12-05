@@ -291,3 +291,20 @@ pilot -> `DEPENDENCE PILOT ACCEPTED`; independent-predictor pilot -> `MEAN PILOT
 ACCEPTED`; five new mutations detected. Runs: 20261205T190112885153Z_m1_7_exact_dependence_v1
 and 20261205T190125285707Z_m1_7_bootstrap_mean_v1. Owner conditions, achieved MC
 precision and all edge tests: M1_7_ACCEPTANCE_REPORT.md. M1.8 next after commit.
+
+
+## M1.8 controlled execution-cost model preregistered
+
+Started only after bootstrap gate ecbd342. Fixed fees, proportional/spread/volatility
+costs, delays and liquidity levels implemented; tests/pilot NOT EXECUTED at this
+preregistration. M1_8_SPECIFICATION.md fixes timing, units and criteria.
+
+
+### M1.8 execution/cost subgate met
+
+Linux ruff -> `All checks passed!`; format -> `62 files already formatted`;
+full pytest -> `198 passed in 81.41s (0:01:21)`; cost pilot -> `COST PILOT ACCEPTED`,
+run 20261205T191414872818Z_m1_8_cost_economics_v1; five new mutations detected.
+Negative-net cases retained. See M1_8_ACCEPTANCE_REPORT.md. All eight generator
+subgates now have execution evidence; overall M1 final audit is being completed.
+No M2 implementation has begun.

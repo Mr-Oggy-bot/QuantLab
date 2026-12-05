@@ -19,6 +19,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
+    ("execution_signed_costs","src/quantlab/execution/costs.py","absolute = np.abs(changes)","absolute = changes",
+     ["tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders"]),
+    ("execution_ignored_delay","src/quantlab/execution/costs.py","fill = decisions + conditions.delay","fill = decisions",
+     ["tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders"]),
+    ("execution_same_period_returns","src/quantlab/execution/costs.py","immutable_array(fill + 1)","immutable_array(fill)",
+     ["tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders"]),
+    ("execution_fee_on_zero_orders","src/quantlab/execution/costs.py","(absolute > 0)","np.ones_like(absolute)",
+     ["tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders"]),
+    ("execution_missing_lognormal_normalization","src/quantlab/simulation/cost_liquidity.py","np.exp(logdeviation - v / 2)","np.exp(logdeviation)",
+     ["tests/test_execution_costs.py::test_liquidity_prefix_underlying_identity_independent_recursion",
+      "tests/test_execution_costs.py::test_liquidity_regime_mean_calibration"]),
     ("bootstrap_stationary_incorrect_restart_probability","src/quantlab/simulation/resampling.py",
      "p = 1 / mean_block_length","p = 1 / (1.1 * mean_block_length)",
      ["tests/test_resampling.py::test_stationary_exact_restart_probability_and_circular_wrap"]),

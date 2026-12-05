@@ -160,3 +160,7 @@ correction was approved before any M1.7 experiment; no other criterion changes.
 
 M1.7 corrected execution subgate: met under explicit owner approval and all
 D-040 conditions, M1_7_ACCEPTANCE_REPORT.md. Overall M1 and M1.8 remain open.
+
+
+M1.8 controlled execution/cost subgate met locally, M1_8_ACCEPTANCE_REPORT.md.
+All eight execution subgates now have evidence; final M1 audit remains to close.

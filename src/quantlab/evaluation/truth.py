@@ -58,6 +58,22 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "cost_liquidity": DGPTruthSpecification(
+        "cost_liquidity",
+        "1.0.0",
+        ("returns", "signals", "current executable quotes"),
+        ("future liquidity path", "liquidity change date"),
+        "F_t includes current available quotes, never future fill conditions",
+        ("signals_t", "returns_through_t", "current quotes"),
+        "return horizon one after actual fill",
+        "close t",
+        "close t+delay; earn return_(t+delay+1)",
+        "underlying planted conditional mean",
+        "underlying planted conditional variance",
+        "execution delays attenuate signal covariance; costs may remove net advantage",
+        "fixed currency fee + absolute notional * (proportional + half spread + volatility rate)",
+        "controlled currency-notional model, no empirical impact/capacity/financing claims",
+    ),
     "bootstrap_market": DGPTruthSpecification(
         "bootstrap_market",
         "1.0.0",
