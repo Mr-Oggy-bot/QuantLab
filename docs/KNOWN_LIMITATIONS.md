@@ -160,3 +160,28 @@ M1.8 gate passed under explicit abstract assumptions. Net-oracle claims require
 a rule, benchmark, notional units and supported distribution/timing; opening costs,
 capacity, financing and real market impact remain outside this model. All eight
 subgates are implemented; final overall M1 audit precedes any M2 work.
+
+
+Final audit clarifies that a unique regime stationary distribution is not proof of
+convergence from arbitrary initial conditions. Legacy stationary_limit metadata
+is a stationary-reference quantity; periodic/nonconvergent finite-time claims are
+not inferred from it. No old numeric value or generator output is altered.
+
+
+## Final M1 status ? 2026-12-06
+
+All local execution subgates now passed; earlier pending-gate/environment notes
+remain historical. Current full suite is 200 passed in 80.77s, results/m1_final/pytest.txt.
+Independent human review, other-machine reproduction and remote CI are NOT EXECUTED.
+Windows arch/pandas remains policy-blocked; approved WSL imports and arch verification
+executed without changing Windows security. The historical cross-OS comparison only
+covers its recorded subset, not every final generator.
+
+Passing generator gates does not approve every statistical procedure: elevated
+small-sample null size, arch interval undercoverage, moving-block underrejection,
+M1.6 naive nominal calibration failure and negative cost cases remain. See
+M1_FINAL_AUDIT.md for run IDs and numerical evidence. Unsupported observable
+variance/state-age filters, horizon/asset truth queries, periodic-regime stationary
+reference naming, infinite-moment cases and real-market execution transfer remain
+limited. No novelty or graph classification improvement was measured. All pilots
+are exploratory; no final campaign, real data or sealed partition was accessed.

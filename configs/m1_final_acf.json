@@ -1,0 +1,59 @@
+{
+  "preregistration_id": "m1_final_volatility_acf_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "seed_root": 1931470,
+  "burn": 512,
+  "lags": [
+    1,
+    2,
+    5
+  ],
+  "mc_se_multiplier": 7,
+  "max_acf_mc_se": 0.005,
+  "per_configuration_limit_seconds": 1800,
+  "cases": [
+    {
+      "generator": "garch_market",
+      "n_periods": 4096,
+      "n_assets": 1,
+      "n_signals": 1,
+      "omega": 1e-05,
+      "alpha": 0.05,
+      "beta": 0.85,
+      "innovation": "gaussian"
+    },
+    {
+      "generator": "stochastic_volatility",
+      "n_periods": 4096,
+      "n_assets": 1,
+      "n_signals": 1,
+      "mean_log_variance": -9.315603529870918,
+      "persistence": 0.9,
+      "volatility_of_volatility": 0.2,
+      "innovation": "gaussian"
+    },
+    {
+      "generator": "garch_market",
+      "n_periods": 4096,
+      "n_assets": 1,
+      "n_signals": 1,
+      "omega": 1e-05,
+      "alpha": 0.05,
+      "beta": 0.85,
+      "innovation": "student_t",
+      "student_t_df": 12
+    },
+    {
+      "generator": "stochastic_volatility",
+      "n_periods": 4096,
+      "n_assets": 1,
+      "n_signals": 1,
+      "mean_log_variance": -9.315603529870918,
+      "persistence": 0.9,
+      "volatility_of_volatility": 0.2,
+      "innovation": "student_t",
+      "student_t_df": 12
+    }
+  ]
+}

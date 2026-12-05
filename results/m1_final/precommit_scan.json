@@ -1,0 +1,16 @@
+{
+  "git_eligible_files_scanned": 272,
+  "bounded_secret_pattern_matches": [],
+  "forbidden_arrays_keys_or_sealed_paths": [],
+  "files_above_one_mib": [
+    {
+      "path": "experiments/20261205T172203329560Z_m1_1_calibration/hypotheses.jsonl",
+      "bytes": 5918290
+    },
+    {
+      "path": "experiments/20261205T180338166537Z_m1_3_sv_mean_v1/hypotheses.jsonl",
+      "bytes": 1165900
+    }
+  ],
+  "scope": "Bounded pattern scan; not a proof of absence. Large textual hypothesis ledgers intentionally retained. No values printed."
+}

@@ -1,0 +1,3 @@
+COMMAND: ['C:\\Users\\wibblebonk\\.venvs\\quantlab\\Scripts\\python.exe', 'scripts/audit_evidence.py', '--original-copy', 'C:\\Users\\wibblebonk\\OneDrive - Thapar University\\Desktop\\Quant Lab']
+
+EXIT: 0

@@ -280,3 +280,31 @@ folded-product dependence is derived, not assumed independent. No backtester bui
 suite, independent bills/units/timing, liquidity moments and numerical folded-law
 integration, four-case independent-path pilot and five mutations support the gate.
 Negative net advantages remain negative; no empirical market-impact claim.
+
+
+**D-044 ? 2026-12-06 ? Final M1 audit coverage.** Add actual regime/coefficient
+exfiltration mutations into legal-shaped features; independent predictor-invariance
+tests must detect them. Direct squared-return ACF validation uses 385 independent
+paths per GARCH/SV Gaussian/Student case, lags 1/2/5, fixed 7-MC-SE criterion and
+SE cap .005. Chosen GARCH parameters have finite eighth moments; no finite SE
+claim is made for infinite-moment cases. No earlier threshold changes.
+
+**D-045 ? 2026-12-06 ? Scope stationary reference truth correctly.** A unique
+stationary distribution does not by itself imply convergence from every initial
+condition for periodic chains. The legacy regime metadata field named
+stationary_limit_marginal_signal_slope is a stationary-regime reference value;
+a literal time-limit interpretation additionally requires convergence/appropriate
+initialization. Query API abstains for unsupported dynamic cases; forward filtering
+for decay=1 remains valid at finite times. No old manifest, value or generator
+array is changed; the field's legacy naming limitation is documented explicitly.
+
+
+**D-046 ? 2026-12-06 ? Final M1 local gate accepted with explicit limits.**
+All eight sequential execution gates, final full Linux regression/lint/format,
+actual truth-exfiltration mutations, direct finite-moment volatility ACF campaign
+and read-only evidence/registry audit executed. Record 200 passed in 80.77s,
+38 unique detected mutants and 25,410 mixed evaluation records with receipt links
+in M1_FINAL_AUDIT.md. Preserve failed calibrations and Windows policy failures.
+External human audit, remote CI and another-machine reproduction remain unexecuted;
+local acceptance is not a claim that these occurred. No threshold other than the
+explicitly approved bootstrap correction changed; no M2 implementation begins here.

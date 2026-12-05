@@ -19,6 +19,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
+    ("audit_reveal_true_regimes_as_signal","src/quantlab/simulation/regime_market.py",
+     "effective = coeff[states] * cfg.signal_decay ** age[:, None]",
+     "signals[:, :, -1] = states[:, None]\n    effective = coeff[states] * cfg.signal_decay ** age[:, None]",
+     ["tests/test_final_leakage_audit.py::test_true_regime_values_cannot_change_independent_predictors"]),
+    ("audit_expose_planted_coefficients_as_signal","src/quantlab/simulation/factor_market.py",
+     "lagged = np.empty((cfg.n_periods, cfg.n_assets))",
+     "signals[:, :, -1] = c[None, :]\n    lagged = np.empty((cfg.n_periods, cfg.n_assets))",
+     ["tests/test_final_leakage_audit.py::test_true_coefficients_cannot_change_independent_predictors"]),
     ("execution_signed_costs","src/quantlab/execution/costs.py","absolute = np.abs(changes)","absolute = changes",
      ["tests/test_execution_costs.py::test_exact_currency_bills_sign_scaling_and_zero_orders"]),
     ("execution_ignored_delay","src/quantlab/execution/costs.py","fill = decisions + conditions.delay","fill = decisions",

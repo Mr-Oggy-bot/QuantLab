@@ -1,0 +1,8 @@
+COMMAND: QUANTLAB_MUTATION_PREFIX=audit_ python scripts/mutation_check.py
+[DETECTED] audit_reveal_true_regimes_as_signal: 1 failing test(s)
+    FAILED tests/test_final_leakage_audit.py::test_true_regime_values_cannot_change_independent_predictors
+[DETECTED] audit_expose_planted_coefficients_as_signal: 1 failing test(s)
+    FAILED tests/test_final_leakage_audit.py::test_true_coefficients_cannot_change_independent_predictors
+ALL MUTANTS DETECTED
+
+EXIT: 0

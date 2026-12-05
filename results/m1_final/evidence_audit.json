@@ -1,0 +1,50 @@
+{
+  "status": "VERIFIED",
+  "registry_version": "1.7.0",
+  "generators": {
+    "cost_liquidity": "1.0.0",
+    "bootstrap_market": "1.0.0",
+    "correlated_predictive": "1.0.0",
+    "structural_break": "1.0.0",
+    "regime_market": "1.0.0",
+    "stochastic_volatility": "1.0.0",
+    "garch_market": "1.0.0",
+    "null_market": "0.1.0",
+    "planted_signal": "0.1.0",
+    "factor_market": "1.0.0"
+  },
+  "single_market_runs_verified": [
+    "20261205T163601812681Z_m0_null_market_smoke_fd9bac18",
+    "20261205T163602575967Z_m0_null_market_fat_tails_e968951b",
+    "20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63",
+    "20261205T170851636744Z_m0_null_market_smoke_fd9bac18",
+    "20261205T170852685556Z_m0_null_market_fat_tails_e968951b",
+    "20261205T170853533279Z_m0_planted_signal_smoke_6f7bec63",
+    "20261205T172844399318Z_m1_1_factor_smoke_315da77d",
+    "20261205T175200330341Z_m1_2_garch_smoke_a5f75d00",
+    "20261205T180619627165Z_m1_3_sv_smoke_16f23681",
+    "20261205T181915345971Z_m1_4_regime_smoke_fd8d220b"
+  ],
+  "calibration_ledgers_verified": [
+    "20261205T172203329560Z_m1_1_calibration",
+    "20261205T174029205735Z_m1_2_mean_partial",
+    "20261205T174900664493Z_m1_2_arch_parameter_pilot",
+    "20261205T180338166537Z_m1_3_sv_mean_v1",
+    "20261205T181651701068Z_m1_4_regime_mean_v1",
+    "20261205T182658006356Z_m1_5_break_mean_v1",
+    "20261205T183609516704Z_m1_6_bias_v1",
+    "20261205T190112885153Z_m1_7_exact_dependence_v1",
+    "20261205T190125285707Z_m1_7_bootstrap_mean_v1",
+    "20261205T191414872818Z_m1_8_cost_economics_v1",
+    "20261205T192707710875Z_m1_final_volatility_acf_v1"
+  ],
+  "evaluation_records": 25410,
+  "comparison_records": [
+    "20261205T174946261954Z_windows_linux_comparison"
+  ],
+  "ledger_events": 21,
+  "historical_git_objects_match_original_bytes": true,
+  "no_tracked_data_arrays": true,
+  "original_copy": "original manifests byte-identical; ledger exact prefix; original retained",
+  "failed_run_receipts": []
+}

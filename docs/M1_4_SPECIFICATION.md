@@ -46,3 +46,10 @@ per case (MC halfwidth .05), fixed 99.9% size/coverage bands, planted-power lowe
 Wilson bound >=.8. Target two covariance-volatility regimes under zero means,
 not an exhaustive HMM parameter study. 1800-second per-case CPU/wall budget,
 serial BLAS=1, memory guard as other generators. No economic cost claim.
+
+
+Scope clarification from final audit (D-045): unique stationary distribution alone
+does not establish convergence for periodic chains. The legacy stationary_limit
+metadata slope is a stationary-regime reference; literal time-limit claims require
+ergodicity/appropriate initialization. Finite-time true-parameter forward filtering
+remains exact for decay=1 regardless; dynamic query labels may abstain.

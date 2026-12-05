@@ -21,3 +21,11 @@ jobs:
       - run: python -m ruff format --check src tests
       - run: python -m pytest --durations=10
       - run: python scripts/m1_2_arch_pilot.py
+      - run: python scripts/mean_pilot.py configs/m1_3_sv_mean.json
+      - run: python scripts/mean_pilot.py configs/m1_4_regime_mean.json
+      - run: python scripts/mean_pilot.py configs/m1_5_break_mean.json
+      - run: python scripts/m1_6_bias_pilot.py
+      - run: python scripts/m1_7_dependence_pilot.py
+      - run: python scripts/mean_pilot.py configs/m1_7_bootstrap_mean.json
+      - run: python scripts/m1_8_cost_pilot.py
+      - run: python scripts/final_volatility_acf_audit.py

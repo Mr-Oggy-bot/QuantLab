@@ -164,3 +164,14 @@ D-040 conditions, M1_7_ACCEPTANCE_REPORT.md. Overall M1 and M1.8 remain open.
 
 M1.8 controlled execution/cost subgate met locally, M1_8_ACCEPTANCE_REPORT.md.
 All eight execution subgates now have evidence; final M1 audit remains to close.
+
+
+## Final overall M1 local gate ? 2026-12-06
+
+Met locally with execution evidence in M1_FINAL_AUDIT.md: versioned registry and
+truth contracts, analytical/reference checks including squared-return ACF, genuine
+arch fits over independent seeds, corrected owner-approved bootstrap expectation
+checks, per-generator mutations and final full regression. The independent audit
+checklist is delivered; external human review and remote CI are NOT EXECUTED.
+Historical open statuses above are retained as dated gate snapshots. No other
+criterion is weakened; failed inference calibration remains failed. M2 NOT STARTED.

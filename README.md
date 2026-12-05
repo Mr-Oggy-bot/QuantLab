@@ -4,14 +4,16 @@ A local research platform for discovering investment hypotheses and then trying 
 them, measuring their failure boundaries, and deciding whether the evidence can support a
 conclusion at all.
 
-**Current milestone: M0.** Contents: deterministic synthetic null and planted-signal markets
-with exact ground truth, plus a reproducible config/manifest/verify system. **No research
-claims have been made.** See `docs/RESEARCH_CHARTER.md` and `PROGRESS.md`.
+**Current milestone: M1 completed locally.** M0 remediation and all eight generator
+subgates have evidence, with versioned truth contracts and observable/oracle separation.
+See [final audit](docs/M1_FINAL_AUDIT.md) for checks, commits, failed calibrations and
+remaining limitations. M2 is not started. No real-market profitability or novelty
+claim has been made. Independent human review and remote CI remain unexecuted.
 
 ## Supported platforms
 
 * Primary: Windows 11, Python 3.12 (tested: 3.12.10).
-* Secondary: Linux / WSL2. CI is defined but **not yet executed**.
+* Linux / WSL2: independently executed statistical validation; remote CI is defined but **not yet executed**.
 * CPU only. 16 GB RAM is sufficient (configs above ~2 GB of signal data are refused).
 
 ## Setup
@@ -61,3 +63,25 @@ VS Code setting selects it). Original code is MIT; see LICENSE and docs/LICENSIN
 `quantlab run CONFIG --official` requires committed, clean Git; normal runs are
 labelled exploratory with source hashes. Do not edit old manifests or ledgers.
 `requirements-lock.txt` records installed versions, not a portable binary lock.
+
+
+## M1 statistical validation
+
+Pinned Linux oracle environment: Python 3.12, requirements-linux-oracle.txt, then
+python -m pip install --no-deps -e . .
+Windows pandas native imports remain blocked
+by Application Control; the authorized existing WSL2 environment runs arch.
+Do not change security policy to run the oracle. In that isolated Linux environment:
+
+```sh
+python -m ruff check src tests
+python -m ruff format --check src tests
+python -m pytest -q -p no:cacheprovider
+python scripts/m1_2_arch_pilot.py
+```
+
+Actual final suite: 200 passed in 80.77s. Full campaign commands, environment,
+run IDs and limitations are in docs/M1_FINAL_AUDIT.md and the per-generator
+acceptance reports; CI lists independent Linux campaign steps. Rerunning a
+campaign creates new evidence, never overwrites prior runs. Generator registry
+is src/quantlab/simulation/__init__.py; truth query API is evaluation/hypotheses.py.

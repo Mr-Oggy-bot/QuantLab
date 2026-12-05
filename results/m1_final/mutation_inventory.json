@@ -1,0 +1,209 @@
+{
+  "unique_mutants": 38,
+  "detection_evidence": {
+    "audit_reveal_true_regimes_as_signal": [
+      "results\\m1_final\\exfiltration_mutations.txt"
+    ],
+    "audit_expose_planted_coefficients_as_signal": [
+      "results\\m1_final\\exfiltration_mutations.txt"
+    ],
+    "execution_signed_costs": [
+      "results\\m1_8\\mutations_initial.txt"
+    ],
+    "execution_ignored_delay": [
+      "results\\m1_8\\mutations_initial.txt"
+    ],
+    "execution_same_period_returns": [
+      "results\\m1_8\\mutations_initial.txt"
+    ],
+    "execution_fee_on_zero_orders": [
+      "results\\m1_8\\mutations_initial.txt"
+    ],
+    "execution_missing_lognormal_normalization": [
+      "results\\m1_8\\mutations_initial.txt"
+    ],
+    "bootstrap_stationary_incorrect_restart_probability": [
+      "results\\m1_7\\mutations_initial.txt"
+    ],
+    "bootstrap_stationary_fixed_length_substitution": [
+      "results\\m1_7\\mutations_initial.txt"
+    ],
+    "bootstrap_stationary_broken_circular_indexing": [
+      "results\\m1_7\\mutations_initial.txt"
+    ],
+    "bootstrap_moving_wrong_block_length": [
+      "results\\m1_7\\mutations_initial.txt"
+    ],
+    "bootstrap_desynchronized_assets": [
+      "results\\m1_7\\mutations_initial.txt"
+    ],
+    "correlated_removed_innovation_correlation": [
+      "results\\m1_6\\mutations_initial.txt"
+    ],
+    "correlated_future_innovation_in_signal": [
+      "results\\m1_6\\mutations_initial.txt"
+    ],
+    "structural_break_omitted": [
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "structural_break_gradual_becomes_abrupt": [
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "structural_break_one_period_early": [
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "regime_covariance_wrong_orientation": [
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "regime_transition_ignores_current_state": [
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "regime_omits_signal_decay": [
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "regime_forward_filter_uses_future_emission": [
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "sv_future_driver_in_current_log_variance": [
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "sv_omitted_persistence": [
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "garch_variance_recursion_missing_alpha": [
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "garch_variance_recursion_unsquared_shock": [
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "research_feature_replaced_with_future_return": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "factor_covariance_wrong_cholesky_orientation": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "factor_hidden_predictive_signal": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "factor_future_signal_alignment": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "oracle_export_reveals_latent_state": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "observable_contract_exposes_coefficients": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "observable_timestamps_shifted": [
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "lookahead_planted_uses_contemporaneous_signal": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "null_leaks_ic_0.10_on_signal_0": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "null_leaks_ic_0.03_on_last_signal": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "student_t_missing_unit_variance_scaling": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "cholesky_factor_not_transposed": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ],
+    "ar1_innovation_scale_wrong": [
+      "results\\m0\\mutation_output.txt",
+      "results\\m0_remediation\\mutations.txt",
+      "results\\m1_1\\mutations_final.txt",
+      "results\\m1_1\\mutations_initial.txt",
+      "results\\m1_2\\mutations_initial.txt",
+      "results\\m1_3\\mutations_initial.txt",
+      "results\\m1_4\\mutations_initial.txt",
+      "results\\m1_5\\mutations_initial.txt"
+    ]
+  }
+}

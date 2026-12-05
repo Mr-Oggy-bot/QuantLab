@@ -4,8 +4,8 @@
 
 | Milestone | Status | Date |
 |---|---|---|
-| **M0** Specification and environment | **Gate met**. Evidence below. Two caveats: no git commit (D-009); CI not executed | 2026-12-05 |
-| M1 Synthetic generators and oracles | Not started. Plan below | — |
+| **M0** Specification and environment | **Remediation gate met locally**, 1be966b; original evidence retained; remote CI unexecuted | 2026-12-06 |
+| M1 Synthetic generators and oracles | **All local gates met**, final audit below; independent human audit and remote CI unexecuted | 2026-12-06 |
 | M2–M11 | Not started | — |
 
 No research claim has been made.
@@ -308,3 +308,36 @@ run 20261205T191414872818Z_m1_8_cost_economics_v1; five new mutations detected.
 Negative-net cases retained. See M1_8_ACCEPTANCE_REPORT.md. All eight generator
 subgates now have execution evidence; overall M1 final audit is being completed.
 No M2 implementation has begun.
+
+
+## Final M1 audit preregistration
+
+All eight subgates committed through c8b4093. Final producer-exfiltration tests and
+direct volatility ACF audit are added before their execution, with fixed criteria.
+No M2 code/data inspection has started.
+
+
+## Final M1 local acceptance ? 2026-12-06
+
+M0 remediation and M1.1?M1.8 complete sequentially; docs/M1_FINAL_AUDIT.md maps
+accepted commits, exact evidence, negative findings and remaining limits. M2 is
+NOT STARTED; docs/M2_IMPLEMENTATION_PLAN.md is the next implementation plan.
+
+Executed in approved isolated Ubuntu WSL Python: python -m ruff check src tests
+-> All checks passed!; python -m ruff format --check src tests -> 63 files already
+formatted; python -m pytest -q -p no:cacheprovider -> 200 passed in 80.77s (0:01:20).
+Full argv/outputs: results/m1_final/{ruff,format,pytest}.txt.
+Final exfiltration mutation command -> ALL MUTANTS DETECTED; all 38 unique
+mutants have detection evidence in results/m1_final/mutation_inventory.json.
+python scripts/final_volatility_acf_audit.py -> VOLATILITY ACF AUDIT ACCEPTED,
+run 20261205T192707710875Z_m1_final_volatility_acf_v1; all four mean/precision gates
+passed and summaries were independently recomputed from path receipts.
+Windows python scripts/audit_evidence.py --original-copy <retained OneDrive repo>
+-> status VERIFIED, 10 regenerated market runs, 11 raw calibration ledgers,
+25,410 evaluation records, original manifests byte-identical and original ledger
+prefix preserved. No tracked arrays; immutable evidence remains unmodified.
+
+Windows oracle failures, small-sample size issues, arch CI undercoverage and
+M1.6 naive stress calibration failure remain recorded. No global inference
+calibration, economic profitability, novelty, human audit, other-machine check
+or remote CI success is claimed. Git commits are local; no push.

@@ -65,3 +65,27 @@ state-age filtering is explicitly unresolved. Biased estimates and naive inferen
 failures are retained separately from genuine predictive truth. Evidence Git
 newline filtering is disabled to preserve raw-byte hashes. Hypothesis-query scope
 and graph novelty limits are explicit; no real-data licence approval is inferred.
+
+
+## Final M1 controls and residual threats ? 2026-12-06
+
+All sequential generators now have independent-reference/calibration/mutation
+receipts. Final actual regime/coefficient exfiltration mutations fail observable
+predictor-invariance assertions; all 38 unique mutants are mapped in
+results/m1_final/mutation_inventory.json. This is a tested software contract,
+not a sandbox against arbitrary malicious code or proof of complete correctness.
+
+Bootstrap null misuse is controlled by separate finite-source exact oracles,
+owner-approved correction, independent-path uncertainty, precision caps and
+semantic mutation controls. Controlled execution tests guard fill timing,
+absolute-notional costs and zero orders; empirical impact remains open for M3.
+T9 remains material: naive stress inference failed calibration and arch parameter
+CIs undercovered. These procedures must not be promoted as calibrated research
+inference. Periodic stationary-reference and unsupported filtering limitations
+are explicit. Graph novelty and classification improvement remain unverified.
+
+Raw evidence byte fidelity, original-copy comparison and manifest/ledger hash
+audits executed; additive Git evidence disables newline filtering. Windows native
+security restrictions remain intact; authorized pinned WSL hosts the independent
+arch oracle. Remote CI, external review, broader environments, licensing/PIT data,
+holdout controls and production accounting still need their own milestone evidence.

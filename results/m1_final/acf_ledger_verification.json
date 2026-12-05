@@ -1,0 +1,33 @@
+{
+  "run_id": "20261205T192707710875Z_m1_final_volatility_acf_v1",
+  "cases": [
+    {
+      "case": 0,
+      "paths": 385,
+      "maximum_abs_acf_error": 0.0018644889208161777,
+      "maximum_mc_se": 0.0013378333719954063,
+      "recomputed": true
+    },
+    {
+      "case": 1,
+      "paths": 385,
+      "maximum_abs_acf_error": 0.0013186511228201192,
+      "maximum_mc_se": 0.0014293249106956565,
+      "recomputed": true
+    },
+    {
+      "case": 2,
+      "paths": 385,
+      "maximum_abs_acf_error": 0.0011838148662807746,
+      "maximum_mc_se": 0.001543762609159427,
+      "recomputed": true
+    },
+    {
+      "case": 3,
+      "paths": 385,
+      "maximum_abs_acf_error": 0.0015563150290883038,
+      "maximum_mc_se": 0.0013574938267147927,
+      "recomputed": true
+    }
+  ]
+}
