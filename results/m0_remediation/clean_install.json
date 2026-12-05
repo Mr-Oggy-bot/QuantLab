@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "C:\\Users\\wibblebonk\\.venvs\\quantlab\\Scripts\\python.exe",
+      "-m",
+      "venv",
+      "C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Actual environment location may have moved due to redirects, links or junctions.\n  Requested location: \"C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Scripts\\python.exe\"\n  Actual location:    \"C:\\Users\\wibblebonk\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Scripts\\python.exe\"\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "install",
+      "C:\\Projects\\QuantLab"
+    ],
+    "exit": 0,
+    "stdout": "Processing c:\\projects\\quantlab\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting numpy>=2.0 (from quantlab==0.0.1)\n  Using cached numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)\nCollecting scipy>=1.13 (from quantlab==0.0.1)\n  Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)\nCollecting pydantic>=2.7 (from quantlab==0.0.1)\n  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting annotated-types>=0.6.0 (from pydantic>=2.7->quantlab==0.0.1)\n  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)\nCollecting pydantic-core==2.50.5 (from pydantic>=2.7->quantlab==0.0.1)\n  Using cached pydantic_core-2.50.5-cp312-cp312-win_amd64.whl.metadata (6.7 kB)\nCollecting typing-extensions>=4.16.0 (from pydantic>=2.7->quantlab==0.0.1)\n  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection>=0.4.4 (from pydantic>=2.7->quantlab==0.0.1)\n  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nUsing cached numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)\nUsing cached pydantic-2.14.4-py3-none-any.whl (494 kB)\nUsing cached pydantic_core-2.50.5-cp312-cp312-win_amd64.whl (2.3 MB)\nUsing cached scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)\nUsing cached annotated_types-0.8.0-py3-none-any.whl (13 kB)\nUsing cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nUsing cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nBuilding wheels for collected packages: quantlab\n  Building wheel for quantlab (pyproject.toml): started\n  Building wheel for quantlab (pyproject.toml): finished with status 'done'\n  Created wheel for quantlab: filename=quantlab-0.0.1-py3-none-any.whl size=19973 sha256=32a01ce659fa039b76f2a3ff61393b149824a104535a08159f15a95df0f0f2ee\n  Stored in directory: C:\\Users\\wibblebonk\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-hvrlvklf\\wheels\\57\\a0\\83\\4d16310d19356a2cf386d721267029a6a2418bc1722302a68c\nSuccessfully built quantlab\nInstalling collected packages: typing-extensions, numpy, annotated-types, typing-inspection, scipy, pydantic-core, pydantic, quantlab\nSuccessfully installed annotated-types-0.8.0 numpy-2.5.5 pydantic-2.14.4 pydantic-core-2.50.5 quantlab-0.0.1 scipy-1.18.1 typing-extensions-4.16.0 typing-inspection-0.4.5\n",
+    "stderr": "\n[notice] A new release of pip is available: 25.0.1 -> 26.3\n[notice] To update, run: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Scripts\\python.exe",
+      "-I",
+      "-c",
+      "import json, pathlib, quantlab\nfrom quantlab.reproducibility.runner import run_from_file,verify_run\nr=pathlib.Path(r\"C:/Projects/QuantLab\")\nresult=run_from_file(r/\"configs/m0_planted_signal_smoke.toml\",pathlib.Path(r\"C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\runs\"),persist_data=False,repo_root=r)\nold=json.loads((r/\"experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/manifest.json\").read_text())\nassert result.manifest.outputs[\"returns\"].content_sha256==old[\"outputs\"][\"returns\"][\"content_sha256\"]\nassert verify_run(result.run_dir/\"manifest.json\").ok\nprint(\"CLEAN INSTALL VERIFIED; HISTORICAL RETURNS HASH MATCH\")\nprint(quantlab.__file__)\n"
+    ],
+    "exit": 0,
+    "stdout": "CLEAN INSTALL VERIFIED; HISTORICAL RETURNS HASH MATCH\nC:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\quantlab_m0_clean_ofb7y857\\venv\\Lib\\site-packages\\quantlab\\__init__.py\n",
+    "stderr": ""
+  }
+]

@@ -51,3 +51,13 @@ every content hash.
 | `docs/THREAT_MODEL.md`, `docs/KNOWN_LIMITATIONS.md` | What can go wrong / what is not yet handled |
 | `docs/LITERATURE_REVIEW_PLAN.md` | Prior-art plan (references unverified) |
 | `docs/DECISIONS.md` | Architecture decision log |
+
+
+## Authorized remediation
+
+Active repository: `C:/Projects/QuantLab`; original OneDrive snapshot retained.
+Use `C:/Users/wibblebonk/.venvs/quantlab/Scripts/python.exe` (the ignored local
+VS Code setting selects it). Original code is MIT; see LICENSE and docs/LICENSING.md.
+`quantlab run CONFIG --official` requires committed, clean Git; normal runs are
+labelled exploratory with source hashes. Do not edit old manifests or ledgers.
+`requirements-lock.txt` records installed versions, not a portable binary lock.

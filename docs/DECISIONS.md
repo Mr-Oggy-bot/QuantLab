@@ -65,3 +65,35 @@ are deferred to M1. *Accepted.*
 **D-015 — 2026-12-05 — GPU not used.** nvidia-smi was blocked by permissions in this session.
 WMI reports the RTX 4060 Laptop GPU (its AdapterRAM field caps at 4 GB, so the 8 GB VRAM is
 unverified). No research question in M0–M3 needs a GPU. *Accepted.*
+
+
+**D-016 ? 2026-12-05 ? Owner-authorized M0 remediation.** Initial local
+baseline commit 9952baa; relocation by verified copy to C:/Projects/QuantLab,
+original retained; MIT for original code; Yahoo/yfinance excluded pending
+verified terms. Supersedes pending D-003, D-009 and D-010. Historical manifests
+and ledger entries remain unchanged.
+
+**D-017 ? 2026-12-05 ? Budgets and edge definitions.** Pilot limit: 30 minutes
+per configuration; maximum planned final campaign budget: 24 CPU-hours.
+No full Cartesian design is authorized. Statistical edge is nonconstant
+conditional expectation under named information. Incremental edge is a change
+relative to a specified baseline conditional expectation. Gross and net
+economic edge require a feasible rule, benchmark and specified costs.
+
+**D-018 ? 2026-12-05 ? Environment repair.** Prescribed venv initially failed
+because its CPython312 base executable was missing. Restored Python 3.12.10
+using the official Python Software Foundation signed installer (Valid signature,
+installer exit 0). Venv launch and pip check now succeed. Editable project path
+still points to original and must be rebound before tests. No new dependency.
+
+**D-019 ? 2026-12-05 ? Manifest schema 2.** Preserve v1 readers. Capture
+all installed distribution versions, source-file hashes and aggregate digest,
+RNG, dataset aggregate hash and elapsed wall/CPU time. Official execution
+requires clean Git; default execution is exploratory. Source inventory excludes
+results/experiments output trees; Git dirtiness includes these trees.
+
+
+**D-020 ? 2026-12-05 ? M0 remediation acceptance.** Current-session tests,
+mutation checks, clean install and byte-identical historical output reproduction
+are recorded in M0_REMEDIATION_REPORT.md. Gate met locally; preserve CI and
+cross-machine limitations. Commit M0 remediation before starting M1.

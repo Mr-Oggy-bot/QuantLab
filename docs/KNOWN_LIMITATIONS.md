@@ -42,3 +42,20 @@
 18. All literature references are unverified (LITERATURE_REVIEW_PLAN.md).
 19. Data-source licences are unverified.
 20. Novelty candidates NC1–NC5 are unassessed against prior work.
+
+
+## Remediation updates ? 2026-12-05
+
+Items 13 and 16 superseded for active copy by baseline commit 9952baa and
+verified relocation; historical unpinned manifests remain unchanged.
+Original OneDrive copy is a retained snapshot, not a second active ledger.
+Initial missing-interpreter defect repaired with signed CPython installer;
+full M0 revalidation remains pending. MIT covers original code only.
+Third-party/data terms remain unverified; Yahoo/yfinance excluded.
+CI and independent human audit remain unexecuted.
+
+
+M0 remediation validation completed locally; evidence in M0_REMEDIATION_REPORT.md.
+Dependency-version snapshot added; this is not a cross-platform wheel lock.
+Packaging currently warns that TOML licence-table syntax is deprecated.
+Peak memory not measured for this M0 suite; CI and cross-machine checks pending.

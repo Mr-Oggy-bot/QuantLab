@@ -10,13 +10,15 @@ and ground truth. It never modifies the run directory.
 
 from __future__ import annotations
 
+import hashlib
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from quantlab.reproducibility.config import ExperimentConfig, load_config
+from quantlab.reproducibility.config import ExperimentConfig, canonical_json, load_config
 from quantlab.reproducibility.manifest import (
     ExperimentManifest,
     OutputRecord,
@@ -33,8 +35,8 @@ from quantlab.simulation.base import array_sha256
 
 def predictive_ic_matrix(market: SyntheticMarket) -> np.ndarray:
     """Sample Pearson IC per (asset, signal): corr(signals[t,i,k], returns[t+1,i]), shape (N,K)."""
-    s = market.signals[:-1]  # (T-1, N, K)
-    r = market.returns[1:]  # (T-1, N)
+    s = np.stack([market.predictive_pairs(k)[0] for k in range(market.signals.shape[2])], axis=2)
+    r = market.predictive_pairs(0)[1]
     sc = s - s.mean(axis=0)
     rc = r - r.mean(axis=0)
     num = np.einsum("tnk,tn->nk", sc, rc)
@@ -83,7 +85,12 @@ def run_experiment(
     *,
     persist_data: bool = True,
     repo_root: Path | None = None,
+    official: bool = False,
 ) -> RunResult:
+    started, cpu_started = time.perf_counter(), time.process_time()
+    provenance = git_state(repo_root or Path.cwd())
+    if official and (not provenance["commit"] or provenance["dirty"] is not False):
+        raise ValueError("official campaigns require a committed, clean working tree")
     market = generate(cfg.market, cfg.seed)
     created = utc_now()
     cfg_hash = cfg.sha256()
@@ -117,8 +124,15 @@ def run_experiment(
         outputs=outputs,
         summary_statistics=describe_market(market),
         environment=environment_snapshot(),
-        git=git_state(repo_root or Path.cwd()),
+        git=provenance,
+        execution_seconds=time.perf_counter() - started,
+        cpu_seconds=time.process_time() - cpu_started,
+        dataset_sha256=hashlib.sha256(canonical_json(market.content_hashes()).encode()).hexdigest(),
+        rng="numpy.random.Generator(PCG64); SeedSequence.spawn(4); roles in simulation/base.py",
+        classification="official" if official else "exploratory",
     )
+    if git_state(repo_root or Path.cwd())["source_sha256"] != provenance["source_sha256"]:
+        raise RuntimeError("source changed during experiment; refusing completed manifest")
     write_manifest(manifest, run_dir)
     append_ledger(experiments_dir, manifest, event="run_completed")
     return RunResult(run_dir=run_dir, manifest=manifest)
@@ -154,6 +168,13 @@ def verify_run(manifest_path: str | Path) -> VerificationReport:
                 )
             else:
                 rep.warnings.append(f"{rec.path} not present on disk (not versioned); skipped")
+    if m.schema_version == "2":
+        rep.checks["dataset_hash_matches"] = (
+            m.dataset_sha256
+            == hashlib.sha256(
+                canonical_json({k: v.content_sha256 for k, v in m.outputs.items()}).encode()
+            ).hexdigest()
+        )
     rep.checks["ground_truth_matches"] = market.ground_truth == m.ground_truth
 
     env_now = environment_snapshot()

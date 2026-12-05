@@ -11,8 +11,10 @@ Integrity rules enforced here:
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import importlib.metadata as _md
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -24,7 +26,7 @@ from pydantic import BaseModel, ConfigDict
 import quantlab
 from quantlab.reproducibility.config import canonical_json
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 _TRACKED_PACKAGES = ("numpy", "scipy", "pydantic")
 
 
@@ -39,7 +41,7 @@ class OutputRecord(BaseModel):
 class ExperimentManifest(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    schema_version: Literal["1"] = SCHEMA_VERSION
+    schema_version: Literal["1", "2"] = SCHEMA_VERSION
     run_id: str
     created_utc: str
     experiment_name: str
@@ -56,6 +58,11 @@ class ExperimentManifest(BaseModel):
     environment: dict[str, Any]
     git: dict[str, Any]
     status: Literal["completed"] = "completed"
+    execution_seconds: float | None = None
+    cpu_seconds: float | None = None
+    dataset_sha256: str | None = None
+    rng: str | None = None
+    classification: Literal["legacy", "exploratory", "official"] = "legacy"
 
 
 def utc_now() -> _dt.datetime:
@@ -76,6 +83,15 @@ def environment_snapshot() -> dict[str, Any]:
         "platform": platform.platform(),
         "machine": platform.machine(),
         "packages": pkgs,
+        "all_distributions": dict(
+            sorted(
+                (d.metadata["Name"], d.version) for d in _md.distributions() if d.metadata["Name"]
+            )
+        ),
+        "thread_environment": {
+            k: os.environ.get(k)
+            for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
+        },
     }
 
 
@@ -93,7 +109,28 @@ def git_state(start: Path) -> dict[str, Any]:
 
     commit = _git("rev-parse", "HEAD")
     status = _git("status", "--porcelain")
+    root = _git("rev-parse", "--show-toplevel")
+    inventory = {}
+    if root:
+        proc = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=root,
+            capture_output=True,
+            check=True,
+        )
+        for name in sorted(set(proc.stdout.decode("utf-8").split("\0")) - {""}):
+            if name.split("/")[0] in {"experiments", "results"}:
+                continue
+            path = Path(root) / name
+            if path.is_symlink():
+                raise ValueError("source symlinks are not supported for provenance")
+            inventory[name] = (
+                hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+            )
+    source_hash = hashlib.sha256(canonical_json(inventory).encode()).hexdigest() if root else None
     return {
+        "source_sha256": source_hash,
+        "source_files": inventory,
         "commit": commit,
         "dirty": None if status is None else bool(status),
         "note": None if commit else "no git commit available: code state is NOT pinned",

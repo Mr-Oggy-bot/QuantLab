@@ -17,12 +17,15 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("config", type=Path)
     pr.add_argument("--experiments-dir", type=Path, default=Path("experiments"))
     pr.add_argument("--no-data", action="store_true", help="do not persist arrays (hashes only)")
+    pr.add_argument("--official", action="store_true", help="require clean committed source")
     pv = sub.add_parser("verify", help="regenerate a run from its manifest and compare hashes")
     pv.add_argument("manifest", type=Path)
     a = p.parse_args(argv)
 
     if a.cmd == "run":
-        res = run_from_file(a.config, a.experiments_dir, persist_data=not a.no_data)
+        res = run_from_file(
+            a.config, a.experiments_dir, persist_data=not a.no_data, official=a.official
+        )
         print(f"run_id: {res.manifest.run_id}")
         print(f"manifest: {res.run_dir / 'manifest.json'}")
         print("summary_statistics (descriptive only):")

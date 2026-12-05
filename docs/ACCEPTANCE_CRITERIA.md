@@ -101,3 +101,11 @@ not sufficient. Tests of statistical procedures must show both size and power.
 
 * A clean-machine reproduction from the README alone regenerates every reported number
   (hash match where deterministic). Independent audit checklist completed.
+
+
+## M0 remediation gate ? owner authorization
+
+Met locally: docs/M0_REMEDIATION_REPORT.md records current-session checks,
+clean install, all historical smoke comparisons, immutable-history checks,
+provenance extension, MIT decision, budget policy and retained-copy relocation.
+CI and independent human review remain unexecuted, not claimed.

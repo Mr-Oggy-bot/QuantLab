@@ -8,7 +8,7 @@ version = "0.0.1"
 description = "QuantLab: an adversarial quantitative research laboratory (M0: synthetic markets and reproducibility core)."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-# License intentionally unset: pending human decision (docs/DECISIONS.md D-010).
+license = {file = "LICENSE"}
 dependencies = [
     "numpy>=2.0",
     "scipy>=1.13",

@@ -23,3 +23,16 @@ and coding agents optimising for green tests. Status is as of M0.
 | T16 | Misdefined truth | "True hypothesis" ill-defined for derived expressions/information sets | Information-set-relative truth function (MATH SPEC §7.2) | Open (M5) |
 | T17 | Storage corruption | OneDrive sync conflicts on append-only files | Move the repo outside OneDrive (recommended); hashes detect corruption | Open: human decision D-003 |
 | T18 | Licence violation | Using data against provider terms | Licence register with terms checked at acquisition | Open (M2) |
+
+
+## M0 remediation update ? 2026-12-05
+
+T12: local baseline commit established; schema 2 records dirty state, source
+inventory, complete dependency versions, RNG and timings. Official runs reject
+dirty/unavailable Git. Source digests detect changes but do not replace a source
+archive or committed code; historical unpinned runs remain historical.
+T17: active copy relocated outside OneDrive with full before/after hash comparison.
+Original retained; only C:/Projects/QuantLab is to receive new evidence.
+T18: MIT selected for original code; third-party/data terms are separately tracked;
+Yahoo Finance/yfinance excluded pending verification. Bounded credential scanning
+cannot establish that every possible secret is absent.

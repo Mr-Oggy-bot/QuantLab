@@ -1,0 +1,1154 @@
+﻿{
+    "source":  "C:\\Users\\wibblebonk\\OneDrive - Thapar University\\Desktop\\Quant Lab",
+    "destination":  "C:\\Projects\\QuantLab",
+    "original_retained":  true,
+    "all_file_bytes_verified":  true,
+    "file_count":  229,
+    "files":  [
+                  {
+                      "path":  ".git/COMMIT_EDITMSG",
+                      "bytes":  61,
+                      "sha256":  "7A94FD6B07133AE5D7DC5CFD4345231FFC931951CBC69A804034C58C96F0ED07"
+                  },
+                  {
+                      "path":  ".git/config",
+                      "bytes":  130,
+                      "sha256":  "05BECDB83BB897F6103C8D91439E2E9092144EDF5B3955A746FCE4975C12BFDC"
+                  },
+                  {
+                      "path":  ".git/description",
+                      "bytes":  73,
+                      "sha256":  "85AB6C163D43A17EA9CF7788308BCA1466F1B0A8D1CC92E26E9BF63DA4062AEE"
+                  },
+                  {
+                      "path":  ".git/FETCH_HEAD",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  ".git/HEAD",
+                      "bytes":  23,
+                      "sha256":  "F6F2B945F6C411B02BA3DA9C7ACE88DCF71B6AF65BA2E0D89AA82900042B5A10"
+                  },
+                  {
+                      "path":  ".git/hooks/applypatch-msg.sample",
+                      "bytes":  478,
+                      "sha256":  "0223497A0B8B033AA58A3A521B8629869386CF7AB0E2F101963D328AA62193F7"
+                  },
+                  {
+                      "path":  ".git/hooks/commit-msg.sample",
+                      "bytes":  1972,
+                      "sha256":  "EFC1401B0E99D1FF51494D154D98B46C1E99059BCD8BF9F73CECDE19FD3EB23B"
+                  },
+                  {
+                      "path":  ".git/hooks/fsmonitor-watchman.sample",
+                      "bytes":  4611,
+                      "sha256":  "9159720099AD5595B8E66645CBFD47763C1E920F46E0B50AE75E642BBEC57EF0"
+                  },
+                  {
+                      "path":  ".git/hooks/post-update.sample",
+                      "bytes":  189,
+                      "sha256":  "81765AF2DAEF323061DCBC5E61FC16481CB74B3BAC9AD8A174B186523586F6C5"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-applypatch.sample",
+                      "bytes":  424,
+                      "sha256":  "E15C5B469EA3E0A695BEA6F2C82BCF8E62821074939DDD85B77E0007FF165475"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-commit.sample",
+                      "bytes":  1649,
+                      "sha256":  "57185B7B9F05239D7AB52DB045F5B89EB31348D7B2177EAB214F5EB872E1971B"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-merge-commit.sample",
+                      "bytes":  416,
+                      "sha256":  "D3825A70337940EBBD0A5C072984E13245920CDF8898BD225C8D27A6DFC9CB53"
+                  },
+                  {
+                      "path":  ".git/hooks/prepare-commit-msg.sample",
+                      "bytes":  1492,
+                      "sha256":  "E9DDCAA4189FDDD25ED97FC8C789ECA7B6CA16390B2392AE3276F0C8E1AA4619"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-push.sample",
+                      "bytes":  1374,
+                      "sha256":  "ECCE9C7E04D3F5DD9D8ADA81753DD1D549A9634B26770042B58DDA00217D086A"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-rebase.sample",
+                      "bytes":  4898,
+                      "sha256":  "4FEBCE867790052338076F4E66CC47EFB14879D18097D1D61C8261859EAAA7B3"
+                  },
+                  {
+                      "path":  ".git/hooks/pre-receive.sample",
+                      "bytes":  544,
+                      "sha256":  "A4C3D2B9C7BB3FD8D1441C31BD4EE71A595D66B44FCF49DDB310252320169989"
+                  },
+                  {
+                      "path":  ".git/hooks/push-to-checkout.sample",
+                      "bytes":  2783,
+                      "sha256":  "A53D0741798B287C6DD7AFA64AEE473F305E65D3F49463BB9D7408EC3B12BF5F"
+                  },
+                  {
+                      "path":  ".git/hooks/sendemail-validate.sample",
+                      "bytes":  2308,
+                      "sha256":  "44EBFC923DC5466BC009602F0ECF067B9C65459ABFE8868DDC49B78E6CED7A92"
+                  },
+                  {
+                      "path":  ".git/hooks/update.sample",
+                      "bytes":  3650,
+                      "sha256":  "8D5F2FA83E103CF08B57EAA67521DF9194F45CBDBCB37DA52AD586097A14D106"
+                  },
+                  {
+                      "path":  ".git/index",
+                      "bytes":  6480,
+                      "sha256":  "D9B5C3730E842AED8D4D2D286FD677BF6A8DCC3135B05FCD1077A19ECC564519"
+                  },
+                  {
+                      "path":  ".git/info/exclude",
+                      "bytes":  240,
+                      "sha256":  "6671FE83B7A07C8932EE89164D1F2793B2318058EB8B98DC5C06EE0A5A3B0EC1"
+                  },
+                  {
+                      "path":  ".git/logs/HEAD",
+                      "bytes":  219,
+                      "sha256":  "84C184AD0132FF0F59D294D085AC6D16A128881E3971F9883A7CF6D9D84EFB46"
+                  },
+                  {
+                      "path":  ".git/logs/refs/heads/master",
+                      "bytes":  219,
+                      "sha256":  "84C184AD0132FF0F59D294D085AC6D16A128881E3971F9883A7CF6D9D84EFB46"
+                  },
+                  {
+                      "path":  ".git/objects/02/9bb8af20ea79efae61c9a82d2aec05f7489669",
+                      "bytes":  95,
+                      "sha256":  "78B463144BBEB539D296284C04CEF2504819B2711BCD26D3CBB4525851FCA297"
+                  },
+                  {
+                      "path":  ".git/objects/0a/ea071914f4fdd782c1ffd1618db847908f3053",
+                      "bytes":  1814,
+                      "sha256":  "DC36E7A6A69DA0A41DDA543586936C5EAA6A58A28948E193A6FDA7A11D6C4C49"
+                  },
+                  {
+                      "path":  ".git/objects/0b/f66c7040a35fd91598213fad5a4d989d6ef580",
+                      "bytes":  2975,
+                      "sha256":  "772AFE40C1FE395987263AB96134E1E9930BA4368384CB0A12ACD3C16E52CFC2"
+                  },
+                  {
+                      "path":  ".git/objects/0f/af5aecc97d1ed0436514a9d4939e0aa6584f69",
+                      "bytes":  365,
+                      "sha256":  "56E5435409874C626AF4AA2C3120D3A7C1D19F2EF8CCF622C95D71A582F4B4BA"
+                  },
+                  {
+                      "path":  ".git/objects/16/d38ec6ade4bf67edafd4c67a0edf265d58b19e",
+                      "bytes":  2512,
+                      "sha256":  "CD0DCAAC681ACF9603D3E10801E926F2A971906BDF5A79D8A3A283DC91341027"
+                  },
+                  {
+                      "path":  ".git/objects/19/d573397d707bbfaa774cda8e9bc2dc2af85af6",
+                      "bytes":  373,
+                      "sha256":  "C58BB96E38C61945A3E082CBF5AA41054FCF64ACDF7CDF546262D85B459C94A8"
+                  },
+                  {
+                      "path":  ".git/objects/1f/ac51720711abb9f3fed4646ae973286d7c22d5",
+                      "bytes":  152,
+                      "sha256":  "68F51AB5887BC50E22D7CB6008804203B5CCBB933D0A68EDD34BEDB7D429506D"
+                  },
+                  {
+                      "path":  ".git/objects/20/ddf8fd93fa099c56967c4ea42b681ab3b8cf8e",
+                      "bytes":  729,
+                      "sha256":  "0B8ACFF866BEAB70A088CA64F7FA2D47597F37C45AC32A6CC23DE949BFF31814"
+                  },
+                  {
+                      "path":  ".git/objects/21/7b74488673915ba4e0bb90a177cfcaabe29d88",
+                      "bytes":  1112,
+                      "sha256":  "19588419E1EAD126652ACED93F5C1656E750B9CA9CECDC6533AEAB8C1C173E7E"
+                  },
+                  {
+                      "path":  ".git/objects/23/4473faef7aa21bf88d8366160f6cd4badf08d2",
+                      "bytes":  2504,
+                      "sha256":  "71DDE6DE7297E4C6E1476F4F74975A4289F48B99A6B59F305F87C69B3DEA609F"
+                  },
+                  {
+                      "path":  ".git/objects/30/7a959df3992fc112bb3bb05a95041f144027eb",
+                      "bytes":  468,
+                      "sha256":  "1B73C367758F0184F1F1F9E7B65D58D20F52CF7A95E3880F822318B89049F907"
+                  },
+                  {
+                      "path":  ".git/objects/31/23f9214da70304a29a25627763c80c8d05fb36",
+                      "bytes":  162,
+                      "sha256":  "6D5ABA6FC88BE1F85B187B6926823D8C40F3033F2AAFE1AB2B14679FAD57A3AC"
+                  },
+                  {
+                      "path":  ".git/objects/36/ccaeafc43bc8b65451be31716b8fe896a0188e",
+                      "bytes":  62,
+                      "sha256":  "F2985C3871E406BD781FEAB2C3F0C4867D47F4AB26DEF9FDE56E7808AD87B832"
+                  },
+                  {
+                      "path":  ".git/objects/39/6d6cbaacdf690e1c41c8215750c1eb6694a832",
+                      "bytes":  291,
+                      "sha256":  "DA7B65DB137A3713D714C913B62B0005CFA5A392D662613234C23F66BB2021FC"
+                  },
+                  {
+                      "path":  ".git/objects/3d/3e941aac365ff8ffb3acfad81734dba5934beb",
+                      "bytes":  137,
+                      "sha256":  "ED6BBF44F247D597F40A4C07905ACE498FF71495AB63605AC1913C2DBA3FDC1F"
+                  },
+                  {
+                      "path":  ".git/objects/46/11d09cb6cbd82ceaf7c9f913b63441cf88e037",
+                      "bytes":  3195,
+                      "sha256":  "D91AA62C355D8BC44E5E88F8BC229BA8C8259BCDF3344289ED2544B5F4D70DD2"
+                  },
+                  {
+                      "path":  ".git/objects/48/3a49b2673e0b0d14bd0f57fe38a6a0add38861",
+                      "bytes":  2533,
+                      "sha256":  "77A9A54B8638523BD9E63C01415DBA2F8BC24C198C8BA3A623671152E56BA660"
+                  },
+                  {
+                      "path":  ".git/objects/4a/7c6698f7cd1dfd28b686febe4723b27ddbd979",
+                      "bytes":  294,
+                      "sha256":  "FAD1973CAFD57F7D5B82E0CA0581F2C6D3DEFE8A69E1DF2F606FEB50B46BCF29"
+                  },
+                  {
+                      "path":  ".git/objects/4b/656ce40f01a73869182d13bd83a372d2ce5111",
+                      "bytes":  2148,
+                      "sha256":  "42BC7368E593C957F9E84C48842E89D0F5230F58E32A1F98B607034AA8B082DA"
+                  },
+                  {
+                      "path":  ".git/objects/54/3c23069b2e3d20a78735692d6c1941933bcd6e",
+                      "bytes":  1352,
+                      "sha256":  "FA599EEE99357BA5786C1383FC10BE364F4DD36397A7CD1D21733B9B0FD408CA"
+                  },
+                  {
+                      "path":  ".git/objects/5e/148df6df01eff1be32cf1d4c63806c48373855",
+                      "bytes":  1547,
+                      "sha256":  "C6803BC6F3F664B0673AA82A25A3699E6038C2DF3A19092465B3B72398379C42"
+                  },
+                  {
+                      "path":  ".git/objects/5e/9bbbb7876b1fbc45671448f204212f9629a672",
+                      "bytes":  3509,
+                      "sha256":  "07F41933746A8F1FF865607D1F4F300429B01ED1DB412877B50ABE7AFB644A7C"
+                  },
+                  {
+                      "path":  ".git/objects/5e/a371a83671bdf2c34ed36e7800c6bb83b7cf93",
+                      "bytes":  588,
+                      "sha256":  "81340C1A75AA5F0297EFBEC73277668FE1F5C6F743F93893934785EEEBD7D497"
+                  },
+                  {
+                      "path":  ".git/objects/62/e3aff022f1b0d2fc6c1c8b44c13a24bfc2d2e2",
+                      "bytes":  283,
+                      "sha256":  "F6883EAA811D039DAC079AD5A69F771B3BD8EE5AB4C0B720EF5D91CC05980C56"
+                  },
+                  {
+                      "path":  ".git/objects/67/f112b34234dcecbd2a999cb3b5dfc05e6285f5",
+                      "bytes":  290,
+                      "sha256":  "F61963601D5FE08CE958A37E0AA7DD29FC9AC2B76EE273D386108EB9ABA14FC1"
+                  },
+                  {
+                      "path":  ".git/objects/70/bfabc91c52638660f18b07b0ef206ad08c9d51",
+                      "bytes":  431,
+                      "sha256":  "FF34FDB05E86DC0FF98B51F66BC9800CA2D47CF951DBE3EDF710A0D9D7F7F7CF"
+                  },
+                  {
+                      "path":  ".git/objects/75/6824e7cf327ec896f8d2090194a862e4ad971f",
+                      "bytes":  101,
+                      "sha256":  "C7D917E5A9F1D18099A3999E2A6D0D59F755A3B833B9EF56C0984C73D3D9BEF9"
+                  },
+                  {
+                      "path":  ".git/objects/78/03f92f75be1bf0a992c4ee2cd62d76b4c3b43b",
+                      "bytes":  51,
+                      "sha256":  "57EC7F923245C7702DFFB8A79128E7642EA7795A927C8128B37FEAE82F78FAAF"
+                  },
+                  {
+                      "path":  ".git/objects/78/932c99909edbd639edb508af483928a2dd986c",
+                      "bytes":  1571,
+                      "sha256":  "B4BCB6E3FF4875771AF4ADE4C97D568006AFA0CB108F2B5F39138395EDA3877E"
+                  },
+                  {
+                      "path":  ".git/objects/7c/3da05bddb4813e913389be903ae5fe885d40ff",
+                      "bytes":  250,
+                      "sha256":  "A1B82DFDAFF059F92474D2759CBAAA3E2C0801E917C6CB18862E5BA3B495C4C5"
+                  },
+                  {
+                      "path":  ".git/objects/7f/7bf869e35a0559e9bb78538972177ac01ddc79",
+                      "bytes":  1535,
+                      "sha256":  "43C70D13EE15E0C24731AC646BAB85800DA83C8AEB24C1B82B7AEEAB5569D646"
+                  },
+                  {
+                      "path":  ".git/objects/81/bd415c546ac7a1d3203f58dd127b9629d610b6",
+                      "bytes":  951,
+                      "sha256":  "17C5493A047401A5F83E79E698FDE312DDBF050EA41011E8C6A42F0E7533C7C3"
+                  },
+                  {
+                      "path":  ".git/objects/83/650509bac1616b348ebc10d0e27fed81fa8282",
+                      "bytes":  58,
+                      "sha256":  "E47888148F3CCB708F5CAC8AE4147A70EDCED9C71585C82DFF73E1DBDB0C2D1D"
+                  },
+                  {
+                      "path":  ".git/objects/84/c44cefde3ef366ed97dbf935ca969d720996af",
+                      "bytes":  1529,
+                      "sha256":  "0DDCAF64A5D46722260AAF9344F73F7231CE6F8D66127517B0708B473DF67E56"
+                  },
+                  {
+                      "path":  ".git/objects/86/65cd4d7f8e691550df03f867bf1fe30b29a248",
+                      "bytes":  2172,
+                      "sha256":  "22A11C2E08B72373C197E1360160250A69BDE041F2142585C51A5AC5ED2A4E2D"
+                  },
+                  {
+                      "path":  ".git/objects/86/fe7a3fc8cf56e469a6f26d0a82b829f46edc7d",
+                      "bytes":  161,
+                      "sha256":  "6FDA8DD997C43008C9FEBE9E490CC26AA97CA5784FD7247B8CFA0901D26D06B1"
+                  },
+                  {
+                      "path":  ".git/objects/87/59e23db58169de3ff6c858ce15aa6f0593c1f3",
+                      "bytes":  1411,
+                      "sha256":  "DC1BB7D3D652CDB6DD8338B045877AB74E9582223E51C612410C01A2C5EF0A90"
+                  },
+                  {
+                      "path":  ".git/objects/89/c20b501df6cc613c0f3964dbc17a9c07bda792",
+                      "bytes":  352,
+                      "sha256":  "78DD27AB493B7BEB6D0C303E01EAB0E1AB899D535652756807BFE14D64848C68"
+                  },
+                  {
+                      "path":  ".git/objects/8c/654d0ffd109919405da9ae23a0baf474299f54",
+                      "bytes":  106,
+                      "sha256":  "D31A657B0B232CFCF5BCD8D6A9FE0065DF138B935BF3F41398CF37FACEA1B033"
+                  },
+                  {
+                      "path":  ".git/objects/8e/f82bc176e957fcfa3cb4956de6ea274ffc66c6",
+                      "bytes":  1819,
+                      "sha256":  "22CB1748C3227255D63CD9D0C859861493AC9212BA6418C2198ADCC3E06671A0"
+                  },
+                  {
+                      "path":  ".git/objects/90/20434194ba6912b298e82ca05d5e2693041516",
+                      "bytes":  58,
+                      "sha256":  "3D8259929572FA5B10C94C3DCBF241895F00379017FF562C5752789EC5BB8B4A"
+                  },
+                  {
+                      "path":  ".git/objects/93/8930f493837ae0de5f2bd82be1edd6bc29f646",
+                      "bytes":  431,
+                      "sha256":  "8555013D6C8E2E64661BD5B6E1B37030E31D113649BF3C5632A04ACC7AC6FF38"
+                  },
+                  {
+                      "path":  ".git/objects/95/260bdb7072a1b669739a279bbc760c98e5ff2c",
+                      "bytes":  2951,
+                      "sha256":  "C4B638E761EF068C0CC78CEA75DD28777F139A92D58A09502480A0F0639EE5A5"
+                  },
+                  {
+                      "path":  ".git/objects/98/3fd5c1432cf299098f73d701f82261fd5e5bd6",
+                      "bytes":  93,
+                      "sha256":  "7A2F476ACE93EA1443D8142F975424D8FC315D4399B4E10B10B08209B20AB4FA"
+                  },
+                  {
+                      "path":  ".git/objects/99/52baa93189026833c3ce5945c1b551164fc112",
+                      "bytes":  171,
+                      "sha256":  "AF0F683689C18A2424ED7832BB4624A541142F936A7648F00AC76403F1183BF3"
+                  },
+                  {
+                      "path":  ".git/objects/a1/7b255a8e26de3e45616c7ea287c9d715da6ae6",
+                      "bytes":  129,
+                      "sha256":  "B067FDD8547971212B47D77B1E161724322A218E5C22801BDD62260954C26DA3"
+                  },
+                  {
+                      "path":  ".git/objects/a9/1394f45a288a3fb3d9e61a26e8ab20a871742c",
+                      "bytes":  2668,
+                      "sha256":  "1996F7E2263993BD0DE0CEDD1A72F03A7DCF4D42BA50D824287EEA888381F9C9"
+                  },
+                  {
+                      "path":  ".git/objects/ad/af0462ad6d0dccce1d6b71704aead52e9064dd",
+                      "bytes":  239,
+                      "sha256":  "6B7DD14A636617E751D317A11ACDD11732E81347AB3B2BEF482D1BC39537AF63"
+                  },
+                  {
+                      "path":  ".git/objects/b3/f04ebcba8af1afb811ce55f447846e242aca65",
+                      "bytes":  58,
+                      "sha256":  "A6F74FD50A1CA52324DA8FF943071007AFE85276398CD6E02AC4C6275D856B87"
+                  },
+                  {
+                      "path":  ".git/objects/b7/5439a099396f71ae879fb52da6578d776bfdf9",
+                      "bytes":  1866,
+                      "sha256":  "CB559E7B74DCFDE1B0EBE6109886145C20ED869BC499092375424066FDDD1F97"
+                  },
+                  {
+                      "path":  ".git/objects/b9/7c1e12726f3a6468efe8cbb87deda5e779f99b",
+                      "bytes":  44,
+                      "sha256":  "CEF4FE4545616204D0297C58618EDE741DC8D475188791F9589A6E970E7F1675"
+                  },
+                  {
+                      "path":  ".git/objects/bd/709fdd2aa3b31bfeaeed0c3532f96a35b5217f",
+                      "bytes":  52,
+                      "sha256":  "7C2BA8F3725E2FAC03D6E2D4371D0CDF5D00EECCE4BF07AA0377DA8A4758B260"
+                  },
+                  {
+                      "path":  ".git/objects/bf/a17ba48e11b4b1e547a2f5ac69a77dbe15a5d7",
+                      "bytes":  6376,
+                      "sha256":  "BF29076246491A16CC5475493FB37532842F6552B61A7209D423E28164509858"
+                  },
+                  {
+                      "path":  ".git/objects/c0/0637e01f05627f132d23d9aa81a8ff61fc29e6",
+                      "bytes":  1779,
+                      "sha256":  "65741C15120FBE42E92D433D72AD5A55D091F5CB25A5E467703C983307981B63"
+                  },
+                  {
+                      "path":  ".git/objects/c1/83a57d1b3b357b0ec1efbeb9d16cdd550e4cbe",
+                      "bytes":  246,
+                      "sha256":  "2E211F1E54FEBA2013596FD718C7B0839A34B0BFFC86075C5AFA1CA64F76B775"
+                  },
+                  {
+                      "path":  ".git/objects/c2/3c612cc126acf9a81778feb512ada7b61a4464",
+                      "bytes":  463,
+                      "sha256":  "7209BC1D964330FDB3A8114EE4374025A2B701CD2042F10AAF83A577DF4244D6"
+                  },
+                  {
+                      "path":  ".git/objects/c3/1840741ebb2de3f0818a7be9954610cac8cd35",
+                      "bytes":  452,
+                      "sha256":  "E148AA37BD284C01F152903FD17A032BED764F9DA2B84418B1D5E148AA382DE0"
+                  },
+                  {
+                      "path":  ".git/objects/d3/ef4db64af102ec1bffd6dc971c2c334ad997bf",
+                      "bytes":  1908,
+                      "sha256":  "01A67B786274EFCD9D933F32DD9F4F4485B0737843E4CE7C7D4E46C07FABFF6D"
+                  },
+                  {
+                      "path":  ".git/objects/d4/578939f9d6e6159af8e14be013d7a4eb87a674",
+                      "bytes":  382,
+                      "sha256":  "A2787B08113CE88C0E82F2EC1BF77EE90C242050F8C78564EB59621B7F2B4728"
+                  },
+                  {
+                      "path":  ".git/objects/d4/9554f9f26127096323a02e8fe1d5f9d8515c6a",
+                      "bytes":  802,
+                      "sha256":  "C205C3E36D1A23362785504DF51C15ECBC1FC1116842BD48E3575EAF008123E3"
+                  },
+                  {
+                      "path":  ".git/objects/d4/a87819d16989af6061e1b24c779b023cabc1ea",
+                      "bytes":  146,
+                      "sha256":  "ABA7BF3A0F9FA5946EA960922567DEA39EBB6684C254A805C7AE35F329B74788"
+                  },
+                  {
+                      "path":  ".git/objects/d6/4669860c3d5c0ed743061dfaaec37bf99e038c",
+                      "bytes":  1416,
+                      "sha256":  "F75AF47217D537BAC4D0831184B87BCF8B02A381DAF92849C02BADF8E4038994"
+                  },
+                  {
+                      "path":  ".git/objects/d8/5a614b00c6060b10e6f1fca867f48b11b52e47",
+                      "bytes":  192,
+                      "sha256":  "71A84A32B7D36127C8398FFD89C8CAED54F8157F5BFAA82304C27C88DBFE34D2"
+                  },
+                  {
+                      "path":  ".git/objects/d9/6650bf7608a0bedc692318c1e9f3054cba75ac",
+                      "bytes":  98,
+                      "sha256":  "7C0EB8DDBC671AE11430BE31D9422D3A322ADDB356D874AB181E224669DE1FA9"
+                  },
+                  {
+                      "path":  ".git/objects/db/e101209e0e43de94b8111307bea75a8045c78d",
+                      "bytes":  887,
+                      "sha256":  "CE808C4C3ACAE65F74EDA825C76F9C2B989D81FC967E18507839318073249F76"
+                  },
+                  {
+                      "path":  ".git/objects/dd/b6a53fa648ef1e909deb96a19465cb26f20280",
+                      "bytes":  80,
+                      "sha256":  "8B5DEEF1D481229449143222F954F5E577097DAE157FB169346AFA1213439256"
+                  },
+                  {
+                      "path":  ".git/objects/de/fc2341fe86e9aac8a1814c550f56261f279a20",
+                      "bytes":  66,
+                      "sha256":  "0401D3A9E9BE0D43823A56EA45F874957A7310A361C7642E953BB2A693017569"
+                  },
+                  {
+                      "path":  ".git/objects/e2/92f6bd2accff85bbc4728debf23bc5cc8ca2d9",
+                      "bytes":  1440,
+                      "sha256":  "8CC96F343BD2226BF46790B78D679BF3BFE46C84CE504C67146512296F0BC9C2"
+                  },
+                  {
+                      "path":  ".git/objects/e3/b3bc45232719354f88cf5239a82c6306901534",
+                      "bytes":  376,
+                      "sha256":  "E1FC8E335E8587261A2BF306136924E153D50F986A1DE83D377EF8A327553EEA"
+                  },
+                  {
+                      "path":  ".git/objects/e4/a8baa0b23fe7460b38a25d57ed6913b8f766d9",
+                      "bytes":  306,
+                      "sha256":  "1973C38A60F3F6D0B901546F70B03A824AA5774ED1367636269AE010DC16B01B"
+                  },
+                  {
+                      "path":  ".git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                      "bytes":  15,
+                      "sha256":  "164C5FA8067FACF1A43F09CE3D0E35EBF53A7F5723ECBF15A8667CFC53C26F6C"
+                  },
+                  {
+                      "path":  ".git/objects/e7/d7dd4c82e54bbc298dedf5ba543837305e2058",
+                      "bytes":  50,
+                      "sha256":  "650C080C892DF8608FCF88E2596ACC73FF3C3E0E258239FD967DB00130B3703D"
+                  },
+                  {
+                      "path":  ".git/objects/ef/dce313f793eea6779258d88dc3fcde7c6d38da",
+                      "bytes":  666,
+                      "sha256":  "4EB9D38BD4EE98A244DDD0489F0D0505C6F625A247A9701E10B4BDCD0BD18AA4"
+                  },
+                  {
+                      "path":  ".git/objects/f3/0c786f3e36402de4a0c5850588ee839a9094e2",
+                      "bytes":  2951,
+                      "sha256":  "5BAC33ED4ACBB31924A69797C028C366C6A9972B4BCF1CD3DA253C1698BA9602"
+                  },
+                  {
+                      "path":  ".git/objects/f6/0c18e9af49987fb484bb0ecc24fd487bb36e03",
+                      "bytes":  1516,
+                      "sha256":  "967A4AA27F35D5C3DB9B35044E58C316C9E7BBEFDE500CBA5A69DBE6BE36D7C8"
+                  },
+                  {
+                      "path":  ".git/objects/f6/45a29896faf1004c560308cc817fbcd3c7dc0c",
+                      "bytes":  679,
+                      "sha256":  "C12FB246629F6606799E35B5722C502CAF7FB90D16397CD598D988707058A16B"
+                  },
+                  {
+                      "path":  ".git/objects/fb/972348777ac0f0e43b430b941edde4a4bf38b2",
+                      "bytes":  2931,
+                      "sha256":  "304058C01D0E81F8C91518C1BB9DB41CF622A0081F6BE82A51747A8F8F4F234A"
+                  },
+                  {
+                      "path":  ".git/objects/fe/32a1465efb2a0861b3dd79c693d30cf7e9b056",
+                      "bytes":  4387,
+                      "sha256":  "F9583868A630F4936FB567B784CCE6DB0E99CB58D2ACB1D4730A613E612314D2"
+                  },
+                  {
+                      "path":  ".git/objects/ff/b4fb5f4ca24798bf4765294f6417031f395fdb",
+                      "bytes":  1261,
+                      "sha256":  "C4C1279FEF205358A82DDF11D6B39C09DF7FBDC2CB377F26034546FD66CF38FF"
+                  },
+                  {
+                      "path":  ".git/refs/codex/turn-diffs/captures/1796490106221/3fa36282-6c9c-4b54-90b3-e3d7d15f90a2/base",
+                      "bytes":  41,
+                      "sha256":  "AD670B2C578320E2C353F6041FDBB89EBE3A9B73E364F83A9FEFD520A5F41266"
+                  },
+                  {
+                      "path":  ".git/refs/heads/master",
+                      "bytes":  41,
+                      "sha256":  "3749368C4E8425863AD4A334637C29CA20669CAAD5FA5B7CECA5FC4F9F39E2F9"
+                  },
+                  {
+                      "path":  ".github/workflows/ci.yml",
+                      "bytes":  625,
+                      "sha256":  "105528C4F1102E87C3F2CA22F62A02FC1B915C45BD63516E790AECC30E6F36AE"
+                  },
+                  {
+                      "path":  ".gitignore",
+                      "bytes":  728,
+                      "sha256":  "F1EB830CD195ECC8E0C68648F6D5D1C793FBA228B510D9138CECFFFD5264D92B"
+                  },
+                  {
+                      "path":  ".hypothesis/.gitignore",
+                      "bytes":  438,
+                      "sha256":  "5627B9A2B858698FF493F97992DC91DA789C6EAD5E425825F45BA695C2FF3023"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/00d003ea159d157c",
+                      "bytes":  291,
+                      "sha256":  "714E5543FC87EA460C50FAD8F983D26400D94CD208B888475B0FFECE957D0781"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/4e55c56061cb509b",
+                      "bytes":  394,
+                      "sha256":  "66105F45EE8D6E33D2393695C6F1CD105E76DB3C000D0EA0A3F75CFA201F1D3E"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/61a7ceea3bd1ec1a",
+                      "bytes":  515,
+                      "sha256":  "5103647B4884C02FEF0ACDCB2186B600603440ADF22090D8634D9EA12139E9C3"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/664e6d8e45e84f04",
+                      "bytes":  199,
+                      "sha256":  "35A23E6D747CA1B016AD6C85E7F2A8A8EB9842E691936CE8D728E0AF97103A74"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/6e57ab0f639b4595",
+                      "bytes":  159,
+                      "sha256":  "3A8999D8282DA543C176CE9195DF2F55043830D65E0270B3CE416C0697D67C47"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/892dd5bf6a9de51f",
+                      "bytes":  303,
+                      "sha256":  "BC720B1C334C37D32B9CFE79C5D3EEEFD399FFADE649925B316127208121790A"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/a33ff95c1813430e",
+                      "bytes":  276,
+                      "sha256":  "50C4D29B985042917506104E7221FD7542490CB1F73EF7A7A4AAFBFF62116E2C"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/baf377a46d6f5c0d",
+                      "bytes":  246,
+                      "sha256":  "EB1BA8F7DC0ED8666E5E133A0A2D2F911413206802D6232BE8A28FB3F755712E"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/cf8e864350208649",
+                      "bytes":  441,
+                      "sha256":  "09D01FD165224FFD2A567A87E8F55BC0DCA14BDF0B1A802292784775B08B4163"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/e2bcbfdac70c985d",
+                      "bytes":  441,
+                      "sha256":  "09D01FD165224FFD2A567A87E8F55BC0DCA14BDF0B1A802292784775B08B4163"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/edd64c092961f4a5",
+                      "bytes":  286,
+                      "sha256":  "7FA616204A9142FAD77F27E5DDF3E9A40312A92925C3D62799D108ADCB3C4973"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/f28ee49e442b7faf",
+                      "bytes":  394,
+                      "sha256":  "66105F45EE8D6E33D2393695C6F1CD105E76DB3C000D0EA0A3F75CFA201F1D3E"
+                  },
+                  {
+                      "path":  ".hypothesis/constants/fe5d58078d80bb9f",
+                      "bytes":  291,
+                      "sha256":  "714E5543FC87EA460C50FAD8F983D26400D94CD208B888475B0FFECE957D0781"
+                  },
+                  {
+                      "path":  ".ruff_cache/.gitignore",
+                      "bytes":  35,
+                      "sha256":  "9E3A60F1E6EC4AE60215C11D54B171392745EC25E9DDED433D5BD921363AF316"
+                  },
+                  {
+                      "path":  ".ruff_cache/0.17.6/6060177420179836376",
+                      "bytes":  1116,
+                      "sha256":  "3541EEB684FD0EABC95577252DCF04B75BF9E389F58D3DBAC124E951205614DB"
+                  },
+                  {
+                      "path":  ".ruff_cache/0.17.6/7953620520648465720",
+                      "bytes":  708,
+                      "sha256":  "27616774328682B723449654C1B226C6B6C9516DC2EB59851B45AEFE3464FAE7"
+                  },
+                  {
+                      "path":  ".ruff_cache/0.17.6/9827475296552921953",
+                      "bytes":  212,
+                      "sha256":  "F027260FE20268371EE7BA05F18FAA28E5BE104576A0F421C3A804C02F1188EE"
+                  },
+                  {
+                      "path":  ".ruff_cache/CACHEDIR.TAG",
+                      "bytes":  43,
+                      "sha256":  "5953156D7E0C564A427251316EAF26F8870E6483AE2197F916B630E4F93E31AE"
+                  },
+                  {
+                      "path":  "AGENTS.md",
+                      "bytes":  4004,
+                      "sha256":  "2754F2DB72229D9DC33AADFE17E35420A3480778B8215EC639C54369FCA49D92"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/__init__.py",
+                      "bytes":  342,
+                      "sha256":  "EC1340D7BAAF03CAD3F907F4DFFCE66D22DBEB3A963A3691D7DBDEBD6C8B7359"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/__main__.py",
+                      "bytes":  1580,
+                      "sha256":  "53F0FF437A8C839DEA882E46C9B79C403C8D111A9F0FB0AB8E8675FFEB77F943"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/reproducibility/__init__.py",
+                      "bytes":  492,
+                      "sha256":  "DD991FFEC8ECEFCE01791FDA5A0A902B20823105473E58C5464826355D03EC13"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/reproducibility/config.py",
+                      "bytes":  4279,
+                      "sha256":  "B40E0FDA5CDB259DCD5D854A5B0C6A235E1FD7ED14C222A4E47C0E395B9680F0"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/reproducibility/manifest.py",
+                      "bytes":  4275,
+                      "sha256":  "AF78C45E4F17253C4308BFC0A890DB3EAA2F9893267DC87432F151515D95B90E"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/reproducibility/runner.py",
+                      "bytes":  6232,
+                      "sha256":  "92F249BE72311345126DD6F3C6290E6C7823BD0574AEF9176B745FA8FE60BD4C"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/simulation/__init__.py",
+                      "bytes":  831,
+                      "sha256":  "411C863E06E2A466C2F0EDC2EBC25B6F1ECA20D4DE21D2DD61E933A918D7028D"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/simulation/base.py",
+                      "bytes":  5464,
+                      "sha256":  "722B4FCBC39994FEFAE61D17E76AB96D5892EFE0A82754162DC72169D864961F"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/simulation/null_market.py",
+                      "bytes":  3434,
+                      "sha256":  "CFCB190066ECA6FEFA127589353269C20424749CDC71EBDF3C33AFC01D298C43"
+                  },
+                  {
+                      "path":  "build/lib/quantlab/simulation/planted_signal.py",
+                      "bytes":  4459,
+                      "sha256":  "87CFD52B23A9050FF90CDA471775978FD6DD3A9CABAC173912FF2D13930BD740"
+                  },
+                  {
+                      "path":  "configs/m0_null_market_fat_tails.toml",
+                      "bytes":  458,
+                      "sha256":  "33F41050A805545B5175DC28707BCAA1B8406A65F0DB4FE34492DB5CC68066EF"
+                  },
+                  {
+                      "path":  "configs/m0_null_market_smoke.toml",
+                      "bytes":  447,
+                      "sha256":  "2A42F719BFD8A11E5C08ECE81162EA671DD0F9B33604F7ABECBB7816B3833307"
+                  },
+                  {
+                      "path":  "configs/m0_planted_signal_smoke.toml",
+                      "bytes":  478,
+                      "sha256":  "91D541F59CFAEBE9B177537020E98ED741F2239B9A2262883658B637E08A01B1"
+                  },
+                  {
+                      "path":  "docs/ACCEPTANCE_CRITERIA.md",
+                      "bytes":  5649,
+                      "sha256":  "09F3638F9EE1A0F67E757CCB9BFC33C4C9043559609AA4BAA2205D35EEC076B7"
+                  },
+                  {
+                      "path":  "docs/DECISIONS.md",
+                      "bytes":  3934,
+                      "sha256":  "B738AFE9D35DF6DAA5A72DCD3A1796F886A7B8D3B16011C010FC47A8E21F80DE"
+                  },
+                  {
+                      "path":  "docs/EXPERIMENTAL_CAMPAIGNS.md",
+                      "bytes":  6733,
+                      "sha256":  "ECD8F57DA319A3F894770E3B50706472810E8EF96A8BBA23B04909B11DE06C68"
+                  },
+                  {
+                      "path":  "docs/KNOWN_LIMITATIONS.md",
+                      "bytes":  2658,
+                      "sha256":  "A78770E0F8C4F24BF74C76556E32338D277EFB76CEAAACF0A82AD5A452D389DA"
+                  },
+                  {
+                      "path":  "docs/LITERATURE_REVIEW_PLAN.md",
+                      "bytes":  6068,
+                      "sha256":  "F7FDB1FB7D8A7D7E9E2B393B1DCFA080F79431EC66210CD548BD4F3F8697304B"
+                  },
+                  {
+                      "path":  "docs/MATHEMATICAL_SPECIFICATION.md",
+                      "bytes":  12812,
+                      "sha256":  "1A4C2CCCA4B1C0B9426716585A9B9B73DA357991FDB0081177D6992F09FEBC14"
+                  },
+                  {
+                      "path":  "docs/PRD.md",
+                      "bytes":  4529,
+                      "sha256":  "E3AA1EB7406EFE8A0E74311ED12A5B2D14D1388C793EADC0B9013A5FEDD1CB52"
+                  },
+                  {
+                      "path":  "docs/RESEARCH_CHARTER.md",
+                      "bytes":  5827,
+                      "sha256":  "27C8F1E038D63AC427259B5CE01A861B2377B037275CB8189BE4DF3A63BE6C10"
+                  },
+                  {
+                      "path":  "docs/RESEARCH_PROTOCOL.md",
+                      "bytes":  5626,
+                      "sha256":  "CE18B3928705471EA07EA4B159879C82DC0B3AE9417CAA90B30DB506974A303E"
+                  },
+                  {
+                      "path":  "docs/TECHNICAL_DESIGN.md",
+                      "bytes":  5624,
+                      "sha256":  "2F2D8A0A7AEEF830D6D91A7B44D20FA09FCC411DBC8E65C8D5107F9D6F1F85D4"
+                  },
+                  {
+                      "path":  "docs/THREAT_MODEL.md",
+                      "bytes":  3394,
+                      "sha256":  "AC2C17A98C90219C776208F563F6FFC7AD111D4F73FF6D11775DCE97CDC76417"
+                  },
+                  {
+                      "path":  "experiments/20261205T163601812681Z_m0_null_market_smoke_fd9bac18/data/returns.npy",
+                      "bytes":  403328,
+                      "sha256":  "A3EB5008C22A448F0792176A5D0592F9272CD71789C6186A8E49179AD67DD30D"
+                  },
+                  {
+                      "path":  "experiments/20261205T163601812681Z_m0_null_market_smoke_fd9bac18/data/signals.npy",
+                      "bytes":  20160128,
+                      "sha256":  "E42A5B4C3FDED293D4DACD59C0F4312DE0E966ABE9EE6213950E3F7534F65767"
+                  },
+                  {
+                      "path":  "experiments/20261205T163601812681Z_m0_null_market_smoke_fd9bac18/manifest.json",
+                      "bytes":  3860,
+                      "sha256":  "722901AE61B9AFBCDDBCB9693217867387786110860186E5698A10BA3D3D4613"
+                  },
+                  {
+                      "path":  "experiments/20261205T163602575967Z_m0_null_market_fat_tails_e968951b/data/returns.npy",
+                      "bytes":  403328,
+                      "sha256":  "447AA5EBCC89FFC64953A18BB4B8D6B3839E80B7380293AA32717F47BE3109AD"
+                  },
+                  {
+                      "path":  "experiments/20261205T163602575967Z_m0_null_market_fat_tails_e968951b/data/signals.npy",
+                      "bytes":  20160128,
+                      "sha256":  "F7ED55A7A27B1CCA357399CE3BBBB16E80518983F5F3A9C859A906A8ED28A94A"
+                  },
+                  {
+                      "path":  "experiments/20261205T163602575967Z_m0_null_market_fat_tails_e968951b/manifest.json",
+                      "bytes":  3848,
+                      "sha256":  "D54404F47E3AF0A10D8D5EA8B04E5C49648870AC9D24101CA3F429570F6D7FDD"
+                  },
+                  {
+                      "path":  "experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/data/returns.npy",
+                      "bytes":  403328,
+                      "sha256":  "F28AEC2CFAD3B61382DB9CC32C36C6899BEFDBCB5F323C71D7E5B286DDEBB024"
+                  },
+                  {
+                      "path":  "experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/data/signals.npy",
+                      "bytes":  20160128,
+                      "sha256":  "6C25AABF9873A0DA61E53984450F87E08220AEC86583279CDEC5EFDBBF13A654"
+                  },
+                  {
+                      "path":  "experiments/20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63/manifest.json",
+                      "bytes":  4144,
+                      "sha256":  "33AC68C26818848F07AE049ABB7BB0C95626F817875A295B824F6BF042401359"
+                  },
+                  {
+                      "path":  "experiments/ledger.jsonl",
+                      "bytes":  1448,
+                      "sha256":  "B2D35042344CE78E7EAF12CA3E179E11929F5E3513AADCBF712980A4D65A0F78"
+                  },
+                  {
+                      "path":  "PROGRESS.md",
+                      "bytes":  7902,
+                      "sha256":  "B7C1C92B2BF4FAE53BC9A5B4B31432BC0D53DF193125B230C149BD8D10EF943B"
+                  },
+                  {
+                      "path":  "pyproject.toml",
+                      "bytes":  1141,
+                      "sha256":  "0F61F8CC0FAEAC4E128CA0046F4AB0B1905379FCE58643AB47A0456236822E83"
+                  },
+                  {
+                      "path":  "README.md",
+                      "bytes":  2385,
+                      "sha256":  "270B469392194C44C746C7CC9E13A72412A4DFEEA11BBD2E804E1B97D9EAB683"
+                  },
+                  {
+                      "path":  "results/m0/environment.txt",
+                      "bytes":  529,
+                      "sha256":  "3A1B7E0148DFC15A2393D3CE5493FEC70128F74D460064220A828DD331753D73"
+                  },
+                  {
+                      "path":  "results/m0/mutation_output.txt",
+                      "bytes":  2112,
+                      "sha256":  "BDB05560D2C3C8BC02795E5A2C97F6B1558AE1CD31AB4950E102B376BEAEDC70"
+                  },
+                  {
+                      "path":  "results/m0/pytest_output.txt",
+                      "bytes":  1612,
+                      "sha256":  "CF151688123C06D45DADD046D2389FD12DE3F1E16323CAC99F5B99BE52651EF9"
+                  },
+                  {
+                      "path":  "results/m0/ruff_output.txt",
+                      "bytes":  121,
+                      "sha256":  "A6799450BCF2BC05702092EE2B2C1EF6640ECCEEBB92B9D552F1C3ADBAD1D117"
+                  },
+                  {
+                      "path":  "results/m0/verify_output.txt",
+                      "bytes":  1207,
+                      "sha256":  "B064B2FFBCD64DD0DAD4261C1761CB33D3621150BCE03E0E456D5900E2FFAFF7"
+                  },
+                  {
+                      "path":  "results/m0_remediation/precommit_review.json",
+                      "bytes":  816,
+                      "sha256":  "B35BBED0CDC6834D6907D0A6B52ADF1DCCC52B2192B41435C63241C318826794"
+                  },
+                  {
+                      "path":  "scripts/mutation_check.py",
+                      "bytes":  3799,
+                      "sha256":  "68F4CAC91A69381A3C472801D4DA1CA95E781478AA1327321904D52352C72AC7"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/dependency_links.txt",
+                      "bytes":  1,
+                      "sha256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/entry_points.txt",
+                      "bytes":  52,
+                      "sha256":  "3AB0F2B72B53044920927C3A268C811250E7B341D7C1462CBDB67D398E5719DE"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/PKG-INFO",
+                      "bytes":  485,
+                      "sha256":  "5E833221E34B7DFB40F36C3E310F46763EC59847B86DB7708716A47F2DB81298"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/requires.txt",
+                      "bytes":  82,
+                      "sha256":  "E75EA1D7C7AB9120A309C0797F09FAAE2C0AAE3ED388243376A90EFB58854017"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/SOURCES.txt",
+                      "bytes":  591,
+                      "sha256":  "7AED73E0E27901ABF1A885CB26CDFEA5FC406ECF39C7250ECB5A8240219A9CBC"
+                  },
+                  {
+                      "path":  "src/quantlab.egg-info/top_level.txt",
+                      "bytes":  9,
+                      "sha256":  "29214360A494BBC5038B6F84E2453EFBEAD14A5865D74BD0C85053FE4ED875D8"
+                  },
+                  {
+                      "path":  "src/quantlab/__init__.py",
+                      "bytes":  342,
+                      "sha256":  "EC1340D7BAAF03CAD3F907F4DFFCE66D22DBEB3A963A3691D7DBDEBD6C8B7359"
+                  },
+                  {
+                      "path":  "src/quantlab/__main__.py",
+                      "bytes":  1580,
+                      "sha256":  "53F0FF437A8C839DEA882E46C9B79C403C8D111A9F0FB0AB8E8675FFEB77F943"
+                  },
+                  {
+                      "path":  "src/quantlab/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  551,
+                      "sha256":  "B5766501ABF24203B182DEBA21003825C8659130762C1CE17B650EEF404EEBFB"
+                  },
+                  {
+                      "path":  "src/quantlab/__pycache__/__main__.cpython-312.pyc",
+                      "bytes":  3015,
+                      "sha256":  "9C95B790DF1F669F813A7D2BF359218E207310A90F94E095067B313FF22EE2CD"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/__init__.py",
+                      "bytes":  492,
+                      "sha256":  "DD991FFEC8ECEFCE01791FDA5A0A902B20823105473E58C5464826355D03EC13"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  645,
+                      "sha256":  "6D3F518CFCB831C0A9B83DD8D55BB5F41B8ED27182C98A873E24B13B80090BF5"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/__pycache__/config.cpython-312.pyc",
+                      "bytes":  6810,
+                      "sha256":  "B5CF4014E967AD8F8CF2E20FFA0813BC01F093CAC9A137A16BB4AB94150F30A5"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/__pycache__/manifest.cpython-312.pyc",
+                      "bytes":  6902,
+                      "sha256":  "928309A0318DDE9F089B6B0280DBB4531ABEE990F75224A3E5699B46F3B02832"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/__pycache__/runner.cpython-312.pyc",
+                      "bytes":  10109,
+                      "sha256":  "51C4113C066C17C359DE04B9C8CF9802BBA9D2021F28E671C9087AAA850E056E"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/config.py",
+                      "bytes":  4273,
+                      "sha256":  "DC4CC02AE24F6330716CE14E1A67B20793DF6C51F8973D2FD8F0F7313C972E8E"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/manifest.py",
+                      "bytes":  4275,
+                      "sha256":  "AF78C45E4F17253C4308BFC0A890DB3EAA2F9893267DC87432F151515D95B90E"
+                  },
+                  {
+                      "path":  "src/quantlab/reproducibility/runner.py",
+                      "bytes":  6417,
+                      "sha256":  "407A7F267CCCCAFD54D9ABAD81C305D6B14392734F5ABB1A0BAC285910616FE8"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/__init__.py",
+                      "bytes":  831,
+                      "sha256":  "411C863E06E2A466C2F0EDC2EBC25B6F1ECA20D4DE21D2DD61E933A918D7028D"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  1059,
+                      "sha256":  "6A55F88537ADE7DE231D0018667E8D3945F8B5F8BE090D05F5E0CCCFA00C0AD3"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/__pycache__/base.cpython-312.pyc",
+                      "bytes":  8618,
+                      "sha256":  "49661C4A47211A20C41FFB8650BBEA0E3325CA01CDBDD2625DF49326E6332E8F"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/__pycache__/null_market.cpython-312.pyc",
+                      "bytes":  4010,
+                      "sha256":  "99D8A5A44B64E359EF36DF318C035D81A24FCC4DC92563E8B88CBB73FD428E37"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/__pycache__/planted_signal.cpython-312.pyc",
+                      "bytes":  5259,
+                      "sha256":  "E0FCC74E2682854DAA61B936B619E75959D295E2642E08ED9EE62C0F296E839B"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/base.py",
+                      "bytes":  5464,
+                      "sha256":  "722B4FCBC39994FEFAE61D17E76AB96D5892EFE0A82754162DC72169D864961F"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/null_market.py",
+                      "bytes":  3434,
+                      "sha256":  "CFCB190066ECA6FEFA127589353269C20424749CDC71EBDF3C33AFC01D298C43"
+                  },
+                  {
+                      "path":  "src/quantlab/simulation/planted_signal.py",
+                      "bytes":  4522,
+                      "sha256":  "0CEE8BA035B7EAD1CD55B7149BCFD7015EE4AD0CAA31D2E3E4DF787CEF1E7135"
+                  },
+                  {
+                      "path":  "tests/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  181,
+                      "sha256":  "C00148432AEA29386565AED3F37AB98C4E938062D309D6C89CB39BDF5502D9B3"
+                  },
+                  {
+                      "path":  "tests/__pycache__/conftest.cpython-312.pyc",
+                      "bytes":  2135,
+                      "sha256":  "634260CB8199296D7B72B876D6A2DD37B8249C2AC9CA3E255712DF034B128078"
+                  },
+                  {
+                      "path":  "tests/__pycache__/conftest.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  2249,
+                      "sha256":  "E7CCE4EF0F271B229E2E9C9F9FE513C3F715411B75A10DE8B9999E702976050B"
+                  },
+                  {
+                      "path":  "tests/conftest.py",
+                      "bytes":  1498,
+                      "sha256":  "B90CFB3712D83B1E26BA48C5608843C47530D019FA98F55ADFDDE2B2D947DD76"
+                  },
+                  {
+                      "path":  "tests/integration/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/integration/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  193,
+                      "sha256":  "84BED2714588F074486C45BFDE23A0368B0E0FE03A389CF72A5AE3A1D4D61238"
+                  },
+                  {
+                      "path":  "tests/integration/__pycache__/test_run_and_verify.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  19645,
+                      "sha256":  "4A1E4D17BA074A7D5ABD971E957827D4FFBCC3621F7CC70DF9A533447856687B"
+                  },
+                  {
+                      "path":  "tests/integration/test_run_and_verify.py",
+                      "bytes":  2817,
+                      "sha256":  "19BAAC15E87D2140703742A9F2C24606D08FCF5F44785383013DCB78DE943906"
+                  },
+                  {
+                      "path":  "tests/leakage/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/leakage/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  189,
+                      "sha256":  "2A342B459BB2B0EAAC28EF0398761D61D5B714A99FBC36148A3CD85D15242251"
+                  },
+                  {
+                      "path":  "tests/leakage/__pycache__/test_timing.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  8915,
+                      "sha256":  "A6399C85E68933D876C3E42EF08DA332E230D664FDB0A57FA5832EC7EAA9EE4E"
+                  },
+                  {
+                      "path":  "tests/leakage/test_timing.py",
+                      "bytes":  3129,
+                      "sha256":  "840ADC6F512EE0CC7788B66D7CFF1B86B1FFBC023DA66F58FF9723019B9AF65E"
+                  },
+                  {
+                      "path":  "tests/mathematical/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/mathematical/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  194,
+                      "sha256":  "6D97EBB6F143498A7DD89A50F359BF848E3E9ACD4D30503E5C68C004E2003AC6"
+                  },
+                  {
+                      "path":  "tests/mathematical/__pycache__/test_closed_forms.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  15808,
+                      "sha256":  "D6621FB6F784D1DA31A364F7E298F2F5C1AFFFDD1C9898E321274FD802D47E20"
+                  },
+                  {
+                      "path":  "tests/mathematical/test_closed_forms.py",
+                      "bytes":  2614,
+                      "sha256":  "4B93F9690910346821019F586D22CD83B0FDE2A0D56A4D0EA588704EFC7339B8"
+                  },
+                  {
+                      "path":  "tests/property_based/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/property_based/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  196,
+                      "sha256":  "3006F6DBDBEFB7877C47B770B87C38C15B07E19C729164145F1F4E14C33F9E06"
+                  },
+                  {
+                      "path":  "tests/property_based/__pycache__/test_generator_properties.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  20660,
+                      "sha256":  "E76974DFFDE351C290E01D3E81F485ED464F759C4237DFFD2928537A0AEB4D10"
+                  },
+                  {
+                      "path":  "tests/property_based/test_generator_properties.py",
+                      "bytes":  4020,
+                      "sha256":  "5252C1AE037967055842F03602A269A86DBBBD0E721D55027C6F486961F0333C"
+                  },
+                  {
+                      "path":  "tests/statistical/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/statistical/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  193,
+                      "sha256":  "E810A3CAA59D47B5B1D8354027910816884C1A62E78B23E9E539BFC5055B7188"
+                  },
+                  {
+                      "path":  "tests/statistical/__pycache__/test_null_market.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  29542,
+                      "sha256":  "DD7826BB4AC65828F8A3D4095D62B6E331B50217A3ADAEDD7D49ED77A6A4F864"
+                  },
+                  {
+                      "path":  "tests/statistical/__pycache__/test_planted_signal.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  33736,
+                      "sha256":  "E1E71BF501668CE645B7D657BD42FBAC666F65F708B358F99009A1B57BD2BE8C"
+                  },
+                  {
+                      "path":  "tests/statistical/test_null_market.py",
+                      "bytes":  6369,
+                      "sha256":  "187B2AD56037C530590DCD0706F7AC79A1CB4059169ACCF1300A67E7EB24F45B"
+                  },
+                  {
+                      "path":  "tests/statistical/test_planted_signal.py",
+                      "bytes":  4863,
+                      "sha256":  "D1522DBF37C6FA85594A3AA4B680BEB9A6AFD231249BE5603211D0D8E36DD0E7"
+                  },
+                  {
+                      "path":  "tests/unit/__init__.py",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "tests/unit/__pycache__/__init__.cpython-312.pyc",
+                      "bytes":  186,
+                      "sha256":  "90305C5F0F31B8B80152876DB41B24D18893C79C4AAFF237BDC94145F74F9BE2"
+                  },
+                  {
+                      "path":  "tests/unit/__pycache__/test_config.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  9858,
+                      "sha256":  "7847D3624608D9DDBC1424CDF4861F59E4F82FA35524A27388A07A4B46E2AA06"
+                  },
+                  {
+                      "path":  "tests/unit/__pycache__/test_determinism.cpython-312-pytest-9.2.0.pyc",
+                      "bytes":  10647,
+                      "sha256":  "DB8CD2214AA2626AD68D922B69DD2251C8A21BD4FBDBA31E6815F78D40F3DBFE"
+                  },
+                  {
+                      "path":  "tests/unit/test_config.py",
+                      "bytes":  2436,
+                      "sha256":  "E015DB2FF3A9FDC4439B8DC21BACC4AA9329CEFC0036E733CDDF25D69EEB062C"
+                  },
+                  {
+                      "path":  "tests/unit/test_determinism.py",
+                      "bytes":  1903,
+                      "sha256":  "B05669171E31A9654EE00F88DBCF7E0DEB9BDD22FD90D9D113D2400ED782D511"
+                  }
+              ]
+}

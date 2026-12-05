@@ -130,3 +130,28 @@ next one starts.
     KNOWN_LIMITATIONS and ACCEPTANCE M1 evidence.
 
 Exit gate: ACCEPTANCE_CRITERIA.md §M1, executed and recorded here.
+
+
+## M0 remediation session ? 2026-12-05
+
+Initial baseline: `9952baa93189026833c3ce5945c1b551164fc112`.
+Precommit review: `results/m0_remediation/precommit_review.json`.
+Relocation command: `RELOCATION VERIFIED: 229 files; original retained`.
+Per-file hashes: `results/m0_remediation/relocation_integrity.json`.
+Active repository: C:/Projects/QuantLab. Original OneDrive snapshot retained.
+Prescribed venv initially failed: missing Python312 executable. Official signed
+installer returned `Installer exit: 0`; venv returned `Python 3.12.10`.
+`python -m pip check` returned `No broken requirements found.` Full current-session
+suite remains NOT EXECUTED until recorded below. No M1 advancement yet.
+
+
+### M0 remediation gate met locally
+
+See docs/M0_REMEDIATION_REPORT.md. `python -m ruff check src tests` ->
+`All checks passed!`; `python -m ruff format --check src tests` ->
+`27 files already formatted`; `python -m pytest -q -p no:cacheprovider` ->
+`87 passed in 99.39s (0:01:39)`. `python scripts/mutation_check.py` ->
+`ALL MUTANTS DETECTED` (results/m0_remediation/mutations.txt). Clean install
+verification -> `CLEAN INSTALL VERIFIED; HISTORICAL RETURNS HASH MATCH`.
+All historical smoke output hashes match (smoke_comparison.json); historical
+manifests and ledger prefix preserved. M0 source will be committed before M1.
