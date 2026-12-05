@@ -105,7 +105,10 @@ Orders are **share quantities**; they are not re-sized for price moves before th
    `λ = min(1, (A − Φ)/B)` (no buys if `λ ≤ 0`). When `λ < 1` it is multiplied by
    `1 − 4ε` (`ε` = float64 machine epsilon) so floating rounding cannot create negative
    cash; the oracle uses exact `λ`, and the difference is below 1e-15 relative.
-   Lots are then rounded down; a buy rounded to zero pays no fixed fee.
+   Lots are then rounded down; a buy rounded to zero pays no fixed fee. A scaled buy
+   whose notional is ≤ 1e-12 × NAV at the fill (mid prices) is cancelled as
+   `insufficient_cash`. Found by the oracle comparison: float cash residue of ~1e-17
+   otherwise produced 1e-18-share "dust" buys that would each pay a full fixed fee.
 6. Unfilled remainders are **cancelled**, never carried forward.
 
 **Implicit cost.** `I_i = Δq_i (X_i − m_i) ≥ 0` (spread + impact). **Explicit cost** `F_i`.
