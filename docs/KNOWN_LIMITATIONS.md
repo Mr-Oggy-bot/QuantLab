@@ -185,3 +185,21 @@ variance/state-age filters, horizon/asset truth queries, periodic-regime station
 reference naming, infinite-moment cases and real-market execution transfer remain
 limited. No novelty or graph classification improvement was measured. All pilots
 are exploratory; no final campaign, real data or sealed partition was accessed.
+
+## M2 initial limits, 2026-12-06
+
+- Cached Treasury CSV dates do not establish historical publication or vintage
+  times. The ALFRED-format parser operates on synthetic responses and actual
+  ALFRED vintage validation is outstanding. A historical equity membership or
+  corporate-action coverage provider has not been established.
+- Dependency witnesses validate ordering and provenance pointers. Dataset owners
+  must substantiate availability timestamps, membership completeness and action
+  coverage. The compiler runs in the same Python process as its caller.
+- Local content addressing depends on a hard-link-capable filesystem. This
+  implementation reads a bounded version into memory and scans the eligible series
+  prefix per query. It provides no hostile-filesystem isolation or provider-scale
+  throughput guarantee.
+- Real-return partition boundaries are proposed and await human approval and a
+  committed frozen dataset scope. There is no real sealed access evidence. The
+  Windows base Python launcher is currently broken, so M2 validation uses the
+  approved WSL2 oracle environment.

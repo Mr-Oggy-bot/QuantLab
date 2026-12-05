@@ -341,3 +341,21 @@ Windows oracle failures, small-sample size issues, arch CI undercoverage and
 M1.6 naive stress calibration failure remain recorded. No global inference
 calibration, economic profitability, novelty, human audit, other-machine check
 or remote CI success is claimed. Git commits are local; no push.
+
+## M2 Track A started, 2026-12-06
+
+The clean `agents/codex-m2` worktree started at `c158af4`. The retained final M1
+audit and mutation inventory were inspected. In the Windows-linked worktree,
+approved WSL `python -m pytest` returned `1 failed, 199 passed in 43.56s` because
+Linux Git interpreted the absolute Windows gitdir pointer as a relative path.
+In an isolated Linux checkout of the same commit, `python -m ruff check src tests`
+returned `All checks passed!`, `python -m ruff format --check src tests` returned
+`63 files already formatted`, and `python -m pytest` returned `200 passed in 22.52s`.
+The prescribed Windows venv launcher reported a missing base Python executable.
+
+The proposed market-data contract and partition proposal, typed record and
+decision views, cached provider parsers, versioned dataset store, confirmation
+receipt mechanism and constrained feature compiler are implemented. An initial
+`python -m pytest -q tests/test_m2_temporal.py tests/integration/test_m2_datasets.py`
+on the isolated Linux source copy returned `17 passed in 0.46s`. Full M2
+validation, the preregistered pilot and actual ALFRED vintage acceptance remain open.

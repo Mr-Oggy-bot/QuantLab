@@ -13,6 +13,7 @@ dependencies = [
     "numpy>=2.0",
     "scipy>=1.13",
     "pydantic>=2.7",
+    "tzdata>=2025.2; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]

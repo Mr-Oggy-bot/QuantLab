@@ -89,3 +89,15 @@ audits executed; additive Git evidence disables newline filtering. Windows nativ
 security restrictions remain intact; authorized pinned WSL hosts the independent
 arch oracle. Remote CI, external review, broader environments, licensing/PIT data,
 holdout controls and production accounting still need their own milestone evidence.
+
+## M2 information-set threats
+
+| Scenario | Control | Remaining exposure |
+|---|---|---|
+| Future return or centered rolling operator | Decision-capped data, next-period targets, nonnegative lags and trailing window operators | A bad provider timestamp can make an ineligible record appear to be historical. |
+| Full-sample normalization or contaminated training labels | Strictly earlier feature-fit decisions and explicit label availability cutoff | A surrounding training workflow must also enforce interval purging and embargo where needed. |
+| Revised macro series, early fill or DST error | Per-vintage clocks, exact-reference requests, missing-value refusal and named-zone offset checks | Provider dates may have coarse precision or missing historical vintages. |
+| Survivorship or retrospective index membership | Known and effective membership events, including removals, contribute to the witness | Source coverage cannot be inferred from a successfully joined dataset. |
+| Incorrect corporate action | Raw-bar inputs, certified action coverage, effective dates and distinct split/cash semantics | Complete action and currency metadata are required. M3 owns position and settlement accounting. |
+| Cross-sectional timestamp mismatch | Shared reference timestamp and compatible units | Asynchronous markets may yield fewer eligible cross-sections. |
+| Sealed replay | Separate confirmation loader, pinned registration and a claim published before the read | Filesystem access outside the confirmation workflow is an operational boundary. |

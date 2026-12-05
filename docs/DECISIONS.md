@@ -308,3 +308,29 @@ in M1_FINAL_AUDIT.md. Preserve failed calibrations and Windows policy failures.
 External human audit, remote CI and another-machine reproduction remain unexecuted;
 local acceptance is not a claim that these occurred. No threshold other than the
 explicitly approved bootstrap correction changed; no M2 implementation begins here.
+
+**D-047, 2026-12-06. M2 observable times and versioned contracts.** Keep the M1
+array transport. Adopt UTC decision views with per-version availability and
+stable effective-event identifiers for calendar data. Date-only provider fields
+receive documented conservative time bounds. Add the Windows-only `tzdata`
+dependency so `zoneinfo` can resolve IANA zones on Windows. Other platforms use
+their system time zone database. Market-data v1 is proposed for cross-track review.
+
+**D-048, 2026-12-06. Content-addressed files for the bounded M2 workload.** Use
+SHA-256-addressed raw bytes, separate acquisition receipts and canonical JSON
+datasets with typed validation. Publish via atomic exclusive hard links and
+pin every read to a digest. DuckDB offers efficient embedded analytical scans,
+and Parquet offers compressed columnar interchange. The current workload needs
+small immutable versions, receipt linking and offline reads without a native
+database dependency. Reevaluate the two formats when the bounded benchmark or a
+larger approved dataset requires scale. No DuckDB/Parquet benchmark is claimed.
+[DuckDB concurrency](https://duckdb.org/docs/current/connect/concurrency) ·
+[Apache Parquet overview](https://parquet.apache.org/docs/overview/).
+
+**D-049, 2026-12-06. Source rights and real-data gate.** Treasury CSV support
+uses snapshot-time availability. Keep the ALFRED-shaped parser fixture-only under
+the current FRED terms and defer the French library pending dataset rights.
+Propose calendar partition cutoffs without inspecting real returns. The owner
+must approve an exact source, frozen range and boundary commit before acquisition
+of real return outcomes. Confirmation uses a separate hash-pinned vault and an
+exclusive prior-access receipt. The source register records reviewed primary terms.
