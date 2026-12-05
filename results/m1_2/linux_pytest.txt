@@ -1,0 +1,23 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider']
+........................................................................ [ 57%]
+...........................................F..........                   [100%]
+=================================== FAILURES ===================================
+______________________ test_shipped_configs_parse[path4] _______________________
+
+path = PosixPath('/mnt/c/Projects/QuantLab/configs/m1_2_garch_smoke.toml')
+
+    @pytest.mark.parametrize("path", sorted((REPO_ROOT / "configs").glob("*.toml")))
+    def test_shipped_configs_parse(path):
+        cfg = load_config(path)
+>       assert cfg.name == path.stem
+E       AssertionError: assert 'm1_2_garch_exploratory_smoke' == 'm1_2_garch_smoke'
+E         
+E         - m1_2_garch_smoke
+E         + m1_2_garch_exploratory_smoke
+
+tests/unit/test_config.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_config.py::test_shipped_configs_parse[path4] - Asserti...
+1 failed, 125 passed in 56.74s
+
+EXIT: 1; elapsed_seconds: 57.7887879000009

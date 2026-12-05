@@ -1,0 +1,17 @@
+Obtaining file:///mnt/c/Projects/QuantLab
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: quantlab
+  Building editable for quantlab (pyproject.toml): started
+  Building editable for quantlab (pyproject.toml): finished with status 'done'
+  Created wheel for quantlab: filename=quantlab-0.0.1-0.editable-py3-none-any.whl size=4661 sha256=ec384d585dbcbebd83ba9074cf1afd1b6b010c19b26e201476a608b699d50e3e
+  Stored in directory: /tmp/pip-ephem-wheel-cache-r56rsjq3/wheels/a3/9b/ca/7723c5fe13ddfe5f69a4d4d6af160679037971bb6562e22b9c
+Successfully built quantlab
+Installing collected packages: quantlab
+Successfully installed quantlab-0.0.1

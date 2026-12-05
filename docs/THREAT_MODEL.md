@@ -50,3 +50,10 @@ T16: information-relative truth statuses distinguish unresolved from false; retu
 lags inherit predictive information under persistent planted signals. Economic
 truth requires rule/benchmark/cost assumptions. No ordinary-correlation causality
 claim. Oracle factor recovery does not establish latent-factor identifiability.
+
+
+M1.2: native-policy restriction is preserved; approved isolated Linux executes
+the independent third-party oracle. Pinned versions and matched-source numerical
+comparison mitigate environment substitution risks. Finite-sample arch CI
+undercoverage remains a threat if these intervals are later used for research;
+that use needs its own calibration and is not authorized by this generator gate.

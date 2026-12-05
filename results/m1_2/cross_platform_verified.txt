@@ -1,0 +1,5 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', 'scripts/cross_platform_check.py', 'verify', '/mnt/c/Projects/QuantLab/experiments/20261205T174946261954Z_windows_linux_comparison']
+CROSS-PLATFORM OUTPUTS VERIFIED: 14 arrays; rtol 1e-12 atol 1e-14
+MAXIMUM ABSOLUTE DIFFERENCE: 0.0
+
+EXIT: 0

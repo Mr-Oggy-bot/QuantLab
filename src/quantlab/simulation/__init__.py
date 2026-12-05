@@ -2,18 +2,26 @@
 
 from quantlab.reproducibility.config import (
     FactorMarketConfig,
+    GarchMarketConfig,
     NullMarketConfig,
     PlantedSignalConfig,
 )
 from quantlab.simulation.base import SyntheticMarket
 from quantlab.simulation.factor_market import generate_factor_market
+from quantlab.simulation.garch_market import generate_garch_market
 from quantlab.simulation.null_market import generate_null_market
 from quantlab.simulation.planted_signal import generate_planted_signal_market
 
 REGISTRY_VERSION = "1.0.0"
-GENERATOR_VERSIONS = {"null_market": "0.1.0", "planted_signal": "0.1.0", "factor_market": "1.0.0"}
+GENERATOR_VERSIONS = {
+    "garch_market": "1.0.0",
+    "null_market": "0.1.0",
+    "planted_signal": "0.1.0",
+    "factor_market": "1.0.0",
+}
 
 REGISTRY = {
+    "garch_market": generate_garch_market,
     "factor_market": generate_factor_market,
     "null_market": generate_null_market,
     "planted_signal": generate_planted_signal_market,
@@ -21,7 +29,7 @@ REGISTRY = {
 
 
 def generate(
-    cfg: NullMarketConfig | PlantedSignalConfig | FactorMarketConfig, seed: int
+    cfg: NullMarketConfig | PlantedSignalConfig | FactorMarketConfig | GarchMarketConfig, seed: int
 ) -> SyntheticMarket:
     """Dispatch on ``cfg.generator`` through the registry."""
     return REGISTRY[cfg.generator](cfg, seed)  # type: ignore[operator]

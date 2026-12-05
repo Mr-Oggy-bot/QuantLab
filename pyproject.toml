@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+oracle = ["arch>=9,<10"]
 dev = [
     "pytest>=8",
     "hypothesis>=6.100",
@@ -33,6 +34,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers"
 markers = [
+    "oracle: required independent third-party reference; needs approved native dependencies",
     "statistical: Monte Carlo / distributional validation tests (fixed seeds, explicit tolerances)",
     "slow: tests taking more than a few seconds",
 ]

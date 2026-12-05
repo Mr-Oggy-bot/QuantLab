@@ -1,0 +1,15 @@
+{
+  "source": "C:\\Users\\wibblebonk\\.venvs\\quantlab\\Lib\\site-packages\\arch\\univariate\\volatility.py",
+  "sha256": "a3dec1c6a6eefba73bdcf81193d5c0d0bc8ee011de5206cc436ce1239e75b9ee",
+  "method": "GARCH.simulate",
+  "arguments": [
+    "self",
+    "parameters",
+    "nobs",
+    "rng",
+    "burn",
+    "initial_value"
+  ],
+  "line": 1674,
+  "execution": "NOT EXECUTED; import blocked by Application Control"
+}

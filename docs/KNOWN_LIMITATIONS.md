@@ -75,3 +75,11 @@ is limited. Costs remain unspecified. Human independent audit, remote CI and
 cross-machine verification remain NOT EXECUTED. Calibration manifests use a
 separate calibration-1 schema; the single-market CLI verifier does not consume
 them. Ledger verification is recorded separately in results/m1_1.
+
+
+M1.2 accepted via the explicitly authorized isolated WSL2 oracle, while Windows
+pandas native imports remain policy-blocked. Student arch alpha CI coverage is
+below nominal in the pilot; no calibrated research-CI claim is made. GARCH h0 is
+deterministic; higher stationary moments/ACF are limiting properties. Cross-OS
+comparison succeeded for recorded configurations on one machine, not other CPUs.
+Linux CI is defined but remote execution is NOT EXECUTED.

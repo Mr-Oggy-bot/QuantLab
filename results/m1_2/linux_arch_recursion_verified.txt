@@ -1,0 +1,5 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', '-m', 'pytest', '-q', 'tests/test_garch_market.py', '-m', 'oracle', '-p', 'no:cacheprovider']
+.                                                                        [100%]
+1 passed, 12 deselected in 2.43s
+
+EXIT: 0; elapsed_seconds: 3.464465299999574

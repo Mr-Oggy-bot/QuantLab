@@ -58,6 +58,22 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "garch_market": DGPTruthSpecification(
+        "garch_market",
+        "1.0.0",
+        ("returns", "signals"),
+        ("variance state", "standardized shocks"),
+        "F_t=sigma(r_u,s_u:u<=t); deterministic known h0",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu+c*s_t,0",
+        "omega+alpha*epsilon_t^2+beta*h_t, recursively identified at true parameters",
+        "variance predictable; mean zero when mu=c=0",
+        "unspecified costs; net unresolved",
+        "alpha,beta>=0; alpha+beta<1; innovations independent over time",
+    ),
     "null_market": DGPTruthSpecification(
         "null_market",
         "0.1.0",

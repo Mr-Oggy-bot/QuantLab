@@ -1,0 +1,13 @@
+name = "m1_2_garch_smoke"
+description = "GARCH smoke only; mandatory arch oracle remains blocked by Application Control."
+seed = 77133
+[market]
+generator = "garch_market"
+n_periods = 2520
+n_assets = 3
+n_signals = 10
+omega = 0.000005
+alpha = 0.08
+beta = 0.87
+signal_persistence = 0.5
+cross_correlation = 0.3

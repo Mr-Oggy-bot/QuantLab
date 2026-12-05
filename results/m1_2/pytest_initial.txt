@@ -1,0 +1,58 @@
+COMMAND: python -m pytest -q -p no:cacheprovider
+........................................................................ [ 57%]
+................F....................................                    [100%]
+================================== FAILURES ===================================
+______________ test_arch_independent_same_innovations_recursion _______________
+
+    @pytest.mark.oracle
+    def test_arch_independent_same_innovations_recursion():
+        # Mandatory acceptance oracle: import errors must fail, never skip silently.
+>       from arch.univariate import GARCH
+
+tests\test_garch_market.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\arch\__init__.py:2: in <module>
+    from .univariate.mean import arch_model
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\arch\univariate\__init__.py:3: in <module>
+    from arch.univariate import recursions_python
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\arch\univariate\recursions_python.py:16: in <module>
+    from arch._typing import Float64Array, Float64Array1D, Float64Array2D, Int32Array
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\arch\_typing.py:6: in <module>
+    from pandas import DataFrame, Series, Timestamp
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\__init__.py:58: in <module>
+    from pandas.core.api import (
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\api.py:46: in <module>
+    from pandas.core.groupby import (
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\groupby\__init__.py:1: in <module>
+    from pandas.core.groupby.generic import (
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\groupby\generic.py:62: in <module>
+    from pandas.core.frame import DataFrame
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\frame.py:150: in <module>
+    from pandas.core.generic import NDFrame
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\generic.py:135: in <module>
+    from pandas.core.window import (
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\window\__init__.py:1: in <module>
+    from pandas.core.window.ewm import (
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    from __future__ import annotations
+    
+    import datetime
+    from functools import partial
+    from typing import (
+        TYPE_CHECKING,
+        cast,
+    )
+    
+    import numpy as np
+    
+    from pandas._libs.tslibs import Timedelta
+>   import pandas._libs.window.aggregations as window_aggregations
+E   ImportError: DLL load failed while importing aggregations: An Application Control policy has blocked this file.
+
+C:\Users\wibblebonk\.venvs\quantlab\Lib\site-packages\pandas\core\window\ewm.py:13: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_garch_market.py::test_arch_independent_same_innovations_recursion
+1 failed, 124 passed in 130.32s (0:02:10)
+
+EXIT: 1; elapsed_seconds: 131.46767389999877

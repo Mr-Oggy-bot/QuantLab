@@ -120,3 +120,10 @@ overall-M1 numbered checklist above. Never mark overall M1 complete from M1.1.
   preserved results/m1_1 logs, calibration manifest and per-hypothesis ledger.
 * M1.2 GARCH through M1.8 execution disturbances: not started at this gate.
 * Overall M1 registry, independent audit and final deliverables: open.
+
+
+M1.2 GARCH execution subgate: met using owner-approved WSL2, with genuinely
+executed arch recursion and parameter pilot, full Linux test suite and retained
+Windows failures; see M1_2_ACCEPTANCE_REPORT.md. Overall M1 and subsequent
+subgates remain open. Parameter CI undercoverage is a reported oracle limitation,
+not silently asserted nominal calibration.

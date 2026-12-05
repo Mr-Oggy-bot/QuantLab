@@ -1,0 +1,3 @@
+WINDOWS FIXTURE CREATED: C:\Projects\QuantLab\experiments\20261205T174946261954Z_windows_linux_comparison
+
+EXIT: 0

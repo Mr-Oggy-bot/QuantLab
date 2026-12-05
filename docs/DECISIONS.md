@@ -122,3 +122,52 @@ records exact evidence. Overall M1 stays open. Official execution additionally
 requires importing project source from the recorded repository. Summary IC
 calculation now processes one signal at a time to bound temporary memory;
 generator arrays and M0 stream versions are unchanged.
+
+
+**D-024 ? 2026-12-05 ? M1.2 independent oracle dependency.** Add optional
+oracle dependency arch>=9,<10 (installed version recorded with the next environment
+snapshot). Its pandas/statsmodels transitive dependencies are needed only for
+independent GARCH estimation, not runtime simulation. Primary arch fit/forecasting
+documentation inspected; local installed source/API will verify version differences.
+Do not interpret deterministic initialization at unconditional variance as a draw
+from the strictly stationary volatility distribution.
+
+
+**D-025 ? 2026-12-05 ? Mandatory arch oracle blocked by Windows policy.**
+arch 9.0.0 installation succeeded, but import failed in pandas._libs.tslibs
+conversion: `ImportError: DLL load failed while importing offsets: An Application
+Control policy has blocked this file.` Do not disable/unblock/copy/rename native
+binaries to bypass policy. Request an approved environment or normal policy approval.
+GARCH remains exploratory and its acceptance gate open. Complete independent
+scalar/moment tests and record the full required suite failure honestly; do not
+advance M1.3. Arch simulation/parameter-fit validation cannot be claimed executed.
+
+
+**D-026 ? 2026-12-05 ? Owner-authorized Linux independent oracle.** WSL2
+Ubuntu-24.04 and Docker Desktop are available outside the tool filesystem sandbox.
+Use the existing Ubuntu distribution and isolated Python 3.12 venv; do not alter
+Windows Application Control. Pin core numerical/oracle packages to the observed
+Windows versions in requirements-linux-oracle.txt and verify all imports. Preserve
+Windows failures. Cross-platform floating comparison fixed before observation:
+rtol=1e-12, atol=1e-14 on matched-version seeded arrays; float64 rounding and stable
+AR/GARCH error amplification motivate this conservative engineering tolerance.
+Do not replace the Windows golden hash. Full Linux checks and independent arch
+recursion/fit campaign must execute before the GARCH gate can pass. Add Linux CI;
+remote CI remains unexecuted until actual evidence is available.
+
+
+**D-027 ? 2026-12-05 ? Linux reference genuinely executes; finite-sample
+limitations retained.** Independent arch recursion passed and the preregistered
+parameter pilot completed in WSL2. All fit attempts and CI coverage are retained;
+Student alpha coverage falls below the nominal asymptotic level and is not relabelled
+as calibrated. Arch is an evaluation oracle, not a validated research CI procedure.
+The Linux full suite exposed a smoke config name/stem mismatch; correct only its
+name before rerunning. No statistical threshold or golden hash changes.
+
+
+**D-028 ? 2026-12-05 ? M1.2 accepted with Linux independent oracle.**
+Actual arch recursion and repeated fits, full Linux suite, unchanged statistical
+gates, mutation failures and Windows/Linux array comparison support the subgate.
+M1_2_ACCEPTANCE_REPORT.md records commands and manifests. Keep finite-sample
+CI undercoverage and deterministic-initialization limits. Windows Application
+Control remains intact and its failures remain evidence. Remote CI unexecuted.

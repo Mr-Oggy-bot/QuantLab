@@ -1,0 +1,23 @@
+# Defined locally; remote execution must be reported separately.
+name: independent-linux-statistical
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  garch-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-linux-oracle.txt
+      - run: python -m pip install --no-deps -e .
+      - run: python -c "import numpy, scipy, pandas, statsmodels, arch; print(arch.__version__)"
+      - run: python -m ruff check src tests
+      - run: python -m ruff format --check src tests
+      - run: python -m pytest --durations=10
+      - run: python scripts/m1_2_arch_pilot.py

@@ -1,0 +1,63 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', 'scripts/linux_environment.py']
+{
+  "quantlab_version": "0.0.1",
+  "python": "3.12.3",
+  "python_implementation": "CPython",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pydantic": "2.14.4"
+  },
+  "all_distributions": {
+    "Pygments": "2.21.0",
+    "annotated-types": "0.8.0",
+    "arch": "9.0.0",
+    "formulaic": "1.2.2",
+    "hypothesis": "6.170.28",
+    "iniconfig": "2.3.1",
+    "interface_meta": "2.0.1",
+    "narwhals": "2.30.0",
+    "numpy": "2.5.5",
+    "packaging": "26.4",
+    "pandas": "3.1.2",
+    "patsy": "1.0.3",
+    "pip": "24.0",
+    "pluggy": "1.7.0",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "pytest": "9.2.0",
+    "python-dateutil": "4.0.0",
+    "quantlab": "0.0.1",
+    "ruff": "0.17.6",
+    "scipy": "1.18.1",
+    "sortedcontainers": "2.4.0",
+    "statsmodels": "0.15.0",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "wrapt": "2.5.2"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "executable": "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+  "source": "/mnt/c/Projects/QuantLab/src/quantlab/__init__.py",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "verified_imports": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "arch": "9.0.0"
+  }
+}
+ALL LINUX NUMERICAL DEPENDENCIES IMPORTED
+
+EXIT: 0; elapsed_seconds: 5.649590900000476

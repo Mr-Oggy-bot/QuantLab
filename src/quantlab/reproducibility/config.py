@@ -125,8 +125,44 @@ class FactorMarketConfig(_Frozen):
         return self
 
 
+class GarchMarketConfig(_Frozen):
+    generator: Literal["garch_market"] = "garch_market"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=5000)
+    n_signals: int = Field(ge=1, le=1000)
+    omega: float = Field(gt=0, allow_inf_nan=False)
+    alpha: float = Field(ge=0, lt=1, allow_inf_nan=False)
+    beta: float = Field(ge=0, lt=1, allow_inf_nan=False)
+    mean_return: float = Field(default=0, allow_inf_nan=False)
+    signal_coefficient: float = Field(default=0, allow_inf_nan=False)
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+    cross_correlation: float = Field(default=0, ge=0, lt=1)
+    innovation: Literal["gaussian", "student_t"] = "gaussian"
+    student_t_df: float | None = None
+
+    @model_validator(mode="after")
+    def validate_garch(self):
+        if self.alpha + self.beta >= 1:
+            raise ValueError("GARCH covariance stationarity requires alpha+beta<1")
+        if self.innovation == "student_t":
+            import math
+
+            if (
+                self.student_t_df is None
+                or not math.isfinite(self.student_t_df)
+                or self.student_t_df <= 4
+            ):
+                raise ValueError("Student innovations require finite df>4")
+        elif self.student_t_df is not None:
+            raise ValueError("df omitted for Gaussian")
+        if self.n_periods * self.n_assets * (4 * self.n_signals + 10) * 8 > 2_000_000_000:
+            raise ValueError("GARCH working arrays exceed 2GB memory guard")
+        return self
+
+
 MarketConfig = Annotated[
-    NullMarketConfig | PlantedSignalConfig | FactorMarketConfig, Field(discriminator="generator")
+    NullMarketConfig | PlantedSignalConfig | FactorMarketConfig | GarchMarketConfig,
+    Field(discriminator="generator"),
 ]
 
 

@@ -1,0 +1,11 @@
+{
+ "preregistration_id":"m1_2_mean_pilot_v1",
+ "T":2520,"N":1,"K":10,"phi":0.0,
+ "omega":0.000005,"alpha":0.08,"beta":0.87,
+ "innovations":["gaussian","student_t"],"student_t_df":8,
+ "signal_coefficients":[0.0,0.001],"alpha_test":0.05,
+ "mc_confidence":0.95,"mc_worst_halfwidth":0.05,
+ "binomial_quantiles":[0.0005,0.9995],"minimum_planted_power_lower_bound":0.8,
+ "seed_root":762140,"per_configuration_wall_cpu_limit":1800,
+ "status":"partial mean benchmark only; mandatory arch parameter oracle NOT EXECUTED"
+}

@@ -1,0 +1,3 @@
+Observed command: python -c "import arch,inspect;from arch.univariate import GARCH;..."
+Observed result: ImportError: DLL load failed while importing offsets: An Application Control policy has blocked this file.
+Module import failed before API inspection or oracle execution.

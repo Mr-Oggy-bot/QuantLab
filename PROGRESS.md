@@ -176,3 +176,17 @@ and configs/m1_1_pilot.json before execution.
 20261205T172203329560Z_m1_1_calibration. Results, intervals, timings, the elevated
 small-sample null result and limitations: docs/M1_1_ACCEPTANCE_REPORT.md.
 M1 overall remains open. Next permitted subgate after commit: M1.2 GARCH.
+
+
+### M1.2 GARCH subgate met in owner-authorized WSL2
+
+Windows failure preserved: `1 failed, 124 passed in 130.32s (0:02:10)` due
+to Application Control blocking pandas native imports. Approved isolated Linux
+imports succeeded. `python -m ruff check src tests` -> `All checks passed!`;
+`python -m ruff format --check src tests` -> `40 files already formatted`;
+`python -m pytest -q -p no:cacheprovider` -> `126 passed in 49.35s`.
+Independent arch recursion -> `1 passed, 12 deselected in 2.43s`.
+`python scripts/m1_2_arch_pilot.py` -> `ARCH PARAMETER PILOT ACCEPTED`, run
+20261205T174900664493Z_m1_2_arch_parameter_pilot. Finite-sample undercoverage
+retained, not relabelled calibrated. All details: docs/M1_2_ACCEPTANCE_REPORT.md.
+Linux CI defined, remote execution NOT EXECUTED. Overall M1 open; M1.3 next after commit.

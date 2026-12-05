@@ -20,6 +20,20 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "garch_variance_recursion_missing_alpha",
+        "src/quantlab/simulation/garch_market.py",
+        "cfg.alpha * eps[t - 1] ** 2",
+        "0.0 * eps[t - 1] ** 2",
+        ["tests/test_garch_market.py::test_garch_determinism_prefix_and_independent_scalar_recursion"],
+    ),
+    (
+        "garch_variance_recursion_unsquared_shock",
+        "src/quantlab/simulation/garch_market.py",
+        "eps[t - 1] ** 2",
+        "np.abs(eps[t - 1])",
+        ["tests/test_garch_market.py::test_garch_determinism_prefix_and_independent_scalar_recursion"],
+    ),
+    (
         "research_feature_replaced_with_future_return",
         "src/quantlab/research/features.py",
         "return data.predictive_pairs(signal_index)",

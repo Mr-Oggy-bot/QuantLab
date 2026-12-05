@@ -1,0 +1,9 @@
+{
+  "arch_run_id": "20261205T174900664493Z_m1_2_arch_parameter_pilot",
+  "fit_records_verified": 770,
+  "all_bias_rmse_summaries_recomputed": true,
+  "comparison_run_id": "20261205T174946261954Z_windows_linux_comparison",
+  "comparison_source_match": true,
+  "smoke_run_id": "20261205T175200330341Z_m1_2_garch_smoke_a5f75d00",
+  "smoke_verified": true
+}
