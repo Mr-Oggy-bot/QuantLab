@@ -134,7 +134,10 @@ def run_experiment(
         execution_seconds=time.perf_counter() - started,
         cpu_seconds=time.process_time() - cpu_started,
         dataset_sha256=hashlib.sha256(canonical_json(market.content_hashes()).encode()).hexdigest(),
-        rng="numpy.random.Generator(PCG64); SeedSequence.spawn(4); roles in simulation/base.py",
+        rng=market.ground_truth.get(
+            "rng_implementation",
+            "numpy.random.Generator(PCG64); SeedSequence.spawn(4); roles in simulation/base.py",
+        ),
         classification="official" if official else "exploratory",
     )
     if git_state(repo_root or Path.cwd())["source_sha256"] != provenance["source_sha256"]:

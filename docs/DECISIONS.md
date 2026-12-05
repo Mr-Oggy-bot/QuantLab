@@ -181,3 +181,18 @@ protected working-file hash before/after. This changes only Git storage
 representation, not experiment contents or files; no manifest/ledger is opened
 for writing. Keep the old commits and mismatch audit. New Git objects must match
 raw evidence hashes for reproducible checkout.
+
+
+**D-030 ? 2026-12-05 ? M1.3 SV filtration and leverage.** Use next-period
+leverage to preserve zero conditional mean. Student leverage parameter is the
+Gaussian-driver correlation, with its standardized-return correlation separately
+computed. Observable variance filtering remains unresolved; oracle variance is
+labelled as a different filtration. Six-stream RNG metadata is recorded per new
+generator without changing any M0/GARCH arrays. Preregister M1_3_SPECIFICATION.md.
+
+
+**D-031 ? 2026-12-05 ? M1.3 accepted.** Independent recursion/moment and
+conditional-law tests, complete Linux suite, preregistered six-case mean pilot,
+mutation failures and ledger rederivation support the subgate. Retain the elevated
+leveraged-null pilot result. No tolerance changed. Shared mean-pilot failure
+receipts are tested; unresolved observable variance filtering stays unresolved.

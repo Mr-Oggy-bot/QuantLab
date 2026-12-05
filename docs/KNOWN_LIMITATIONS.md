@@ -89,3 +89,14 @@ Early Git commits normalized some evidence line endings despite raw-byte digests
 Original working evidence is intact; the byte-fidelity remediation retains those
 original bytes in new Git objects using -text attributes. Earlier commits still
 have this archival limitation; do not erase the recorded mismatch audit.
+
+
+M1.3 draft distinguishes latent conditional variance from the unresolved
+observable-history filtering problem. Leverage correlation under Student scaling
+is not numerically equal to its Gaussian-driver parameter. Validation pending.
+
+
+M1.3 validation passed locally; its leveraged-null rejection rate is elevated in
+the finite pilot (see report and uncertainty intervals), though inside the fixed
+preregistered band. Observable SV variance filtering is unresolved; no oracle
+variance is exposed to models. Student nu=8 lacks finite eighth moments.

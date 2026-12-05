@@ -1,0 +1,6 @@
+COMMAND: ['wsl.exe', '-d', 'Ubuntu-24.04', '--cd', '/mnt/c/Projects/QuantLab', '--exec', '/usr/bin/env', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'PYTHONUTF8=1', '/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python', '-m', 'pytest', '-q', '-p', 'no:cacheprovider']
+........................................................................ [ 51%]
+...................................................................      [100%]
+139 passed in 60.34s (0:01:00)
+
+EXIT: 0; elapsed_seconds: 61.776201499997114

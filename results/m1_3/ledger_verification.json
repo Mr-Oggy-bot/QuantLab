@@ -1,0 +1,8 @@
+{
+  "run_id": "20261205T180338166537Z_m1_3_sv_mean_v1",
+  "hypotheses": 2310,
+  "summaries_recomputed": true,
+  "smoke_run_id": "20261205T180619627165Z_m1_3_sv_smoke_16f23681",
+  "smoke_verified": true,
+  "rng_streams_verified": 6
+}

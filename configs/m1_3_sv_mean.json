@@ -1,0 +1,109 @@
+{
+  "preregistration_id": "m1_3_sv_mean_v1",
+  "mc_confidence": 0.95,
+  "mc_worst_halfwidth": 0.05,
+  "alpha": 0.05,
+  "binomial_quantiles": [
+    0.0005,
+    0.9995
+  ],
+  "seed_root": 931470,
+  "per_configuration_limit_seconds": 1800,
+  "cases": [
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "gaussian",
+        "leverage": 0.0,
+        "signal_coefficient": 0.0
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "gaussian",
+        "leverage": 0.0,
+        "signal_coefficient": 0.001
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    },
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "student_t",
+        "leverage": 0.0,
+        "signal_coefficient": 0.0,
+        "student_t_df": 8
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "student_t",
+        "leverage": 0.0,
+        "signal_coefficient": 0.001,
+        "student_t_df": 8
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    },
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "gaussian",
+        "leverage": -0.6,
+        "signal_coefficient": 0.0
+      },
+      "true_slope": 0.0
+    },
+    {
+      "market": {
+        "generator": "stochastic_volatility",
+        "n_periods": 2520,
+        "n_assets": 1,
+        "n_signals": 10,
+        "mean_log_variance": -9.415468577104386,
+        "persistence": 0.95,
+        "volatility_of_volatility": 0.2,
+        "innovation": "gaussian",
+        "leverage": -0.6,
+        "signal_coefficient": 0.001
+      },
+      "true_slope": 0.001,
+      "minimum_power_lower": 0.8
+    }
+  ]
+}

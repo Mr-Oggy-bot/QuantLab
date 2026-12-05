@@ -20,6 +20,20 @@ REPO = Path(__file__).resolve().parents[1]
 
 MUTANTS = [
     (
+        "sv_future_driver_in_current_log_variance",
+        "src/quantlab/simulation/stochastic_volatility.py",
+        "cfg.leverage * g[t - 1]",
+        "cfg.leverage * g[t]",
+        ["tests/test_stochastic_volatility.py::test_sv_determinism_prefix_independent_reference"],
+    ),
+    (
+        "sv_omitted_persistence",
+        "src/quantlab/simulation/stochastic_volatility.py",
+        "cfg.persistence * (x[t - 1] - cfg.mean_log_variance)",
+        "0.0 * (x[t - 1] - cfg.mean_log_variance)",
+        ["tests/test_stochastic_volatility.py::test_sv_determinism_prefix_independent_reference"],
+    ),
+    (
         "garch_variance_recursion_missing_alpha",
         "src/quantlab/simulation/garch_market.py",
         "cfg.alpha * eps[t - 1] ** 2",

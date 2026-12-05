@@ -127,3 +127,7 @@ executed arch recursion and parameter pilot, full Linux test suite and retained
 Windows failures; see M1_2_ACCEPTANCE_REPORT.md. Overall M1 and subsequent
 subgates remain open. Parameter CI undercoverage is a reported oracle limitation,
 not silently asserted nominal calibration.
+
+
+M1.3 stochastic volatility execution subgate: met locally, supported by
+M1_3_ACCEPTANCE_REPORT.md. Overall M1 and M1.4 onward remain open.

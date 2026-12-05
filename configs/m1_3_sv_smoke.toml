@@ -1,0 +1,14 @@
+name = "m1_3_sv_smoke"
+description = "Leveraged heavy-tailed SV smoke; latent variance is oracle-only."
+seed = 77134
+[market]
+generator = "stochastic_volatility"
+n_periods = 2520
+n_assets = 3
+n_signals = 10
+mean_log_variance = -9.5
+persistence = 0.95
+volatility_of_volatility = 0.2
+leverage = -0.6
+innovation = "student_t"
+student_t_df = 8.0

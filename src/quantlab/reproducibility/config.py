@@ -160,8 +160,48 @@ class GarchMarketConfig(_Frozen):
         return self
 
 
+class StochasticVolatilityConfig(_Frozen):
+    generator: Literal["stochastic_volatility"] = "stochastic_volatility"
+    n_periods: int = Field(ge=10, le=1_000_000)
+    n_assets: int = Field(ge=1, le=5000)
+    n_signals: int = Field(ge=1, le=1000)
+    mean_log_variance: float = Field(allow_inf_nan=False)
+    persistence: float = Field(ge=0, lt=1)
+    volatility_of_volatility: float = Field(ge=0, allow_inf_nan=False)
+    leverage: float = Field(default=0, ge=-1, le=1)
+    mean_return: float = Field(default=0, allow_inf_nan=False)
+    signal_coefficient: float = Field(default=0, allow_inf_nan=False)
+    signal_persistence: float = Field(default=0, ge=0, lt=1)
+    innovation: Literal["gaussian", "student_t"] = "gaussian"
+    student_t_df: float | None = None
+
+    @model_validator(mode="after")
+    def validate_sv(self):
+        import math
+
+        v = self.volatility_of_volatility**2 / (1 - self.persistence**2)
+        if not math.isfinite(v) or abs(self.mean_log_variance) + 12 * math.sqrt(v) > 600:
+            raise ValueError("stationary log-variance envelope exceeds numeric guard")
+        if self.innovation == "student_t":
+            if (
+                self.student_t_df is None
+                or not math.isfinite(self.student_t_df)
+                or self.student_t_df <= 4
+            ):
+                raise ValueError("Student innovations require finite df>4")
+        elif self.student_t_df is not None:
+            raise ValueError("df omitted for Gaussian")
+        if self.n_periods * self.n_assets * (4 * self.n_signals + 12) * 8 > 2_000_000_000:
+            raise ValueError("SV working arrays exceed 2GB memory guard")
+        return self
+
+
 MarketConfig = Annotated[
-    NullMarketConfig | PlantedSignalConfig | FactorMarketConfig | GarchMarketConfig,
+    NullMarketConfig
+    | PlantedSignalConfig
+    | FactorMarketConfig
+    | GarchMarketConfig
+    | StochasticVolatilityConfig,
     Field(discriminator="generator"),
 ]
 

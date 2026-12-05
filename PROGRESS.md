@@ -199,3 +199,20 @@ Linux CI defined, remote execution NOT EXECUTED. Overall M1 open; M1.3 next afte
 .gitattributes disables evidence conversion; original raw bytes are restaged
 without editing any manifest, ledger or prior result file. Verification below
 must establish raw Git objects match before M1.3 starts.
+
+
+## M1.3 implementation started after GARCH and byte-fidelity gates
+
+Stochastic volatility model and explicit observable/oracle variance distinctions
+implemented. Validation and pilot NOT EXECUTED at this preregistration.
+
+
+### M1.3 SV subgate met locally
+
+`python -m ruff check src tests` -> `All checks passed!`;
+`python -m ruff format --check src tests` -> `44 files already formatted`;
+`python -m pytest -q -p no:cacheprovider` -> `139 passed in 60.34s (0:01:00)`.
+Shared mean pilot -> `MEAN PILOT ACCEPTED`, run
+20261205T180338166537Z_m1_3_sv_mean_v1. Mutations -> `ALL MUTANTS DETECTED`.
+Full evidence and elevated leveraged-null rate: M1_3_ACCEPTANCE_REPORT.md.
+M1 overall remains open; M1.4 regime switching may start after this commit.

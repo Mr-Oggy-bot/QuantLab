@@ -58,6 +58,22 @@ class DGPTruthSpecification:
 
 
 SPECIFICATIONS = {
+    "stochastic_volatility": DGPTruthSpecification(
+        "stochastic_volatility",
+        "1.0.0",
+        ("returns", "signals"),
+        ("log variance", "Gaussian leverage driver"),
+        "observable F_t=sigma(r_u,s_u:u<=t); not latent state",
+        ("signals_t", "returns_through_t"),
+        "one period",
+        "close t",
+        "position for (t,t+1]",
+        "mu+c*s_t,0",
+        "E[exp(x_next)|observable F_t]; latent-state formula is a different filtration",
+        "volatility dependent; zero conditional mean when mu=c=0",
+        "costs unspecified; net unresolved",
+        "stationary Gaussian log variance; fresh return shock independent of current log variance",
+    ),
     "garch_market": DGPTruthSpecification(
         "garch_market",
         "1.0.0",
