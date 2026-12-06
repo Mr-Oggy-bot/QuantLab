@@ -58,3 +58,18 @@ def test_contains_nominal_probability_matches_monte_carlo():
     hits = np.mean([wilson(int(x), n)[0] <= 0.05 <= wilson(int(x), n)[1] for x in xs])
     assert dz.contains_nominal_probability(p, n) == pytest.approx(hits, abs=0.015)
     assert dz.at_least(3, 7, 1.0) == 1.0 and dz.at_least(1, 1, 0.3) == pytest.approx(0.3)
+
+
+def test_joint_e1_e2_reduces_to_known_cases():
+    from calibration_lab.design import gate_pass_probability, joint_e1_e2
+
+    # One family with equal bounds: exactly the single-family gate.
+    assert abs(joint_e1_e2([0.06], 2000, 0.08, 0.08) - gate_pass_probability(0.06, 2000)) < 1e-12
+    # A non-binding pooled bound: the product of independent per-family passes.
+    rates = [0.05, 0.06, 0.07]
+    prod = 1.0
+    for p in rates:
+        prod *= gate_pass_probability(p, 500)
+    assert abs(joint_e1_e2(rates, 500, 0.08, 0.999) - prod) < 1e-12
+    # Adding the pooled requirement can only lower acceptance.
+    assert joint_e1_e2([0.06] * 8, 2000) <= prod**0 * gate_pass_probability(0.06, 2000) ** 8

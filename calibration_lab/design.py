@@ -201,7 +201,44 @@ def report() -> str:
         w(f"{n:<5} per-family " + "  ".join(f"{q:7.3f}" for q in per))
         w(f"{n:<5} >=3 of 7   " + "  ".join(f"{at_least(3, 7, q):7.3f}" for q in per))
         w(f"{n:<5} all 7      " + "  ".join(f"{at_least(7, 7, q):7.3f}" for q in per))
+    w("")
+    lines.extend(c2_section())
     return "\n".join(lines) + "\n"
+
+
+def joint_e1_e2(rates, n: int, e1: float = 0.08, e2: float = 0.065) -> float:
+    """Exact P(every family passes E1 AND the pooled count passes E2), independent families
+    with true FWERs ``rates`` and n replications each (convolution of truncated binomials)."""
+    xmax, pooled_max = max_passing_count(n, e1), max_passing_count(len(rates) * n, e2)
+    dist = np.array([1.0])
+    for p in rates:
+        pmf = binom.pmf(np.arange(xmax + 1), n, p)  # E1 pass region of this family
+        dist = np.convolve(dist, pmf)
+    return float(dist[: pooled_max + 1].sum())
+
+
+def c2_section() -> list[str]:
+    """Section 8 (lab 0.5.0): the revised C2 design with F = 8 gating families (N1-N8)."""
+    out = ["## 8. C2: F = 8 gating families, E1 per family (0.08) and E2 pooled (0.065)"]
+    rates = (0.04, 0.05, 0.055, 0.06, 0.065, 0.07, 0.08, 0.09, 0.10)
+    out.append("R     quantity             " + "  ".join(f"p={p:.3f}" for p in rates))
+    for n in (1000, 2000, 3000):
+        e1 = [gate_pass_probability(p, n, 0.08) for p in rates]
+        out.append(f"{n:<5} E1 one family        " + "  ".join(f"{q:7.3f}" for q in e1))
+        out.append(f"{n:<5} E1 all 8 (indep.)    " + "  ".join(f"{q**8:7.3f}" for q in e1))
+        e2 = [gate_pass_probability(p, 8 * n, 0.065) for p in rates]
+        out.append(f"{n:<5} E2 pooled (all at p) " + "  ".join(f"{q:7.3f}" for q in e2))
+        both = [joint_e1_e2([p] * 8, n) for p in rates]
+        out.append(f"{n:<5} E1 and E2 (all at p) " + "  ".join(f"{q:7.3f}" for q in both))
+    out.append("")
+    bad = (0.06, 0.07, 0.08, 0.09, 0.10, 0.12)
+    out.append("One family at the stated rate, seven at 0.05: P(accept) = P(E1 and E2), exact")
+    out.append("R     " + "  ".join(f"bad={b:.2f}" for b in bad))
+    for n in (1000, 2000, 3000):
+        out.append(f"{n:<5} " + "  ".join(f"{joint_e1_e2([0.05] * 7 + [b], n):8.3f}" for b in bad))
+    out.append("One family at the stated rate, seven at 0.04 (pooled cannot rescue it):")
+    out.append("2000  " + "  ".join(f"{joint_e1_e2([0.04] * 7 + [b], 2000):8.3f}" for b in bad))
+    return out
 
 
 if __name__ == "__main__":
