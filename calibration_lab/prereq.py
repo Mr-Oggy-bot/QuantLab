@@ -80,11 +80,13 @@ def main(outfile: str, commit: str) -> int:
             "-p",
             "no:cacheprovider",
             "-rxXfs",
+            "--tb=line",
             str(LAB / "prereq_tests"),
         ]
         res = subprocess.run(cmd, cwd=clone, env=env, capture_output=True, text=True)
         lines.append("COMMAND " + " ".join(cmd))
-        lines += res.stdout.strip().splitlines()[-25:]
+        # Full output with one-line tracebacks (the earlier 25-line tail hid failure reasons).
+        lines += res.stdout.strip().splitlines()
         lines.append(f"PYTEST_EXIT {res.returncode}")
         lines += ra02_links(clone)
         changed = len(git("status", "--porcelain", cwd=clone).splitlines())

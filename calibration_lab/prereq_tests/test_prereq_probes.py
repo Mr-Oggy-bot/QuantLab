@@ -172,12 +172,19 @@ def _reuse_cases(r, s):
     rescaled = s.copy()
     rescaled[:, :, 1] *= 2.0  # an input the frozen candidate does not use
     perm = [2, 0, 1]
+    used_rescaled = s.copy()
+    used_rescaled[:, :, 0] *= 3.0  # the input the frozen candidate uses (IC is scale-free)
     return {
         "superset": (r, s),
         "overlapping_window": (r[100:], s[100:]),
         "permuted_instruments": (r[:, perm], s[:, perm]),
         "superset_with_extra_signal_column": (r, extra),
         "superset_with_unused_signal_rescaled": (r, rescaled),
+        # PRQ-01 extension (2026-12-06, successor checkpoint): every case below relabels the
+        # same discovery return rows; each must be refused.
+        "superset_with_unused_signal_column_removed": (r, s[:, :, :1]),
+        "superset_with_signal_columns_reordered": (r, s[:, :, ::-1]),
+        "superset_with_used_signal_rescaled": (r, used_rescaled),
     }
 
 
@@ -203,6 +210,25 @@ def _reuse_cases(r, s):
                 raises=AssertionError,
                 reason="PRQ-01: rescaling an input the candidate does not use changes the "
                 "fingerprint; discovery labels are reused undetected",
+            ),
+        ),
+        pytest.param(
+            "superset_with_unused_signal_column_removed",
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=AssertionError,
+                reason="PRQ-01: removing an unused signal column changes the fingerprint; "
+                "discovery labels are reused undetected (observed at 55af15a)",
+            ),
+        ),
+        "superset_with_signal_columns_reordered",
+        pytest.param(
+            "superset_with_used_signal_rescaled",
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=AssertionError,
+                reason="PRQ-01: rescaling the used input changes the fingerprint but not the "
+                "scale-free IC; discovery labels are reused undetected (observed at 55af15a)",
             ),
         ),
     ],
@@ -241,6 +267,85 @@ def test_ra03_chronological_partitions_enforce_embargo_and_roles(tmp_path):
     )
     assert (d.partition, v.partition, a.partition) == tuple(PartitionRole)
     assert d.origins[-1] + 5 < v.origins[0] and v.origins[-1] + 5 < a.origins[0] + 1
+
+
+# =================================================================================================
+# M5-05 directional consistency under the partitioned assessment interface
+# =================================================================================================
+def _signed_tape(b_disc, b_assess, t=300, n=4, seed=11, cut=150):
+    rng = np.random.default_rng(seed)
+    s = rng.normal(size=(t, n, 2))
+    r = 0.01 * rng.normal(size=(t, n))
+    b = np.where(np.arange(1, t) < cut, b_disc, b_assess)[:, None]
+    r[1:] += b * s[:-1, :, 0]
+    return r, s
+
+
+def _partitioned(tmp_path, r, s, tag):
+    from quantlab.discovery.ledger import Ledger
+    from quantlab.discovery.market import MarketData
+    from quantlab.discovery.search import Budget, discover
+
+    base = MarketData.from_observations(_obs(r, s))
+    disc, val, ass = base.chronological_partitions(
+        discovery_stop=150, validation_stop=200, horizon=1, embargo=5, dependence_horizon=5
+    )
+    with Ledger(tmp_path / f"{tag}_disc.jsonl") as led:
+        res = discover(
+            disc,
+            led,
+            algorithm="exhaustive",
+            seed=3,
+            budget=Budget(4, 10_000, 3, 0.8, 0.01),
+            code_version="probe",
+        )
+    cand = next(
+        c for c in res.ranked if c.program.root.op == "input" and c.program.inputs == ("signal0",)
+    )
+    return cand, val, ass
+
+
+def _assess_on(tmp_path, cand, data, tag, floor=0.0):
+    from quantlab.discovery.ledger import Ledger
+    from quantlab.discovery.search import Budget, assess
+
+    with Ledger(tmp_path / f"{tag}_assess.jsonl") as led:
+        return assess(cand, data, Budget(4, 10_000, 3, 0.8, 0.01), led, start=0, minimum_ic=floor)
+
+
+@pytest.mark.parametrize(
+    ("b_disc", "b_assess", "status"),
+    [
+        (0.008, 0.008, "positive_predictability"),
+        (-0.008, -0.008, "negative_predictability"),
+        (0.008, -0.008, "sign_instability"),
+        (-0.008, 0.008, "sign_instability"),
+    ],
+)
+def test_m505_frozen_direction_and_status_under_partitions(tmp_path, b_disc, b_assess, status):
+    r, s = _signed_tape(b_disc, b_assess)
+    cand, _, ass = _partitioned(tmp_path, r, s, "m505")
+    assert cand.score.direction == np.sign(b_disc)  # frozen on discovery only
+    score = _assess_on(tmp_path, cand, ass, "m505")
+    assert score.direction == cand.score.direction  # never re-estimated on assessment
+    assert score.directional_status == status
+    assert np.sign(score.oriented_pearson) == np.sign(b_disc * b_assess)
+    assert score.objective is None  # the receipt carries no ranking objective
+
+
+@pytest.mark.parametrize("b", [0.008, -0.008])
+def test_m505_below_floor_is_inconclusive_for_either_sign(tmp_path, b):
+    r, s = _signed_tape(b, b)
+    cand, _, ass = _partitioned(tmp_path, r, s, "floor")
+    score = _assess_on(tmp_path, cand, ass, "floor", floor=0.99)
+    assert score.directional_status == "inconclusive"
+
+
+def test_m505_assessment_refuses_non_assessment_partitions(tmp_path):
+    r, s = _signed_tape(0.008, 0.008)
+    cand, val, _ = _partitioned(tmp_path, r, s, "roles")
+    with pytest.raises(ValueError):
+        _assess_on(tmp_path, cand, val, "roles")  # validation partition is not assessment
 
 
 # =================================================================================================
