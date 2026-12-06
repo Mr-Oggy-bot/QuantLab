@@ -1,0 +1,122 @@
+LAB_HEAD 13183085aba636f303c2c35687b9d02a14874b6e dirty_paths=0
+COMMAND python -m calibration_lab.tabulate OUT experiments/claude_m6_calibration/batch_9823a72/20261206T030222144411Z_pilot_v3_studentize_iid_main experiments/claude_m6_calibration/batch_9823a72/20261206T030639827925Z_pilot_v3_studentize_iid_L20 experiments/claude_m6_calibration/batch_9823a72/20261206T030905956946Z_pilot_v3_studentize_iid_short 
+# run_id 20261206T030222144411Z_pilot_v3_studentize_iid_main
+commit 9823a7296b864ff2907af8e72fc34df2d1916983 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.930[0.904,0.949]      0.672[0.630,0.712]      0.058[0.041,0.082]      0.132[0.105,0.164]      0.056[0.039,0.080] -+   0.056[0.039,0.080] -+
+N2_factor                        supported           True    0.700[0.658,0.739]      0.458[0.415,0.502]      0.058[0.041,0.082]      0.100[0.077,0.129]      0.066[0.047,0.091] --   0.066[0.047,0.091] --
+N3_garch                         supported           True    0.938[0.913,0.956]      0.652[0.609,0.692]      0.056[0.039,0.080]      0.120[0.094,0.151]      0.052[0.036,0.075] -+   0.052[0.036,0.075] -+
+N4_heavy_tails                   supported_slow      True    0.914[0.886,0.936]      0.628[0.585,0.669]      0.042[0.028,0.063]      0.094[0.071,0.123]      0.032[0.020,0.051] ++   0.032[0.020,0.051] ++
+N5_persistent                    supported_slow      True    0.916[0.888,0.937]      0.652[0.609,0.692]      0.054[0.037,0.077]      0.126[0.100,0.158]      0.060[0.042,0.084] --   0.060[0.042,0.084] --
+N6_stambaugh                     supported_slow      True    0.296[0.258,0.337]      0.266[0.229,0.306]      0.028[0.017,0.046]      0.064[0.046,0.089]      0.056[0.039,0.080] -+   0.056[0.039,0.080] -+
+N7_redundant                     supported           True    0.390[0.348,0.433]      0.272[0.235,0.313]      0.014[0.007,0.029]      0.082[0.061,0.109]      0.046[0.031,0.068] ++   0.042[0.028,0.063] ++
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     2542/3500 = 0.7263 [0.711,0.741]
+B     1800/3500 = 0.5143 [0.498,0.531]
+C     155/3500 = 0.0443 [0.038,0.052]
+C_BH  359/3500 = 0.1026 [0.093,0.113]
+D     184/3500 = 0.0526 [0.046,0.060]
+E     182/3500 = 0.0520 [0.045,0.060]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.635+-0.010 fwer=0.924 rec=1.000 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.364+-0.013 fwer=0.628 rec=1.000 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.028+-0.005 fwer=0.056 rec=0.988 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.994[0.983,0.998] pavg=0.994 fdr=0.114+-0.010 fwer=0.212 rec=0.994 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.990[0.977,0.996] pavg=0.990 fdr=0.023+-0.005 fwer=0.044 rec=0.990 simcov=0.952 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.990[0.977,0.996] pavg=0.990 fdr=0.023+-0.005 fwer=0.044 rec=0.990 simcov=0.952 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   A     pany=0.809[0.771,0.841] pavg=0.809 fdr=0.704+-0.011 fwer=0.930 rec=0.794 simcov=0.006 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=491
+   B     pany=0.582[0.535,0.626] pavg=0.582 fdr=0.521+-0.019 fwer=0.662 rec=0.520 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   C     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.059+-0.011 fwer=0.060 rec=0.166 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   C_BH  pany=0.275[0.236,0.318] pavg=0.275 fdr=0.118+-0.013 fwer=0.146 rec=0.246 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   D     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.058+-0.010 fwer=0.058 rec=0.166 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   E     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.058+-0.010 fwer=0.058 rec=0.166 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A6_mixture  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.375+-0.008 fwer=0.886 rec=1.000 simcov=0.008 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.999 fdr=0.182+-0.008 fwer=0.580 rec=0.999 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.012+-0.003 fwer=0.048 rec=0.987 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.997 fdr=0.083+-0.006 fwer=0.290 rec=0.997 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.985 fdr=0.013+-0.003 fwer=0.052 rec=0.985 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.985 fdr=0.013+-0.003 fwer=0.052 rec=0.985 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T030639827925Z_pilot_v3_studentize_iid_L20
+commit 9823a7296b864ff2907af8e72fc34df2d1916983 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=20.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N3_garch                         supported           True    0.938[0.913,0.956]      0.652[0.609,0.692]      0.056[0.039,0.080]      0.120[0.094,0.151]      0.054[0.037,0.077] -+   0.054[0.037,0.077] -+
+N5_persistent                    supported_slow      True    0.916[0.888,0.937]      0.652[0.609,0.692]      0.054[0.037,0.077]      0.126[0.100,0.158]      0.064[0.046,0.089] --   0.064[0.046,0.089] --
+N6_stambaugh                     supported_slow      True    0.296[0.258,0.337]      0.266[0.229,0.306]      0.028[0.017,0.046]      0.064[0.046,0.089]      0.068[0.049,0.094] --   0.068[0.049,0.094] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1075/1500 = 0.7167 [0.693,0.739]
+B     785/1500 = 0.5233 [0.498,0.549]
+C     69/1500 = 0.0460 [0.037,0.058]
+C_BH  155/1500 = 0.1033 [0.089,0.120]
+D     93/1500 = 0.0620 [0.051,0.075]
+E     93/1500 = 0.0620 [0.051,0.075]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N3_garch                         abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+
+# run_id 20261206T030905956946Z_pilot_v3_studentize_iid_short
+commit 9823a7296b864ff2907af8e72fc34df2d1916983 clean=True stage=pilot confirmatory=False R=500 N=1 K=50 m=20 n_d=250 gap=5 n_a=250 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.936[0.911,0.954]      0.666[0.624,0.706]      0.052[0.036,0.075]      0.120[0.094,0.151]      0.038[0.024,0.059] ++   0.038[0.024,0.059] ++
+N4_heavy_tails                   supported_slow      True    0.906[0.877,0.929]      0.664[0.621,0.704]      0.052[0.036,0.075]      0.098[0.075,0.127]      0.022[0.012,0.039] ++   0.022[0.012,0.039] ++
+N5_persistent                    supported_slow      True    0.746[0.706,0.782]      0.536[0.492,0.579]      0.044[0.029,0.066]      0.084[0.063,0.112]      0.038[0.024,0.059] ++   0.038[0.024,0.059] ++
+N6_stambaugh                     supported_slow      True    0.358[0.317,0.401]      0.312[0.273,0.354]      0.054[0.037,0.077]      0.098[0.075,0.127]      0.098[0.075,0.127] --   0.102[0.078,0.132] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1473/2000 = 0.7365 [0.717,0.755]
+B     1089/2000 = 0.5445 [0.523,0.566]
+C     101/2000 = 0.0505 [0.042,0.061]
+C_BH  200/2000 = 0.1000 [0.088,0.114]
+D     98/2000 = 0.0490 [0.040,0.059]
+E     100/2000 = 0.0500 [0.041,0.060]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=0.324[0.272,0.381] pavg=0.324 fdr=0.873+-0.012 fwer=0.926 rec=0.182 simcov=0.006 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=281
+   B     pany=0.212[0.163,0.270] pavg=0.212 fdr=0.650+-0.021 fwer=0.674 rec=0.094 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   C     pany=0.059[0.035,0.098] pavg=0.059 fdr=0.052+-0.010 fwer=0.052 rec=0.026 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   C_BH  pany=0.072[0.045,0.114] pavg=0.072 fdr=0.105+-0.014 fwer=0.108 rec=0.032 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   D     pany=0.036[0.018,0.069] pavg=0.036 fdr=0.046+-0.009 fwer=0.046 rec=0.016 simcov=0.954 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   E     pany=0.036[0.018,0.069] pavg=0.036 fdr=0.046+-0.009 fwer=0.046 rec=0.016 simcov=0.954 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+A1_strong  (assumption=supported)
+   A     pany=0.650[0.605,0.693] pavg=0.650 fdr=0.771+-0.012 fwer=0.936 rec=0.584 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=449
+   B     pany=0.483[0.433,0.533] pavg=0.483 fdr=0.582+-0.019 fwer=0.694 rec=0.364 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   C     pany=0.103[0.077,0.138] pavg=0.103 fdr=0.055+-0.010 fwer=0.058 rec=0.078 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   C_BH  pany=0.183[0.147,0.225] pavg=0.183 fdr=0.140+-0.015 fwer=0.162 rec=0.138 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   D     pany=0.098[0.072,0.132] pavg=0.098 fdr=0.058+-0.010 fwer=0.062 rec=0.074 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   E     pany=0.098[0.072,0.132] pavg=0.098 fdr=0.058+-0.010 fwer=0.062 rec=0.074 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+

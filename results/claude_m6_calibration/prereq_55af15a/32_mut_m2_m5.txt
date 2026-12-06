@@ -1,0 +1,536 @@
+STEP 32_mut_m2_m5
+CWD /home/wibblebonk/reaudit/subject
+HEAD 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python scripts/m2_m5_mutations.py
+
+off_by_one_session: First executable session has period zero after the reference session.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_event_clock_and_instrument_order _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-12/test_event_clock_and_instrumen0')
+
+    def test_event_clock_and_instrument_order(tmp_path):
+        obs = observations()
+        store = DatasetStore(tmp_path)
+        fixture = observable_fixture(obs, bar_hours=18, action_period=3)
+        normal, reverse = build(store, fixture), build(store, fixture, reverse=True)
+        np.testing.assert_allclose(normal.panel.total_returns(), obs.returns, atol=2e-16, rtol=2e-14)
+        np.testing.assert_array_equal(
+            normal.panel.total_returns()[:, ::-1], reverse.panel.total_returns()
+        )
+        assert normal.periods[0].session_id == "2024-01-03"
+        assert normal.panel.instrument_ids == normal.instruments
+        assert reverse.panel.instrument_ids == reverse.instruments
+>       assert tuple(x.period for x in normal.periods) == tuple(range(len(obs.returns)))
+E       assert (1, 2, 3, 4, 5, 6, ...) == (0, 1, 2, 3, 4, 5, ...)
+E         
+E         At index 0 diff: 1 != 0
+E         Use -v to get more diff
+
+test_m2_m5.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_event_clock_and_instrument_order - assert (1, 2, 3...
+1 failed in 1.14s
+DETECTED off_by_one_session
+future_label: A label published eight hours after the close enters at the next decision.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_causal_m5_fit_and_revision ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-13/test_causal_m5_fit_and_revisio0')
+
+    def test_causal_m5_fit_and_revision(tmp_path):
+        store = DatasetStore(tmp_path)
+        fixture = observable_fixture(observations(), label_hours=8)
+        market = build(store, fixture)
+        inputs = TemporalInputs.from_execution(store, market, fixture_sources(market.instruments, 1))
+        before = inputs.through(7)
+>       fit = fit_expression(before, Hypothesis(Expr("input", (), "signal0")), "fixture-expression")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_m2_m5.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = <quantlab.discovery.market.MarketData object at 0x799fb7a6cf20>
+hypothesis = Hypothesis(expression=Expr(op='input', args=(), parameter='signal0'), horizon=1)
+expression = 'fixture-expression', start = 0
+
+    def fit_expression(
+        data: MarketData, hypothesis: Hypothesis, expression: str, *, start: int = 0
+    ) -> ModelFit:
+        origin, label = data.predictive_rows(hypothesis.horizon, start=start)
+        available = data.predictive_availability(hypothesis.horizon, start=start)
+        score = evaluate(hypothesis, data).values[origin]
+        mask = np.isfinite(label).all(axis=1) & np.isfinite(data.field("return").values[origin]).all(
+            axis=1
+        )
+        x, y = score[mask], label[mask]
+        if len(x) < 3 or not np.isfinite(x).all():
+            raise ValueError("predictive fit lacks a complete fixed training cohort")
+        coefficients = np.array([fit_predictive_line(x[:, i], y[:, i]) for i in range(x.shape[1])])
+        covariance = np.atleast_2d(np.cov(y, rowvar=False))
+        if not np.isfinite(covariance).all():
+            raise ValueError("training covariance is nonfinite")
+        origins = tuple(int(value) for value in data.origins[origin[mask]])
+        cutoff = int(data.origins[-1])
+        latest = int(available[mask].max())
+        if latest > cutoff:
+>           raise ValueError("training label became available after the fit cutoff")
+E           ValueError: training label became available after the fit cutoff
+
+src/quantlab/integration/strategy.py:102: ValueError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_causal_m5_fit_and_revision - ValueError: training ...
+1 failed in 1.14s
+DETECTED future_label
+instrument_mapping: The declared column ID must correspond to its raw bars and split/dividend amounts.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_event_clock_and_instrument_order _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-14/test_event_clock_and_instrumen0')
+
+    def test_event_clock_and_instrument_order(tmp_path):
+        obs = observations()
+        store = DatasetStore(tmp_path)
+        fixture = observable_fixture(obs, bar_hours=18, action_period=3)
+        normal, reverse = build(store, fixture), build(store, fixture, reverse=True)
+        np.testing.assert_allclose(normal.panel.total_returns(), obs.returns, atol=2e-16, rtol=2e-14)
+        np.testing.assert_array_equal(
+            normal.panel.total_returns()[:, ::-1], reverse.panel.total_returns()
+        )
+        assert normal.periods[0].session_id == "2024-01-03"
+>       assert normal.panel.instrument_ids == normal.instruments
+E       AssertionError: assert ('asset-001', 'asset-000') == ('asset-000', 'asset-001')
+E         
+E         At index 0 diff: 'asset-001' != 'asset-000'
+E         Use -v to get more diff
+
+test_m2_m5.py:97: AssertionError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_event_clock_and_instrument_order - AssertionError:...
+1 failed in 1.09s
+DETECTED instrument_mapping
+unknown_actions_as_absent: Absence of actions requires a covering receipt, even for zero dividends and unit splits.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_missing_inputs_refused[action_coverage-coverage] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-15/test_missing_inputs_refused_ac0')
+kind = 'action_coverage', message = 'coverage'
+
+    @pytest.mark.parametrize(
+        "kind, message",
+        [
+            ("bar", "execution price"),
+            ("action_coverage", "coverage"),
+            ("session", "off-calendar"),
+            ("membership", "fixed eligible universe"),
+        ],
+    )
+    def test_missing_inputs_refused(tmp_path, kind, message):
+        fixture = observable_fixture(observations())
+        rows = list(fixture[-1])
+        del rows[
+            next(
+                i
+                for i, row in enumerate(rows)
+                if row.kind == kind and i > 3 and (row.kind != "bar" or row.previous_close is not None)
+            )
+        ]
+>       with pytest.raises(ValueError, match=message):
+E       Failed: DID NOT RAISE ValueError
+
+test_m2_m5.py:137: Failed
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_missing_inputs_refused[action_coverage-coverage]
+1 failed in 1.08s
+DETECTED unknown_actions_as_absent
+silent_renormalization: Normalizing every weight moves a position fixed by equal lower and upper bounds.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_allocation_roundoff_repair_and_box ____________________
+
+    def test_allocation_roundoff_repair_and_box():
+        ids = ("B", "A")
+        for gross in (1 - 1e-9, 1.0, 1 + 1e-13, 1 + 1e-9):
+            requested = allocation(ids, (0.5, gross - 0.5), lower=(0.5, 0.3), upper=(0.5, 0.7))
+            audit = validate_allocation(requested, ids[::-1])
+            assert audit.requested is requested
+>           assert audit.submitted == (0.5, 0.5)
+E           assert (0.4999999995, 0.5000000005) == (0.5, 0.5)
+E             
+E             At index 0 diff: 0.4999999995 != 0.5
+E             Use -v to get more diff
+
+test_m2_m5.py:269: AssertionError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_allocation_roundoff_repair_and_box - assert (0.499...
+1 failed in 0.97s
+DETECTED silent_renormalization
+abstention_liquidates: No new order preserves the pending buy and the shares acquired upon filling it.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_pending_instructions_distinct_and_cash_guard _______________
+
+    def test_pending_instructions_distinct_and_cash_guard():
+        marks = np.array([[100.0], [100.0], [55.0], [60.0], [60.0], [60.0]])
+        panel = MarketPanel(marks, np.empty((6, 1, 0)), split_factor=[[1], [1], [2], [1], [1], [1]])
+        config = ExecutionConfig(timing="close", delay=2, initial_cash=100.0)
+        conditions = ExecutionConditions.constant(6, 1, fixed_fee=2.0)
+        engine = BacktestEngine(panel, conditions, config)
+        first = allocation(panel.instrument_ids, (1.0,))
+        expected_units = 98 / 55  # Initial one share doubles; the $2 fee and $55 fill cap the buy.
+        abstain = engine.run_intents(Instructions({0: first, 1: NoOrder("await model")}))
+        assert abstain.instructions[1].reason == "await model"
+        assert abstain.positions[2, 0] == pytest.approx(expected_units)
+        assert abstain.cash[2] == pytest.approx(0.0, abs=1e-12)
+        assert abstain.nav[2] == pytest.approx(98.0)
+        assert abstain.fees[2] == 2.0
+>       assert abstain.positions[3, 0] == pytest.approx(expected_units)
+E       assert np.float64(0.0) == 1.7818181818181817 ± 1.8e-06
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 1.7818181818181817 ± 1.8e-06
+
+test_m2_m5.py:300: AssertionError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_pending_instructions_distinct_and_cash_guard - ass...
+1 failed in 1.00s
+DETECTED abstention_liquidates
+double_costs: A $100 account, $55 fill and $2 fee buy 98/55 shares and end the fill with NAV $98.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_pending_instructions_distinct_and_cash_guard _______________
+
+    def test_pending_instructions_distinct_and_cash_guard():
+        marks = np.array([[100.0], [100.0], [55.0], [60.0], [60.0], [60.0]])
+        panel = MarketPanel(marks, np.empty((6, 1, 0)), split_factor=[[1], [1], [2], [1], [1], [1]])
+        config = ExecutionConfig(timing="close", delay=2, initial_cash=100.0)
+        conditions = ExecutionConditions.constant(6, 1, fixed_fee=2.0)
+        engine = BacktestEngine(panel, conditions, config)
+        first = allocation(panel.instrument_ids, (1.0,))
+        expected_units = 98 / 55  # Initial one share doubles; the $2 fee and $55 fill cap the buy.
+>       abstain = engine.run_intents(Instructions({0: first, 1: NoOrder("await model")}))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_m2_m5.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/quantlab/backtest/engine.py:186: in run_intents
+    return self._run(strategy, typed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quantlab/backtest/engine.py:246: in _run
+    fills = self._execute_orders(
+src/quantlab/backtest/engine.py:153: in _execute_orders
+    return execute_orders(portfolio, quantities, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quantlab/backtest/accounting.py:190: in execute_orders
+    portfolio.apply_fill(int(i), size, float(exec_price[i]), fee, float(ctx.mid[i]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <quantlab.backtest.accounting.Portfolio object at 0x7b627163ce60>, i = 0
+dq = np.float64(1.7818181818181802), price = 55.0, fee = np.float64(4.0)
+mid = 55.0
+
+    def apply_fill(self, i: int, dq: float, price: float, fee: float, mid: float) -> None:
+        if dq == 0.0:
+            return
+        if dq > 0:
+            new_q = self.q[i] + dq
+            self.avg_cost[i] = (self.q[i] * self.avg_cost[i] + dq * price) / new_q
+            self.q[i] = new_q
+        else:
+            sold = -dq
+            if sold > self.q[i]:
+                raise AccountingError("sale exceeds held quantity (long-only)")
+            self.realized += sold * (price - self.avg_cost[i])
+            self.q[i] = self.q[i] - sold
+            if self.q[i] == 0.0:
+                self.avg_cost[i] = 0.0
+        self.cash -= dq * price + fee
+        self.fees += fee
+        self.implicit += dq * (price - mid)
+        if self.cash < 0.0:
+>           raise AccountingError(f"negative cash {self.cash!r} after fill")
+E           quantlab.backtest.accounting.AccountingError: negative cash np.float64(-1.9999999999999147) after fill
+
+src/quantlab/backtest/accounting.py:72: AccountingError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_pending_instructions_distinct_and_cash_guard - qua...
+1 failed in 1.01s
+DETECTED double_costs
+pending_ignores_cash: Two split-adjusted shares plus fixed fee cost $112; a $100 account cannot pay it.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_pending_instructions_distinct_and_cash_guard _______________
+
+    def test_pending_instructions_distinct_and_cash_guard():
+        marks = np.array([[100.0], [100.0], [55.0], [60.0], [60.0], [60.0]])
+        panel = MarketPanel(marks, np.empty((6, 1, 0)), split_factor=[[1], [1], [2], [1], [1], [1]])
+        config = ExecutionConfig(timing="close", delay=2, initial_cash=100.0)
+        conditions = ExecutionConditions.constant(6, 1, fixed_fee=2.0)
+        engine = BacktestEngine(panel, conditions, config)
+        first = allocation(panel.instrument_ids, (1.0,))
+        expected_units = 98 / 55  # Initial one share doubles; the $2 fee and $55 fill cap the buy.
+>       abstain = engine.run_intents(Instructions({0: first, 1: NoOrder("await model")}))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_m2_m5.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/quantlab/backtest/engine.py:186: in run_intents
+    return self._run(strategy, typed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quantlab/backtest/engine.py:246: in _run
+    fills = self._execute_orders(
+src/quantlab/backtest/engine.py:153: in _execute_orders
+    return execute_orders(portfolio, quantities, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quantlab/backtest/accounting.py:190: in execute_orders
+    portfolio.apply_fill(int(i), size, float(exec_price[i]), fee, float(ctx.mid[i]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <quantlab.backtest.accounting.Portfolio object at 0x769986e74830>, i = 0
+dq = np.float64(2.0), price = 55.0, fee = np.float64(2.0), mid = 55.0
+
+    def apply_fill(self, i: int, dq: float, price: float, fee: float, mid: float) -> None:
+        if dq == 0.0:
+            return
+        if dq > 0:
+            new_q = self.q[i] + dq
+            self.avg_cost[i] = (self.q[i] * self.avg_cost[i] + dq * price) / new_q
+            self.q[i] = new_q
+        else:
+            sold = -dq
+            if sold > self.q[i]:
+                raise AccountingError("sale exceeds held quantity (long-only)")
+            self.realized += sold * (price - self.avg_cost[i])
+            self.q[i] = self.q[i] - sold
+            if self.q[i] == 0.0:
+                self.avg_cost[i] = 0.0
+        self.cash -= dq * price + fee
+        self.fees += fee
+        self.implicit += dq * (price - mid)
+        if self.cash < 0.0:
+>           raise AccountingError(f"negative cash {self.cash!r} after fill")
+E           quantlab.backtest.accounting.AccountingError: negative cash np.float64(-12.0) after fill
+
+src/quantlab/backtest/accounting.py:72: AccountingError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_pending_instructions_distinct_and_cash_guard - qua...
+1 failed in 0.99s
+DETECTED pending_ignores_cash
+forward_filled_price: Replacing an absent scheduled price with the previous close invents an executable mark.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_missing_inputs_refused[bar-execution price] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-16/test_missing_inputs_refused_ba0')
+kind = 'bar', message = 'execution price'
+
+    @pytest.mark.parametrize(
+        "kind, message",
+        [
+            ("bar", "execution price"),
+            ("action_coverage", "coverage"),
+            ("session", "off-calendar"),
+            ("membership", "fixed eligible universe"),
+        ],
+    )
+    def test_missing_inputs_refused(tmp_path, kind, message):
+        fixture = observable_fixture(observations())
+        rows = list(fixture[-1])
+        del rows[
+            next(
+                i
+                for i, row in enumerate(rows)
+                if row.kind == kind and i > 3 and (row.kind != "bar" or row.previous_close is not None)
+            )
+        ]
+>       with pytest.raises(ValueError, match=message):
+E       Failed: DID NOT RAISE ValueError
+
+test_m2_m5.py:137: Failed
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_missing_inputs_refused[bar-execution price] - Fail...
+1 failed in 1.02s
+DETECTED forward_filled_price
+future_revision: A future revision changes a value at its reference date only after its publication.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_causal_m5_fit_and_revision ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-17/test_causal_m5_fit_and_revisio0')
+
+    def test_causal_m5_fit_and_revision(tmp_path):
+        store = DatasetStore(tmp_path)
+        fixture = observable_fixture(observations(), label_hours=8)
+        market = build(store, fixture)
+        inputs = TemporalInputs.from_execution(store, market, fixture_sources(market.instruments, 1))
+        before = inputs.through(7)
+        fit = fit_expression(before, Hypothesis(Expr("input", (), "signal0")), "fixture-expression")
+        np.testing.assert_allclose(fit.coefficients, [[0.01, 0.005], [0.01, 0.005]], atol=1e-16)
+        assert tuple(before.origins[1:6]) == fit.training_origins
+        assert fit.latest_label_available < before.origins[-1]
+        _, full_labels = inputs.through(8).predictive_rows(1)
+        assert np.isfinite(full_labels[-2]).all() and np.isnan(full_labels[-1]).all()
+    
+        rows = fixture[-1]
+        signal = next(
+            row for row in rows if row.kind == "macro" and row.clock.observation == market.decisions[7]
+        )
+        revised_at = market.decisions[8]
+        revised = signal.model_copy(
+            update={
+                "value": 900.0,
+                "vintage": "revised",
+                "clock": signal.clock.model_copy(
+                    update={
+                        "availability": revised_at,
+                        "publication": revised_at,
+                        "revision": revised_at,
+                    }
+                ),
+            }
+        )
+        perturbed = build(store, fixture, rows=(*rows, revised))
+        changed = TemporalInputs.from_execution(store, perturbed, inputs.sources)
+>       np.testing.assert_array_equal(
+            before.field("signal0").values, changed.through(7).field("signal0").values
+        )
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 1 / 16 (6.25%)
+E       Mismatch at index:
+E        [7, 0]: 4.0 (ACTUAL), 900.0 (DESIRED)
+E       Max absolute difference among violations: 896.
+E       Max relative difference among violations: 0.99555556
+E        ACTUAL: array([[-2.,  2.],
+E              [ 1., -1.],
+E              [-1.,  1.],...
+E        DESIRED: array([[ -2.,   2.],
+E              [  1.,  -1.],
+E              [ -1.,   1.],...
+
+test_m2_m5.py:187: AssertionError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_causal_m5_fit_and_revision - AssertionError: 
+1 failed in 1.03s
+DETECTED future_revision
+latent_observable_boundary: A producer-shaped object that also carries hidden state must never enter the adapter.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_macro_snapshot_and_latent_inputs_refused _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-18/test_macro_snapshot_and_latent0')
+
+    def test_macro_snapshot_and_latent_inputs_refused(tmp_path):
+        fixture = observable_fixture(observations())
+        store = DatasetStore(tmp_path)
+        ids, raw, receipt, rows = fixture
+        version = store.publish(
+            name="outside approved synthetic partition",
+            partition="macro_snapshot",
+            transform="test",
+            raw_parents=(store.put_raw(raw, receipt),),
+            rows=tuple(row for row in rows if row.kind == "macro"),
+        )
+        date = next(row.clock.observation for row in rows if row.kind == "macro")
+        with pytest.raises(PermissionError, match="only synthetic"):
+            MarketData.from_m2(store, version, (date,), ids, fixture_sources(ids, 1), as_of_labels=True)
+        obs = observations()
+>       with pytest.raises(TypeError, match="observable-only"):
+E       Failed: DID NOT RAISE TypeError
+
+test_m2_m5.py:238: Failed
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_macro_snapshot_and_latent_inputs_refused - Failed:...
+1 failed in 0.98s
+DETECTED latent_observable_boundary
+sealed_discovery_boundary: Discovery refuses the forged sealed carrier before it invokes its accessor.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_macro_snapshot_and_latent_inputs_refused _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-19/test_macro_snapshot_and_latent0')
+
+    def test_macro_snapshot_and_latent_inputs_refused(tmp_path):
+        fixture = observable_fixture(observations())
+        store = DatasetStore(tmp_path)
+        ids, raw, receipt, rows = fixture
+        version = store.publish(
+            name="outside approved synthetic partition",
+            partition="macro_snapshot",
+            transform="test",
+            raw_parents=(store.put_raw(raw, receipt),),
+            rows=tuple(row for row in rows if row.kind == "macro"),
+        )
+        date = next(row.clock.observation for row in rows if row.kind == "macro")
+        with pytest.raises(PermissionError, match="only synthetic"):
+            MarketData.from_m2(store, version, (date,), ids, fixture_sources(ids, 1), as_of_labels=True)
+        obs = observations()
+        with pytest.raises(TypeError, match="observable-only"):
+            observable_fixture(
+                SimpleNamespace(ground_truth={"simulator": 1}, returns=obs.returns, signals=obs.signals)
+            )
+    
+        class DeniedInput:
+            partition = "sealed_final"
+    
+            def predictive_rows(self, horizon, *, start=0):
+                pytest.fail("prohibited partition reached the discovery accessor")
+    
+        with (
+            Ledger(tmp_path / "denied.jsonl") as ledger,
+            pytest.raises(TypeError, match="typed observable"),
+        ):
+>           discover(
+                DeniedInput(),
+                ledger,
+                algorithm="exhaustive",
+                seed=9,
+                budget=BUDGET,
+                code_version="fixture",
+            )
+
+test_m2_m5.py:253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = <test_m2_m5.test_macro_snapshot_and_latent_inputs_refused.<locals>.DeniedInput object at 0x7e05e14238f0>
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7e05e17b9340>
+algorithm = 'exhaustive', seed = 9
+budget = Budget(attempts=8, work=10000, depth=3, minimum_coverage=0.6, complexity_penalty=0.02, beam_width=4)
+code_version = 'fixture', horizon = 1, start = 0, terminals_only = False
+
+    def discover(
+        data: MarketData,
+        ledger: Ledger,
+        *,
+        algorithm: str,
+        seed: int,
+        budget: Budget,
+        code_version: str,
+        horizon: int = 1,
+        start: int = 0,
+        terminals_only: bool = False,
+    ) -> SearchResult:
+        if type(ledger) is not Ledger:
+            raise TypeError("discovery requires a typed observable market and an exclusive ledger")
+        if algorithm not in ALGORITHMS or type(seed) is not int or not code_version:
+            raise ValueError("invalid search algorithm, seed, or code version")
+        if data.partition != PartitionRole.DISCOVERY:
+>           raise ValueError("search requires a discovery partition")
+E           ValueError: search requires a discovery partition
+
+src/quantlab/discovery/search.py:213: ValueError
+=========================== short test summary info ============================
+FAILED test_m2_m5.py::test_macro_snapshot_and_latent_inputs_refused - ValueEr...
+1 failed in 1.02s
+DETECTED sealed_discovery_boundary
+INTEGRATION MUTANTS DETECTED: 12/12
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 18125

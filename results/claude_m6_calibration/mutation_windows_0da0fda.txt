@@ -1,0 +1,28 @@
+COMMIT 0da0fda535e83743b3e94e8bfed920b3ca886f00
+PYTHON C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe
+MUTANT null_centring_removed: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | uncentred draws reproduce the alternative, so a true effect is never rejected
+MUTANT independent_column_resampling: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | max-T over identical columns must equal the marginal law; independent draws inflate it
+MUTANT stepdown_order_ascending: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | stepdown must start from the largest statistic (closed-testing shortcut)
+MUTANT stepdown_not_monotone: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | adjusted p-values must be monotone in the stepdown order (closed testing)
+MUTANT holm_not_monotone: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | Holm adjusted p-values take a running max
+MUTANT bh_no_cumulative_min: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | BH adjusted p-values take a running min from the top
+MUTANT bootstrap_ties_favour_rejection: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | ties must count against rejection to keep the p-value valid
+MUTANT studentisation_removed: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | without studentisation the statistics are not scale-invariant
+MUTANT stationary_block_probability_wrong: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | block lengths must be geometric with mean L
+MUTANT degenerate_statistic_not_abstained: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | a zero-variance score has t = inf; it must abstain, not be rejected
+MUTANT assessment_abstention_ignored: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | constant assessment scores must abstain in every arm
+MUTANT discovery_sees_future_rows: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | selection must use only the discovery information set
+MUTANT direction_re_estimated_on_assessment: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | the tested direction must be frozen before assessment
+MUTANT overlapping_partitions: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | discovery and assessment windows must be disjoint and ordered
+MUTANT failed_hypotheses_dropped_from_family: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | every frozen hypothesis, rejected or not, belongs to the family
+MUTANT failed_candidates_missing_from_provenance: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | failures must be recorded in the provenance, never silently removed
+MUTANT fwer_counts_any_rejection: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | FWER counts replications with at least one FALSE rejection
+MUTANT fdr_pooled_instead_of_mean_fdp: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | FDR is E[FDP] over replications, not pooled V/R
+MUTANT abstentions_underreported: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | abstentions must be reported
+MUTANT stress_family_gates_error_control: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | out-of-assumption (non-stationary) families must never count as confirmatory evidence
+MUTANT dedup_disabled: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | arm E freezes one representative per equivalence class
+MUTANT vault_reusable: mutated_exit=1 exception=Failed restored_exit=0 KILLED | the assessment window is opened once
+MUTANT fixed_direction_ignored: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | a one-sided net-of-cost hypothesis must never be sign-flipped (costs become income)
+MUTANT composite_mechanism_counted: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | only representable mechanisms count; recovery is a proportion in [0, 1]
+MUTANT wilson_gate_off_by_one: mutated_exit=1 exception=AssertionError restored_exit=0 KILLED | the gate's passing region must be computed exactly
+RESULT killed 25/25 applicable (25 defined)

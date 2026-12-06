@@ -1,0 +1,2 @@
+# Per-replication smoke records (not evidence); manifests pin records_sha256.
+smoke/*/records.jsonl

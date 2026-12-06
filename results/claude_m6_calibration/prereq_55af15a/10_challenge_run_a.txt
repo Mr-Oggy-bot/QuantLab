@@ -1,0 +1,20 @@
+STEP 10_challenge_run_a
+CWD /home/wibblebonk/reaudit/subject
+HEAD 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python scripts/m5_discovery_challenge.py /home/wibblebonk/reaudit/challenge_subject_a
+
+Traceback (most recent call last):
+  File "/home/wibblebonk/reaudit/subject/scripts/m5_discovery_challenge.py", line 282, in <module>
+    raise SystemExit(execute(args.output.resolve()))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wibblebonk/reaudit/subject/scripts/m5_discovery_challenge.py", line 187, in execute
+    require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
+  File "/home/wibblebonk/reaudit/subject/src/quantlab/reproducibility/manifest.py", line 171, in require_tracked_executables
+    check(Path(path), dependency=True)
+  File "/home/wibblebonk/reaudit/subject/src/quantlab/reproducibility/manifest.py", line 164, in check
+    raise ValueError(f"untracked or external executable experiment input: {path}")
+ValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py
+
+STATUS_AFTER 0 changed paths
+EXIT 1 elapsed_ms 1028

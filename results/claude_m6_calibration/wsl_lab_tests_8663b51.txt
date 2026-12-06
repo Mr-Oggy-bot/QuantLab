@@ -1,0 +1,19 @@
+CLONE_HEAD 8663b51c5b235d1d5208038f15b7451f8f6492ba
+STATUS 0 changed paths
+Python 3.12.3
+statsmodels 0.15.0
+COMMAND ruff check calibration_lab
+All checks passed!
+EXIT 0
+COMMAND ruff format --check calibration_lab
+16 files already formatted
+EXIT 0
+COMMAND pytest calibration_lab/tests
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 7.61s
+EXIT 0
+COMMAND ruff check src tests; pytest (production suite, unchanged by this branch)
+All checks passed!
+7 errors in 7.48s
+EXIT 2

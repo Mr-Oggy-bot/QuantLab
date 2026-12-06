@@ -534,3 +534,34 @@ event. Retain candidate abstention on a fixed cohort with missing cells.
 Keep the expanded audit's original failures and demonstrate compatible behavior
 with the same counterexamples and explicit calendar metadata. The original
 campaign runs and locked criteria remain in force at their analysis pin.
+
+## M6 independent calibration laboratory (Claude track, agents/claude-m6-calibration), 2026-12-06
+
+**D-CAL-01. Keep the calibration laboratory separate from production.** `calibration_lab/` imports only numpy and scipy. Nothing in `src/` imports it. It is a set of oracles, truth environments and an evaluation harness, not a competing engine. No new dependency was added. statsmodels serves only as an optional cross-check, through `pytest.importorskip`. It is present in the WSL venv (0.15.0) and absent on Windows, where those 4 tests skip.
+
+**D-CAL-02. The lab has its own outputs and ledgers.** Registered runs require a clean, tracked lab tree, and the harness refuses `stage = "confirmatory"`. Each clean-clone batch keeps its own ledger:
+* `experiments/claude_m6_calibration/ledger.jsonl` (pilot v1);
+* `batch_0da0fda/ledger.jsonl` (v2);
+* `batch_9823a72/ledger.jsonl` (v3).
+
+Per-replication `records.jsonl` files (136 MB for v1) are not committed. Each manifest pins `records_sha256`, and runs regenerate deterministically from (commit, config, seed).
+
+**D-CAL-03. Lab 0.2.0 fixes two defects found by pilot v1. The v1 results stand as recorded.**
+* *A5:* net-of-cost hypotheses must never be sign-flipped (`Candidate.fixed_direction`).
+* *A4:* only representable mechanisms count as recovered.
+
+Both fixes come with new tests and mutants. The v2 reruns use the same seed, so they are paired with v1.
+
+**D-CAL-04. Lab 0.3.0 makes studentisation configurable for arms D and E.** The default stays `bootstrap_se`, the v1 behaviour. This exists for an exploratory diagnostic of D's pilot over-size. The prediction was written into the v3 configs before running.
+
+**D-CAL-05. The C1 preregistration is a PROPOSAL only.** See `docs/calibration/PREREGISTRATION_PROPOSAL_M6_C1.md`.
+* It adds a pooled gating criterion (E2: pooled Wilson upper ≤ 0.065 at R = 2000) to the per-family bound (E1: ≤ 0.08). Neither the per-family bound nor the acceptance-criteria wording "within MC error on ≥ 3 families" discriminates a procedure at FWER 0.06. The operating characteristics are computed exactly in `results/claude_m6_calibration/design_calculations_24c79aa.txt`.
+* Freezing needs the owner, a new seed and an engine API.
+
+**D-CAL-06. The studentisation diagnostic outcome (pilot v3) is recorded as exploratory evidence. The lab default stays `bootstrap_se`.** The prediction was supported on paired markets: pooled D FWER moved from 0.059 to 0.053 (main), 0.081 to 0.062 (L = 20) and 0.073 to 0.049 (n = 250). The lab default is not switched to `iid`, for two reasons:
+* `iid` is valid only for martingale-difference scores;
+* changing the default after seeing results would blur the v1/v3 record.
+
+The proper per-draw long-run-variance studentiser is future work (`NOT EXECUTED`). The preregistration proposal judges the engine against truth, not against D.
+
+**D-CAL-07. Pilot batch outputs contain only what the batch produced** (runner fix da0ed8b). The first runner copied the committed v1 evidence present in the clone over the v3 batch console log. The defect is recorded in `experiments/claude_m6_calibration/batch_9823a72/README.md`. The duplicated v1 run directories were verified byte-identical and left untracked; nothing was deleted.

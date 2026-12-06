@@ -1,0 +1,50 @@
+STEP 00_environment
+CWD /home/wibblebonk/reaudit/subject
+HEAD 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+STATUS_BEFORE 0 changed paths
+COMMAND bash -c uname -a; /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python --version; /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pip freeze; git log -1 --format='%H %s'
+
+Linux MeInnocent 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+error: subprocess-exited-with-error
+
+× git config --get-regexp 'remote\..*\.url' did not run successfully.
+│ exit code: 128
+╰─> [2 lines of output]
+    fatal: not a git repository: /mnt/c/Projects/QuantLab-Claude/C:/Projects/QuantLab/.git/worktrees/QuantLab-Claude
+    [end of output]
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+WARNING: Error when trying to get requirement for VCS system git config --get-regexp 'remote\..*\.url' exited with 128
+WARNING: Could not determine repository location of /mnt/c/Projects/QuantLab-Claude
+annotated-types==0.8.0
+arch==9.0.0
+formulaic==1.2.2
+hypothesis==6.170.28
+iniconfig==2.3.1
+interface_meta==2.0.1
+narwhals==2.30.0
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+patsy==1.0.3
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+## !! Could not determine repository location
+-e /mnt/c/Projects/QuantLab-Claude
+ruff==0.17.6
+scipy==1.18.1
+sortedcontainers==2.4.0
+statsmodels==0.15.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+wrapt==2.5.2
+55af15a0a854ae53ad5ccb9a44c8e03b366ea680 Archive reviewed evidence and enforce M6 prerequisite boundaries
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 1284

@@ -1,0 +1,5 @@
+CLONE_HEAD 8663b51c5b235d1d5208038f15b7451f8f6492ba
+COMMAND PYTHONPATH=src pytest -q (production suite)
+......................                                                   [100%]
+382 passed in 28.47s
+EXIT 0

@@ -1,0 +1,46 @@
+# DRAFT - NOT FROZEN - NOT A PREREGISTRATION. See docs/calibration/PREREGISTRATION_PROPOSAL_M6_C1.md.
+# The .draft suffix keeps the harness from loading it. A human freezes a copy (new seed,
+# stage = "confirmatory", hash in docs/DECISIONS.md); the lab harness currently refuses
+# stage = "confirmatory" by design. Values marked TBD must be fixed before freezing.
+name = "c1_confirmatory_PROPOSED"
+stage = "proposal"
+root_seed = "TBD at freeze (not 6062026, which the pilots used)"
+replications = 2000
+instruments = 10
+pool = 50
+workers = 2
+subject = "TBD: Codex M6 engine public API at a named commit (none exists yet)"
+gating_nulls = ["N1_iid_gaussian", "N2_factor", "N3_garch", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "N7_redundant"]
+report_only_stress = ["S1_break", "S2_regime", "S3_stambaugh_insample_demeaned"]
+alternatives = ["A1_weak", "A1_moderate", "A1_strong", "A2_interaction", "A3_redundant_true", "A4_incremental", "A5_costs", "A6_mixture", "A7_outside_grammar", "A8_interaction_not_offered"]
+comparator_arms = ["A", "B", "C", "C_BH", "D", "E"]
+comparator_studentize = ["bootstrap_se", "iid"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 5.0
+dedup_corr = 0.9
+
+[criteria.error_control]
+E1_per_family_wilson_upper_max = 0.08
+E2_pooled_gating_wilson_upper_max = 0.065
+
+[criteria.power]
+P1_A1_moderate_power_any_min = 0.90
+P2_A6_mechanism_recovery_min = 0.90
+P3_A2_power_any_min = 0.90
+P4_paired_lower_bound_vs_holm_min = -0.02
+P4_environments = ["A1_moderate", "A3_redundant_true", "A4_incremental", "A6_mixture"]
+P5a_A5_fwer_wilson_upper_max = 0.08
+P5b_A5_slow_power = "report only; no threshold (pilot value 0.726 must not set it)"
+
+[declared_limitations]
+A1_weak = "power 0.18-0.56 predicted; no criterion; may not be added after execution"
+short_single = "size study only"
+A7_A8 = "size checks; flag if Wilson upper > 0.08"

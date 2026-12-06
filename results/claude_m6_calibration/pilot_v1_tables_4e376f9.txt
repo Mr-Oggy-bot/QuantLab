@@ -1,0 +1,409 @@
+LAB_HEAD 9f4918c02e437a3e365b8503dd87a47e33b0bb5a dirty_paths=0
+COMMAND python -m calibration_lab.tabulate OUT experiments/claude_m6_calibration/20261206T014037139268Z_pilot_v1_main experiments/claude_m6_calibration/20261206T014852944490Z_pilot_v1_embargo_gap0 experiments/claude_m6_calibration/20261206T015201214786Z_pilot_v1_embargo_gap200 experiments/claude_m6_calibration/20261206T015523672513Z_pilot_v1_family_m5 experiments/claude_m6_calibration/20261206T015645928666Z_pilot_v1_family_m50 experiments/claude_m6_calibration/20261206T015819182668Z_pilot_v1_block_L1 experiments/claude_m6_calibration/20261206T024939957039Z_pilot_v1_block_L20 experiments/claude_m6_calibration/20261206T025418685792Z_pilot_v1_draws_B99 experiments/claude_m6_calibration/20261206T025447270780Z_pilot_v1_short_single 
+# run_id 20261206T014037139268Z_pilot_v1_main
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.930[0.904,0.949]      0.672[0.630,0.712]      0.058[0.041,0.082]      0.132[0.105,0.164]      0.062[0.044,0.087] --   0.062[0.044,0.087] --
+N2_factor                        supported           True    0.700[0.658,0.739]      0.458[0.415,0.502]      0.058[0.041,0.082]      0.100[0.077,0.129]      0.072[0.052,0.098] --   0.072[0.052,0.098] --
+N3_garch                         supported           True    0.938[0.913,0.956]      0.652[0.609,0.692]      0.056[0.039,0.080]      0.120[0.094,0.151]      0.064[0.046,0.089] --   0.064[0.046,0.089] --
+N4_heavy_tails                   supported_slow      True    0.914[0.886,0.936]      0.628[0.585,0.669]      0.042[0.028,0.063]      0.094[0.071,0.123]      0.042[0.028,0.063] ++   0.042[0.028,0.063] ++
+N5_persistent                    supported_slow      True    0.916[0.888,0.937]      0.652[0.609,0.692]      0.054[0.037,0.077]      0.126[0.100,0.158]      0.066[0.047,0.091] --   0.066[0.047,0.091] --
+N6_stambaugh                     supported_slow      True    0.296[0.258,0.337]      0.266[0.229,0.306]      0.028[0.017,0.046]      0.064[0.046,0.089]      0.058[0.041,0.082] --   0.058[0.041,0.082] --
+N7_redundant                     supported           True    0.390[0.348,0.433]      0.272[0.235,0.313]      0.014[0.007,0.029]      0.082[0.061,0.109]      0.052[0.036,0.075] -+   0.048[0.032,0.070] -+
+S1_break                         out_of_assumption   False   0.918[0.891,0.939]      0.616[0.573,0.658]      0.056[0.039,0.080]      0.106[0.082,0.136]      0.062[0.044,0.087]      0.062[0.044,0.087]   
+S2_regime                        out_of_assumption   False   0.946[0.923,0.963]      0.736[0.696,0.773]      0.144[0.116,0.177]      0.220[0.186,0.258]      0.146[0.118,0.180]      0.146[0.118,0.180]   
+S3_stambaugh_insample_demeaned   information_violation False   0.444[0.401,0.488]      0.340[0.300,0.383]      0.052[0.036,0.075]      0.120[0.094,0.151]      0.108[0.084,0.138]      0.108[0.084,0.138]   
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     2542/3500 = 0.7263 [0.711,0.741]
+B     1800/3500 = 0.5143 [0.498,0.531]
+C     155/3500 = 0.0443 [0.038,0.052]
+C_BH  359/3500 = 0.1026 [0.093,0.113]
+D     208/3500 = 0.0594 [0.052,0.068]
+E     206/3500 = 0.0589 [0.052,0.067]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     abst=0.0000 inel=0.0000 dup=0.0000
+S1_break                         abst=0.0000 inel=0.0000 dup=0.0000
+S2_regime                        abst=0.0000 inel=0.0000 dup=0.0000
+S3_stambaugh_insample_demeaned   abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.635+-0.010 fwer=0.924 rec=1.000 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.364+-0.013 fwer=0.628 rec=1.000 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.028+-0.005 fwer=0.056 rec=0.988 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.994[0.983,0.998] pavg=0.994 fdr=0.114+-0.010 fwer=0.212 rec=0.994 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_strong  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.633+-0.009 fwer=0.930 rec=1.000 simcov=0.004 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.363+-0.013 fwer=0.630 rec=1.000 simcov=0.350 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.017+-0.004 fwer=0.034 rec=1.000 simcov=0.350 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.096+-0.009 fwer=0.178 rec=1.000 simcov=0.350 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.020+-0.004 fwer=0.040 rec=1.000 simcov=0.952 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.020+-0.004 fwer=0.040 rec=1.000 simcov=0.952 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   A     pany=0.809[0.771,0.841] pavg=0.809 fdr=0.704+-0.011 fwer=0.930 rec=0.794 simcov=0.006 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=491
+   B     pany=0.582[0.535,0.626] pavg=0.582 fdr=0.521+-0.019 fwer=0.662 rec=0.520 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   C     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.059+-0.011 fwer=0.060 rec=0.166 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   C_BH  pany=0.275[0.236,0.318] pavg=0.275 fdr=0.118+-0.013 fwer=0.146 rec=0.246 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   D     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   E     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A2_interaction  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.633+-0.010 fwer=0.918 rec=1.000 simcov=0.012 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.356+-0.013 fwer=0.614 rec=1.000 simcov=0.364 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.024+-0.005 fwer=0.048 rec=1.000 simcov=0.364 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.088+-0.009 fwer=0.162 rec=1.000 simcov=0.364 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.021+-0.004 fwer=0.042 rec=1.000 simcov=0.960 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.021+-0.004 fwer=0.042 rec=1.000 simcov=0.960 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A3_redundant_true  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.240+-0.006 fwer=0.886 rec=1.000 simcov=0.004 dup=0.633 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.991 fdr=0.091+-0.005 fwer=0.496 rec=1.000 simcov=0.436 dup=0.756 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.996[0.986,0.999] pavg=0.914 fdr=0.009+-0.002 fwer=0.052 rec=0.996 simcov=0.436 dup=0.796 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.983 fdr=0.072+-0.004 fwer=0.394 rec=1.000 simcov=0.436 dup=0.769 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.938 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.996[0.986,0.999] pavg=0.897 fdr=0.011+-0.002 fwer=0.052 rec=0.996 simcov=0.936 dup=0.740 abst=0.000 inel=0.000 falsenull_frozen=500
+A4_incremental  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=0.909 fdr=0.428+-0.008 fwer=0.916 rec=1.311 simcov=0.006 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.865 fdr=0.224+-0.009 fwer=0.608 rec=1.185 simcov=0.344 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.772 fdr=0.022+-0.004 fwer=0.066 rec=1.046 simcov=0.344 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.827 fdr=0.095+-0.007 fwer=0.272 rec=1.128 simcov=0.344 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.775 fdr=0.019+-0.003 fwer=0.058 rec=1.051 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.775 fdr=0.019+-0.003 fwer=0.058 rec=1.051 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.094 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.942 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.942 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.375+-0.008 fwer=0.886 rec=1.000 simcov=0.008 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.999 fdr=0.182+-0.008 fwer=0.580 rec=0.999 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.012+-0.003 fwer=0.048 rec=0.987 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.997 fdr=0.083+-0.006 fwer=0.290 rec=0.997 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A7_outside_grammar  (assumption=supported)
+   A     pany=n/a[n/a] pavg=n/a fdr=0.930+-0.011 fwer=0.930 rec=n/a simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   B     pany=n/a[n/a] pavg=n/a fdr=0.664+-0.021 fwer=0.664 rec=n/a simcov=0.336 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   C     pany=n/a[n/a] pavg=n/a fdr=0.056+-0.010 fwer=0.056 rec=n/a simcov=0.336 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   C_BH  pany=n/a[n/a] pavg=n/a fdr=0.120+-0.015 fwer=0.120 rec=n/a simcov=0.336 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   D     pany=n/a[n/a] pavg=n/a fdr=0.062+-0.011 fwer=0.062 rec=n/a simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   E     pany=n/a[n/a] pavg=n/a fdr=0.062+-0.011 fwer=0.062 rec=n/a simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+A8_interaction_not_offered  (assumption=supported)
+   A     pany=n/a[n/a] pavg=n/a fdr=0.924+-0.012 fwer=0.924 rec=n/a simcov=0.004 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   B     pany=n/a[n/a] pavg=n/a fdr=0.632+-0.022 fwer=0.632 rec=n/a simcov=0.368 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   C     pany=n/a[n/a] pavg=n/a fdr=0.048+-0.010 fwer=0.048 rec=n/a simcov=0.368 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   C_BH  pany=n/a[n/a] pavg=n/a fdr=0.092+-0.013 fwer=0.092 rec=n/a simcov=0.368 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   D     pany=n/a[n/a] pavg=n/a fdr=0.052+-0.010 fwer=0.052 rec=n/a simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+   E     pany=n/a[n/a] pavg=n/a fdr=0.052+-0.010 fwer=0.052 rec=n/a simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=0
+
+# run_id 20261206T014852944490Z_pilot_v1_embargo_gap0
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=0 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N5_persistent                    supported_slow      True    0.906[0.877,0.929]      0.672[0.630,0.712]      0.044[0.029,0.066]      0.102[0.078,0.132]      0.048[0.032,0.070] -+   0.048[0.032,0.070] -+
+N6_stambaugh                     supported_slow      True    0.312[0.273,0.354]      0.244[0.208,0.284]      0.030[0.018,0.049]      0.060[0.042,0.084]      0.056[0.039,0.080] -+   0.056[0.039,0.080] -+
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     609/1000 = 0.6090 [0.578,0.639]
+B     458/1000 = 0.4580 [0.427,0.489]
+C     37/1000 = 0.0370 [0.027,0.051]
+C_BH  81/1000 = 0.0810 [0.066,0.100]
+D     52/1000 = 0.0520 [0.040,0.068]
+E     52/1000 = 0.0520 [0.040,0.068]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.088 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.346 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.346 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.346 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.940 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=n/a[n/a] pavg=n/a fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=n/a dup=0.000 abst=0.000 inel=1.000 falsenull_frozen=0
+
+# run_id 20261206T015201214786Z_pilot_v1_embargo_gap200
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=200 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N5_persistent                    supported_slow      True    0.900[0.871,0.923]      0.630[0.587,0.671]      0.054[0.037,0.077]      0.106[0.082,0.136]      0.056[0.039,0.080] -+   0.056[0.039,0.080] -+
+N6_stambaugh                     supported_slow      True    0.340[0.300,0.383]      0.212[0.178,0.250]      0.026[0.015,0.044]      0.062[0.044,0.087]      0.054[0.037,0.077] -+   0.054[0.037,0.077] -+
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     620/1000 = 0.6200 [0.590,0.650]
+B     421/1000 = 0.4210 [0.391,0.452]
+C     40/1000 = 0.0400 [0.030,0.054]
+C_BH  84/1000 = 0.0840 [0.068,0.103]
+D     55/1000 = 0.0550 [0.042,0.071]
+E     55/1000 = 0.0550 [0.042,0.071]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.096 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.344 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.344 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.344 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.952 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.952 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T015523672513Z_pilot_v1_family_m5
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=5 n_d=1000 gap=5 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.930[0.904,0.949]      0.232[0.197,0.271]      0.072[0.052,0.098]      0.120[0.094,0.151]      0.074[0.054,0.100] --   0.074[0.054,0.100] --
+N2_factor                        supported           True    0.700[0.658,0.739]      0.202[0.169,0.239]      0.040[0.026,0.061]      0.106[0.082,0.136]      0.058[0.041,0.082] --   0.058[0.041,0.082] --
+N7_redundant                     supported           True    0.390[0.348,0.433]      0.112[0.087,0.143]      0.016[0.008,0.031]      0.088[0.066,0.116]      0.050[0.034,0.073] -+   0.046[0.031,0.068] ++
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1010/1500 = 0.6733 [0.649,0.697]
+B     273/1500 = 0.1820 [0.163,0.202]
+C     64/1500 = 0.0427 [0.034,0.054]
+C_BH  157/1500 = 0.1047 [0.090,0.121]
+D     91/1500 = 0.0607 [0.050,0.074]
+E     89/1500 = 0.0593 [0.048,0.072]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.630+-0.009 fwer=0.924 rec=1.000 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.100+-0.009 fwer=0.196 rec=1.000 simcov=0.772 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.018+-0.004 fwer=0.036 rec=0.998 simcov=0.772 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.083+-0.009 fwer=0.162 rec=1.000 simcov=0.772 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.021+-0.005 fwer=0.042 rec=0.998 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.021+-0.005 fwer=0.042 rec=0.998 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A3_redundant_true  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.002 rec=1.000 simcov=0.896 dup=0.800 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.993 fdr=0.001+-0.001 fwer=0.004 rec=0.998 simcov=0.880 dup=0.790 abst=0.000 inel=0.000 falsenull_frozen=499
+   C     pany=0.998[0.989,1.000] pavg=0.989 fdr=0.001+-0.001 fwer=0.004 rec=0.996 simcov=0.880 dup=0.787 abst=0.000 inel=0.000 falsenull_frozen=499
+   C_BH  pany=1.000[0.992,1.000] pavg=0.998 fdr=0.002+-0.001 fwer=0.010 rec=0.998 simcov=0.880 dup=0.791 abst=0.000 inel=0.000 falsenull_frozen=499
+   D     pany=1.000[0.992,1.000] pavg=0.989 fdr=0.000+-0.000 fwer=0.002 rec=0.998 simcov=0.940 dup=0.789 abst=0.000 inel=0.000 falsenull_frozen=499
+   E     pany=1.000[0.992,1.000] pavg=0.980 fdr=0.003+-0.001 fwer=0.016 rec=0.998 simcov=0.934 dup=0.765 abst=0.000 inel=0.000 falsenull_frozen=499
+A6_mixture  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.321+-0.006 fwer=0.886 rec=1.000 simcov=0.008 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.999 fdr=0.024+-0.003 fwer=0.094 rec=0.999 simcov=0.778 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.997 fdr=0.010+-0.002 fwer=0.040 rec=0.996 simcov=0.778 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.039+-0.004 fwer=0.150 rec=0.999 simcov=0.778 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.997 fdr=0.011+-0.002 fwer=0.044 rec=0.996 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.997 fdr=0.011+-0.002 fwer=0.044 rec=0.996 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T015645928666Z_pilot_v1_family_m50
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=50 n_d=1000 gap=5 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.930[0.904,0.949]      0.928[0.902,0.948]      0.064[0.046,0.089]      0.126[0.100,0.158]      0.064[0.046,0.089] --   0.064[0.046,0.089] --
+N2_factor                        supported           True    0.700[0.658,0.739]      0.728[0.687,0.765]      0.078[0.058,0.105]      0.116[0.091,0.147]      0.088[0.066,0.116] --   0.088[0.066,0.116] --
+N7_redundant                     supported           True    0.390[0.348,0.433]      0.498[0.454,0.542]      0.014[0.007,0.029]      0.068[0.049,0.094]      0.054[0.037,0.077] -+   0.054[0.037,0.077] -+
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1010/1500 = 0.6733 [0.649,0.697]
+B     1077/1500 = 0.7180 [0.695,0.740]
+C     78/1500 = 0.0520 [0.042,0.064]
+C_BH  155/1500 = 0.1033 [0.089,0.120]
+D     103/1500 = 0.0687 [0.057,0.083]
+E     103/1500 = 0.0687 [0.057,0.083]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.635+-0.010 fwer=0.924 rec=1.000 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.627+-0.010 fwer=0.914 rec=1.000 simcov=0.082 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.980[0.964,0.989] pavg=0.980 fdr=0.031+-0.005 fwer=0.062 rec=0.980 simcov=0.082 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.986[0.971,0.993] pavg=0.986 fdr=0.107+-0.010 fwer=0.198 rec=0.986 simcov=0.082 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.982[0.966,0.991] pavg=0.982 fdr=0.032+-0.005 fwer=0.064 rec=0.982 simcov=0.934 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.982[0.966,0.991] pavg=0.982 fdr=0.032+-0.005 fwer=0.064 rec=0.982 simcov=0.934 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A3_redundant_true  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.240+-0.006 fwer=0.886 rec=1.000 simcov=0.004 dup=0.633 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.991 fdr=0.247+-0.006 fwer=0.890 rec=1.000 simcov=0.094 dup=0.626 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.990[0.977,0.996] pavg=0.867 fdr=0.006+-0.001 fwer=0.042 rec=0.990 simcov=0.094 dup=0.774 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.998[0.989,1.000] pavg=0.966 fdr=0.085+-0.005 fwer=0.444 rec=0.998 simcov=0.094 dup=0.751 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.992[0.980,0.997] pavg=0.868 fdr=0.007+-0.001 fwer=0.042 rec=0.992 simcov=0.956 dup=0.776 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.992[0.980,0.997] pavg=0.845 fdr=0.008+-0.002 fwer=0.042 rec=0.992 simcov=0.956 dup=0.708 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.375+-0.008 fwer=0.886 rec=1.000 simcov=0.008 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.999 fdr=0.401+-0.008 fwer=0.914 rec=0.999 simcov=0.080 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.970 fdr=0.013+-0.003 fwer=0.050 rec=0.970 simcov=0.080 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.993 fdr=0.097+-0.007 fwer=0.314 rec=0.993 simcov=0.080 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.971 fdr=0.016+-0.003 fwer=0.060 rec=0.971 simcov=0.934 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.971 fdr=0.016+-0.003 fwer=0.060 rec=0.971 simcov=0.934 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T015819182668Z_pilot_v1_block_L1
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=1.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N3_garch                         supported           True    0.938[0.913,0.956]      0.652[0.609,0.692]      0.056[0.039,0.080]      0.120[0.094,0.151]      0.054[0.037,0.077] -+   0.054[0.037,0.077] -+
+N5_persistent                    supported_slow      True    0.916[0.888,0.937]      0.652[0.609,0.692]      0.054[0.037,0.077]      0.126[0.100,0.158]      0.058[0.041,0.082] --   0.058[0.041,0.082] --
+N6_stambaugh                     supported_slow      True    0.296[0.258,0.337]      0.266[0.229,0.306]      0.028[0.017,0.046]      0.064[0.046,0.089]      0.058[0.041,0.082] --   0.058[0.041,0.082] --
+S2_regime                        out_of_assumption   False   0.946[0.923,0.963]      0.736[0.696,0.773]      0.144[0.116,0.177]      0.220[0.186,0.258]      0.168[0.138,0.203]      0.168[0.138,0.203]   
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1075/1500 = 0.7167 [0.693,0.739]
+B     785/1500 = 0.5233 [0.498,0.549]
+C     69/1500 = 0.0460 [0.037,0.058]
+C_BH  155/1500 = 0.1033 [0.089,0.120]
+D     85/1500 = 0.0567 [0.046,0.070]
+E     85/1500 = 0.0567 [0.046,0.070]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N3_garch                         abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+S2_regime                        abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.094 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.948 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.948 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T024939957039Z_pilot_v1_block_L20
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=20.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N3_garch                         supported           True    0.938[0.913,0.956]      0.652[0.609,0.692]      0.056[0.039,0.080]      0.120[0.094,0.151]      0.088[0.066,0.116] --   0.088[0.066,0.116] --
+N5_persistent                    supported_slow      True    0.916[0.888,0.937]      0.652[0.609,0.692]      0.054[0.037,0.077]      0.126[0.100,0.158]      0.084[0.063,0.112] --   0.084[0.063,0.112] --
+N6_stambaugh                     supported_slow      True    0.296[0.258,0.337]      0.266[0.229,0.306]      0.028[0.017,0.046]      0.064[0.046,0.089]      0.072[0.052,0.098] --   0.072[0.052,0.098] --
+S2_regime                        out_of_assumption   False   0.946[0.923,0.963]      0.736[0.696,0.773]      0.144[0.116,0.177]      0.220[0.186,0.258]      0.132[0.105,0.164]      0.132[0.105,0.164]   
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1075/1500 = 0.7167 [0.693,0.739]
+B     785/1500 = 0.5233 [0.498,0.549]
+C     69/1500 = 0.0460 [0.037,0.058]
+C_BH  155/1500 = 0.1033 [0.089,0.120]
+D     122/1500 = 0.0813 [0.069,0.096]
+E     122/1500 = 0.0813 [0.069,0.096]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N3_garch                         abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+S2_regime                        abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.094 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.342 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.936 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=0.936 dup=1.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T025418685792Z_pilot_v1_draws_B99
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=99 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.930[0.904,0.949]      0.672[0.630,0.712]      0.058[0.041,0.082]      0.132[0.105,0.164]      0.084[0.063,0.112] --   0.084[0.063,0.112] --
+N2_factor                        supported           True    0.700[0.658,0.739]      0.458[0.415,0.502]      0.058[0.041,0.082]      0.100[0.077,0.129]      0.066[0.047,0.091] --   0.066[0.047,0.091] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     815/1000 = 0.8150 [0.790,0.838]
+B     565/1000 = 0.5650 [0.534,0.595]
+C     58/1000 = 0.0580 [0.045,0.074]
+C_BH  116/1000 = 0.1160 [0.098,0.137]
+D     75/1000 = 0.0750 [0.060,0.093]
+E     75/1000 = 0.0750 [0.060,0.093]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.635+-0.010 fwer=0.924 rec=1.000 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.364+-0.013 fwer=0.628 rec=1.000 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.028+-0.005 fwer=0.056 rec=0.988 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.994[0.983,0.998] pavg=0.994 fdr=0.114+-0.010 fwer=0.212 rec=0.994 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.984[0.969,0.992] pavg=0.984 fdr=0.034+-0.006 fwer=0.066 rec=0.984 simcov=0.930 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.984[0.969,0.992] pavg=0.984 fdr=0.034+-0.006 fwer=0.066 rec=0.984 simcov=0.930 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.375+-0.008 fwer=0.886 rec=1.000 simcov=0.008 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.999 fdr=0.182+-0.008 fwer=0.580 rec=0.999 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.012+-0.003 fwer=0.048 rec=0.987 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.997 fdr=0.083+-0.006 fwer=0.290 rec=0.997 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.984 fdr=0.015+-0.003 fwer=0.058 rec=0.984 simcov=0.930 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.984 fdr=0.015+-0.003 fwer=0.058 rec=0.984 simcov=0.930 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T025447270780Z_pilot_v1_short_single
+commit 8663b51c5b235d1d5208038f15b7451f8f6492ba clean=True stage=pilot confirmatory=False R=500 N=1 K=50 m=20 n_d=250 gap=5 n_a=250 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+N1_iid_gaussian                  supported           True    0.936[0.911,0.954]      0.666[0.624,0.706]      0.052[0.036,0.075]      0.120[0.094,0.151]      0.068[0.049,0.094] --   0.068[0.049,0.094] --
+N4_heavy_tails                   supported_slow      True    0.906[0.877,0.929]      0.664[0.621,0.704]      0.052[0.036,0.075]      0.098[0.075,0.127]      0.064[0.046,0.089] --   0.064[0.046,0.089] --
+N5_persistent                    supported_slow      True    0.746[0.706,0.782]      0.536[0.492,0.579]      0.044[0.029,0.066]      0.084[0.063,0.112]      0.050[0.034,0.073] -+   0.050[0.034,0.073] -+
+N6_stambaugh                     supported_slow      True    0.358[0.317,0.401]      0.312[0.273,0.354]      0.054[0.037,0.077]      0.098[0.075,0.127]      0.108[0.084,0.138] --   0.128[0.102,0.160] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+A     1473/2000 = 0.7365 [0.717,0.755]
+B     1089/2000 = 0.5445 [0.523,0.566]
+C     101/2000 = 0.0505 [0.042,0.061]
+C_BH  200/2000 = 0.1000 [0.088,0.114]
+D     145/2000 = 0.0725 [0.062,0.085]
+E     155/2000 = 0.0775 [0.067,0.090]
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+N1_iid_gaussian                  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   A     pany=0.324[0.272,0.381] pavg=0.324 fdr=0.873+-0.012 fwer=0.926 rec=0.182 simcov=0.006 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=281
+   B     pany=0.212[0.163,0.270] pavg=0.212 fdr=0.650+-0.021 fwer=0.674 rec=0.094 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   C     pany=0.059[0.035,0.098] pavg=0.059 fdr=0.052+-0.010 fwer=0.052 rec=0.026 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   C_BH  pany=0.072[0.045,0.114] pavg=0.072 fdr=0.105+-0.014 fwer=0.108 rec=0.032 simcov=0.306 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   D     pany=0.054[0.031,0.092] pavg=0.054 fdr=0.062+-0.011 fwer=0.062 rec=0.024 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   E     pany=0.054[0.031,0.092] pavg=0.054 fdr=0.062+-0.011 fwer=0.062 rec=0.024 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+A1_strong  (assumption=supported)
+   A     pany=0.650[0.605,0.693] pavg=0.650 fdr=0.771+-0.012 fwer=0.936 rec=0.584 simcov=0.002 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=449
+   B     pany=0.483[0.433,0.533] pavg=0.483 fdr=0.582+-0.019 fwer=0.694 rec=0.364 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   C     pany=0.103[0.077,0.138] pavg=0.103 fdr=0.055+-0.010 fwer=0.058 rec=0.078 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   C_BH  pany=0.183[0.147,0.225] pavg=0.183 fdr=0.140+-0.015 fwer=0.162 rec=0.138 simcov=0.296 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   D     pany=0.122[0.093,0.159] pavg=0.122 fdr=0.070+-0.011 fwer=0.074 rec=0.092 simcov=0.922 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+   E     pany=0.122[0.093,0.159] pavg=0.122 fdr=0.070+-0.011 fwer=0.074 rec=0.092 simcov=0.922 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=377
+

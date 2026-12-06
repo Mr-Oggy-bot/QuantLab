@@ -1,0 +1,10 @@
+CLONE_HEAD 13183085aba636f303c2c35687b9d02a14874b6e status=0
+COMMAND python -m ruff check src tests calibration_lab
+All checks passed!
+COMMAND python -m ruff format --check src tests calibration_lab
+138 files already formatted
+COMMAND PYTHONPATH=src python -m pytest -q -p no:cacheprovider
+382 passed in 29.71s
+COMMAND python -m pytest -q -p no:cacheprovider calibration_lab/tests
+90 passed in 7.12s
+STATUS_AFTER 0

@@ -1,0 +1,11 @@
+STEP 63_fresh_imports
+CWD /home/wibblebonk/reaudit
+HEAD 
+STATUS_BEFORE 0 changed paths
+COMMAND env -u PYTHONPATH /home/wibblebonk/reaudit/freshvenv/bin/python -c import importlib, pkgutil, quantlab; mods=[m.name for m in pkgutil.walk_packages(quantlab.__path__, 'quantlab.')]; [importlib.import_module(m) for m in mods]; print(quantlab.__file__); print(len(mods), 'modules imported')
+
+/home/wibblebonk/reaudit/freshvenv/lib/python3.12/site-packages/quantlab/__init__.py
+72 modules imported
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 867

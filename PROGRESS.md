@@ -562,3 +562,46 @@ existing authorized local workspace. The pre-commit WSL2 overlay ran
 `python -m pytest` with `382 passed in 30.76s` and `python -m pytest -q
 audit_lab/tests` with `80 passed in 2.21s`.
 [Pre-commit command logs](results/integration/m2_m5/remediation/final_precommit/)
+
+## M6 independent calibration laboratory (Claude track, agents/claude-m6-calibration), 2026-12-06
+
+Authorized scope: the calibration laboratory, reference oracles, and the False Alpha Challenge infrastructure. Codex owns the production M6 engine. Work happened in the dedicated worktree `C:\Projects\QuantLab-M6Cal`, on a branch based on `7eec382`. No production code was changed: `git diff 7eec382 HEAD -- src tests` is empty. No merge, no push, no shared configuration change. **M6 is not accepted. No production engine has been calibrated (`NOT EXECUTED`; no engine API exists). M7 not started.**
+
+* **Built:**
+  * `calibration_lab/`: oracles, 20 truth environments, arms A–E, metrics, harness with a separate ledger, design, benchmark, mutation, prerequisite probes and tabulator;
+  * documents under `docs/calibration/`;
+  * `coordination/CLAUDE_M6_CALIBRATION_CONTRACT.md` and `coordination/CLAUDE_M6_CALIBRATION_HANDOFF.md`.
+* **Experiments:** all exploratory, R = 500 each, in clean WSL clones.
+  * Pilot v1: 9 runs at lab 8663b51.
+  * Pilot v2: 5 runs at 0da0fda (A4/A5 reruns after two lab defects).
+  * Pilot v3: 3 runs at 9823a72 (studentisation diagnostic).
+  * Results: `docs/calibration/M6_CALIBRATION_REPORT.md`.
+* **Key findings:**
+  * Holm controls FWER on all gating nulls: pooled 0.044.
+  * **The lab's own Romano–Wolf arm with a shared bootstrap SE is over-sized:** pooled 0.059 [0.052, 0.068], and 0.081 at L = 20. Per-draw studentisation reduces this to 0.053 and 0.062 on paired markets.
+  * Weak-signal power is low (0.195 at IC 0.02).
+  * F18 refuses clean runs on both Windows (PRQ-03) and stock Ubuntu (PRQ-04, new).
+  * PRQ-01 is an RA-03 reuse gap.
+* **Failures and corrections, all kept:**
+  * v1 A5 results invalid (sign-flippable net-of-cost hypotheses);
+  * v1 A4 recovery invalid (composite label);
+  * mutation-parser attempts 1–4;
+  * one equivalent mutant;
+  * lint errors in 08c41d6;
+  * v3 console log lost to a runner defect (fixed in da0ed8b);
+  * a `bash -c` cleanup with `rm -rf` was blocked by a safety check. The final WSL clone is therefore left at `/home/wibblebonk/m6cal_final_1318308` for manual removal.
+* **Execution evidence at lab commit 1318308:**
+  * WSL clean clone (`results/claude_m6_calibration/final_checks_wsl_1318308.txt`):
+    * `python -m ruff check src tests calibration_lab` → `All checks passed!`
+    * `python -m ruff format --check src tests calibration_lab` → `138 files already formatted`
+    * `PYTHONPATH=src python -m pytest -q -p no:cacheprovider` → `382 passed in 29.71s`
+    * `python -m pytest -q -p no:cacheprovider calibration_lab/tests` → `90 passed in 7.12s`
+  * Mutation: `python -m calibration_lab.mutation OUT 1318308` → `RESULT killed 26/26 applicable (26 defined)` (`mutation_windows_1318308.txt`).
+  * Windows venv (`final_checks_windows_1318308.txt`):
+    * production suite `18 failed, 364 passed`. Missing `arch`, `statsmodels` and `tzdata` (America/New_York) in that venv; the `ExchangeCalendar` validation errors are probably also caused by the missing time-zone data (not confirmed), plus one EGARCH optimiser abnormal termination. These are environment failures, not code changes.
+    * lab `86 passed, 4 skipped` (statsmodels absent).
+* **Prerequisite verification against Codex `55af15a`:**
+  * RA-01 and RA-02 resolved.
+  * RA-03 resolved for the tested cases, with PRQ-01 open.
+  * F18 not working on either tested platform.
+  * The 72db8ac re-audit protocol was rerun (`results/claude_m6_calibration/prereq_55af15a/`).

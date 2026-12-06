@@ -1,0 +1,566 @@
+SUBJECT_BASE 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT 72db8ac315b4bef43c39b1e1b3180d06e35ea277
+PYTHON 3.12.3 linux
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest audit_lab/tests -p no:cacheprovider -q -rxXs
+
+..............................x............................x............ [ 48%]
+...x.x.x...FFFFFF.FF.FF........x...xxx....FF.x...xx...x................. [ 97%]
+...                                                                      [100%]
+=================================== FAILURES ===================================
+____ test_m505_frozen_direction_and_status[0.008--0.008-1-sign_instability] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_frozen_direction_and0')
+pre = 0.008, post = -0.008, direction = 1, status = 'sign_instability'
+
+    @pytest.mark.parametrize(
+        ("pre", "post", "direction", "status"),
+        [
+            (0.008, -0.008, 1, "sign_instability"),
+            (0.008, 0.008, 1, "positive_predictability"),
+            (-0.008, -0.008, -1, "negative_predictability"),
+            (-0.008, 0.008, -1, "sign_instability"),
+        ],
+    )
+    def test_m505_frozen_direction_and_status(tmp_path, pre, post, direction, status):
+        """Discovery fixes d = sign(IC_disc); assessment reports d * IC_assess and its status."""
+        r, s = _panel(pre, post)
+>       frozen, score, _ = _freeze_assess(tmp_path, r, s, minimum_ic=0.08)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...1b446c4469f6e27e6b6096bb255c7bfdbe5543d2bba40b', '4a16679beb48b1ca3427273bdd7708471d3f3c96bc605a7a3fa663a590a67db6'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114cf1310>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114f64a10>
+start = 399, minimum_ic = 0.08
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+_ test_m505_frozen_direction_and_status[0.008-0.008-1-positive_predictability] _
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_frozen_direction_and1')
+pre = 0.008, post = 0.008, direction = 1, status = 'positive_predictability'
+
+    @pytest.mark.parametrize(
+        ("pre", "post", "direction", "status"),
+        [
+            (0.008, -0.008, 1, "sign_instability"),
+            (0.008, 0.008, 1, "positive_predictability"),
+            (-0.008, -0.008, -1, "negative_predictability"),
+            (-0.008, 0.008, -1, "sign_instability"),
+        ],
+    )
+    def test_m505_frozen_direction_and_status(tmp_path, pre, post, direction, status):
+        """Discovery fixes d = sign(IC_disc); assessment reports d * IC_assess and its status."""
+        r, s = _panel(pre, post)
+>       frozen, score, _ = _freeze_assess(tmp_path, r, s, minimum_ic=0.08)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...1b446c4469f6e27e6b6096bb255c7bfdbe5543d2bba40b', '4a16679beb48b1ca3427273bdd7708471d3f3c96bc605a7a3fa663a590a67db6'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d6fc30>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114ecb5c0>
+start = 399, minimum_ic = 0.08
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+_ test_m505_frozen_direction_and_status[-0.008--0.008--1-negative_predictability] _
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_frozen_direction_and2')
+pre = -0.008, post = -0.008, direction = -1, status = 'negative_predictability'
+
+    @pytest.mark.parametrize(
+        ("pre", "post", "direction", "status"),
+        [
+            (0.008, -0.008, 1, "sign_instability"),
+            (0.008, 0.008, 1, "positive_predictability"),
+            (-0.008, -0.008, -1, "negative_predictability"),
+            (-0.008, 0.008, -1, "sign_instability"),
+        ],
+    )
+    def test_m505_frozen_direction_and_status(tmp_path, pre, post, direction, status):
+        """Discovery fixes d = sign(IC_disc); assessment reports d * IC_assess and its status."""
+        r, s = _panel(pre, post)
+>       frozen, score, _ = _freeze_assess(tmp_path, r, s, minimum_ic=0.08)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...de33a721218e0f02f1ae5e6ab51d14bc0bf3aee136e2b7', '4b00cdb3dbf02019a5a4006655320b3b5e40dc21c00b75f5468afdfe2caed127'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114dc34c0>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de1150ecbf0>
+start = 399, minimum_ic = 0.08
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+___ test_m505_frozen_direction_and_status[-0.008-0.008--1-sign_instability] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_frozen_direction_and3')
+pre = -0.008, post = 0.008, direction = -1, status = 'sign_instability'
+
+    @pytest.mark.parametrize(
+        ("pre", "post", "direction", "status"),
+        [
+            (0.008, -0.008, 1, "sign_instability"),
+            (0.008, 0.008, 1, "positive_predictability"),
+            (-0.008, -0.008, -1, "negative_predictability"),
+            (-0.008, 0.008, -1, "sign_instability"),
+        ],
+    )
+    def test_m505_frozen_direction_and_status(tmp_path, pre, post, direction, status):
+        """Discovery fixes d = sign(IC_disc); assessment reports d * IC_assess and its status."""
+        r, s = _panel(pre, post)
+>       frozen, score, _ = _freeze_assess(tmp_path, r, s, minimum_ic=0.08)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...de33a721218e0f02f1ae5e6ab51d14bc0bf3aee136e2b7', '4b00cdb3dbf02019a5a4006655320b3b5e40dc21c00b75f5468afdfe2caed127'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d4eea0>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114ec0050>
+start = 399, minimum_ic = 0.08
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+____________ test_m505_below_floor_is_inconclusive_for_either_sign _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_below_floor_is_incon0')
+
+    def test_m505_below_floor_is_inconclusive_for_either_sign(tmp_path):
+        for k, (pre, post) in enumerate([(0.008, -0.008), (0.008, 0.008)]):
+            r, s = _panel(pre, post)
+>           _, score, _ = _freeze_assess(tmp_path, r, s, minimum_ic=0.99, tag=f"f{k}")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...1b446c4469f6e27e6b6096bb255c7bfdbe5543d2bba40b', '4a16679beb48b1ca3427273bdd7708471d3f3c96bc605a7a3fa663a590a67db6'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d0f530>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114ec2c90>
+start = 399, minimum_ic = 0.99
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+__________ test_m505_assessment_receipt_carries_no_ranking_objective ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_assessment_receipt_c0')
+
+    def test_m505_assessment_receipt_carries_no_ranking_objective(tmp_path):
+        """Phase 4 item 1: the assessment receipt must not carry the exploratory objective, while
+        discovery receipts still do (ranking happens only in discovery)."""
+        r, s = _panel(0.008, -0.008)
+>       frozen, score, rows = _freeze_assess(tmp_path, r, s)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...1b446c4469f6e27e6b6096bb255c7bfdbe5543d2bba40b', '4a16679beb48b1ca3427273bdd7708471d3f3c96bc605a7a3fa663a590a67db6'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d0c6d0>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de115127dd0>
+start = 399, minimum_ic = 0.0
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+_________ test_ra03_assessment_window_may_overlap_the_discovery_prefix _________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_ra03_assessment_window_ma0')
+
+    def test_ra03_assessment_window_may_overlap_the_discovery_prefix(tmp_path):
+        """AUD-RA-03 (observed, Low): identity inequality is the only out-of-sample check, so a
+        superset dataset with start=0 re-scores every discovery row and is accepted."""
+        r, s = _panel(0.008, 0.008)
+>       _, score, rows = _freeze_assess(tmp_path, r, s, start=0)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:66: in _freeze_assess
+    score = assess(frozen, data, budget(), led, start=first, minimum_ic=minimum_ic)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...1b446c4469f6e27e6b6096bb255c7bfdbe5543d2bba40b', '4a16679beb48b1ca3427273bdd7708471d3f3c96bc605a7a3fa663a590a67db6'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d9ec00>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114ec2ff0>, start = 0
+minimum_ic = 0.0
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+_____________ test_ra03_overlapping_assessment_window_is_rejected ______________
+[XPASS(strict)] AUD-RA-03: assess does not reject an assessment window overlapping discovery rows
+__________ test_ra01_fixed_reference_repeats_one_close_across_origins __________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_ra01_fixed_reference_repe0')
+
+    def test_ra01_fixed_reference_repeats_one_close_across_origins(tmp_path):
+        """Observed (AUD-RA-01): every origin receives the day-1 close (11.0), although the
+        day-2..5 closes (12..15) were each published at their own origin."""
+        try:
+>           data = _scheduled_panel(tmp_path, 1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_reaudit_7eec382.py:269: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_reaudit_7eec382.py:262: in _scheduled_panel
+    return MarketData.from_m2(store, version, dates, ("A",), (source,))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'quantlab.discovery.market.MarketData'>
+store = <quantlab.data.storage.DatasetStore object at 0x7de114f65a90>
+version = '25bfcec79a2753f352e5e3b12ddcab3937a3bcd0e8e12b769ad6372102370b0a'
+dates = (datetime.datetime(2026, 2, 2, 21, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 2, 3, 21, 0, tzinfo=datet...e(2026, 2, 5, 21, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 2, 6, 21, 0, tzinfo=datetime.timezone.utc))
+instruments = ('A',)
+sources = (M2Input(name='price', kind='bar', series=('A',), spec=ValueType(unit='price', axis='panel', currency='USD'), dimensio...s(mode='exact', max_age=None, expected_reference=datetime.datetime(2026, 2, 2, 21, 0, tzinfo=datetime.timezone.utc))),)
+as_of_labels = False
+
+    @classmethod
+    def from_m2(
+        cls,
+        store: DatasetStore,
+        version: str,
+        dates: tuple[datetime, ...],
+        instruments: tuple[str, ...],
+        sources: tuple[M2Input, ...],
+        *,
+        as_of_labels: bool = False,
+    ):
+        if type(store) is not DatasetStore:
+            raise TypeError("discovery accepts only the M2 version store")
+        _check_size(len(dates), len(instruments), len(sources))
+        if len(set(instruments)) != len(instruments) or not all(instruments):
+            raise ValueError("instrument identifiers must be nonempty and unique")
+        dates = tuple(utc(day) for day in dates)
+        if tuple(sorted(set(dates))) != dates:
+            raise ValueError("calendar decisions must be unique and increasing")
+        dataset = store.read(version)
+        if dataset.manifest.partition != "synthetic_ground_truth":
+            raise PermissionError("M5 discovery currently admits only synthetic M2 datasets")
+        index = TemporalIndex(dataset.records)
+        positions = {day: i for i, day in enumerate(dates)}
+        values = {}
+        for source in sources:
+            spec = source.spec
+            freshness = source.freshness or source_freshness(source.kind)
+            if freshness.expected_reference is not None and len(dates) != 1:
+>               raise ValueError("a fixed expected reference requires a single decision date")
+E               ValueError: a fixed expected reference requires a single decision date
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/market.py:158: ValueError
+_______ test_ra01_multi_date_panel_rejects_or_uses_per_origin_references _______
+[XPASS(strict)] AUD-RA-01: one declared reference is applied to every origin of a multi-date panel
+___________ test_m505_sign_reversed_candidate_keeps_a_high_objective ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_sign_reversed_candid0')
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-05")
+    def test_m505_sign_reversed_candidate_keeps_a_high_objective(tmp_path):
+        """Observed: discovery IC > 0, assessment IC < 0, assessment objective stays large."""
+        r, s = _reversal_market()
+>       disc, test = _freeze_and_assess(tmp_path, r, s, 400)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_remediation_m5.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_remediation_m5.py:293: in _freeze_and_assess
+    score = assess(frozen, data, budget(2), led, start=len(prefix.origins) - 1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...2be6b93c341575c59b62130e4e2fb1dc9d7891a39d1181', '315d49471e0f6f1e262efbcc0380a98cde905cfe454e5773d90514f658d9d58a'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114d4e8f0>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114f64cb0>
+start = 399, minimum_ic = 0.0
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+_____ test_m505_sign_reversal_never_yields_a_positive_assessment_objective _____
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-21/test_m505_sign_reversal_never_0')
+
+    def test_m505_sign_reversal_never_yields_a_positive_assessment_objective(tmp_path):
+        """AUD-M5-05 regression (strict xfail until 7eec382). Satisfied by objective None; the
+        directional semantics are checked separately in test_m505_frozen_direction_*."""
+        r, s = _reversal_market()
+>       _, test = _freeze_and_assess(tmp_path, r, s, 400)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+audit_lab/tests/test_remediation_m5.py:310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+audit_lab/tests/test_remediation_m5.py:293: in _freeze_and_assess
+    score = assess(frozen, data, budget(2), led, start=len(prefix.origins) - 1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+candidate = Candidate(program=Program(root=Expr(op='input', args=(), parameter='signal0'), horizon=1, result=ValueType(unit='score...2be6b93c341575c59b62130e4e2fb1dc9d7891a39d1181', '315d49471e0f6f1e262efbcc0380a98cde905cfe454e5773d90514f658d9d58a'})))
+data = <quantlab.discovery.market.MarketData object at 0x7de114cf1620>
+budget = Budget(attempts=2, work=50000000, depth=4, minimum_coverage=0.5, complexity_penalty=0.0, beam_width=4)
+ledger = <quantlab.discovery.ledger.Ledger object at 0x7de114d0a0c0>
+start = 399, minimum_ic = 0.0
+
+    def assess(
+        candidate: Candidate,
+        data: MarketData,
+        budget: Budget,
+        ledger: Ledger,
+        *,
+        start: int,
+        minimum_ic: float = 0.0,
+    ):
+        """Assess a frozen discovery direction under a registered descriptive IC floor."""
+        if (
+            type(data) is not MarketData
+            or type(candidate) is not Candidate
+            or type(ledger) is not Ledger
+        ):
+            raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
+        if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
+            raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+        if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+>           raise ValueError(
+                "assessment requires an assessment partition and frozen discovery boundary"
+            )
+E           ValueError: assessment requires an assessment partition and frozen discovery boundary
+
+/tmp/quantlab_audit_subject_0_dqaqd4/src/quantlab/discovery/search.py:344: ValueError
+=========================== short test summary info ============================
+XFAIL audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_yields_value_with_stale_observation - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M2-01
+XFAIL audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M3-01
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_uses_only_first_instrument - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_search_offers_a_hand_built_gate_on_signal0 - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_are_scored_on_candidate_specific_rows - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_invalid_first_instrument_hides_a_valid_panel - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments - POLICY SUPERSEDED (documented fixed complete-cohort abstention, 5e5b763): a 3-of-4 complete candidate abstains instead of being scored. The coverage half of this assertion is a regression in test_m501_coverage_*
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m502_search_source_names_a_specific_signal - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m503_selective_invalidity_outranks_identical_signal - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation - CONTRACT 7eec382 (AUD-RA-05): default exact freshness requires the newest close to equal the decision instant, so fresh off-close decisions are rejected unless a schedule is declared. Original assertion kept; replacement: test_freshness_scheduled_reference_*
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated AUD-M2-01
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated AUD-M3-01
+12 failed, 122 passed, 13 xfailed in 10.77s
+
+EXIT: 1; elapsed_seconds: 11.2

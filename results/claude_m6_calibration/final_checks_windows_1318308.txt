@@ -1,0 +1,9 @@
+LAB_HEAD 13183085aba636f303c2c35687b9d02a14874b6e
+TRACKED_CHANGES 2 (docs only; see git status)
+COMMAND PYTHONPATH=src python -m pytest -q -p no:cacheprovider
+FAILED tests/test_m4_arch.py::test_arch_one_step_recursions[egarch] - ModuleN...
+FAILED tests/test_m4_research.py::test_forecasts_have_common_origins_and_survive_future_amendment
+18 failed, 364 passed in 169.36s (0:02:49)
+COMMAND python -m pytest -q -p no:cacheprovider calibration_lab/tests
+SKIPPED [4] calibration_lab\tests\test_oracles_multiple_testing.py:40: could not import 'statsmodels.stats.multitest': No module named 'statsmodels'
+86 passed, 4 skipped in 28.80s

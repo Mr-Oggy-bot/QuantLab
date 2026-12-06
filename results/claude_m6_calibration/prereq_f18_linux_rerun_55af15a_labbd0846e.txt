@@ -1,0 +1,13 @@
+SUBJECT 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+LAB bd0846eef40d469c00e84d7f1106d481efb0d1e4 status=0
+COMMAND (cwd /home/wibblebonk/prq_subject, PYTHONPATH=/home/wibblebonk/prq_subject/src QUANTLAB_PREREQ_SUBJECT=/home/wibblebonk/prq_subject) /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider -rfx --tb=short -k f18 /home/wibblebonk/m6cal_prq/calibration_lab/prereq_tests
+E     ValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py
+FAILED ../m6cal_prq/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_tracked_clean_imports_are_accepted
+FAILED ../m6cal_prq/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_git_ignored_module_is_refused
+FAILED ../m6cal_prq/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_untracked_module_inside_the_package_is_refused
+FAILED ../m6cal_prq/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_residual_code_executed_from_a_string_is_not_seen
+4 failed, 2 passed, 11 deselected in 2.80s
+PLATFORM_FACTS
+sitecustomize /usr/lib/python3.12/sitecustomize.py base_prefix /usr
+libpython3.12-minimal:amd64: /usr/lib/python3.12/sitecustomize.py
+lrwxrwxrwx 1 root root 32 Aug 31 10:18 /usr/lib/python3.12/sitecustomize.py -> /etc/python3.12/sitecustomize.py

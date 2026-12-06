@@ -1,0 +1,109 @@
+LAB_HEAD 592d1aa8c589fdc7488a754cc0ac3e8aee889c0f dirty_paths=0
+COMMAND python -m calibration_lab.tabulate OUT experiments/claude_m6_calibration/batch_0da0fda/20261206T025608425320Z_pilot_v2_main_a4a5 experiments/claude_m6_calibration/batch_0da0fda/20261206T025728277397Z_pilot_v2_a5_gap0 experiments/claude_m6_calibration/batch_0da0fda/20261206T025831403631Z_pilot_v2_a5_gap200 experiments/claude_m6_calibration/batch_0da0fda/20261206T025941639762Z_pilot_v2_a5_block_L1 experiments/claude_m6_calibration/batch_0da0fda/20261206T030046889995Z_pilot_v2_a5_block_L20 
+# run_id 20261206T025608425320Z_pilot_v2_main_a4a5
+commit 0da0fda535e83743b3e94e8bfed920b3ca886f00 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A4_incremental  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=0.909 fdr=0.428+-0.008 fwer=0.916 rec=0.811 simcov=0.006 dup=0.223 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=1.000[0.992,1.000] pavg=0.865 fdr=0.224+-0.009 fwer=0.608 rec=0.685 simcov=0.344 dup=0.337 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=1.000[0.992,1.000] pavg=0.772 fdr=0.022+-0.004 fwer=0.066 rec=0.555 simcov=0.344 dup=0.462 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=1.000[0.992,1.000] pavg=0.827 fdr=0.095+-0.007 fwer=0.272 rec=0.631 simcov=0.344 dup=0.410 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.775 fdr=0.019+-0.003 fwer=0.058 rec=0.560 simcov=0.940 dup=0.462 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=1.000[0.992,1.000] pavg=0.775 fdr=0.019+-0.003 fwer=0.058 rec=0.560 simcov=0.940 dup=0.462 abst=0.000 inel=0.000 falsenull_frozen=500
+A5_costs  (assumption=supported)
+   A     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.949+-0.000 fwer=1.000 rec=0.499 simcov=0.054 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=0.958[0.937,0.972] pavg=0.958 fdr=0.000+-0.000 fwer=0.000 rec=0.479 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.724[0.683,0.761] pavg=0.724 fdr=0.000+-0.000 fwer=0.000 rec=0.362 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.804[0.767,0.836] pavg=0.804 fdr=0.000+-0.000 fwer=0.000 rec=0.402 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.726[0.685,0.763] pavg=0.726 fdr=0.000+-0.000 fwer=0.000 rec=0.363 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.726[0.685,0.763] pavg=0.726 fdr=0.000+-0.000 fwer=0.000 rec=0.363 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T025728277397Z_pilot_v2_a5_gap0
+commit 0da0fda535e83743b3e94e8bfed920b3ca886f00 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=0 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=1.000[0.992,1.000] pavg=1.000 fdr=0.949+-0.000 fwer=1.000 rec=0.500 simcov=0.092 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=0.970[0.951,0.982] pavg=0.970 fdr=0.000+-0.000 fwer=0.000 rec=0.485 simcov=0.286 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.736[0.696,0.773] pavg=0.736 fdr=0.000+-0.000 fwer=0.000 rec=0.368 simcov=0.286 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.798[0.761,0.831] pavg=0.798 fdr=0.000+-0.000 fwer=0.000 rec=0.399 simcov=0.286 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.740[0.700,0.777] pavg=0.740 fdr=0.000+-0.000 fwer=0.000 rec=0.370 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=n/a[n/a] pavg=n/a fdr=0.000+-0.000 fwer=0.000 rec=0.000 simcov=n/a dup=0.000 abst=0.000 inel=1.000 falsenull_frozen=0
+
+# run_id 20261206T025831403631Z_pilot_v2_a5_gap200
+commit 0da0fda535e83743b3e94e8bfed920b3ca886f00 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=200 n_a=1000 B=999 L=5.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.949+-0.000 fwer=1.000 rec=0.499 simcov=0.076 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=0.956[0.934,0.971] pavg=0.956 fdr=0.000+-0.000 fwer=0.000 rec=0.478 simcov=0.346 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.732[0.692,0.769] pavg=0.732 fdr=0.000+-0.000 fwer=0.000 rec=0.366 simcov=0.346 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.810[0.773,0.842] pavg=0.810 fdr=0.000+-0.000 fwer=0.000 rec=0.405 simcov=0.346 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.734[0.694,0.771] pavg=0.734 fdr=0.000+-0.000 fwer=0.000 rec=0.367 simcov=0.928 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.734[0.694,0.771] pavg=0.734 fdr=0.000+-0.000 fwer=0.000 rec=0.367 simcov=0.928 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T025941639762Z_pilot_v2_a5_block_L1
+commit 0da0fda535e83743b3e94e8bfed920b3ca886f00 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=1.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.949+-0.000 fwer=1.000 rec=0.499 simcov=0.054 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=0.958[0.937,0.972] pavg=0.958 fdr=0.000+-0.000 fwer=0.000 rec=0.479 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.724[0.683,0.761] pavg=0.724 fdr=0.000+-0.000 fwer=0.000 rec=0.362 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.804[0.767,0.836] pavg=0.804 fdr=0.000+-0.000 fwer=0.000 rec=0.402 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.720[0.679,0.758] pavg=0.720 fdr=0.000+-0.000 fwer=0.000 rec=0.360 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.720[0.679,0.758] pavg=0.720 fdr=0.000+-0.000 fwer=0.000 rec=0.360 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T030046889995Z_pilot_v2_a5_block_L20
+commit 0da0fda535e83743b3e94e8bfed920b3ca886f00 clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=20.0
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls
+env                              class               gates                       A                       B                       C                    C_BH                       D                       E
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+
+## Nulls: abstention / ineligible / duplicate rate, arm E
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A5_costs  (assumption=supported)
+   A     pany=0.998[0.989,1.000] pavg=0.998 fdr=0.949+-0.000 fwer=1.000 rec=0.499 simcov=0.054 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   B     pany=0.958[0.937,0.972] pavg=0.958 fdr=0.000+-0.000 fwer=0.000 rec=0.479 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C     pany=0.724[0.683,0.761] pavg=0.724 fdr=0.000+-0.000 fwer=0.000 rec=0.362 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   C_BH  pany=0.804[0.767,0.836] pavg=0.804 fdr=0.000+-0.000 fwer=0.000 rec=0.402 simcov=0.320 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.746[0.706,0.782] pavg=0.746 fdr=0.000+-0.000 fwer=0.000 rec=0.373 simcov=0.904 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   E     pany=0.746[0.706,0.782] pavg=0.746 fdr=0.000+-0.000 fwer=0.000 rec=0.373 simcov=0.904 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+

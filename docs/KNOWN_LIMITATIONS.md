@@ -305,3 +305,17 @@ declare a carry policy or use the matching close timestamp. Fixed-cohort
 abstention deliberately excludes incomplete candidates even when many assets
 remain eligible. The expanded audit's alternative partial-panel policy has
 not been adopted. The pinned challenge and its replay remain descriptive.
+
+## M6 independent calibration laboratory limits (agents/claude-m6-calibration), 2026-12-06
+
+* **No production M6 engine has been calibrated.** No engine API exists. All lab results are exploratory pilots at R = 500.
+* **The lab's reference Romano–Wolf arm (D, `bootstrap_se`) is over-sized in the pilots.** Pooled gating-null FWER is 0.059 [0.052, 0.068] at the primary setting, and 0.081 at L = 20. Holm stays at 0.04–0.06. Per-draw `iid` studentisation reduces this to 0.053 and 0.062 on paired markets, but it is valid only for martingale-difference scores. A long-run-consistent per-draw studentiser is not implemented, so D is not a known-good comparator. See `docs/calibration/M6_CALIBRATION_REPORT.md` §§3 and 5.
+* **The pilot v3 console log was lost to a runner defect** (fixed in da0ed8b). The manifests and ledger are intact (`experiments/claude_m6_calibration/batch_9823a72/README.md`).
+* **Weak signals (IC 0.02) and short single-instrument samples (n = 250) have low power** at the configurations studied. These are declared limitations, not criteria.
+* **Stress families S1–S3 are out of assumption.** No error-control claim is made for them.
+* **F18 (`require_tracked_executables`, Codex `55af15a`) refuses clean tracked runs** both on the Windows venv (PRQ-03: DLLs directory) and on stock Ubuntu 24.04 Python (PRQ-04: the `/usr/lib/python3.12/sitecustomize.py` symlink into `/etc`). On both platforms tested, this blocks registered runs, including Codex's own M5 challenge runner. A non-distribution Python was not tested.
+* **PRQ-01:** RA-03's ordinal row fingerprints miss reuse when an extra or rescaled unused signal column is present.
+* **PRQ-02:** code exec'd from a string is invisible to F18 (residual, by design).
+* **A3 dedup at |corr| ≥ 0.9** leaves most proxy duplicates in place (duplicate rate 0.740, against 0.798 without dedup).
+* **A5 mechanism recovery is capped at 0.5** by construction.
+* **Literature references in the calibration documents are unverified.**

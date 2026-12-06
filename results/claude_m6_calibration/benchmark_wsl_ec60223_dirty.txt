@@ -1,0 +1,97 @@
+# Calibration harness benchmark
+{"python": "3.12.3", "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39", "numpy": "2.5.5", "threads": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"}}
+
+## Market generation (CPU s per replication, median of 3), K = 50
+environment                    N    n=500   n=1000  n=2000  n=5000
+N1_iid_gaussian                1      0.002   0.003   0.004   0.006
+N1_iid_gaussian                10     0.004   0.008   0.017   0.044
+N1_iid_gaussian                50     0.018   0.036   0.072   0.186
+N3_garch                       1      0.004   0.006   0.011   0.025
+N3_garch                       10     0.008   0.014   0.026   0.062
+N3_garch                       50     0.022   0.042   0.081   0.204
+N5_persistent                  1      0.045   0.090   0.186   0.472
+N5_persistent                  10     0.051   0.101   0.205   0.506
+N5_persistent                  50     0.066   0.131   0.259   0.657
+A5_costs                       1      0.046   0.093   0.181   0.457
+A5_costs                       10     0.052   0.099   0.204   0.507
+A5_costs                       50     0.066   0.136   0.265   0.695
+
+## Arm cost (CPU s per replication, median of 3); n_d = n_a, K = 50
+B     m   n_a    A      B+C+C_BH  D      E      total
+99    5   250    0.001     0.002  0.001  0.001  0.005
+99    5   500    0.001     0.003  0.001  0.001  0.005
+99    5   1000   0.001     0.003  0.002  0.001  0.007
+99    5   2500   0.002     0.007  0.003  0.002  0.014
+99    20  250    0.001     0.003  0.001  0.001  0.005
+99    20  500    0.001     0.003  0.001  0.001  0.006
+99    20  1000   0.001     0.004  0.002  0.001  0.008
+99    20  2500   0.002     0.006  0.003  0.003  0.015
+99    50  250    0.001     0.004  0.001  0.001  0.007
+99    50  500    0.001     0.004  0.002  0.001  0.008
+99    50  1000   0.001     0.006  0.002  0.002  0.012
+99    50  2500   0.002     0.010  0.004  0.003  0.019
+499   5   250    0.001     0.002  0.001  0.001  0.006
+499   5   500    0.001     0.003  0.002  0.002  0.007
+499   5   1000   0.001     0.003  0.004  0.003  0.011
+499   5   2500   0.002     0.005  0.008  0.008  0.023
+499   20  250    0.001     0.003  0.002  0.001  0.006
+499   20  500    0.001     0.003  0.003  0.002  0.009
+499   20  1000   0.001     0.004  0.004  0.003  0.012
+499   20  2500   0.002     0.006  0.010  0.009  0.026
+499   50  250    0.001     0.004  0.002  0.002  0.008
+499   50  500    0.001     0.004  0.003  0.003  0.010
+499   50  1000   0.001     0.006  0.005  0.005  0.017
+499   50  2500   0.002     0.010  0.012  0.012  0.036
+999   5   250    0.001     0.003  0.002  0.002  0.007
+999   5   500    0.001     0.003  0.004  0.003  0.010
+999   5   1000   0.001     0.003  0.007  0.006  0.018
+999   5   2500   0.002     0.005  0.016  0.016  0.038
+999   20  250    0.001     0.003  0.002  0.002  0.008
+999   20  500    0.001     0.003  0.004  0.004  0.012
+999   20  1000   0.001     0.004  0.008  0.007  0.021
+999   20  2500   0.002     0.006  0.017  0.016  0.042
+999   50  250    0.001     0.004  0.003  0.003  0.012
+999   50  500    0.001     0.005  0.006  0.005  0.018
+999   50  1000   0.001     0.008  0.010  0.010  0.030
+999   50  2500   0.002     0.011  0.021  0.020  0.055
+1999  5   250    0.001     0.002  0.003  0.003  0.009
+1999  5   500    0.001     0.003  0.007  0.006  0.016
+1999  5   1000   0.001     0.003  0.013  0.014  0.032
+1999  5   2500   0.002     0.005  0.038  0.041  0.085
+1999  20  250    0.001     0.003  0.004  0.003  0.011
+1999  20  500    0.001     0.003  0.008  0.007  0.019
+1999  20  1000   0.001     0.004  0.014  0.014  0.033
+1999  20  2500   0.002     0.006  0.038  0.037  0.083
+1999  50  250    0.001     0.004  0.007  0.006  0.018
+1999  50  500    0.001     0.006  0.010  0.011  0.028
+1999  50  1000   0.001     0.006  0.018  0.018  0.043
+1999  50  2500   0.002     0.008  0.051  0.050  0.111
+(B, C and C_BH share the discovery freeze and HAC statistics; their times overlap.)
+
+## Peak traced allocation for one replication (tracemalloc, MiB)
+B=999 m=20 n_a=n_d=1000 N=10 K=50: peak 40.0 MiB
+B=999 m=50 n_a=n_d=2500 N=50 K=50: peak 100.6 MiB
+B=1999 m=50 n_a=n_d=2500 N=50 K=50: peak 198.3 MiB
+
+## Campaign extrapolation (arithmetic on the medians above; not a measurement)
+Assumes the per-replication cost = generation (N5_persistent, the slowest null, as a
+conservative proxy) + all arms, 20 environments, single process; divide by workers.
+B=99   m=20 n_a=1000 N=10: 0.213 s/rep -> R=200:   0.24 CPU-hours (1 worker),   0.12 h wall with 2 workers
+B=99   m=20 n_a=1000 N=10: 0.213 s/rep -> R=1000:   1.18 CPU-hours (1 worker),   0.59 h wall with 2 workers
+B=99   m=20 n_a=2500 N=10: 0.522 s/rep -> R=200:   0.58 CPU-hours (1 worker),   0.29 h wall with 2 workers
+B=99   m=20 n_a=2500 N=10: 0.522 s/rep -> R=1000:   2.90 CPU-hours (1 worker),   1.45 h wall with 2 workers
+B=99   m=50 n_a=1000 N=50: 0.271 s/rep -> R=200:   0.30 CPU-hours (1 worker),   0.15 h wall with 2 workers
+B=99   m=50 n_a=1000 N=50: 0.271 s/rep -> R=1000:   1.50 CPU-hours (1 worker),   0.75 h wall with 2 workers
+B=499  m=20 n_a=1000 N=10: 0.218 s/rep -> R=200:   0.24 CPU-hours (1 worker),   0.12 h wall with 2 workers
+B=499  m=20 n_a=1000 N=10: 0.218 s/rep -> R=1000:   1.21 CPU-hours (1 worker),   0.60 h wall with 2 workers
+B=499  m=20 n_a=2500 N=10: 0.533 s/rep -> R=200:   0.59 CPU-hours (1 worker),   0.30 h wall with 2 workers
+B=499  m=20 n_a=2500 N=10: 0.533 s/rep -> R=1000:   2.96 CPU-hours (1 worker),   1.48 h wall with 2 workers
+B=499  m=50 n_a=1000 N=50: 0.276 s/rep -> R=200:   0.31 CPU-hours (1 worker),   0.15 h wall with 2 workers
+B=499  m=50 n_a=1000 N=50: 0.276 s/rep -> R=1000:   1.53 CPU-hours (1 worker),   0.77 h wall with 2 workers
+B=999  m=20 n_a=1000 N=10: 0.226 s/rep -> R=200:   0.25 CPU-hours (1 worker),   0.13 h wall with 2 workers
+B=999  m=20 n_a=1000 N=10: 0.226 s/rep -> R=1000:   1.26 CPU-hours (1 worker),   0.63 h wall with 2 workers
+B=999  m=20 n_a=2500 N=10: 0.548 s/rep -> R=200:   0.61 CPU-hours (1 worker),   0.30 h wall with 2 workers
+B=999  m=20 n_a=2500 N=10: 0.548 s/rep -> R=1000:   3.05 CPU-hours (1 worker),   1.52 h wall with 2 workers
+B=999  m=50 n_a=1000 N=50: 0.288 s/rep -> R=200:   0.32 CPU-hours (1 worker),   0.16 h wall with 2 workers
+B=999  m=50 n_a=1000 N=50: 0.288 s/rep -> R=1000:   1.60 CPU-hours (1 worker),   0.80 h wall with 2 workers
+

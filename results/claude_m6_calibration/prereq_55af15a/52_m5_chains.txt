@@ -1,0 +1,12 @@
+STEP 52_m5_chains
+CWD /home/wibblebonk/reaudit/audit
+HEAD 72db8ac315b4bef43c39b1e1b3180d06e35ea277
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/verify_m5_chains.py 55af15a0a854ae53ad5ccb9a44c8e03b366ea680 /home/wibblebonk/reaudit/audit
+
+RUN 20261205T221000051047Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RUN 20261205T221251135091Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RESULT PASS
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 1014

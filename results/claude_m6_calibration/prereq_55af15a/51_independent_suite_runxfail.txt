@@ -1,0 +1,44 @@
+STEP 51_independent_suite_runxfail
+CWD /home/wibblebonk/reaudit/audit
+HEAD 72db8ac315b4bef43c39b1e1b3180d06e35ea277
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/run_subject.py /home/wibblebonk/reaudit/inner_runxfail.txt 55af15a0a854ae53ad5ccb9a44c8e03b366ea680 -- --runxfail
+
+_lot_on_exact_grid_points():
+        """Observed (AUD-M3-01): every mismatch is exactly one lot short on an exact grid point."""
+        misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
+>       assert misses
+E       assert []
+
+audit_lab/tests/test_remediation_semantics.py:222: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_yields_value_with_stale_observation
+FAILED audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_uses_only_first_instrument
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_search_offers_a_hand_built_gate_on_signal0
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_are_scored_on_candidate_specific_rows
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_frozen_direction_and_status[0.008--0.008-1-sign_instability]
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_frozen_direction_and_status[0.008-0.008-1-positive_predictability]
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_frozen_direction_and_status[-0.008--0.008--1-negative_predictability]
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_frozen_direction_and_status[-0.008-0.008--1-sign_instability]
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_below_floor_is_inconclusive_for_either_sign
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_m505_assessment_receipt_carries_no_ranking_objective
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_ra03_assessment_window_may_overlap_the_discovery_prefix
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_ra01_fixed_reference_repeats_one_close_across_origins
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_invalid_first_instrument_hides_a_valid_panel
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments
+FAILED audit_lab/tests/test_remediation_m5.py::test_m502_search_source_names_a_specific_signal
+FAILED audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversed_candidate_keeps_a_high_objective
+FAILED audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversal_never_yields_a_positive_assessment_objective
+FAILED audit_lab/tests/test_remediation_m5.py::test_m503_selective_invalidity_outranks_identical_signal
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today
+FAILED audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points
+======================= 23 failed, 124 passed in 11.32s ========================
+
+EXIT: 1; elapsed_seconds: 11.7
+
+
+STATUS_AFTER 0 changed paths
+EXIT 1 elapsed_ms 13276
