@@ -1,0 +1,33 @@
+CLONE_HEAD 8663b51c5b235d1d5208038f15b7451f8f6492ba
+STATUS 0 changed paths
+Linux MeInnocent 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_main.toml
+RUN 20261206T014037139268Z_pilot_v1_main REGISTERED tasks=10000 wall=484.6s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T014037139268Z_pilot_v1_main
+EXIT 0 elapsed_s 497
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_embargo_gap0.toml
+RUN 20261206T014852944490Z_pilot_v1_embargo_gap0 REGISTERED tasks=1500 wall=182.4s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T014852944490Z_pilot_v1_embargo_gap0
+EXIT 0 elapsed_s 187
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_embargo_gap200.toml
+RUN 20261206T015201214786Z_pilot_v1_embargo_gap200 REGISTERED tasks=1500 wall=197.2s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T015201214786Z_pilot_v1_embargo_gap200
+EXIT 0 elapsed_s 203
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_family_m5.toml
+RUN 20261206T015523672513Z_pilot_v1_family_m5 REGISTERED tasks=3000 wall=79.9s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T015523672513Z_pilot_v1_family_m5
+EXIT 0 elapsed_s 83
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_family_m50.toml
+RUN 20261206T015645928666Z_pilot_v1_family_m50 REGISTERED tasks=3000 wall=89.8s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T015645928666Z_pilot_v1_family_m50
+EXIT 0 elapsed_s 93
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_block_L1.toml
+RUN 20261206T015819182668Z_pilot_v1_block_L1 REGISTERED tasks=2500 wall=292.0s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T015819182668Z_pilot_v1_block_L1
+EXIT 0 elapsed_s 3080
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_block_L20.toml
+RUN 20261206T024939957039Z_pilot_v1_block_L20 REGISTERED tasks=2500 wall=272.3s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T024939957039Z_pilot_v1_block_L20
+EXIT 0 elapsed_s 279
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_draws_B99.toml
+RUN 20261206T025418685792Z_pilot_v1_draws_B99 REGISTERED tasks=2000 wall=26.9s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025418685792Z_pilot_v1_draws_B99
+EXIT 0 elapsed_s 29
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v1_short_single.toml
+RUN 20261206T025447270780Z_pilot_v1_short_single REGISTERED tasks=3000 wall=45.2s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025447270780Z_pilot_v1_short_single
+EXIT 0 elapsed_s 47
+STATUS_AFTER 1 changed paths
+DONE

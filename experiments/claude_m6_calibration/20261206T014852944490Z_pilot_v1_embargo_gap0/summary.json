@@ -1,0 +1,776 @@
+{
+ "A5_costs": {
+  "arms": {
+   "A": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 1.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.8788,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": 1.0,
+    "power_any_wilson95": [
+     0.9923756595384479,
+     1.0
+    ],
+    "power_average": 1.0,
+    "replications": 500,
+    "replications_with_false_null_frozen": 500,
+    "seconds_mean": 0.0008070290439998473,
+    "simultaneous_coverage": 0.088,
+    "simultaneous_coverage_wilson95": [
+     0.06620598447492893,
+     0.11607647206539012
+    ]
+   },
+   "B": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 1.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9502,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": 1.0,
+    "power_any_wilson95": [
+     0.9923756595384479,
+     1.0
+    ],
+    "power_average": 1.0,
+    "replications": 500,
+    "replications_with_false_null_frozen": 500,
+    "seconds_mean": 0.0012580517840005427,
+    "simultaneous_coverage": 0.346,
+    "simultaneous_coverage_wilson95": [
+     0.30562123178807926,
+     0.3887270650740789
+    ]
+   },
+   "C": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 1.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9502,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": 1.0,
+    "power_any_wilson95": [
+     0.9923756595384479,
+     1.0
+    ],
+    "power_average": 1.0,
+    "replications": 500,
+    "replications_with_false_null_frozen": 500,
+    "seconds_mean": 0.0012954365300008987,
+    "simultaneous_coverage": 0.346,
+    "simultaneous_coverage_wilson95": [
+     0.30562123178807926,
+     0.3887270650740789
+    ]
+   },
+   "C_BH": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 1.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9502,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": 1.0,
+    "power_any_wilson95": [
+     0.9923756595384479,
+     1.0
+    ],
+    "power_average": 1.0,
+    "replications": 500,
+    "replications_with_false_null_frozen": 500,
+    "seconds_mean": 0.0012830533480004647,
+    "simultaneous_coverage": 0.346,
+    "simultaneous_coverage_wilson95": [
+     0.30562123178807926,
+     0.3887270650740789
+    ]
+   },
+   "D": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 1.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9968,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": 1.0,
+    "power_any_wilson95": [
+     0.9923756595384479,
+     1.0
+    ],
+    "power_average": 1.0,
+    "replications": 500,
+    "replications_with_false_null_frozen": 500,
+    "seconds_mean": 0.007478499146000104,
+    "simultaneous_coverage": 0.94,
+    "simultaneous_coverage_wilson95": [
+     0.9156389368747802,
+     0.9576516435190539
+    ]
+   },
+   "E": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fdr": 0.0,
+    "fdr_mc_se": 0.0,
+    "fdr_normal95": [
+     0.0,
+     0.0
+    ],
+    "fwer": 0.0,
+    "fwer_by_true_nulls_in_family": {
+     "0": {
+      "fwer": 0.0,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     4.336808689942018e-19,
+     0.007624340461552241
+    ],
+    "ineligible_rate": 1.0,
+    "marginal_coverage": null,
+    "mechanism_recovery": 0.0,
+    "per_hypothesis_type1": 0.0,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0004624752019994105,
+    "simultaneous_coverage": null,
+    "simultaneous_coverage_wilson95": null
+   }
+  },
+  "assumption": "supported",
+  "confirmatory_evidence": false,
+  "gates_error_control": false,
+  "kind": "alternative"
+ },
+ "N5_persistent": {
+  "arms": {
+   "A": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "fdr": 0.906,
+    "fdr_mc_se": 0.013064047561049166,
+    "fdr_normal95": [
+     0.8803949372880253,
+     0.9316050627119747
+    ],
+    "fwer": 0.906,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.906,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.8772354441374409,
+     0.9285735914077787
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.7426,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.1264,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0008599363240000824,
+    "simultaneous_coverage": 0.006,
+    "simultaneous_coverage_wilson95": [
+     0.0020425962719602363,
+     0.01749025210405338
+    ]
+   },
+   "B": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "fdr": 0.672,
+    "fdr_mc_se": 0.021017027165175464,
+    "fdr_normal95": [
+     0.6308073836941562,
+     0.7131926163058439
+    ],
+    "fwer": 0.672,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.672,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.6296734167218158,
+     0.7117038101594103
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9457,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0543,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0013057315340002842,
+    "simultaneous_coverage": 0.328,
+    "simultaneous_coverage_wilson95": [
+     0.28829618984058974,
+     0.3703265832781843
+    ]
+   },
+   "C": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.044,
+    "fdr_mc_se": 0.009181317617116443,
+    "fdr_normal95": [
+     0.02600494813982866,
+     0.06199505186017133
+    ],
+    "fwer": 0.044,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.044,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.02923395562860718,
+     0.06571944287232845
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9457,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0022,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0013486039940003047,
+    "simultaneous_coverage": 0.328,
+    "simultaneous_coverage_wilson95": [
+     0.28829618984058974,
+     0.3703265832781843
+    ]
+   },
+   "C_BH": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "fdr": 0.102,
+    "fdr_mc_se": 0.01354839910234685,
+    "fdr_normal95": [
+     0.07544562571122537,
+     0.12855437428877461
+    ],
+    "fwer": 0.102,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.102,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.07843435210316954,
+     0.13163462290422606
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9457,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0061,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0013335770960003442,
+    "simultaneous_coverage": 0.328,
+    "simultaneous_coverage_wilson95": [
+     0.28829618984058974,
+     0.3703265832781843
+    ]
+   },
+   "D": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.048,
+    "fdr_mc_se": 0.009569490597759172,
+    "fdr_normal95": [
+     0.029244143077997352,
+     0.06675585692200264
+    ],
+    "fwer": 0.048,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.048,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.03246520694135317,
+     0.07042719683589006
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9976,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0024,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.007838417758000283,
+    "simultaneous_coverage": 0.952,
+    "simultaneous_coverage_wilson95": [
+     0.92957280316411,
+     0.9675347930586469
+    ]
+   },
+   "E": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.048,
+    "fdr_mc_se": 0.009569490597759172,
+    "fdr_normal95": [
+     0.029244143077997352,
+     0.06675585692200264
+    ],
+    "fwer": 0.048,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.048,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.03246520694135317,
+     0.07042719683589006
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9976,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0024,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.007415308398000003,
+    "simultaneous_coverage": 0.952,
+    "simultaneous_coverage_wilson95": [
+     0.92957280316411,
+     0.9675347930586469
+    ]
+   }
+  },
+  "assumption": "supported_slow",
+  "confirmatory_evidence": false,
+  "gates_error_control": true,
+  "kind": "null"
+ },
+ "N6_stambaugh": {
+  "arms": {
+   "A": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "fdr": 0.312,
+    "fdr_mc_se": 0.020740596536488017,
+    "fdr_normal95": [
+     0.2713491777706073,
+     0.3526508222293927
+    ],
+    "fwer": 0.312,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.312,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.27295294872528497,
+     0.3539138032882587
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.8056,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.104,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0008262048160000858,
+    "simultaneous_coverage": 0.518,
+    "simultaneous_coverage_wilson95": [
+     0.4742321113679192,
+     0.561493412375465
+    ]
+   },
+   "B": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "fdr": 0.244,
+    "fdr_mc_se": 0.01922673489361464,
+    "fdr_normal95": [
+     0.20631629206821575,
+     0.2816837079317842
+    ],
+    "fwer": 0.244,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.244,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.208398855460222,
+     0.2835048068560928
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9455,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0545,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0012411992460006048,
+    "simultaneous_coverage": 0.756,
+    "simultaneous_coverage_wilson95": [
+     0.7164951931439073,
+     0.791601144539778
+    ]
+   },
+   "C": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.03,
+    "fdr_mc_se": 0.007636532803997706,
+    "fdr_normal95": [
+     0.015032670737405824,
+     0.044967329262594176
+    ],
+    "fwer": 0.03,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.03,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.018263213197913384,
+     0.04890366683594573
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9455,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0051,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0012794758320007133,
+    "simultaneous_coverage": 0.756,
+    "simultaneous_coverage_wilson95": [
+     0.7164951931439073,
+     0.791601144539778
+    ]
+   },
+   "C_BH": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.06,
+    "fdr_mc_se": 0.010631371130019326,
+    "fdr_normal95": [
+     0.03916289547888323,
+     0.08083710452111677
+    ],
+    "fwer": 0.06,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.06,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.0423483564809462,
+     0.08436106312521979
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9455,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0319,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.0012663209420005614,
+    "simultaneous_coverage": 0.756,
+    "simultaneous_coverage_wilson95": [
+     0.7164951931439073,
+     0.791601144539778
+    ]
+   },
+   "D": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.056,
+    "fdr_mc_se": 0.01029271002989587,
+    "fdr_normal95": [
+     0.03582665903808992,
+     0.07617334096191009
+    ],
+    "fwer": 0.056,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.056,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.03902562068315149,
+     0.0797447936467069
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9898,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0122,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.007650814948000857,
+    "simultaneous_coverage": 0.944,
+    "simultaneous_coverage_wilson95": [
+     0.920255206353293,
+     0.9609743793168485
+    ]
+   },
+   "E": {
+    "abstention_rate": 0.0,
+    "duplicate_rate": 0.0,
+    "fdp_quantiles": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fdr": 0.056,
+    "fdr_mc_se": 0.01029271002989587,
+    "fdr_normal95": [
+     0.03582665903808992,
+     0.07617334096191009
+    ],
+    "fwer": 0.056,
+    "fwer_by_true_nulls_in_family": {
+     "20": {
+      "fwer": 0.056,
+      "n": 500
+     }
+    },
+    "fwer_wilson95": [
+     0.03902562068315149,
+     0.0797447936467069
+    ],
+    "ineligible_rate": 0.0,
+    "marginal_coverage": 0.9898,
+    "mechanism_recovery": null,
+    "per_hypothesis_type1": 0.0122,
+    "power_any": null,
+    "power_any_wilson95": null,
+    "power_average": null,
+    "replications": 500,
+    "replications_with_false_null_frozen": 0,
+    "seconds_mean": 0.007241255542000175,
+    "simultaneous_coverage": 0.944,
+    "simultaneous_coverage_wilson95": [
+     0.920255206353293,
+     0.9609743793168485
+    ]
+   }
+  },
+  "assumption": "supported_slow",
+  "confirmatory_evidence": false,
+  "gates_error_control": true,
+  "kind": "null"
+ }
+}

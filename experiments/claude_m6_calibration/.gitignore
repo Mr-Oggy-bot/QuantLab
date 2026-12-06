@@ -1,0 +1,4 @@
+# Per-replication records are large (136 MB for pilot v1); each manifest pins
+# records_sha256 and runs regenerate deterministically from (config, seed, commit).
+*/records.jsonl
+batch_*/*/records.jsonl

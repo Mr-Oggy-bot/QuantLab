@@ -1,0 +1,72 @@
+{
+ "clean": true,
+ "commit": "8663b51c5b235d1d5208038f15b7451f8f6492ba",
+ "config": {
+  "arm": {
+   "alpha": 0.05,
+   "assessment": 1000,
+   "dedup_corr": 0.9,
+   "discovery": 1000,
+   "draws": 999,
+   "fdr_q": 0.1,
+   "frozen": 20,
+   "gap": 200,
+   "mean_block": 5.0
+  },
+  "environments": [
+   "N5_persistent",
+   "N6_stambaugh",
+   "A5_costs"
+  ],
+  "instruments": 10,
+  "name": "pilot_v1_embargo_gap200",
+  "pool": 50,
+  "replications": 500,
+  "root_seed": 6062026,
+  "stage": "pilot",
+  "workers": 2
+ },
+ "config_sha256": "18644d47df02cb6ed9e31b5acef7e58e6e0d14ba8139459332492e242596976d",
+ "confirmatory": false,
+ "lab_version": "0.1.0",
+ "modified_sources": [],
+ "numpy": "2.5.5",
+ "parent_cpu_seconds": 0.29903703299999995,
+ "peak_rss_kb_children": 144300,
+ "peak_rss_kb_self": 131696,
+ "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+ "records_sha256": "a8cdf9806f45f9863f0a610c8803e18686693c19086d49150a4f09fa5678deb7",
+ "replication_cpu_seconds_total": 370.92004124199883,
+ "run_id": "20261206T015201214786Z_pilot_v1_embargo_gap200",
+ "scipy": "1.18.1",
+ "smoke": false,
+ "sources": {
+  "calibration_lab/__init__.py": "c0b8c6105cbd4ee1df078fd05d34e9520ee5742c1d70c0b1d61483b6c5e5d40e",
+  "calibration_lab/arms.py": "8714d056d3be43abd4a1c2181e5b54d93ee5d9f8cd112355978a765de5c073cc",
+  "calibration_lab/benchmark.py": "f0028414ad7080ef37d45d018f1a3255d91ab9b888d29c7632da31b8b553bc1f",
+  "calibration_lab/design.py": "4b10e2764fa743bdd48833172b098f0380fc6980f98818c5d4a2e45373f09edb",
+  "calibration_lab/environments.py": "7ffef44d6844b633b3f9744409563a38b45195dfa7fd1c82d49f7704fd0b98ac",
+  "calibration_lab/harness.py": "66b254d1ef407b2f6c36ca65468877ff8b60d6ed699c1df0606ed75343d6ed32",
+  "calibration_lab/metrics.py": "8ab69af899330c0fc399f4f707920e4d944db74cfb1fceaa91bd97cbfb9e1bbf",
+  "calibration_lab/mutation.py": "3f07a5327e54378009ec219caf901a70b227ca182f84d1180b5f8ba00d6e5d90",
+  "calibration_lab/oracles/__init__.py": "1775e0aa529e8217d2444c38876e0eeb575113ff57dcefacfc70f74967a49cd2",
+  "calibration_lab/oracles/multiple_testing.py": "729ff1703c6ee7cbfb5d017064ee587218eb27fcc534ab3e494335d427b141d5",
+  "calibration_lab/oracles/resampling.py": "c0e972e8377ed96cf7e660afa4dbadce1c6f1857854b2661db4b52fa1d2ff5d2",
+  "calibration_lab/tests/test_arms_metrics.py": "45e833bd4380887abe7cc8b77f8b7797e917bc3ae6b9c6e919860ffe055b0aa6",
+  "calibration_lab/tests/test_design.py": "f55d32668b1cbe501a998ecaeb2d9f6f1e62fa93ccbb281db1363bd05884b8a2",
+  "calibration_lab/tests/test_environments.py": "e326662e4aba03fbc849417d8da2992fff5f0833179196cd43f3d595667aa28a",
+  "calibration_lab/tests/test_oracles_multiple_testing.py": "9206b1bbbcd775a6cbc5b2e139ee215eac1940095cfc824156ab5c5b9c57a7df",
+  "calibration_lab/tests/test_oracles_resampling.py": "2d2d66ac33b75b8cb7264ea0650925a59bd36330adada2a957623fa52e1a4bcd",
+  "campaigns/claude_m6_calibration/pilot_v1_embargo_gap200.toml": "18644d47df02cb6ed9e31b5acef7e58e6e0d14ba8139459332492e242596976d"
+ },
+ "stage": "pilot",
+ "summary_sha256": "f9702bd12b763532c57163d86720939b9e77d0179bafb677b1b986771639dea6",
+ "threads": {
+  "MKL_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "untracked_sources": [],
+ "wall_seconds": 197.17246510200005
+}
