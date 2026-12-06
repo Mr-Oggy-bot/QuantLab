@@ -1,5 +1,29 @@
 # Claude remediation verification: re-audit handoff
 
+## Current status (2026-12-06): final re-audit of `7eec382` done
+
+* Subject: `integration/m2-m5` at `7eec382d306d531ccc4f2dc743aeddf32c5890b7` (committed, both
+  follow-ups included). Codex's dirty worktree was not used and not modified.
+* Report: [FINAL_REMEDIATION_REAUDIT_7eec382.md](../docs/independent_review/FINAL_REMEDIATION_REAUDIT_7eec382.md).
+* Converted suite at audit commit `8a9b096`:
+  - Windows: `131 passed, 16 xfailed`;
+  - WSL clean clone: `131 passed, 16 xfailed in 13.24s`;
+  - `--runxfail`: `16 failed, 131 passed`.
+* Mutants: `killed 14/14 applicable`.
+* Chains and evidence: `RESULT PASS`.
+* Challenge replicated: summary identical to the `5e5b763` run.
+* Verdict:
+  - **A (synthetic local foundation): conditional pass.** No Critical or High finding remains.
+    Conditions: AUD-RA-01 (Medium, latent stale reference in `from_m2` multi-date panels) and
+    AUD-RA-02 (cited remediation evidence is uncommitted).
+  - **B (real-market and formal research acceptance): not established.**
+  - **M6:** conditional progression may be authorized by the owner, with the external
+    blockers kept open.
+* Sections §1–§5 below describe the earlier pre-remediation phase (subject `013b0e7`). Their
+  "no checkpoint" statements are historical. The xfail table in §1 is superseded by §3.1 of the
+  final report.
+
+
 * Branch `audit/claude-remediation`, created from the audit checkpoint `c8fa3bc`.
   `audit/claude-integration` is preserved at `c8fa3bc`. Worktree `C:\Projects\QuantLab-Audit`.
 * **No Codex remediation checkpoint was available.** `integration/m2-m5` was at `013b0e7`

@@ -1,0 +1,20 @@
+CLONE_HEAD 8a9b0962ade9c2a09375c6119986c4b99b32d056
+STATUS 0 changed paths
+Linux MeInnocent 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+COMMAND ruff check audit_lab
+All checks passed!
+EXIT 0
+COMMAND ruff format --check audit_lab
+23 files already formatted
+EXIT 0
+COMMAND run_subject.py inner_suite.txt 7eec382
+
+EXIT: 0; elapsed_seconds: 13.9
+
+EXIT 0
+COMMAND run_subject.py inner_runxfail.txt 7eec382 -- --runxfail
+
+EXIT: 1; elapsed_seconds: 11.7
+
+EXIT 1
