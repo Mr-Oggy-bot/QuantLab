@@ -15,7 +15,8 @@ from pathlib import Path
 
 from .metrics import wilson
 
-ARMS = ("A", "B", "C", "C_BH", "D", "E")
+ARMS = ("A", "B", "C", "C_BH", "D", "E", "P", "P_HOLM")  # in display order; absent arms skipped
+GATED = {"D", "E", "P", "P_HOLM"}
 CANDIDATE_BOUNDS = (0.07, 0.08)
 
 
@@ -32,25 +33,37 @@ def tables(run_dir: Path) -> list[str]:
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     cfg = manifest["config"]
     arm = cfg["arm"]
+    present = {a for e in summary.values() for a in e["arms"]}
+    arms = [a for a in ARMS if a in present]
+    production = ""
+    if {"P", "P_HOLM"} & present:
+        subj = manifest.get("subject", {})
+        production = (
+            f"\nproduction: {arm.get('production_method')} l={arm.get('production_block')} "
+            f"q={arm.get('production_lag')} span={arm.get('production_span', 0)} "
+            f"subject={subj.get('subject_commit')} subject_clean={subj.get('subject_clean')}"
+        )
     out = [
         f"# run_id {manifest['run_id']}",
         f"commit {manifest['commit']} clean={manifest['clean']} stage={cfg['stage']} "
         f"confirmatory={manifest['confirmatory']} R={cfg['replications']} "
         f"N={cfg['instruments']} K={cfg['pool']} m={arm['frozen']} n_d={arm['discovery']} "
-        f"gap={arm['gap']} n_a={arm['assessment']} B={arm['draws']} L={arm['mean_block']}",
+        f"gap={arm['gap']} n_a={arm['assessment']} B={arm['draws']} L={arm['mean_block']} "
+        f"studentize={arm.get('studentize', 'bootstrap_se')} "
+        f"resampling={arm.get('resampling', 'stationary')}{production}",
         "",
-        "## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E only on gating nulls",
+        "## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls",
         "env                              class               gates  "
-        + "  ".join(f"{a:>22}" for a in ARMS),
+        + "  ".join(f"{a:>22}" for a in arms),
     ]
     for env, e in sorted(summary.items()):
         if e["kind"] not in {"null", "stress"}:
             continue
         cells = []
-        for a in ARMS:
+        for a in arms:
             s = e["arms"][a]
             mark = ""
-            if e["gates_error_control"] and a in {"D", "E"}:
+            if e["gates_error_control"] and a in GATED:
                 up = s["fwer_wilson95"][1]
                 mark = "".join("+" if up <= b else "-" for b in CANDIDATE_BOUNDS)
             cells.append(f"{s['fwer']:.3f}{_fmt_ci(s['fwer_wilson95'])}{mark:>3}")
@@ -64,22 +77,23 @@ def tables(run_dir: Path) -> list[str]:
         "## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)",
     ]
     gating = [e for e in summary.values() if e["gates_error_control"]]
-    for a in ARMS:
+    for a in arms:
         x = sum(round(e["arms"][a]["fwer"] * e["arms"][a]["replications"]) for e in gating)
         n = sum(e["arms"][a]["replications"] for e in gating)
         if n:
             out.append(f"{a:<5} {x}/{n} = {x / n:.4f} {_fmt_ci(wilson(x, n))}")
     out += [
         "",
-        "## Nulls: abstention / ineligible / duplicate rate, arm E",
+        "## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)",
     ]
     for env, e in sorted(summary.items()):
         if e["kind"] in {"null", "stress"}:
-            s = e["arms"]["E"]
-            out.append(
-                f"{env:<32} abst={s['abstention_rate']:.4f} inel={s['ineligible_rate']:.4f} "
-                f"dup={s['duplicate_rate']:.4f}"
-            )
+            for a in [x for x in ("E", "P") if x in arms]:
+                s = e["arms"][a]
+                out.append(
+                    f"{env:<32} {a:<2} abst={s['abstention_rate']:.4f} "
+                    f"inel={s['ineligible_rate']:.4f} dup={s['duplicate_rate']:.4f}"
+                )
     out += [
         "",
         "## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery",
@@ -88,7 +102,7 @@ def tables(run_dir: Path) -> list[str]:
         if e["kind"] in {"null", "stress"}:
             continue
         out.append(f"{env}  (assumption={e['assumption']})")
-        for a in ARMS:
+        for a in arms:
             s = e["arms"][a]
             out.append(
                 f"   {a:<5} pany={_f(s['power_any'])}{_fmt_ci(s['power_any_wilson95'])} "

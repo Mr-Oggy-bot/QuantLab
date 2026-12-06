@@ -1,0 +1,21 @@
+LAB 085a929425b4330bfe3795a4f088a31792550c1b
+COMMAND python -c <below>
+from scipy.stats import norm
+rho = {j: 0.9**j * (5 - j) / 5 for j in range(1, 5)}
+lrv = 1 + 2 * sum(rho.values())
+print(f"N8 population: rho = {[round(r, 4) for r in rho.values()]}, LRV/gamma0 = {lrv:.3f}")
+zm = norm.isf(1 - 0.95 ** (1 / 20))
+for l, q in ((5, 2), (10, 5), (25, 12)):
+    hac = 1 + 2 * sum((1 - j / (q + 1)) * r for j, r in rho.items() if j <= q)
+    vstar = 1 + 2 * sum((1 - j / l) * r for j, r in rho.items() if j < l)
+    hstar = 1 + 2 * sum((1 - j / (q + 1)) * (1 - j / l) * r for j, r in rho.items() if j <= q)
+    vt, vts = lrv / hac, vstar / hstar
+    marg = norm.sf(norm.isf(0.05) * (vts / vt) ** 0.5)
+    per = norm.sf(zm * (vts / vt) ** 0.5)
+    fwer = 1 - (1 - per) ** 20
+    print(f"(l={l}, q={q}): Var(t)={vt:.3f} Var*(t*)={vts:.3f} marginal size={marg:.3f} FWER(m=20 indep)={fwer:.3f}")
+OUTPUT
+N8 population: rho = [0.72, 0.486, 0.2916, 0.1312], LRV/gamma0 = 4.258
+(l=5, q=2): Var(t)=1.864 Var*(t*)=1.539 marginal size=0.067 FWER(m=20 indep)=0.104
+(l=10, q=5): Var(t)=1.319 Var*(t*)=1.275 marginal size=0.053 FWER(m=20 indep)=0.058
+(l=25, q=12): Var(t)=1.126 Var*(t*)=1.120 marginal size=0.050 FWER(m=20 indep)=0.051
