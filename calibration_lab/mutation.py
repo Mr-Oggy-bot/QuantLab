@@ -238,6 +238,14 @@ MUTANTS = [
         "only representable mechanisms count; recovery is a proportion in [0, 1]",
     ),
     (
+        "studentize_config_ignored",
+        A,
+        "studentize=cfg.studentize)",
+        'studentize="bootstrap_se")',
+        AM + "test_arm_d_uses_the_configured_studentisation",
+        "the configured studentiser must reach the bootstrap statistics",
+    ),
+    (
         "wilson_gate_off_by_one",
         "calibration_lab/design.py",
         "if wilson_upper(mid, n) <= bound:",

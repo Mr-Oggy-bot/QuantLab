@@ -55,6 +55,9 @@ class ArmConfig:
     draws: int = 999
     mean_block: float = 5.0
     dedup_corr: float = 0.9
+    # Studentisation of arms D/E (oracles.resampling.STUDENTIZE). "bootstrap_se" (lab 0.1.0
+    # behaviour, the default): t and t* share one bootstrap SE. "iid": per-draw studentised.
+    studentize: str = "bootstrap_se"
 
     @property
     def periods(self) -> int:
@@ -165,7 +168,7 @@ class AssessmentVault:
 
 
 def _bootstrap_arm(name, oriented, selected, direction, idx, cfg, provenance=None):
-    stats = rs.bootstrap_statistics(oriented, idx, studentize="bootstrap_se")
+    stats = rs.bootstrap_statistics(oriented, idx, studentize=cfg.studentize)
     return ArmOutcome(
         name,
         selected,

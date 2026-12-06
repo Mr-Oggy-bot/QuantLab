@@ -314,3 +314,22 @@ def test_composite_mechanism_label_is_not_counted_as_recovery():
     assert rec["mechanisms_recovered"] == ["M1"] and rec["S"] == 2
     summary = mx.summarize([rec], 2)
     assert summary["mechanism_recovery"] == 0.5 <= 1.0
+
+
+@pytest.mark.parametrize("studentize", ["bootstrap_se", "iid"])
+def test_arm_d_uses_the_configured_studentisation(studentize):
+    """Arm D equals the oracle stepdown on the same indices for the configured studentiser."""
+    from calibration_lab.oracles import resampling as rs
+
+    cfg = am.ArmConfig(
+        discovery=200, gap=5, assessment=250, frozen=5, draws=199, studentize=studentize
+    )
+    m = _market("A6_mixture", cfg=cfg)
+    out = _run(m.scores, m, cfg, seed=7)["D"]
+    idx = rs.stationary_bootstrap_indices(
+        cfg.assessment, cfg.mean_block, cfg.draws, np.random.default_rng(7)
+    )
+    oriented = m.scores[cfg.discovery + cfg.gap :][:, out.selected] * out.direction
+    stats = rs.bootstrap_statistics(oriented, idx, studentize=studentize)
+    np.testing.assert_array_equal(out.rejected, rs.romano_wolf_reject(stats.t, stats.tstar, 0.05))
+    np.testing.assert_allclose(out.lower_bound, rs.simultaneous_lower_bounds(stats, 0.05))

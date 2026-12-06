@@ -1,0 +1,28 @@
+# EXPLORATORY DIAGNOSTIC PILOT v3 (not preregistered, not confirmatory). Compare with pilot_v1_block_L20.
+# Question: is the over-size of arm D in pilot v1 (pooled gating-null FWER 0.059 main,
+# 0.081 at L = 20, 0.073 at n = 250) caused by studentising t and t* with one shared
+# bootstrap SE (whose sampling variability gives t heavier tails than t*)?
+# PREDICTION, written before running: with per-draw "iid" studentisation (valid here: every
+# null score is a martingale difference) D's pooled gating-null FWER moves toward 0.05 and
+# is clearly below the matching v1 value. If it does not, the hypothesis is refuted and is
+# recorded as such. Same root seed as v1, so markets are paired with v1.
+name = "pilot_v3_studentize_iid_L20"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 10
+pool = 50
+workers = 2
+environments = ["N3_garch", "N5_persistent", "N6_stambaugh"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 20.0
+dedup_corr = 0.9
+studentize = "iid"
