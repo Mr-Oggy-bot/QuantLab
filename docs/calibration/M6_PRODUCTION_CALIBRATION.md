@@ -1,12 +1,42 @@
 # M6 production calibration: preparation report
 
 **Branch:** `agents/claude-m6-production-cal`, a successor checkpoint created from `agents/claude-m6-calibration` at `edd3681`; that branch is preserved unchanged. Lab version 0.5.0.
-**Subject:** the Codex M6 engine on `integration/m2-m5` at `2db1439` ("Record the M6 candidate engine and verification evidence"), contract `m6-v1`.
+**Subject:** the Codex M6 engine on `integration/m2-m5`.
+* First examined at `2db1439` ("Record the M6 candidate engine and verification evidence"), contract `m6-v1`. Those sections are kept as recorded.
+* Now examined at the remediated implementation checkpoint `ffeeae8403f1b52ec781c3558501ca663ecaf5cc`, with public calibration API v1. The evidence and handoff checkpoint is `3da9e74`, and the handoff is `coordination/CODEX_M6_CALIBRATION_READY.md`.
 **Status:** **M6 is NOT accepted.** The production engine has been compared exactly against independent recomputation. **It has not been calibrated:** the exploratory production pilots (v5) are designed and committed but **NOT EXECUTED**, because the prerequisite blockers are unresolved (§1). No confirmatory run. M7 not started.
 
 Every number below cites a recorded command output under `results/claude_m6_calibration/` or a manifest run_id under `experiments/claude_m6_calibration/`.
 
 ## 1. Independent verification of the prerequisite remediation (Task 1)
+
+### 1.0 At ffeeae8 (this session)
+
+Probe suite: `calibration_lab/prereq_tests` at lab `ebcfc8b`. It ran against a clean clone of the subject at `ffeeae8` (STATUS_BEFORE 0 changed paths). Each finding is a **strict** xfail, so a fix shows up as an XPASS failure.
+
+| Finding | Windows, long-path TEMP (`prereq_probes_windows_ffeeae8_labebcfc8b_longtemp.txt`) | Ubuntu 24.04 / WSL2 (`prereq_probes_linux_ffeeae8_labebcfc8b.txt`) | Status at ffeeae8 |
+|---|---|---|---|
+| PRQ-01: extra column, unused column rescaled, unused column removed, used column rescaled | 4 strict XPASS (now refused) | 4 strict XPASS | **Resolved** (independently observed) |
+| PRQ-05: PRQ-01 in the M6 `assess_family` path | 4 strict XPASS | 4 strict XPASS | **Resolved** |
+| PRQ-03: Windows DLLs directory refused by F18 | 2 strict XPASS | n/a | **Resolved**, with the PRQ-06 caveat below |
+| PRQ-04: Ubuntu `sitecustomize` refused by F18 | n/a | the F18 tests that failed at 2db1439 now pass | **Resolved** |
+| F18 untracked / git-ignored module refusal | passes | passes (observable now that PRQ-04 is fixed) | holds |
+| M5-05 directional consistency | passes | passes | holds |
+| RA-02 links | 23 checked, 0 untracked | 23 checked, 0 untracked | holds |
+
+* Summary lines:
+  * Windows: `10 failed, 24 passed in 33.73s`. All 10 failures are the strict XPASSes listed.
+  * Linux: `8 failed, 26 passed in 13.68s`. All 8 failures are strict XPASSes.
+* After this verification the xfails were converted into plain regression tests, and each conversion carries a history comment (lab `56a6cbe`).
+* **New residual: PRQ-06 (Low, fail-closed).**
+  * The first Windows run used the default TEMP, which is an 8.3 short path (`C:\Users\WIBBLE~1\...`). It gave `9 failed, 23 passed, 2 xfailed`, and the PRQ-03 cases still failed (`prereq_probes_windows_ffeeae8_labebcfc8b.txt`).
+  * Cause: F18 compares `os.path.abspath` with `Path.resolve`. A tracked file reached through a short-path alias is therefore refused as untracked.
+  * It is fail-closed: it refuses legitimate runs and admits nothing.
+  * The probe runner now resolves the clone path. A dedicated probe was added, `test_f18_tracked_clean_run_through_a_short_path_alias_is_accepted`, as a non-strict xfail on win32.
+* **Unchanged:** PRQ-02 (Low; code exec'd from a string is not seen by F18).
+* **Decision.** PRQ-01, PRQ-03, PRQ-04 and PRQ-05 were independently resolved. This satisfied the condition for launching the v5 exploratory pilots.
+
+### 1.A At 2db1439 (historical, as recorded)
 
 The task statement said Codex was fixing PRQ-01, PRQ-03 and PRQ-04. **Commit 2db1439 does not change the code those findings concern.** Its PROGRESS entry pins the prerequisites at `55af15a` and re-runs the original RA-01/RA-03 nodes from `72db8ac` with `--runxfail`. Those nodes do not contain the PRQ-01 cases.
 
@@ -64,6 +94,14 @@ The discovery rows, reused with one irrelevant extra column, produce an adjusted
 | **Caps.** m ≤ 20, n ≤ 8192, B ≤ 4999, q ≤ 64, q < l, n ≥ max(20, 4l, 2(q+1)) | m = 20 throughout |
 | **No simultaneous lower bounds** | coverage is not available for arm P |
 
+**At ffeeae8, the adapter uses public calibration API v1** (`quantlab.falsification.calibration.evaluate_calibration`). Three rows of the table above no longer hold:
+
+* **External indices.** The API accepts a `(B, n)` joint index matrix, and the diagnostics report `resampling_source = "supplied_joint_indices"` and the digest of the supplied indices. P-06 is resolved.
+* **Simultaneous lower bounds.** The API returns them, or `None` when α is below the finite-draw resolution. Arm P now reports coverage. P-07 is resolved.
+* **Experimental studentisation modes.** `PER_DRAW_IID_EXPERIMENTAL` and `FIXED_HAC_EXPERIMENTAL` are available through the calibration API. `assess_family` refuses every mode except `PER_DRAW_HAC`.
+
+The adapter falls back to `testing.evaluate_differences` when the API is absent, as it is at 2db1439.
+
 **Harness integration (lab 0.5.0):** arms P (production Romano–Wolf) and P_HOLM (production Holm on its bootstrap marginals).
 
 * Both run on D's frozen family. Their seed is drawn after D/E's indices, so the reference arms are bit-identical with or without them (`test_production_arms_do_not_perturb_reference_arms`).
@@ -91,6 +129,25 @@ The discovery rows, reused with one irrelevant extra column, produce an adjusted
   * mutant `conformance_accepts_engine_without_external_indices`.
 * **What it establishes:** the production kernel computes what the contract says. **What it does not establish:** calibration. Agreement with a recomputation says nothing about size or power.
 * **Reference arm comparison.** The lab's reference D (stationary bootstrap, shared or `iid` per-draw SE) is a *different procedure*. It is retained as a comparator in v5 on the same markets. It is not expected to match P numerically.
+
+### 3.0 At ffeeae8: replay and shared-index comparison
+
+* **Run.** `python -m calibration_lab.compare_production` at lab `56a6cbe`, against a clean clone of subject `ffeeae8`. Output: `production_comparison_ffeeae8_lab56a6cbe.txt`.
+* **Result.**
+  * `KERNEL CHECKS mismatches=0`
+  * **`RESULT 81 end-to-end cases, 0 mismatches (rtol 1e-12; p-values and index digests exact)`**
+* **The 81 cases:**
+  * the 33 replay cases above;
+  * 48 shared-index cases, made of 4 environments (N1, N3, N8, A1_moderate) × 3 index laws (lab stationary bootstrap with mean block 10, lab circular block 10, iid) × 2 studentisations × 2 adjustments.
+* **What the shared-index cases compare.** Production is fed the lab's own index matrix.
+  * **Per-draw Bartlett HAC** is compared with the independent recomputation on the same indices: t, t*, marginal and adjusted p-values, and decisions.
+  * **Per-draw iid (experimental)** is compared with the lab's `ReferenceEngine(studentize="iid")`: t, t*, p-values, decisions, and, for Romano–Wolf, the simultaneous lower bounds.
+  * In every case production reported `supplied_joint_indices` and the digest of the lab's matrix.
+* **Comparison-metric correction (not a statistical threshold).**
+  * The first attempt reported `48 mismatches`, all in t*: `production_comparison_ffeeae8_attempt1_elementwise_tstar.txt`, kept.
+  * The cause was an ill-conditioned metric, not a disagreement. Centred bootstrap draws pass through 0, so the elementwise relative error is unbounded there. The largest absolute difference was 7.5e-15, reported as a relative error of 3.3e-11 at a draw of 2.1e-5.
+  * The same 1e-12 tolerance is now applied **normwise** (max|a−b| / max|b|). The largest per-case worst relative difference recorded across the 48 cases is 2.08e-13; for t*, this is the normwise value. In addition, the exceedance relations t*_bj ≥ t_j, which are all the p-values use, must agree **exactly**. Both are recorded in D-CAL-10.
+  * The p-value, decision and digest checks were unchanged.
 
 ### 3.1 Policy difference with consequences: family-wide abstention on a zero column
 
