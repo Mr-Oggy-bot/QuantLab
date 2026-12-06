@@ -62,6 +62,23 @@ def lines_for(run_dir: Path, arms) -> list[str]:
             if e["kind"] == "alternative"
         )
         out.append(f"       power_any {alts}")
+        cov = [
+            (k, e["arms"][arm]["simultaneous_coverage"])
+            for k, e in sorted(s.items())
+            if e["arms"][arm].get("simultaneous_coverage") is not None
+        ]
+        if cov:
+            worst = min(cov, key=lambda kv: kv[1])
+            out.append(
+                f"       simultaneous coverage: min {worst[1]:.3f} ({worst[0]}), "
+                f"mean {sum(c for _, c in cov) / len(cov):.3f} over {len(cov)} environments"
+            )
+        secs = [e["arms"][arm].get("seconds_mean") for e in s.values()]
+        if all(x is not None for x in secs):
+            out.append(
+                f"       seconds per replication (mean over environments) "
+                f"{sum(secs) / len(secs):.4f}, max {max(secs):.4f}"
+            )
     return out
 
 
