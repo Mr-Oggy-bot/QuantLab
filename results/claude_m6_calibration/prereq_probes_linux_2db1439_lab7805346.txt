@@ -1,0 +1,42 @@
+LAB_CLONE_HEAD 7805346411d7cd55e9c9f0b6259d6bfc51267ba1
+EXIT 1
+SUBJECT 2db14394016367fbb529188a8b1205baaa4b77cc
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider -rxXfs --tb=line /home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests
+.......xxx.x.........FFF..F                                              [100%]
+=================================== FAILURES ===================================
+E   AssertionError: k (most recent call last):
+        File "<string>", line 1, in <module>
+        File "/tmp/tmpuzb312wq/subject/src/quantlab/reproducibility/manifest.py", line 171, in require_tracked_executables
+          check(Path(path), dependency=True)
+        File "/tmp/tmpuzb312wq/subject/src/quantlab/reproducibility/manifest.py", line 164, in check
+          raise ValueError(f"untracked or external executable experiment input: {path}")
+      ValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "import quantlab.discovery.searc...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').returncode
+/home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py:384: AssertionError: k (most recent call last):
+E   assert (1 != 0 and 'probe_ignored' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n')
+     +  where 1 = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "import sys; sys.path.insert(0, ...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').returncode
+     +  and   'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n' = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "import sys; sys.path.insert(0, ...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').stderr
+/home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py:398: assert (1 != 0 and 'probe_ignored' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n')
+E   assert (1 != 0 and 'probe_untracked' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n')
+     +  where 1 = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "import quantlab.probe_untracked...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').returncode
+     +  and   'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n' = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "import quantlab.probe_untracked...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').stderr
+/home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py:407: assert (1 != 0 and 'probe_untracked' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "/tmp/tmpuzb312wq/subject/src/quan...input: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n')
+E   assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/home/wibblebonk/.venvs/quantlab-claude-m3/bin/python', '-c', "exec(open('build/probe_exec.py'...nput: {path}")\nValueError: untracked or external executable experiment input: /usr/lib/python3.12/sitecustomize.py\n').returncode
+/home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py:451: assert 1 == 0
+=========================== short test summary info ============================
+XFAIL ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_extra_signal_column] - PRQ-01: row fingerprints hash all fields together; a superset adding one signal column reuses every discovery return row undetected
+XFAIL ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_rescaled] - PRQ-01: rescaling an input the candidate does not use changes the fingerprint; discovery labels are reused undetected
+XFAIL ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_column_removed] - PRQ-01: removing an unused signal column changes the fingerprint; discovery labels are reused undetected (observed at 55af15a)
+XFAIL ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_used_signal_rescaled] - PRQ-01: rescaling the used input changes the fingerprint but not the scale-free IC; discovery labels are reused undetected (observed at 55af15a)
+FAILED ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_tracked_clean_imports_are_accepted
+FAILED ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_git_ignored_module_is_refused
+FAILED ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_untracked_module_inside_the_package_is_refused
+FAILED ../../../home/wibblebonk/m6cal_prq_7805346/calibration_lab/prereq_tests/test_prereq_probes.py::test_f18_residual_code_executed_from_a_string_is_not_seen
+4 failed, 19 passed, 4 xfailed in 3.54s
+PYTEST_EXIT 1
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths

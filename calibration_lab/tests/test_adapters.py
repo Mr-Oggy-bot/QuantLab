@@ -46,6 +46,57 @@ def test_conformance_detects_broken_engines(engine):
     assert conformance.check(engine) != []
 
 
-def test_production_adapter_refuses_until_api_exists():
+def test_production_adapter_refuses_without_the_subject():
+    import importlib.util
+
+    if importlib.util.find_spec("quantlab") is not None:
+        pytest.skip("production subject is importable")
     with pytest.raises(ProductionEngineUnavailable):
         ProductionEngine()
+
+
+def _subject_or_skip():
+    try:
+        from calibration_lab.adapters.production import load_subject
+
+        return load_subject()
+    except ProductionEngineUnavailable:
+        pytest.skip("production subject not on PYTHONPATH")
+
+
+def test_production_matches_independent_recomputation_exactly():
+    from calibration_lab.adapters import production_compare as pc
+
+    _subject_or_skip()
+    x = np.random.default_rng(3).normal(size=(120, 4)) + 0.1
+    for method, block, lag in (("moving", 6, 2), ("stationary", 6, 2), ("iid", 1, 0)):
+        eng = ProductionEngine(method=method, block=block, lag=lag)
+        bad, _ = pc.compare(eng, x, alpha=0.05, draws=49, seed=11)
+        assert bad == [], (method, bad)
+
+
+def test_production_comparison_detects_wrong_law():
+    from calibration_lab.adapters import production_compare as pc
+
+    _subject_or_skip()
+    x = np.random.default_rng(3).normal(size=(120, 4)) + 0.1
+    eng = ProductionEngine(method="moving", block=6, lag=2)
+    eng.lag = 3  # the recomputation now uses another lag than the plan that ran
+    real_run = eng.run
+
+    def run_with_lag2(*a, **k):
+        eng.lag = 2
+        try:
+            return real_run(*a, **k)
+        finally:
+            eng.lag = 3
+
+    eng.run = run_with_lag2
+    bad, _ = pc.compare(eng, x, alpha=0.05, draws=49, seed=11)
+    assert any("statistic" in b or "standard_error" in b for b in bad)
+    # A different index law (circular successor instead of truncated moving blocks) fails
+    # the digest check.
+    eng2 = ProductionEngine(method="stationary", block=6, lag=2)
+    idx = pc.regenerate_indices(120, "moving_block", 6, 49, 11)
+    eng2.run(x, alpha=0.05, draws=49, seed=11)
+    assert pc.digest(idx) != eng2.last.bootstrap_indices_sha256

@@ -1,0 +1,15 @@
+SUBJECT 2db14394016367fbb529188a8b1205baaa4b77cc
+STATUS_BEFORE 0 changed paths
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest -q -p no:cacheprovider -rxXfs --tb=line C:\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests
+.......xxx.x.........x....x                                              [100%]
+=========================== short test summary info ===========================
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_extra_signal_column] - PRQ-01: row fingerprints hash all fields together; a superset adding one signal column reuses every discovery return row undetected
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_rescaled] - PRQ-01: rescaling an input the candidate does not use changes the fingerprint; discovery labels are reused undetected
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_column_removed] - PRQ-01: removing an unused signal column changes the fingerprint; discovery labels are reused undetected (observed at 55af15a)
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_used_signal_rescaled] - PRQ-01: rescaling the used input changes the fingerprint but not the scale-free IC; discovery labels are reused undetected (observed at 55af15a)
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_tracked_clean_imports_are_accepted - PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_residual_code_executed_from_a_string_is_not_seen - PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+21 passed, 6 xfailed in 5.99s
+PYTEST_EXIT 0
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths
