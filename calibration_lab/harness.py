@@ -84,7 +84,15 @@ def replicate(task):
 
 def executed_sources(config_path: Path) -> dict[str, str]:
     files = [*sorted((ROOT / "calibration_lab").rglob("*.py")), config_path.resolve()]
-    return {str(f.relative_to(ROOT)).replace("\\", "/"): sha256(f.read_bytes()) for f in files}
+
+    def key(f: Path) -> str:  # a config outside the repository can never pass the clean check
+        return (
+            str(f.relative_to(ROOT)).replace("\\", "/")
+            if f.is_relative_to(ROOT)
+            else f"external:{f}"
+        )
+
+    return {key(f): sha256(f.read_bytes()) for f in files}
 
 
 def git(*args) -> str:
@@ -94,9 +102,10 @@ def git(*args) -> str:
 
 
 def provenance_check(sources: dict[str, str]) -> dict:
-    tracked = set(git("ls-files", "--", *sources).split())
+    internal = [s for s in sources if not s.startswith("external:")]
+    tracked = set(git("ls-files", "--", *internal).split())
     untracked = sorted(set(sources) - tracked)
-    modified = sorted(set(git("diff", "--name-only", "HEAD", "--", *sources).split()))
+    modified = sorted(set(git("diff", "--name-only", "HEAD", "--", *internal).split()))
     return {
         "commit": git("rev-parse", "HEAD").strip(),
         "untracked_sources": untracked,

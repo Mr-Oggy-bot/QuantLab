@@ -1,0 +1,20 @@
+# EXPLORATORY PILOT (not preregistered, not confirmatory). Block-length sensitivity: L = 20.
+name = "pilot_v1_block_L20"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 10
+pool = 50
+workers = 2
+environments = ["N3_garch", "N5_persistent", "N6_stambaugh", "S2_regime", "A5_costs"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 20.0
+dedup_corr = 0.9

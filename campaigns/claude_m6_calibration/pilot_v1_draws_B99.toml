@@ -1,0 +1,20 @@
+# EXPLORATORY PILOT (not preregistered, not confirmatory). Development smoke draw count B = 99 (never confirmatory).
+name = "pilot_v1_draws_B99"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 10
+pool = 50
+workers = 2
+environments = ["N1_iid_gaussian", "N2_factor", "A1_moderate", "A6_mixture"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 99
+mean_block = 5.0
+dedup_corr = 0.9

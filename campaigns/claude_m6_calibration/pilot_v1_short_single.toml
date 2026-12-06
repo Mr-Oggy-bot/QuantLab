@@ -1,0 +1,20 @@
+# EXPLORATORY PILOT (not preregistered, not confirmatory). Short single-instrument sample: N = 1, n_d = n_a = 250.
+name = "pilot_v1_short_single"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 1
+pool = 50
+workers = 2
+environments = ["N1_iid_gaussian", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "A1_moderate", "A1_strong"]
+
+[arm]
+discovery = 250
+gap = 5
+assessment = 250
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 5.0
+dedup_corr = 0.9
