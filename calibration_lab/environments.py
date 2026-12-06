@@ -234,6 +234,29 @@ def gen_persistent(rng, periods, instruments, pool, phi=0.98):
     )
 
 
+def gen_overlapping_horizon(rng, periods, instruments, pool, horizon=5, phi=0.9):
+    """N8 (lab 0.4.0). Serially correlated null scores: overlapping multi-period targets.
+
+    Candidates are AR(1) (phi, unit variance) and independent of returns. The target is the
+    forward h-period return R_{t,h} = (r_{t+1} + ... + r_{t+h}) / sqrt(h), known only after
+    t + h, with r iid N(0, sigma^2). Then theta = E[s_t R_{t,h}] = 0 exactly, but consecutive
+    targets overlap, so for 0 <= j < h
+
+        Cov(d_t, d_{t+j}) = phi^j (h - j) / h * sigma^2 / N   (> 0),
+
+    and zero for j >= h. The scores are **not** martingale differences. An iid studentiser
+    underestimates Var(theta_hat) by the factor 1 + 2 sum_{j=1}^{h-1} phi^j (h - j) / h; a
+    block method needs blocks well beyond h. Class ``supported``: stationary, (h-1)-dependent
+    given the signal path, with geometrically decaying signal dependence.
+    """
+    e = SIGMA * rng.normal(size=(periods + horizon - 1, instruments))
+    c = np.vstack([np.zeros((1, instruments)), np.cumsum(e, axis=0)])
+    target = (c[horizon:] - c[:-horizon])[:periods] / math.sqrt(horizon)
+    return _market(
+        *_null_candidates(rng, target, pool, signal=lambda rng, t, n: _ar1(rng, t, n, phi))
+    )
+
+
 def gen_stambaugh(rng, periods, instruments, pool, phi=0.98, corr=-0.9, load=0.8, demean=False):
     """N6. Persistent candidates whose innovations correlate with the next return innovation.
 
@@ -537,6 +560,13 @@ ENVIRONMENTS: dict[str, Environment] = {
             "supported",
             gen_redundant_null,
             "near-duplicate null expressions",
+        ),
+        _env(
+            "N8_overlapping_horizon",
+            "null",
+            "supported",
+            gen_overlapping_horizon,
+            "overlapping 5-period targets, AR(1) 0.9 signals: autocorrelated null scores",
         ),
         _env("S1_break", "stress", "out_of_assumption", gen_break, "sign break at mid-sample"),
         _env("S2_regime", "stress", "out_of_assumption", gen_regime, "persistent Markov regimes"),

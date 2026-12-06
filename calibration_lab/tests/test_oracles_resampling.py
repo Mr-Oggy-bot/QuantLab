@@ -218,3 +218,49 @@ def test_stepdown_size_and_power_under_iid_gaussian():
         pw += rs.romano_wolf_reject(s.t, s.tstar, 0.05)[0]
     assert 5 <= fw <= 29, fw
     assert pw >= 255, pw
+
+
+# ------------------------------------------------------------------------------------------
+# Experimental block studentisers (lab 0.4.0)
+# ------------------------------------------------------------------------------------------
+def test_block_batch_with_unit_blocks_equals_iid_studentisation():
+    rng = np.random.default_rng(21)
+    d = rng.normal(size=(60, 3))
+    idx = rs.circular_block_indices(60, 1, 199, rng)
+    a = rs.bootstrap_statistics(d, idx, studentize="block_batch", block=1)
+    b = rs.bootstrap_statistics(d, idx, studentize="iid")
+    np.testing.assert_allclose(a.t, b.t, rtol=1e-12)
+    np.testing.assert_allclose(a.tstar, b.tstar, rtol=1e-10)
+
+
+def test_block_studentisers_hand_case():
+    """n = 6, l = 2: batch means (1.5, 3.5, 5.5); circular block means s = 0..5."""
+    x = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+    idx = np.array([[2, 3, 2, 3, 0, 1], [5, 0, 1, 2, 3, 4]])  # whole circular blocks
+    bb = rs.bootstrap_statistics(x, idx, studentize="block_batch", block=2)
+    assert bb.se[0] == pytest.approx(np.std([1.5, 3.5, 5.5], ddof=1) / np.sqrt(3))
+    circ = np.array([1.5, 2.5, 3.5, 4.5, 5.5, 3.5])  # (6 + 1) / 2 wraps
+    bo = rs.bootstrap_statistics(x, idx, studentize="block_overlap", block=2)
+    assert bo.se[0] == pytest.approx(np.sqrt(np.mean((circ - 3.5) ** 2) / 3))
+    # draw 0 blocks (3,4)(3,4)(1,2): means (3.5, 3.5, 1.5); draw 1 blocks (6,1)(2,3)(4,5):
+    # means (3.5, 2.5, 4.5), so theta* = 3.5 and t* = 0. se* comes from the own block means.
+    for b, means in enumerate([(3.5, 3.5, 1.5), (3.5, 2.5, 4.5)]):
+        se_star = np.std(means, ddof=1) / np.sqrt(3)
+        theta_star = np.mean(means)
+        assert bb.tstar[b, 0] == pytest.approx((theta_star - 3.5) / se_star)
+
+
+def test_block_studentisers_refuse_unsupported_inputs():
+    rng = np.random.default_rng(2)
+    d = rng.normal(size=(60, 2))
+    sb = rs.stationary_bootstrap_indices(60, 5.0, 50, rng)
+    cb = rs.circular_block_indices(60, 5, 50, rng)
+    with pytest.raises(ValueError):
+        rs.bootstrap_statistics(d, sb, studentize="block_batch", block=5)  # not whole blocks
+    with pytest.raises(ValueError):
+        rs.bootstrap_statistics(d, cb, studentize="block_batch", block=7)  # 7 does not divide 60
+    with pytest.raises(ValueError):
+        rs.bootstrap_statistics(d, cb, studentize="block_overlap")  # no block length
+    stats = rs.bootstrap_statistics(d * 9.0, cb, studentize="block_overlap", block=5)
+    ref = rs.bootstrap_statistics(d, cb, studentize="block_overlap", block=5)
+    np.testing.assert_allclose(stats.t, ref.t)  # scale-invariant

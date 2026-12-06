@@ -58,6 +58,22 @@ class ArmConfig:
     # Studentisation of arms D/E (oracles.resampling.STUDENTIZE). "bootstrap_se" (lab 0.1.0
     # behaviour, the default): t and t* share one bootstrap SE. "iid": per-draw studentised.
     studentize: str = "bootstrap_se"
+    # Resampling for arms D/E: "stationary" (Politis-Romano, mean block mean_block; default,
+    # the pilot v1-v3 behaviour) or "circular" (fixed block length l = mean_block, required
+    # by the experimental block studentisers).
+    resampling: str = "stationary"
+
+    def __post_init__(self):
+        if self.resampling not in {"stationary", "circular"}:
+            raise ValueError("resampling must be 'stationary' or 'circular'")
+        if self.resampling == "circular" and self.mean_block != int(self.mean_block):
+            raise ValueError("circular resampling needs an integer block length")
+        if self.studentize in rs.BLOCK_STUDENTIZE and self.resampling != "circular":
+            raise ValueError("block studentisation requires circular resampling")
+
+    @property
+    def block(self) -> int | None:
+        return int(self.mean_block) if self.resampling == "circular" else None
 
     @property
     def periods(self) -> int:
@@ -168,7 +184,7 @@ class AssessmentVault:
 
 
 def _bootstrap_arm(name, oriented, selected, direction, idx, cfg, provenance=None):
-    stats = rs.bootstrap_statistics(oriented, idx, studentize=cfg.studentize)
+    stats = rs.bootstrap_statistics(oriented, idx, studentize=cfg.studentize, block=cfg.block)
     return ArmOutcome(
         name,
         selected,
@@ -282,7 +298,10 @@ def run_arms(
 
     idx = None
     if {"D", "E"} & set(arms):
-        idx = rs.stationary_bootstrap_indices(cfg.assessment, cfg.mean_block, cfg.draws, rng)
+        if cfg.resampling == "circular":
+            idx = rs.circular_block_indices(cfg.assessment, cfg.block, cfg.draws, rng)
+        else:
+            idx = rs.stationary_bootstrap_indices(cfg.assessment, cfg.mean_block, cfg.draws, rng)
     if "D" in arms:
         t0 = time.process_time()
         out["D"] = _bootstrap_arm("D", assess[:, sel] * direction, sel, direction, idx, cfg)

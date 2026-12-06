@@ -333,3 +333,26 @@ def test_arm_d_uses_the_configured_studentisation(studentize):
     stats = rs.bootstrap_statistics(oriented, idx, studentize=studentize)
     np.testing.assert_array_equal(out.rejected, rs.romano_wolf_reject(stats.t, stats.tstar, 0.05))
     np.testing.assert_allclose(out.lower_bound, rs.simultaneous_lower_bounds(stats, 0.05))
+
+
+def test_arm_config_enforces_block_studentisation_constraints():
+    with pytest.raises(ValueError):
+        am.ArmConfig(discovery=10, gap=0, assessment=10, frozen=1, studentize="block_batch")
+    with pytest.raises(ValueError):
+        am.ArmConfig(
+            discovery=10, gap=0, assessment=10, frozen=1, resampling="circular", mean_block=2.5
+        )
+    cfg = am.ArmConfig(
+        discovery=200,
+        gap=5,
+        assessment=250,
+        frozen=5,
+        draws=99,
+        resampling="circular",
+        mean_block=5.0,
+        studentize="block_batch",
+    )
+    assert cfg.block == 5
+    m = _market("N8_overlapping_horizon", cfg=cfg)
+    out = _run(m.scores, m, cfg)
+    assert out["D"].selected.size == 5

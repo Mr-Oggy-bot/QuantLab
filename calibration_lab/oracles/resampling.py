@@ -18,6 +18,17 @@ Studentisation modes:
 * ``iid``: se_j = sd(d_j) / sqrt(n), and each draw is re-studentised with its own sd. This is
   only valid when d_j is serially uncorrelated (i.i.d. or martingale-difference scores).
 * ``none``: no scaling. Not scale-invariant; kept for mutation and education only.
+* ``block_batch`` / ``block_overlap`` (EXPERIMENTAL, lab 0.4.0): require **circular-block
+  indices with fixed block length l** dividing n (k_b = n / l blocks per draw). Each draw is
+  re-studentised from its own k_b block means: se*^2 = var(block means*, ddof=1) / k_b, a
+  per-draw estimator that reflects the block structure (cf. Gotze & Kunsch 1996: the
+  studentised blockwise bootstrap needs an appropriate variance estimator; only the abstract
+  was checked). The original-sample studentiser differs between the two modes:
+  - ``block_batch``: non-overlapping batch means, se^2 = var(batch means, ddof=1) / k_b, so t
+    and t* both have denominators with about k_b - 1 degrees of freedom;
+  - ``block_overlap``: all n circular block means, se^2 = mean((C_s - theta)^2) / k_b, which is
+    exactly Var*(theta*) under the circular block bootstrap.
+  Neither is claimed valid beyond the empirical calibration recorded in the lab report.
 
 Each column is normalised by its own scale, so all statistics are invariant to positive
 rescaling of any column. That invariance is the purpose of studentisation and is tested.
@@ -46,7 +57,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-STUDENTIZE = ("bootstrap_se", "iid", "none")
+STUDENTIZE = ("bootstrap_se", "iid", "none", "block_batch", "block_overlap")
+BLOCK_STUDENTIZE = ("block_batch", "block_overlap")
 
 
 # ------------------------------------------------------------------------------------------
@@ -103,8 +115,32 @@ class BootstrapStatistics:
         return self.tstar.shape[0]
 
 
+def _block_ses(d, indices, block):
+    """(se, se_star_batch_or_overlap) helpers for the block studentisers; see module doc."""
+    n, k = d.shape
+    kb = n // block
+    draws = indices.shape[0]
+    se_star = np.empty((draws, k))
+    batch = np.empty(k)
+    overlap = np.empty(k)
+    starts = np.arange(n)[:, None] + np.arange(block)[None, :]
+    for j in range(k):
+        col = d[:, j]
+        means_star = col[indices].reshape(draws, kb, block).mean(axis=2)
+        se_star[:, j] = means_star.std(axis=1, ddof=1) / math.sqrt(kb)
+        batch[j] = col.reshape(kb, block).mean(axis=1).std(ddof=1) / math.sqrt(kb)
+        circ = col[starts % n].mean(axis=1)
+        overlap[j] = math.sqrt(np.mean((circ - col.mean()) ** 2) / kb)
+    return batch, overlap, se_star
+
+
 def bootstrap_statistics(
-    d, indices: np.ndarray, *, centre: bool = True, studentize: str = "bootstrap_se"
+    d,
+    indices: np.ndarray,
+    *,
+    centre: bool = True,
+    studentize: str = "bootstrap_se",
+    block: int | None = None,
 ) -> BootstrapStatistics:
     d = np.asarray(d, float)
     if d.ndim == 1:
@@ -116,6 +152,13 @@ def bootstrap_statistics(
     n, k = d.shape
     if indices.ndim != 2 or indices.shape[1] != n:
         raise ValueError("indices must be (B, n)")
+    if studentize in BLOCK_STUDENTIZE:
+        if block is None or block < 1 or n % block or n // block < 2:
+            raise ValueError("block studentisation needs a block length l dividing n, n/l >= 2")
+        # The per-draw estimator assumes circular-block draws made of whole blocks of length l.
+        steps = np.diff(indices.reshape(indices.shape[0], n // block, block), axis=2) % n
+        if block > 1 and not np.all(steps == 1):
+            raise ValueError("block studentisation requires circular-block indices of length l")
     w = index_counts(indices, n)
     theta = d.mean(axis=0)
     theta_star = w @ d / n
@@ -128,6 +171,9 @@ def bootstrap_statistics(
         second = w @ (d * d) / n
         var_star = np.maximum(second - theta_star**2, 0.0) * n / (n - 1)
         se_star = np.sqrt(var_star / n)
+    elif studentize in BLOCK_STUDENTIZE:
+        batch, overlap, se_star = _block_ses(d, indices, block)
+        se = batch if studentize == "block_batch" else overlap
     else:
         se = np.ones(k)
         se_star = np.ones_like(theta_star)

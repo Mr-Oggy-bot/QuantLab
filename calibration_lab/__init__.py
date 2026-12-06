@@ -7,4 +7,5 @@ a competing production engine: nothing in ``src/`` imports it. It depends only o
 scipy.
 """
 
-LAB_VERSION = "0.3.0"  # 0.2.0: fixed directions (A5), mechanism filter; 0.3.0: studentize
+LAB_VERSION = "0.4.0"  # 0.2: fixed directions, mechanism filter; 0.3: studentize;
+# 0.4: circular resampling, experimental block studentisers, N8 serially correlated null

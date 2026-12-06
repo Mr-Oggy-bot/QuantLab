@@ -69,6 +69,7 @@ def test_metadata_and_gating():
             (5, "persistent"),
             (6, "stambaugh"),
             (7, "redundant"),
+            (8, "overlapping_horizon"),
         ]
     }
     for e in ev.ENVIRONMENTS.values():
@@ -91,3 +92,17 @@ def test_generation_is_deterministic_and_order_is_randomised():
         for s in range(30)
     }
     assert len(positions) > 5
+
+
+def test_overlapping_horizon_null_scores_are_autocorrelated_as_derived():
+    """N8: corr(d_t, d_{t+j}) = phi^j (h - j) / h for j < h (single instrument, one column)."""
+    m = ev.gen_overlapping_horizon(np.random.default_rng(4), 60000, 1, 1)
+    d = m.scores[:, 0] - m.scores[:, 0].mean()
+
+    def acf(j):
+        return float(np.dot(d[:-j], d[j:]) / np.dot(d, d))
+
+    assert acf(1) == pytest.approx(0.9 * 4 / 5, abs=0.03)
+    assert acf(3) == pytest.approx(0.9**3 * 2 / 5, abs=0.03)
+    assert abs(acf(5)) < 0.03 and abs(acf(8)) < 0.03
+    assert m.candidates[0].theta == 0.0

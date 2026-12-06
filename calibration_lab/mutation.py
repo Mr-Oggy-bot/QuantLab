@@ -246,6 +246,14 @@ MUTANTS = [
         "the configured studentiser must reach the bootstrap statistics",
     ),
     (
+        "block_studentiser_strided_not_blocks",
+        R,
+        "means_star = col[indices].reshape(draws, kb, block).mean(axis=2)",
+        "means_star = col[indices].reshape(draws, block, kb).mean(axis=1)",
+        RS + "test_block_studentisers_hand_case",
+        "per-draw block means must average whole resampled blocks, not strided samples",
+    ),
+    (
         "wilson_gate_off_by_one",
         "calibration_lab/design.py",
         "if wilson_upper(mid, n) <= bound:",

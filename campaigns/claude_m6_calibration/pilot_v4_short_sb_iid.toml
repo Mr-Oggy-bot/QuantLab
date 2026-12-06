@@ -1,0 +1,35 @@
+# EXPLORATORY DIAGNOSTIC PILOT v4 (development seed; not preregistered, not confirmatory).
+# Task 3: dependence-aware studentisation. Setting "short" (L = 10, n_d = n_a = 250, N = 1);
+# resampling "stationary", studentize "iid". Grid of 12 configs = 3 settings x 4 studentisers on
+# all 8 null families (incl. the new serially correlated N8) plus A1_moderate / A1_weak.
+# PREDICTIONS, written before running:
+#  P1 "iid" (valid only for martingale-difference scores) over-rejects on N8: FWER Wilson
+#     lower bound > 0.08 in every setting.
+#  P2 the block studentisers bring N8 FWER to Wilson upper <= 0.08 at L = 10 and L = 25.
+#  P3 on the martingale-difference nulls N1-N7 the block studentisers are not worse than
+#     "bootstrap_se" (pooled FWER).
+#  P4 block studentisers lose some power on A1_weak relative to "bootstrap_se" (fewer
+#     effective degrees of freedom in the per-draw denominator).
+# Any refuted prediction is recorded as refuted. Development seed 6062026 (already seen);
+# the confirmatory seed must be different.
+name = "pilot_v4_short_sb_iid"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 1
+pool = 50
+workers = 2
+environments = ["N1_iid_gaussian", "N2_factor", "N3_garch", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "N7_redundant", "N8_overlapping_horizon", "A1_moderate", "A1_weak"]
+
+[arm]
+discovery = 250
+gap = 5
+assessment = 250
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 10.0
+dedup_corr = 0.9
+studentize = "iid"
+resampling = "stationary"
