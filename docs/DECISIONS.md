@@ -565,3 +565,29 @@ Both fixes come with new tests and mutants. The v2 reruns use the same seed, so 
 The proper per-draw long-run-variance studentiser is future work (`NOT EXECUTED`). The preregistration proposal judges the engine against truth, not against D.
 
 **D-CAL-07. Pilot batch outputs contain only what the batch produced** (runner fix da0ed8b). The first runner copied the committed v1 evidence present in the clone over the v3 batch console log. The defect is recorded in `experiments/claude_m6_calibration/batch_9823a72/README.md`. The duplicated v1 run directories were verified byte-identical and left untracked; nothing was deleted.
+
+## M6 production calibration (Claude track, agents/claude-m6-production-cal), 2026-12-06
+
+**D-CAL-08. Successor checkpoint.** The production-calibration work is on `agents/claude-m6-production-cal`, which was created from `agents/claude-m6-calibration` at `edd3681`. That branch is preserved unchanged. Codex's worktree was not modified. Nothing was merged or pushed.
+
+**D-CAL-09. Lab 0.4.0–0.5.0 add a production adapter and production arms.** The reference arms are not changed.
+* `calibration_lab/adapters/production.py` calls the subject's public API: `evaluate_calibration` (API v1) at `ffeeae8`, falling back to `evaluate_differences` at `2db1439`. It does not copy or substitute production code.
+* Arms P (production Romano–Wolf) and P_HOLM (production Holm) run after D/E on D's frozen family. Their seeds are drawn after D/E's, so the reference arms are bit-identical with or without them (`test_production_arms_do_not_perturb_reference_arms`).
+* A registered run that uses them refuses unless `QUANTLAB_SUBJECT_SRC` is the clean `subject_commit` and is the module actually imported. The subject's provenance is recorded in the manifest.
+* No new dependency.
+
+**D-CAL-10. Comparison-metric correction for bootstrap draws t\* (comparison only; no statistical threshold changed).**
+* The first shared-index comparison at `ffeeae8` reported 48 "mismatches", all in t\*: `results/claude_m6_calibration/production_comparison_ffeeae8_attempt1_elementwise_tstar.txt`, kept.
+* An elementwise relative error is ill-conditioned for centred draws near 0. The largest absolute difference was 7.5e-15, reported as a relative error of 3.3e-11 at a draw of 2.1e-5.
+* The same 1e-12 tolerance is now applied normwise, as max|a−b| / max|b|. The exceedance relations t\*_bj ≥ t_j, which the p-values depend on, must also agree exactly. That is a stronger check of what matters.
+* The p-value, decision, digest and statistic checks are unchanged. The result is 81 cases, 0 mismatches, at lab `56a6cbe` (`production_comparison_ffeeae8_lab56a6cbe.txt`).
+
+**D-CAL-11. Prerequisite probes become regression tests after independent observation of the fixes.**
+* At `ffeeae8` every strict xfail for PRQ-01 (4), PRQ-05 (4) and PRQ-03 (2) XPASSed. On Ubuntu, the F18 tests that PRQ-04 had blocked now pass.
+* The xfail markers were removed, and history comments record the commits at which each defect was observed.
+* The probe runner now resolves the clone path. A separate non-strict probe records PRQ-06: F18 refuses tracked files reached through a Windows 8.3 short-path alias. This is fail-closed.
+
+**D-CAL-12. The v5 configs were re-pinned from `2db1439` to `ffeeae8` before any v5 run.**
+* Only the `subject_commit`, the subject description and the launch-gate comment changed (`git diff 0e196e4 56a6cbe -- campaigns/claude_m6_calibration/`).
+* The design, seeds, environments, arms, (l, q, B, n) and the predictions Q1–Q4 are unchanged.
+* The launch gate (PRQ-01/03/04 resolved) was met by D-CAL-11, and the owner authorised the run.

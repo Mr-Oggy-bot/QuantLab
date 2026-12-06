@@ -319,3 +319,18 @@ not been adopted. The pinned challenge and its replay remain descriptive.
 * **A3 dedup at |corr| ≥ 0.9** leaves most proxy duplicates in place (duplicate rate 0.740, against 0.798 without dedup).
 * **A5 mechanism recovery is capped at 0.5** by construction.
 * **Literature references in the calibration documents are unverified.**
+
+## M6 production calibration limits (agents/claude-m6-production-cal), 2026-12-06
+
+The section above is kept as recorded. These updates apply to the production engine at `ffeeae8`.
+
+* **PRQ-01, PRQ-03, PRQ-04 and PRQ-05 are resolved at `ffeeae8`.** They were independently observed on Windows and Ubuntu 24.04 (`results/claude_m6_calibration/prereq_probes_*_ffeeae8_*`). The F18 and PRQ-01 bullets above describe `55af15a`/`2db1439`.
+* **PRQ-06 (Low, fail-closed, new):** on Windows, F18 refuses a clean tracked run when the project is reached through an 8.3 short-path alias, such as the default TEMP `C:\Users\WIBBLE~1\...`. Use long paths for registered runs.
+* **PRQ-02** (exec'd strings are invisible to F18) is unchanged.
+* **P-02 (High, design; measured):** family-wide abstention on a structurally zero column dominates the end-to-end `freeze_family` → `assess_family` path when there are few instruments.
+  * The setup was a null family of 20 candidates with T = 300 per partition. The family abstained in 1.000, 0.998, 0.944, 0.462 and 0.026 of replications for A = 1, 2, 3, 5 and 10.
+  * Abstention coincided with "≥ 1 candidate zeroed on every instrument" in 500/500 replications per cell.
+  * With a single true signal at IC ≈ 0.1, power was 0.000 for A ≤ 3.
+  * Source: `results/claude_m6_calibration/e2e_abstention_ffeeae8_lab1bdce9b.txt`.
+  * The low null FWER (≤ 0.006) in this path comes from abstention, not size control. Whether a constrained zero fit is a per-hypothesis non-rejection or a family numerical failure is a production decision for the owner and Codex. The lab has not changed it.
+* **The lab's DGPs do not exercise the validation fit.** Arms P and P_HOLM calibrate `evaluate_calibration` on supplied differences. They do not calibrate the full `assess_family` path, whose behaviour is shown by the P-02 experiment above.
