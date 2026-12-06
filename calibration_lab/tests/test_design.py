@@ -72,4 +72,4 @@ def test_joint_e1_e2_reduces_to_known_cases():
         prod *= gate_pass_probability(p, 500)
     assert abs(joint_e1_e2(rates, 500, 0.08, 0.999) - prod) < 1e-12
     # Adding the pooled requirement can only lower acceptance.
-    assert joint_e1_e2([0.06] * 8, 2000) <= prod**0 * gate_pass_probability(0.06, 2000) ** 8
+    assert joint_e1_e2([0.06] * 8, 2000) <= gate_pass_probability(0.06, 2000) ** 8

@@ -41,6 +41,7 @@ Literature references are **unverified** (AGENTS.md §1): Stambaugh (1999), Poli
 | N5_persistent | supported_slow | AR(1) candidates with φ = 0.98; iid returns | d is a martingale difference whose variance drifts slowly |
 | N6_stambaugh | supported_slow | φ = 0.98; u_j = √0.8 U + √0.2 v_j; r = σ(−0.9 U_{t+1} + …), so corr(u_j, e) = −0.805 | s_t uses innovations up to t, and r_{t+1} uses only time-(t+1) innovations |
 | N7_redundant | supported | 3 null latents with near-duplicate expressions (loadings 0.95 and 0.8, sign(q), q³/√15) | Independent of returns. Strong cluster dependence across hypotheses |
+| N8_overlapping_horizon (lab 0.4.0) | supported | AR(1) candidates, φ = 0.9, unit variance; target R_{t,5} = (r_{t+1} + … + r_{t+5})/√5 with r iid N(0, σ²) | Candidates are independent of returns, so θ = 0 exactly. **The scores are not martingale differences.** corr(d_t, d_{t+j}) = 0.9^j (5 − j)/5 for j < 5 and 0 for j ≥ 5, so the long-run variance is 4.258 × Var(d) and an iid studentiser understates the SE by a factor of about 2.06. Tested in `test_overlapping_horizon_null_scores_are_autocorrelated_as_derived` |
 
 ### Stress: reported, never gating
 

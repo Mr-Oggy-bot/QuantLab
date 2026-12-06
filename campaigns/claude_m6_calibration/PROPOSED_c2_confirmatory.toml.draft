@@ -1,0 +1,51 @@
+# DRAFT - NOT FROZEN - NOT A PREREGISTRATION. See docs/calibration/PREREGISTRATION_PROPOSAL_M6_C2.md.
+# Supersedes PROPOSED_c1_confirmatory.toml.draft (kept as history). The .draft suffix keeps the
+# harness from loading it; the harness also refuses stage = "confirmatory" by design.
+# Must not be frozen before the v5 production pilot has been run and reviewed (gated on
+# PRQ-01/03/04). Values marked TBD are fixed at freeze from v5 development evidence only.
+name = "c2_confirmatory_PROPOSED"
+stage = "proposal"
+root_seed = "DERIVED at freeze: int(sha256('QuantLab M6 C2 confirmatory' + freeze_commit)[:16], 16) mod 2**63; never 6062026"
+replications = 2000
+instruments = 10
+pool = 50
+workers = 2
+subject_commit = "TBD: a commit that fixes PRQ-01/03/04 and passes calibration_lab.compare_production"
+arms = ["C", "D", "P", "P_HOLM"]
+gating_nulls = ["N1_iid_gaussian", "N2_factor", "N3_garch", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "N7_redundant", "N8_overlapping_horizon"]
+report_only_stress = ["S1_break", "S2_regime", "S3_stambaugh_insample_demeaned"]
+alternatives = ["A1_weak", "A1_moderate", "A1_strong", "A2_interaction", "A3_redundant_true", "A4_incremental", "A5_costs", "A6_mixture", "A7_outside_grammar", "A8_interaction_not_offered"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20              # = production MAX_TESTS
+alpha = 0.05
+fdr_q = 0.10
+draws = 999              # B; v5 compares 499
+mean_block = 5.0         # comparator D only
+dedup_corr = 0.9
+production_method = "moving"
+production_block = "TBD from v5: one of 5, 10, 25"
+production_lag = "TBD from v5: one of 2, 5, 12 (paired with the block)"
+production_span = 0
+
+[criteria.error_control]
+E1_every_family_wilson_upper_max = 0.08     # each family individually; one failure fails the run
+E2_pooled_gating_wilson_upper_max = 0.065   # supplementary; can never rescue an E1 failure
+abstention_every_family_wilson_upper_max = 0.01  # else that family (and the run) is inconclusive
+
+[criteria.power]
+P1_A1_moderate_power_any_min = 0.90
+P2_A6_mechanism_recovery_min = 0.90
+P3_A2_power_any_min = 0.90
+P4_paired_lower_bound_vs_holm_min = -0.02
+P4_comparators = ["C", "P_HOLM"]
+P4_environments = ["A1_moderate", "A3_redundant_true", "A4_incremental", "A6_mixture"]
+P4_paired_method = "TBD at freeze: Newcombe paired or replication bootstrap"
+
+[declared_limitations]
+A1_weak = "weak-signal power limitation (predicted 0.18-0.56; pilot D 0.195); no criterion; may not be added after execution"
+A7_A8 = "size checks; flag if Wilson upper > 0.08"
+dependence_span = "declared 0 for all families; N8 true span 4 (deliberate)"

@@ -1,0 +1,21 @@
+SUBJECT 2db14394016367fbb529188a8b1205baaa4b77cc LAB 0e196e46644203fe0cba26b54840f9d9b2ecee81
+COMMAND PYTHONPATH=<subject>/src;. python -c <below>
+import numpy as np
+from calibration_lab.adapters.production import ProductionEngine
+x = np.random.default_rng(1).normal(size=(500, 20)) + np.r_[0.5, np.zeros(19)]
+e = ProductionEngine(method='moving', block=10, lag=5)
+print('no zero column :', e.run(x, alpha=0.05, draws=199, seed=3).rejected.sum(), e.last.decision.value)
+x[:, 7] = 0.0
+r = e.run(x, alpha=0.05, draws=199, seed=3)
+print('one zero column:', r.rejected.sum(), e.last.decision.value, '|', e.last.reason)
+for A in (1, 2, 3, 5, 10):
+    q = 0.5 ** A
+    print(f'derived null P(family abstains), k=20, A={A}: {1 - (1 - q) ** 20:.3f}  (per-candidate all-slopes-clamped prob 0.5^A = {q:.4f}; independence and symmetry assumed)')
+OUTPUT
+no zero column : 1 inconclusive
+one zero column: 0 numerical_failure | nonpositive or nonfinite long-run variance
+derived null P(family abstains), k=20, A=1: 1.000  (per-candidate all-slopes-clamped prob 0.5^A = 0.5000; independence and symmetry assumed)
+derived null P(family abstains), k=20, A=2: 0.997  (per-candidate all-slopes-clamped prob 0.5^A = 0.2500; independence and symmetry assumed)
+derived null P(family abstains), k=20, A=3: 0.931  (per-candidate all-slopes-clamped prob 0.5^A = 0.1250; independence and symmetry assumed)
+derived null P(family abstains), k=20, A=5: 0.470  (per-candidate all-slopes-clamped prob 0.5^A = 0.0312; independence and symmetry assumed)
+derived null P(family abstains), k=20, A=10: 0.019  (per-candidate all-slopes-clamped prob 0.5^A = 0.0010; independence and symmetry assumed)
