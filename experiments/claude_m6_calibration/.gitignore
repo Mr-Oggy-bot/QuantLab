@@ -2,3 +2,6 @@
 # records_sha256 and runs regenerate deterministically from (config, seed, commit).
 */records.jsonl
 batch_*/*/records.jsonl
+# Byte-identical duplicates of the committed v1 runs copied by the defective first runner
+# (see batch_9823a72/README.md); kept on disk, not tracked twice.
+batch_9823a72/*_pilot_v1_*/
