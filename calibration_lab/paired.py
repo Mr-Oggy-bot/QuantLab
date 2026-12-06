@@ -32,10 +32,11 @@ def _load(path, arm):
     return out
 
 
-def _event(rec):
-    if rec["true_nulls"] == rec["family"]:  # every frozen hypothesis is null
-        return rec["V"] >= 1, "FWER"
-    return rec["S"] >= 1, "power_any"
+def _event(rec, null_env):
+    # A null environment has every frozen hypothesis null in every replication. In an
+    # alternative environment the event is any true rejection, counted over all replications
+    # (unconditional; a replication that froze no false null counts as no detection).
+    return (rec["V"] >= 1, "FWER") if null_env else (rec["S"] >= 1, "power_any")
 
 
 def compare(path_a, arm_a, path_b, arm_b):
@@ -45,8 +46,9 @@ def compare(path_a, arm_a, path_b, arm_b):
     lines = []
     for env in sorted({k[0] for k in a}):
         keys = sorted(k for k in a if k[0] == env)
-        ea = [_event(a[k]) for k in keys]
-        eb = [_event(b[k]) for k in keys]
+        null_env = all(a[k]["true_nulls"] == a[k]["family"] for k in keys)
+        ea = [_event(a[k], null_env) for k in keys]
+        eb = [_event(b[k], null_env) for k in keys]
         kinds = {x[1] for x in ea} | {x[1] for x in eb}
         kind = kinds.pop() if len(kinds) == 1 else "mixed"
         ya, yb = [x[0] for x in ea], [x[0] for x in eb]
