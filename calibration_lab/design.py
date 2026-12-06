@@ -106,6 +106,18 @@ def replications_for_halfwidth(p: float, halfwidth: float, z: float = 1.95996398
         r += 10
 
 
+def contains_nominal_probability(true_rate: float, n: int, nominal: float = 0.05) -> float:
+    """P(the Wilson 95% interval of X ~ Bin(n, true_rate) contains ``nominal``): the M6
+    acceptance wording 'empirical size within MC error of nominal', per family."""
+    xs = [x for x in range(n + 1) if wilson(x, n)[0] <= nominal <= wilson(x, n)[1]]
+    return float(sum(binom.pmf(x, n, true_rate) for x in xs))
+
+
+def at_least(k: int, families: int, p: float) -> float:
+    """P(at least k of ``families`` independent families pass), each passing w.p. p."""
+    return float(binom.sf(k - 1, families, p))
+
+
 def report() -> str:
     lines = []
     w = lines.append
@@ -170,6 +182,25 @@ def report() -> str:
                 f"m={m}: {assessment_power(ic, 10, 500, 0.05 / m):.3f}" for m in (1, 5, 20, 50, 100)
             )
         )
+    w("")
+    w("## 6. Pooled gate over F = 7 gating families (all at the same true FWER p)")
+    w("P(pass) = P(Wilson95 upper of the pooled count <= bound), n = 7 R")
+    rates = (0.04, 0.05, 0.055, 0.06, 0.065, 0.07)
+    w("R     bound   " + "  ".join(f"p={p:.3f}" for p in rates))
+    for n in (500, 1000, 2000):
+        for bound in (0.06, 0.065, 0.07):
+            w(
+                f"{n:<5} {bound:<6}  "
+                + "  ".join(f"{gate_pass_probability(p, 7 * n, bound):7.3f}" for p in rates)
+            )
+    w("")
+    w("## 7. 'Size within MC error' (Wilson 95% contains 0.05), per family and >= 3 of 7")
+    w("R     " + "  ".join(f"p={p:.3f}" for p in rates))
+    for n in (500, 1000, 2000):
+        per = [contains_nominal_probability(p, n) for p in rates]
+        w(f"{n:<5} per-family " + "  ".join(f"{q:7.3f}" for q in per))
+        w(f"{n:<5} >=3 of 7   " + "  ".join(f"{at_least(3, 7, q):7.3f}" for q in per))
+        w(f"{n:<5} all 7      " + "  ".join(f"{at_least(7, 7, q):7.3f}" for q in per))
     return "\n".join(lines) + "\n"
 
 

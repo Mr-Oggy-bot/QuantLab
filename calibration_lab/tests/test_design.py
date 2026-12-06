@@ -49,3 +49,12 @@ def test_assessment_power_hand_value():
     """lambda = 0.05 sqrt(10 * 500 / 1.0025) = 3.531; power at alpha .05: Phi(3.531 - 1.645)."""
     lam = 0.05 * np.sqrt(5000 / 1.0025)
     assert dz.assessment_power(0.05, 10, 500, 0.05) == pytest.approx(norm.cdf(lam - norm.isf(0.05)))
+
+
+def test_contains_nominal_probability_matches_monte_carlo():
+    rng = np.random.default_rng(3)
+    n, p, reps = 300, 0.06, 20000
+    xs = rng.binomial(n, p, size=reps)
+    hits = np.mean([wilson(int(x), n)[0] <= 0.05 <= wilson(int(x), n)[1] for x in xs])
+    assert dz.contains_nominal_probability(p, n) == pytest.approx(hits, abs=0.015)
+    assert dz.at_least(3, 7, 1.0) == 1.0 and dz.at_least(1, 1, 0.3) == pytest.approx(0.3)
