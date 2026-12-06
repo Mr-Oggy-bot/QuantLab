@@ -1,0 +1,11 @@
+﻿SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: C:/Users/wibblebonk/.venvs/quantlab/Scripts/python.exe -m quantlab verify C:\Projects\QuantLab-Integration\results\m6\blocker_windows_final\registered_smoke\20261206T104335417857Z_m0_null_market_smoke_fd9bac18\manifest.json
+[PASS] config_hash_matches
+[PASS] seed_matches_config
+[PASS] generator_version_matches
+[PASS] regenerated_returns_hash_matches
+[PASS] regenerated_signals_hash_matches
+[PASS] dataset_hash_matches
+[PASS] ground_truth_matches
+VERIFIED
+EXIT: 0

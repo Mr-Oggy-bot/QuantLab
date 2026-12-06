@@ -1,0 +1,6 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/integration/test_partition_lineage.py -k m5_direction
+....                                                                     [100%]
+4 passed, 7 deselected in 1.02s
+wall_seconds=1.55 peak_RSS_KiB=122592
+EXIT: 0

@@ -1,0 +1,5 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: env -u PYTHONPATH /tmp/quantlab-m6-pinned.anKi8iHy/fresh/bin/python -m pip check
+No broken requirements found.
+wall_seconds=0.36 peak_RSS_KiB=46152
+EXIT: 0

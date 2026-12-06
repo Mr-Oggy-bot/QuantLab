@@ -1,0 +1,4 @@
+ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: python /mnt/c/Projects/QuantLab-Integration/scripts/m6_verify_m5_direction.py /tmp/m6-claude-direction.SjeET90i/audit/audit_lab/tests/test_reaudit_7eec382.py
+.......                                                                  [100%]
+7 passed, 13 deselected in 1.53s

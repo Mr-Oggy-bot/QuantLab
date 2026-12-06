@@ -154,8 +154,9 @@ and validated scope remain required for any M6 acceptance decision.
 ## Public calibration API v1
 
 Published for lab integration against candidate checkpoint
-`2db14394016367fbb529188a8b1205baaa4b77cc`. The implementation will be exposed
-as `quantlab.falsification.calibration`. Use its public imports for the lab adapter.
+`2db14394016367fbb529188a8b1205baaa4b77cc`. The verified public API is exposed
+as `quantlab.falsification.calibration` at `ffeeae8403f1b52ec781c3558501ca663ecaf5cc`.
+Use the public imports for the lab adapter. [Calibration-ready handoff](CODEX_M6_CALIBRATION_READY.md)
 
 | Public name | Contract |
 |---|---|

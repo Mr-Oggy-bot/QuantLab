@@ -1,0 +1,6 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: env QUANTLAB_PREREQ_SUBJECT=/tmp/quantlab-m6-pinned.anKi8iHy/subject /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q --runxfail /tmp/quantlab-m6-pinned.anKi8iHy/lab/calibration_lab/prereq_tests
+.................                                                        [100%]
+17 passed in 12.27s
+wall_seconds=12.71 peak_RSS_KiB=123052
+EXIT: 0

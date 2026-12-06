@@ -1,0 +1,6 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/integration/test_executable_provenance.py tests/test_m6_calibration_api.py
+........                                                                 [100%]
+8 passed in 10.01s
+wall_seconds=13.48 peak_RSS_KiB=129084
+EXIT: 0

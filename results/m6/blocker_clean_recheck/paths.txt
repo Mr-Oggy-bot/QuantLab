@@ -1,0 +1,4 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: git diff --exit-code 55af15a HEAD -- experiments campaigns
+wall_seconds=0.00 peak_RSS_KiB=5048
+EXIT: 0

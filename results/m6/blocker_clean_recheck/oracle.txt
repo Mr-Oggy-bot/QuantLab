@@ -1,0 +1,5 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: env PYTHONPATH=/tmp/quantlab-m6-pinned.anKi8iHy/subject/src:/tmp/quantlab-m6-pinned.anKi8iHy/lab /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m6_verify_reference.py
+INDEPENDENT REFERENCE MATCH: 480 probability vectors and finite maxT matrices; 20 public-API panels with matched joint draws for per-draw HAC and experimental iid
+wall_seconds=1.45 peak_RSS_KiB=109264
+EXIT: 0

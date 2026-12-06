@@ -1,0 +1,6 @@
+﻿SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: C:/Users/wibblebonk/.venvs/quantlab/Scripts/python.exe -c import sys, _ctypes; print(sys.version); print(sys.base_prefix); print(_ctypes.__file__)
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+C:\Users\wibblebonk\AppData\Local\Programs\Python\Python312
+C:\Users\wibblebonk\AppData\Local\Programs\Python\Python312\DLLs\_ctypes.pyd
+EXIT: 0

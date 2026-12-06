@@ -1,0 +1,3 @@
+COMMAND: cmp candidate and remediated default per-draw HAC receipts
+DEFAULT HAC REPLAY MATCHES: moving-block and stationary statistics, p-values and draw digests
+3827822f87a03aaacb9efcd48f38b441546d5e4f2e62c7fee3b6414afd9e6f0c  /tmp/quantlab-m6-replay.WztHKrGW/ffeeae8403f1b52ec781c3558501ca663ecaf5cc.json

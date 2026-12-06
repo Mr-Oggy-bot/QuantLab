@@ -1,7 +1,8 @@
 # QuantLab M6 calibration handoff
 
 The original production candidate is `2db14394016367fbb529188a8b1205baaa4b77cc`.
-The independent reference and exploratory report are at
+Use `ffeeae8403f1b52ec781c3558501ca663ecaf5cc` for the production engine and
+public API in independent calibration. The independent reference and exploratory report are at
 `edd3681` on `agents/claude-m6-calibration`. The blocker remediation adds a
 versioned public API, label lineage and portable runtime provenance. Formal
 M6 acceptance remains withheld.
@@ -75,7 +76,18 @@ project inputs and installed distribution files. It records approved startup
 hooks and rejects untracked project and external executable files. Registered
 execution requires an approved interpreter and tracked inputs. Use the
 manifest-bearing registered smoke in the verification directory to confirm
-the environment before a future campaign. [Clean verification](../results/m6/blocker_clean/)
+the environment before a future campaign. [Clean WSL2 verification](../results/m6/blocker_clean_recheck/)
+[Clean Windows smoke](../results/m6/blocker_windows_final/)
+
+The unchanged `72db8ac` audit records `12 failed, 122 passed, 13 xfailed`
+against the new input contract. The failures comprise obsolete observations of
+the RA-01 and RA-03 defects, strict XPASS for their corrected behavior, and
+M5-05 fixtures that pass one undivided view into both phases. Running the
+original M5-05 assertions with typed partition fixtures returned `9 passed,
+28 deselected, 1 xfailed`. The expected failure is the old claim that a reversed
+assessment keeps a high discovery objective. The `edd3681` prerequisite suite
+run with `--runxfail` passed every test. [Original audit output](../results/m6/blocker_clean_recheck/claude_original.txt)
+[M5-05 fixture adapter results](../results/m6/blocker_clean_recheck/claude_m5_direction_full.txt)
 
 Independent empirical size, strong control under mixed nulls, and power for
 the actual production estimator remain open. Confirmatory settings remain

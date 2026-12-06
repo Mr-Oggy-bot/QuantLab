@@ -656,3 +656,38 @@ joint resampling indices. Bartlett HAC remains the production default. Empirical
 calibration and confirmatory runs remain open.
 [Calibration contract](coordination/CODEX_M6_STATISTICAL_CONTRACT.md)
 [Reviewer handoff](coordination/CODEX_M6_CALIBRATION_READY.md)
+
+### Clean checkpoint verification
+
+The exact production candidate with the blockers remediated and the directional
+fixture corrected is `ffeeae8403f1b52ec781c3558501ca663ecaf5cc`. The preceding
+clean run exposed a coincident zero label in the directional fixture. The
+fixture now uses a constant shift that preserves the correlations, and the
+failed precursor is retained. [First clean run](results/m6/blocker_clean/regression.txt)
+
+In a clean WSL2 clone, `python -m pytest` returned `416 passed in 49.74s`.
+`python -m pytest -q audit_lab/tests` returned `80 passed in 1.82s`. Claude's
+`edd3681` prerequisite probe command returned `17 passed in 12.27s` with
+`--runxfail`. The raw `72db8ac` audit returned `12 failed, 122 passed, 13
+xfailed in 11.12s`. The M5-05 fixture adapter ran the same assertions with the
+typed partition API and returned `9 passed, 28 deselected, 1 xfailed in 1.54s`.
+[Clean WSL2 logs](results/m6/blocker_clean_recheck/)
+
+`python scripts/m6_mutations.py` returned `M6 MUTANTS DETECTED: 5/5`.
+`python scripts/audit_remediation_mutations.py` returned `AUDIT REMEDIATION
+MUTANTS DETECTED: 14/14`, including all three new label-reuse mutations.
+`python scripts/m5_mutations.py` returned `M5 MUTANTS DETECTED: 12/12`.
+The independent reference comparison matched common finite matrices and
+per-draw statistics through the public API. The cross-commit engineering
+replay matched the original default HAC numerical receipts byte for byte.
+[Oracle comparison](results/m6/blocker_clean_recheck/oracle.txt)
+[Default HAC replay](results/m6/blocker_clean_recheck/default_hac_replay.txt)
+
+`python -m quantlab run configs/m0_null_market_smoke.toml --official --no-data`
+produced `20261206T104439267406Z_m0_null_market_smoke_fd9bac18` in WSL2 and
+`20261206T104335417857Z_m0_null_market_smoke_fd9bac18` on Windows. Both
+`quantlab verify` commands returned `VERIFIED`. The manifests record Ubuntu's
+distribution-owned startup hook and the Windows base interpreter's native
+extension. The isolated WSL2 wheel import returned `M6 PUBLIC API v1 IMPORTED
+FROM FRESH WHEEL`. No production size or power calibration and no confirmatory
+trials were executed. [Windows final logs](results/m6/blocker_windows_final/)

@@ -1,0 +1,22 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m quantlab run configs/m0_null_market_smoke.toml --official --no-data --experiments-dir /mnt/c/Projects/QuantLab-Integration/results/m6/blocker_clean_recheck/registered_smoke
+run_id: 20261206T104439267406Z_m0_null_market_smoke_fd9bac18
+manifest: /mnt/c/Projects/QuantLab-Integration/results/m6/blocker_clean_recheck/registered_smoke/20261206T104439267406Z_m0_null_market_smoke_fd9bac18/manifest.json
+summary_statistics (descriptive only):
+{
+  "kind": "descriptive_only",
+  "n_periods": 2520,
+  "n_assets": 20,
+  "n_signals": 50,
+  "pooled_return_mean": 1.189379844193426e-05,
+  "pooled_return_std": 0.009991806215619603,
+  "mean_lag1_return_autocorrelation": -0.017453935423290688,
+  "mean_ic_by_signal_min": -0.009556164220147378,
+  "mean_ic_by_signal_max": 0.013351549684084748,
+  "largest_abs_mean_ic_signal": 43,
+  "largest_abs_mean_ic_value": 0.013351549684084748,
+  "approx_null_se_of_mean_ic": 0.004455238095399737,
+  "mean_pairwise_return_correlation": 0.2952744580364705
+}
+wall_seconds=12.99 peak_RSS_KiB=118836
+EXIT: 0

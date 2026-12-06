@@ -1,0 +1,57 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/quantlab-m6-pinned.anKi8iHy/subject
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.28
+collected 416 items
+
+tests/backtest/test_accounting_handcalc.py ....................          [  4%]
+tests/backtest/test_defects.py .......                                   [  6%]
+tests/backtest/test_metrics.py .............                             [  9%]
+tests/backtest/test_oracle_agreement.py ................................ [ 17%]
+...........                                                              [ 19%]
+tests/backtest/test_phantom_alpha_analysis.py ...                        [ 20%]
+tests/backtest/test_splits.py ....                                       [ 21%]
+tests/backtest/test_strategies.py ..                                     [ 22%]
+tests/backtest/test_timing_and_leakage.py ..............                 [ 25%]
+tests/integration/test_audit_remediation.py ..............               [ 28%]
+tests/integration/test_executable_provenance.py ....                     [ 29%]
+tests/integration/test_m2_datasets.py ...                                [ 30%]
+tests/integration/test_m2_m5.py ............                             [ 33%]
+tests/integration/test_m6_prerequisites.py ...                           [ 34%]
+tests/integration/test_partition_lineage.py ...........                  [ 36%]
+tests/integration/test_provenance.py .....                               [ 37%]
+tests/integration/test_run_and_verify.py .......                         [ 39%]
+tests/leakage/test_timing.py ...                                         [ 40%]
+tests/mathematical/test_closed_forms.py ...............                  [ 43%]
+tests/property_based/test_generator_properties.py .....                  [ 45%]
+tests/statistical/test_null_market.py ................                   [ 49%]
+tests/statistical/test_planted_signal.py ..........                      [ 51%]
+tests/test_calibration.py .                                              [ 51%]
+tests/test_correlated_predictive.py .......                              [ 53%]
+tests/test_execution_costs.py ............                               [ 56%]
+tests/test_factor_market.py ..............                               [ 59%]
+tests/test_final_leakage_audit.py ..                                     [ 60%]
+tests/test_garch_market.py .............                                 [ 63%]
+tests/test_hypothesis_registry.py ...                                    [ 63%]
+tests/test_m2_temporal.py ...............                                [ 67%]
+tests/test_m4_arch.py ...                                                [ 68%]
+tests/test_m4_research.py ...............                                [ 71%]
+tests/test_m5_discovery.py ..............                                [ 75%]
+tests/test_m6_calibration_api.py ....                                    [ 76%]
+tests/test_m6_falsification.py ............                              [ 79%]
+tests/test_pilot_evidence.py .                                           [ 79%]
+tests/test_regime_market.py ...............                              [ 82%]
+tests/test_resampling.py ...........                                     [ 85%]
+tests/test_stochastic_volatility.py ............                         [ 88%]
+tests/test_structural_break.py .........                                 [ 90%]
+tests/test_truth_and_boundary.py ........                                [ 92%]
+tests/unit/test_config.py .....................                          [ 97%]
+tests/unit/test_determinism.py ..........                                [100%]
+
+============================= 416 passed in 49.74s =============================
+wall_seconds=53.55 peak_RSS_KiB=292488
+EXIT: 0

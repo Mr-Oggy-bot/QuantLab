@@ -1,0 +1,28 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: env -u PYTHONPATH /tmp/quantlab-m6-pinned.anKi8iHy/fresh/bin/python -m pip install --disable-pip-version-check --timeout 12 --retries 1 --constraint requirements-linux-oracle.txt /tmp/quantlab-m6-pinned.anKi8iHy/wheels/quantlab-0.0.1-py3-none-any.whl
+Processing /tmp/quantlab-m6-pinned.anKi8iHy/wheels/quantlab-0.0.1-py3-none-any.whl
+Collecting numpy>=2.0 (from quantlab==0.0.1)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy>=1.13 (from quantlab==0.0.1)
+  Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting pydantic>=2.7 (from quantlab==0.0.1)
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.7->quantlab==0.0.1)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.7->quantlab==0.0.1)
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic>=2.7->quantlab==0.0.1)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.7->quantlab==0.0.1)
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Installing collected packages: typing-extensions, numpy, annotated-types, typing-inspection, scipy, pydantic-core, pydantic, quantlab
+Successfully installed annotated-types-0.8.0 numpy-2.5.5 pydantic-2.14.4 pydantic-core-2.50.5 quantlab-0.0.1 scipy-1.18.1 typing-extensions-4.16.0 typing-inspection-0.4.5
+wall_seconds=8.98 peak_RSS_KiB=147208
+EXIT: 0

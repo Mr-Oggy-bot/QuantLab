@@ -1,0 +1,5 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: env -u PYTHONPATH /tmp/quantlab-m6-pinned.anKi8iHy/fresh/bin/python -I -c from\ quantlab.falsification.calibration\ import\ API_VERSION\;\ assert\ API_VERSION\ ==\ \"1\"\;\ print\(\"M6\ PUBLIC\ API\ v1\ IMPORTED\ FROM\ FRESH\ WHEEL\"\)
+M6 PUBLIC API v1 IMPORTED FROM FRESH WHEEL
+wall_seconds=0.86 peak_RSS_KiB=109808
+EXIT: 0

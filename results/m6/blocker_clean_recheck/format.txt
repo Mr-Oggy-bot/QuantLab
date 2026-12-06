@@ -1,0 +1,5 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff format --check src tests
+130 files already formatted
+wall_seconds=0.07 peak_RSS_KiB=31112
+EXIT: 0
