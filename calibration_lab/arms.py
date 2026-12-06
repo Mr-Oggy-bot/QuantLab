@@ -357,8 +357,8 @@ def run_arms(
                 direction,
                 res.rejected,
                 res.abstained,
-                np.full(sel.size, np.nan),
-                False,
+                res.lower_bounds if res.lower_bounds is not None else np.full(sel.size, np.nan),
+                res.lower_bounds is not None,  # production max-T simultaneous bounds (API v1)
                 status,
             )
             out[name].seconds = time.process_time() - t0 + freeze_seconds

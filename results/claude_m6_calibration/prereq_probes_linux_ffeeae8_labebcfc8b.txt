@@ -1,0 +1,36 @@
+LAB_CLONE_HEAD ebcfc8b3bad703de34e767a69e9d4ccb2a200cce
+EXIT 1
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider -rxXfs --tb=line /home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests
+...FFFF.......FFF.F...............                                       [100%]
+=================================== FAILURES ===================================
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01: row fingerprints hash all fields together; a superset adding one signal column reuses every discovery return row undetected
+[XPASS(strict)] PRQ-01: row fingerprints hash all 
+[XPASS(strict)] PRQ-01: rescaling an input the candidate does not use changes the fingerprint; discovery labels are reused undetected
+[XPASS(strict)] PRQ-01: rescaling an input the can
+[XPASS(strict)] PRQ-01: removing an unused signal column changes the fingerprint; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: removing an unused signal 
+[XPASS(strict)] PRQ-01: rescaling the used input changes the fingerprint but not the scale-free IC; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: rescaling the used input c
+=========================== short test summary info ============================
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-discovery]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-validation]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-discovery]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-validation]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_extra_signal_column]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_rescaled]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_column_removed]
+FAILED ../../../home/wibblebonk/m6cal_prq_ebcfc8b/calibration_lab/prereq_tests/test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_used_signal_rescaled]
+8 failed, 26 passed in 13.68s
+PYTEST_EXIT 1
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths

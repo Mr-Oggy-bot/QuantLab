@@ -1,0 +1,42 @@
+ENV TMP=TEMP=C:/Users/wibblebonk/AppData/Local/Temp/claude/s/696678568741/scratchpad/tmp_long (long path; the default TEMP C:/Users/WIBBLE~1/... is an 8.3 short path, see prereq_probes_windows_ffeeae8_labebcfc8b.txt)
+audes696678568741scratchpad	mp_long (long path; the default TEMP C:UsersWIBBLE~1... is an 8.3 short path, see prereq_probes_windows_ffeeae8_labebcfc8b.txt)
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+STATUS_BEFORE 0 changed paths
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest -q -p no:cacheprovider -rxXfs --tb=line C:\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests
+...FFFF.......FFF.F.........F....F                                       [100%]
+================================== FAILURES ===================================
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01: row fingerprints hash all fields together; a superset adding one signal column reuses every discovery return row undetected
+[XPASS(strict)] PRQ-01: row fingerprints hash all 
+[XPASS(strict)] PRQ-01: rescaling an input the candidate does not use changes the fingerprint; discovery labels are reused undetected
+[XPASS(strict)] PRQ-01: rescaling an input the can
+[XPASS(strict)] PRQ-01: removing an unused signal column changes the fingerprint; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: removing an unused signal 
+[XPASS(strict)] PRQ-01: rescaling the used input changes the fingerprint but not the scale-free IC; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: rescaling the used input c
+[XPASS(strict)] PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+[XPASS(strict)] PRQ-03: on a Windows venv the base
+[XPASS(strict)] PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+[XPASS(strict)] PRQ-03: on a Windows venv the base
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-discovery]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-validation]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-discovery]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-validation]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_extra_signal_column]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_rescaled]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_column_removed]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_used_signal_rescaled]
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_tracked_clean_imports_are_accepted
+FAILED ..\..\..\..\..\..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_residual_code_executed_from_a_string_is_not_seen
+10 failed, 24 passed in 33.73s
+PYTEST_EXIT 1
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths

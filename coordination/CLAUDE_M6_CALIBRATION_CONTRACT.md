@@ -66,9 +66,17 @@ The engine runs on the lab's environments with its own resampling seed. The lab 
 * Prerequisite probes (`calibration_lab/prereq_tests/`). Current findings against `55af15a`: PRQ-01 to PRQ-04. See the handoff.
 * Measured costs and power calculations (see the calibration report).
 
-## 4. Adapter (deferred)
+## 4. Adapter (implemented against `m6-v1`, subject 2db1439)
 
-The lab will add `calibration_lab/adapters/production.py` once the engine's public API exists. It will call the public API only. Until then, `NOT EXECUTED`: no production engine has been calibrated by this lab.
+`calibration_lab/adapters/production.py` calls only `quantlab.falsification.testing.evaluate_differences`, with the subject's own `TestPlan` and `BootstrapPlan`. See `docs/calibration/M6_PRODUCTION_CALIBRATION.md` §2.
+
+* **External indices (§2.1).** The production API does not accept them. **The exact comparison is nevertheless achieved** by replay: `adapters/production_compare.py` regenerates indices from the documented law without importing production code, and requires the production `bootstrap_indices_sha256` to match. At 2db1439: 33 end-to-end cases, 0 mismatches. This depends on the index law staying as documented. **Request to Codex:** expose an index-matrix test hook, so the comparison holds by contract rather than by replay.
+* **Differences from §2.1 conventions** (all reported; none is an error):
+  * per-draw Bartlett-HAC studentisation;
+  * family-wide abstention on any degenerate column;
+  * no simultaneous lower bounds;
+  * non-circular moving blocks with exact centring.
+* **Calibration (§2.2): NOT EXECUTED.** Pilot v5 is committed and gated on PRQ-01/03/04 and the new PRQ-05.
 
 ## 5. Change control
 

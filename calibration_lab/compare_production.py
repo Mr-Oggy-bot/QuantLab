@@ -53,6 +53,43 @@ def kernel_checks(tst) -> list[str]:
     return bad
 
 
+def shared_index_cases():
+    """Calibration API v1: production consumes the lab's own joint index matrix."""
+    from .adapters.production import load_calibration
+
+    if load_calibration() is None:
+        print("SHARED INDICES: subject has no calibration API (NOT EXECUTED)")
+        return 0, []
+    cases, failures = 0, []
+    designs = (
+        ("stationary_sb10", lambda n, b, r: rs.stationary_bootstrap_indices(n, 10.0, b, r)),
+        ("circular_l10", lambda n, b, r: rs.circular_block_indices(n, 10, b, r)),
+        ("iid", lambda n, b, r: rs.iid_indices(n, b, r)),
+    )
+    modes = ("hac_bartlett_per_draw", "iid_per_draw_experimental")
+    for (e, env), (dname, gen), mode, adj in itertools.product(
+        enumerate(ENVS), designs, modes, ADJUST
+    ):
+        rng = np.random.default_rng(2000 + e)
+        x = ENVIRONMENTS[env](rng, 600, 3, 20).scores
+        x = x * np.where(x.mean(axis=0) >= 0, 1.0, -1.0)  # fixture orientation only
+        idx = gen(600, 199, rng)
+        # Uniform-marginal index laws (stationary, circular, iid) are centred by the sample
+        # mean, which is production's rule for its stationary plan; lag 5 < block 10.
+        eng = ProductionEngine(
+            method="stationary", block=10, lag=5, adjustment=adj, studentize=mode
+        )
+        bad, info = pc.compare_shared(eng, x, idx, alpha=0.05)
+        cases += 1
+        print(
+            f"SHARED {env} {dname} {mode} {adj}: decision={info['decision']} "
+            f"rejected={info['rejected']} worst_rel={max(info['worst'].values()):.2e} "
+            f"{'OK' if not bad else 'MISMATCH ' + '; '.join(bad)}"
+        )
+        failures += [f"shared {env}/{dname}/{mode}/{adj}: {b}" for b in bad]
+    return cases, failures
+
+
 def main() -> int:
     tst = load_subject()
     failures = kernel_checks(tst)
@@ -81,6 +118,9 @@ def main() -> int:
         f"{max(info['worst'].values()):.2e} {'OK' if not bad else 'MISMATCH ' + '; '.join(bad)}"
     )
     failures += bad
+    shared = shared_index_cases()
+    cases += shared[0]
+    failures += shared[1]
     print(
         f"RESULT {cases} end-to-end cases, {len(failures)} mismatches "
         f"(rtol {pc.RTOL}; p-values and index digests exact)"

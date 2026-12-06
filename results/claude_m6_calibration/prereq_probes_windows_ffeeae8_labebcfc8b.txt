@@ -1,0 +1,41 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+STATUS_BEFORE 0 changed paths
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest -q -p no:cacheprovider -rxXfs --tb=line C:\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests
+...FFFF.......FFF.F.........x.F..x                                       [100%]
+================================== FAILURES ===================================
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+[XPASS(strict)] PRQ-01 in the M6 path: assess_fami
+[XPASS(strict)] PRQ-01: row fingerprints hash all fields together; a superset adding one signal column reuses every discovery return row undetected
+[XPASS(strict)] PRQ-01: row fingerprints hash all 
+[XPASS(strict)] PRQ-01: rescaling an input the candidate does not use changes the fingerprint; discovery labels are reused undetected
+[XPASS(strict)] PRQ-01: rescaling an input the can
+[XPASS(strict)] PRQ-01: removing an unused signal column changes the fingerprint; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: removing an unused signal 
+[XPASS(strict)] PRQ-01: rescaling the used input changes the fingerprint but not the scale-free IC; discovery labels are reused undetected (observed at 55af15a)
+[XPASS(strict)] PRQ-01: rescaling the used input c
+E   assert (1 != 0 and 'probe_untracked' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "C:\\Users\\WIBBLE~1\\AppData\\Loc...utable experiment input: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\tmpons0f2t_\\subject\\src\\quantlab\\__init__.py\n')
+     +  where 1 = CompletedProcess(args=['C:\\Users\\wibblebonk\\.venvs\\quantlab-claude-m3\\Scripts\\python.exe', '-c', "import quantla...table experiment input: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\tmpons0f2t_\\subject\\src\\quantlab\\__init__.py\n').returncode
+     +  and   'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "C:\\Users\\WIBBLE~1\\AppData\\Loc...utable experiment input: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\tmpons0f2t_\\subject\\src\\quantlab\\__init__.py\n' = CompletedProcess(args=['C:\\Users\\wibblebonk\\.venvs\\quantlab-claude-m3\\Scripts\\python.exe', '-c', "import quantla...table experiment input: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\tmpons0f2t_\\subject\\src\\quantlab\\__init__.py\n').stderr
+C:\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py:407: assert (1 != 0 and 'probe_untracked' in 'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\n  File "C:\\Users\\WIBBLE~1\\AppData\\Loc...utable experiment input: C:\\Users\\WIBBLE~1\\AppData\\Local\\Temp\\tmpons0f2t_\\subject\\src\\quantlab\\__init__.py\n')
+=========================== short test summary info ===========================
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_tracked_clean_imports_are_accepted - PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_residual_code_executed_from_a_string_is_not_seen - PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) is outside the accepted sysconfig paths, so even clean tracked runs are refused
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-discovery]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-validation]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-discovery]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-validation]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_extra_signal_column]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_rescaled]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_unused_signal_column_removed]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_ra03_assessment_reusing_discovery_rows_is_refused[superset_with_used_signal_rescaled]
+FAILED ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_untracked_module_inside_the_package_is_refused
+9 failed, 23 passed, 2 xfailed in 6.49s
+PYTEST_EXIT 1
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths

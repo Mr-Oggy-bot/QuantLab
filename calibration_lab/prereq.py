@@ -58,7 +58,9 @@ def ra02_links(clone: Path, doc="docs/INTEGRATION_AUDIT_REMEDIATION.md") -> list
 def main(outfile: str, commit: str) -> int:
     lines = []
     with tempfile.TemporaryDirectory() as tmp:
-        clone = Path(tmp) / "subject"
+        # Resolved so the clone path is canonical; a Windows 8.3 short TEMP otherwise makes
+        # every F18 probe fail for PRQ-06 alone (probed separately).
+        clone = Path(tmp).resolve() / "subject"
         git("clone", "-q", "--no-checkout", str(SHARED), str(clone))
         git("-c", "advice.detachedHead=false", "checkout", "-q", commit, cwd=clone)
         head = git("rev-parse", "HEAD", cwd=clone).strip()

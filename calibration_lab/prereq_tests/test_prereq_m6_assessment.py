@@ -105,12 +105,8 @@ def _variants(r, s):
 
 @pytest.mark.parametrize("source", ["discovery", "validation"])
 @pytest.mark.parametrize("variant", ["used_signal_rescaled", "extra_signal_column"])
-@pytest.mark.xfail(
-    strict=True,
-    reason="PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint "
-    "for unplanned ordinal partitions, so reused labels with a changed signal are assessed "
-    "(observed at 2db1439)",
-)
+# PRQ-05 history: strict xfail, observed at 2db1439 (extra column assessed with adjusted
+# p 0.0125); all four cases XPASSed at ffeeae8 on Windows and Linux. Now regression cases.
 def test_m6_reuse_with_changed_signal_is_refused(frozen, source, variant):
     fam, disc, val = frozen
     r, s = _variants(*(disc if source == "discovery" else val))[variant]

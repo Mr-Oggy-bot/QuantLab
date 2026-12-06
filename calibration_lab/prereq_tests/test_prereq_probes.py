@@ -188,49 +188,21 @@ def _reuse_cases(r, s):
     }
 
 
+# PRQ-01 history: the four superset_with_* bypass cases (extra column, unused column
+# rescaled, unused column removed, used column rescaled) were strict xfails, observed at
+# 55af15a and 2db1439; all four XPASSed at ffeeae8 on Windows and Linux
+# (results/claude_m6_calibration/prereq_probes_*_ffeeae8_*). Now plain regression cases.
 @pytest.mark.parametrize(
     "case",
     [
         "superset",
         "overlapping_window",
         "permuted_instruments",
-        pytest.param(
-            "superset_with_extra_signal_column",
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=AssertionError,
-                reason="PRQ-01: row fingerprints hash all fields together; a superset adding one "
-                "signal column reuses every discovery return row undetected",
-            ),
-        ),
-        pytest.param(
-            "superset_with_unused_signal_rescaled",
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=AssertionError,
-                reason="PRQ-01: rescaling an input the candidate does not use changes the "
-                "fingerprint; discovery labels are reused undetected",
-            ),
-        ),
-        pytest.param(
-            "superset_with_unused_signal_column_removed",
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=AssertionError,
-                reason="PRQ-01: removing an unused signal column changes the fingerprint; "
-                "discovery labels are reused undetected (observed at 55af15a)",
-            ),
-        ),
+        "superset_with_extra_signal_column",
+        "superset_with_unused_signal_rescaled",
+        "superset_with_unused_signal_column_removed",
         "superset_with_signal_columns_reordered",
-        pytest.param(
-            "superset_with_used_signal_rescaled",
-            marks=pytest.mark.xfail(
-                strict=True,
-                raises=AssertionError,
-                reason="PRQ-01: rescaling the used input changes the fingerprint but not the "
-                "scale-free IC; discovery labels are reused undetected (observed at 55af15a)",
-            ),
-        ),
+        "superset_with_used_signal_rescaled",
     ],
 )
 def test_ra03_assessment_reusing_discovery_rows_is_refused(tmp_path, case):
@@ -372,13 +344,8 @@ def _write(rel, text="value = 1\n"):
     return path
 
 
-@pytest.mark.xfail(
-    sys.platform == "win32",
-    strict=True,
-    raises=AssertionError,
-    reason="PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) "
-    "is outside the accepted sysconfig paths, so even clean tracked runs are refused",
-)
+# PRQ-03 (Windows DLLs directory refused): strict xfail at 55af15a/2db1439; XPASS at
+# ffeeae8 from a long-path clone. Now a plain regression test.
 def test_f18_tracked_clean_imports_are_accepted():
     res = _python("import quantlab.discovery.search, quantlab.data.features; " + CHECK)
     assert res.returncode == 0, res.stderr[-500:]
@@ -434,13 +401,8 @@ def test_f18_modified_tracked_source_is_reported_dirty():
     assert git_state(SUBJECT)["dirty"] is False
 
 
-@pytest.mark.xfail(
-    sys.platform == "win32",
-    strict=True,
-    raises=AssertionError,
-    reason="PRQ-03: on a Windows venv the base interpreter's DLLs directory (e.g. _ctypes.pyd) "
-    "is outside the accepted sysconfig paths, so even clean tracked runs are refused",
-)
+# PRQ-03 (Windows DLLs directory refused): strict xfail at 55af15a/2db1439; XPASS at
+# ffeeae8 from a long-path clone. Now a plain regression test.
 def test_f18_residual_code_executed_from_a_string_is_not_seen():
     """PRQ-02 characterisation (Low): code exec'd from a string has frame filename '<string>'
     and no module file, so the check cannot see it. Deliberate evasion is out of F18's scope
@@ -451,3 +413,37 @@ def test_f18_residual_code_executed_from_a_string_is_not_seen():
         assert res.returncode == 0
     finally:
         path.unlink()
+
+
+def _short_path(path: Path) -> str | None:
+    if sys.platform != "win32":
+        return None
+    import ctypes
+
+    buf = ctypes.create_unicode_buffer(32768)
+    n = ctypes.windll.kernel32.GetShortPathNameW(str(path.resolve()), buf, len(buf))
+    short = buf.value if n else None
+    return short if short and short != str(path.resolve()) else None
+
+
+@pytest.mark.xfail(
+    sys.platform == "win32",
+    strict=False,
+    raises=AssertionError,
+    reason="PRQ-06 (Low, fail-closed): F18 compares os.path.abspath with Path.resolve, so a "
+    "tracked file reached through an 8.3 short-path alias (e.g. the default TEMP "
+    "C:\\Users\\WIBBLE~1\\...) is refused as untracked (observed at ffeeae8)",
+)
+def test_f18_tracked_clean_run_through_a_short_path_alias_is_accepted():
+    short = _short_path(SUBJECT)
+    if short is None:
+        pytest.skip("no 8.3 short-path alias for the subject directory on this system")
+    env = dict(os.environ, PYTHONPATH=str(Path(short) / "src"))
+    res = subprocess.run(
+        [sys.executable, "-c", "import quantlab.discovery.search; " + CHECK],
+        cwd=short,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, res.stderr[-500:]

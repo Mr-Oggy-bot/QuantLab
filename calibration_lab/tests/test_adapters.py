@@ -100,3 +100,27 @@ def test_production_comparison_detects_wrong_law():
     idx = pc.regenerate_indices(120, "moving_block", 6, 49, 11)
     eng2.run(x, alpha=0.05, draws=49, seed=11)
     assert pc.digest(idx) != eng2.last.bootstrap_indices_sha256
+
+
+def test_shared_index_comparison_detects_a_different_matrix():
+    from calibration_lab.adapters import production_compare as pc
+    from calibration_lab.adapters.production import load_calibration
+    from calibration_lab.oracles import resampling as rs
+
+    _subject_or_skip()
+    if load_calibration() is None:
+        pytest.skip("subject has no calibration API")
+    rng = np.random.default_rng(4)
+    x = rng.normal(size=(120, 4)) + 0.1
+    idx = rs.stationary_bootstrap_indices(120, 6.0, 49, rng)
+    for mode in ("hac_bartlett_per_draw", "iid_per_draw_experimental"):
+        eng = ProductionEngine(method="stationary", block=6, lag=2, studentize=mode)
+        bad, _ = pc.compare_shared(eng, x, idx, alpha=0.05)
+        assert bad == [], (mode, bad)
+    # Production fed idx, oracle fed another matrix: must be detected.
+    eng = ProductionEngine(method="stationary", block=6, lag=2)
+    other = rs.stationary_bootstrap_indices(120, 6.0, 49, rng)
+    real_run = eng.run
+    eng.run = lambda *a, **k: real_run(*a, **{**k, "indices": other})
+    bad, _ = pc.compare_shared(eng, x, idx, alpha=0.05)
+    assert any("digest" in b for b in bad) and any("tstar" in b for b in bad)

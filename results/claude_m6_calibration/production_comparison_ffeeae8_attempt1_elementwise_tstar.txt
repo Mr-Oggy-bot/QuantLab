@@ -1,0 +1,92 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc LAB ebcfc8b3bad703de34e767a69e9d4ccb2a200cce + uncommitted adapter/compare changes (shared-index section, first version)
+COMMAND PYTHONPATH=<subject>/src python -m calibration_lab.compare_production
+KERNEL CHECKS mismatches=0
+CASE N1_iid_gaussian moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N3_garch moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N3_garch iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 romano_wolf: decision=inconclusive rejected=5 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE A1_moderate moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE N8 n=1000 B=999 moving l=10 q=5 romano_wolf: worst_rel=1.45e-14 OK
+SHARED N1_iid_gaussian stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.82e-12 MISMATCH tstar: max relative difference 1.822e-12
+SHARED N1_iid_gaussian stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.82e-12 MISMATCH tstar: max relative difference 1.822e-12
+SHARED N1_iid_gaussian stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=2.88e-12 MISMATCH tstar: max relative difference 2.880e-12
+SHARED N1_iid_gaussian stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=2.88e-12 MISMATCH tstar: max relative difference 2.880e-12
+SHARED N1_iid_gaussian circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.28e-12 MISMATCH tstar: max relative difference 1.282e-12
+SHARED N1_iid_gaussian circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.28e-12 MISMATCH tstar: max relative difference 1.282e-12
+SHARED N1_iid_gaussian circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=2.16e-12 MISMATCH tstar: max relative difference 2.161e-12
+SHARED N1_iid_gaussian circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=2.16e-12 MISMATCH tstar: max relative difference 2.161e-12
+SHARED N1_iid_gaussian iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.01e-11 MISMATCH tstar: max relative difference 1.015e-11
+SHARED N1_iid_gaussian iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.01e-11 MISMATCH tstar: max relative difference 1.015e-11
+SHARED N1_iid_gaussian iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.51e-11 MISMATCH tstar: max relative difference 1.507e-11
+SHARED N1_iid_gaussian iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.51e-11 MISMATCH tstar: max relative difference 1.507e-11
+SHARED N3_garch stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=3.52e-12 MISMATCH tstar: max relative difference 3.521e-12
+SHARED N3_garch stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.52e-12 MISMATCH tstar: max relative difference 3.521e-12
+SHARED N3_garch stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=5.21e-12 MISMATCH tstar: max relative difference 5.210e-12
+SHARED N3_garch stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=5.21e-12 MISMATCH tstar: max relative difference 5.210e-12
+SHARED N3_garch circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=2.77e-12 MISMATCH tstar: max relative difference 2.766e-12
+SHARED N3_garch circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=2.77e-12 MISMATCH tstar: max relative difference 2.766e-12
+SHARED N3_garch circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=2.68e-12 MISMATCH tstar: max relative difference 2.681e-12
+SHARED N3_garch circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=2.68e-12 MISMATCH tstar: max relative difference 2.681e-12
+SHARED N3_garch iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.24e-12 MISMATCH tstar: max relative difference 1.237e-12
+SHARED N3_garch iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.24e-12 MISMATCH tstar: max relative difference 1.237e-12
+SHARED N3_garch iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=3.26e-12 MISMATCH tstar: max relative difference 3.264e-12
+SHARED N3_garch iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=3.26e-12 MISMATCH tstar: max relative difference 3.264e-12
+SHARED N8_overlapping_horizon stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=7.98e-11 MISMATCH tstar: max relative difference 7.982e-11
+SHARED N8_overlapping_horizon stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.98e-11 MISMATCH tstar: max relative difference 7.982e-11
+SHARED N8_overlapping_horizon stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.06e-10 MISMATCH tstar: max relative difference 1.060e-10
+SHARED N8_overlapping_horizon stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.06e-10 MISMATCH tstar: max relative difference 1.060e-10
+SHARED N8_overlapping_horizon circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.06e-11 MISMATCH tstar: max relative difference 1.062e-11
+SHARED N8_overlapping_horizon circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.06e-11 MISMATCH tstar: max relative difference 1.062e-11
+SHARED N8_overlapping_horizon circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.70e-11 MISMATCH tstar: max relative difference 1.703e-11
+SHARED N8_overlapping_horizon circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.70e-11 MISMATCH tstar: max relative difference 1.703e-11
+SHARED N8_overlapping_horizon iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=3.87e-12 MISMATCH tstar: max relative difference 3.871e-12
+SHARED N8_overlapping_horizon iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.87e-12 MISMATCH tstar: max relative difference 3.871e-12
+SHARED N8_overlapping_horizon iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=3 worst_rel=3.22e-12 MISMATCH tstar: max relative difference 3.224e-12
+SHARED N8_overlapping_horizon iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=3.22e-12 MISMATCH tstar: max relative difference 3.224e-12
+SHARED A1_moderate stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=1.11e-11 MISMATCH tstar: max relative difference 1.114e-11
+SHARED A1_moderate stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.11e-11 MISMATCH tstar: max relative difference 1.114e-11
+SHARED A1_moderate stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.29e-11 MISMATCH tstar: max relative difference 1.295e-11
+SHARED A1_moderate stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.29e-11 MISMATCH tstar: max relative difference 1.295e-11
+SHARED A1_moderate circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=1.24e-11 MISMATCH tstar: max relative difference 1.241e-11
+SHARED A1_moderate circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.24e-11 MISMATCH tstar: max relative difference 1.241e-11
+SHARED A1_moderate circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.49e-11 MISMATCH tstar: max relative difference 1.486e-11
+SHARED A1_moderate circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.49e-11 MISMATCH tstar: max relative difference 1.486e-11
+SHARED A1_moderate iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=3.28e-11 MISMATCH tstar: max relative difference 3.276e-11
+SHARED A1_moderate iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.28e-11 MISMATCH tstar: max relative difference 3.276e-11
+SHARED A1_moderate iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.80e-12 MISMATCH tstar: max relative difference 1.803e-12
+SHARED A1_moderate iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.80e-12 MISMATCH tstar: max relative difference 1.803e-12
+RESULT 81 end-to-end cases, 48 mismatches (rtol 1e-12; p-values and index digests exact)
+EXIT 1
+
+DIAGNOSIS (A1_moderate, iid indices, per-draw HAC, RW): COMMAND python -c <inline, see session log>
+max abs diff 7.549516567451064e-15 at value 2.382584281686548
+max elementwise rel 3.276059811118739e-11 at value 2.1196534945102167e-05
+normwise rel 1.811714177443211e-15
+exceedance relations t*>=t identical: True

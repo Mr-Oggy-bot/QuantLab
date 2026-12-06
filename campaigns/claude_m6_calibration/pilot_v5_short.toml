@@ -1,14 +1,16 @@
 # EXPLORATORY PRODUCTION PILOT v5 (development seed; not preregistered, not confirmatory).
-# Subject: Codex M6 engine quantlab.falsification.testing.evaluate_differences at 2db1439,
+# Subject: Codex M6 engine, public calibration API v1 (quantlab.falsification.calibration.
+# evaluate_calibration, production-generated PCG64 indices) at ffeeae8 (re-pinned from 2db1439
+# before any run; design and predictions unchanged),
 # through calibration_lab.adapters.production (arms P = production Romano-Wolf, P_HOLM =
 # production Holm on its bootstrap marginals). Comparators: C (Holm, HAC normal) and D (lab
 # reference, stationary bootstrap, shared bootstrap SE), same markets (CRN).
 # Setting "short": short single instrument: n = 250, N = 1 (else main)
-# LAUNCH GATE: not to be run until PRQ-01 / PRQ-03 / PRQ-04 are resolved or the human owner
-# authorises a kernel-level pilot despite them (decision recorded in PROGRESS.md).
+# LAUNCH GATE (satisfied 2026-12-06): PRQ-01/03/04/05 independently resolved at ffeeae8 on Windows
+# and Linux (results/claude_m6_calibration/prereq_probes_*_ffeeae8_*); owner authorised the run.
 # Declared span 0: the lab supplies differences without a declared dependence span; N8's true
 # span is 4 (overlapping h = 5). This tests the procedure under the lab's DGPs as specified.
-# PREDICTIONS, written before running (derivations: docs/calibration/M6_PRODUCTION_CALIBRATION.md §4):
+# PREDICTIONS, written before running (derivations: docs/calibration/M6_PRODUCTION_CALIBRATION.md §5):
 #  Q1 P on N1-N7 (martingale-difference nulls): pooled FWER Wilson upper <= 0.08.
 #  Q2 P on N8: FWER above 0.05; for l = 5, q = 2 the Wilson lower bound exceeds 0.05
 #     (predicted t-variance ratio 1.86 vs bootstrap 1.54); for l = 25, q = 12 closer to 0.05.
@@ -23,7 +25,7 @@ replications = 500
 instruments = 1
 pool = 50
 workers = 2
-subject_commit = "2db14394016367fbb529188a8b1205baaa4b77cc"
+subject_commit = "ffeeae8403f1b52ec781c3558501ca663ecaf5cc"
 arms = ["D", "P"]
 environments = ["N1_iid_gaussian", "N2_factor", "N3_garch", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "N7_redundant", "N8_overlapping_horizon", "A1_moderate", "A1_weak", "A3_redundant_true", "A6_mixture"]
 
