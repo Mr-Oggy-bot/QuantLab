@@ -107,6 +107,11 @@ def test_degenerate_assessment_score_abstains_in_every_arm():
     out0 = _run(scores, m)
     j = out0["B"].selected[0]
     scores[CFG.discovery + CFG.gap :, j] = 0.5  # constant positive assessment score
+    lookback = np.array([c.lookback for c in m.candidates])
+    alone = am.run_arms(scores, lookback, CFG, np.random.default_rng(1), arms=("B", "D"))
+    for arm in ("B", "D"):  # isolated, so the abstention rule itself is what is checked
+        i = int(np.flatnonzero(alone[arm].selected == j)[0])
+        assert alone[arm].abstained[i] and not alone[arm].rejected[i]
     out = _run(scores, m)
     for arm in ("B", "C", "C_BH", "D"):
         i = int(np.flatnonzero(out[arm].selected == j)[0])

@@ -238,7 +238,7 @@ def run_test(root: Path, test: str):
     res = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True)
     # Reason = the first exception named on a traceback "E" line. Plain ``assert`` failures
     # are reported as "E   assert ..." (AssertionError); a failed pytest.raises as "Failed".
-    named = re.findall(r"^E\s+([A-Za-z_][\w.]*(?:Error|Exception|Failed|Exit))\b", res.stdout, re.M)
+    named = re.findall(r"^E\s+([A-Za-z_][\w.]*):", res.stdout, re.M)
     if named:
         reason = named[0].split(".")[-1]
     elif re.search(r"^E\s+assert\b", res.stdout, re.M):
