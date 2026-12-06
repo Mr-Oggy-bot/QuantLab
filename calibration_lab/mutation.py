@@ -261,6 +261,22 @@ MUTANTS = [
         DZ + "test_max_passing_count_matches_brute_force",
         "the gate's passing region must be computed exactly",
     ),
+    (
+        "conformance_accepts_engine_without_external_indices",
+        "calibration_lab/adapters/conformance.py",
+        "if not engine.supports_external_indices:",
+        "if False:",
+        T + "test_adapters.py::test_conformance_detects_broken_engines",
+        "an engine that cannot replay given indices cannot be compared exactly",
+    ),
+    (
+        "joint_gate_ignores_pooled_bound",
+        "calibration_lab/design.py",
+        "return float(dist[: pooled_max + 1].sum())",
+        "return float(dist.sum())",
+        DZ + "test_joint_e1_e2_reduces_to_known_cases",
+        "the pooled E2 requirement must restrict the E1 acceptance region",
+    ),
 ]
 
 
