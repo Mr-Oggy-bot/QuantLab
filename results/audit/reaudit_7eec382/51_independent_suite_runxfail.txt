@@ -1,0 +1,49 @@
+STEP 51_independent_suite_runxfail
+CWD /home/wibblebonk/reaudit/audit
+HEAD 5fe0ac217df12b967f3e09439507b6684cce80e5
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/run_subject.py /home/wibblebonk/reaudit/inner_runxfail.txt 7eec382 -- --runxfail
+
+cords)).evaluate(
+                    Window(Input("return"), "rolling_return", width), decision, "X"
+                )
+            except m2.Unavailable:
+>               assert status != "ok" or stale, (recs, decision, width)  # rejection must be justified
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: ([(2, 1, 0, 0.00153), (3, 2, 3, 0.029239), (4, 3, 50, 0.008434), (5, 4, 0, 0.029682), (6, 5, 30, -0.013953), (7, 6, 30, 0.000832), ...], datetime.datetime(2026, 1, 10, 20, 0, tzinfo=datetime.timezone.utc), 2)
+E               assert ('ok' != 'ok' or False)
+
+audit_lab/tests/test_remediation_semantics.py:101: AssertionError
+______ test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points _______
+
+    def test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points():
+        """Observed (AUD-M3-01): every mismatch is exactly one lot short on an exact grid point."""
+        misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
+>       assert misses
+E       assert []
+
+audit_lab/tests/test_remediation_semantics.py:172: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_yields_value_with_stale_observation
+FAILED audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_uses_only_first_instrument
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_search_offers_a_hand_built_gate_on_signal0
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_are_scored_on_candidate_specific_rows
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_invalid_first_instrument_hides_a_valid_panel
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments
+FAILED audit_lab/tests/test_remediation_m5.py::test_m502_search_source_names_a_specific_signal
+FAILED audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversed_candidate_keeps_a_high_objective
+FAILED audit_lab/tests/test_remediation_m5.py::test_m503_selective_invalidity_outranks_identical_signal
+FAILED audit_lab/tests/test_remediation_m5.py::test_m503_masked_copy_cannot_outrank_its_source_on_common_rows
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_no_stale_window_is_returned_unflagged
+FAILED audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points
+======================== 16 failed, 110 passed in 9.20s ========================
+
+EXIT: 1; elapsed_seconds: 9.6
+
+
+STATUS_AFTER 0 changed paths
+EXIT 1 elapsed_ms 10144

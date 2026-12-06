@@ -150,15 +150,25 @@ def _returns(late_last=False):
     return out
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M2-01",
+)
 def test_missing_latest_return_yields_value_with_stale_observation():
     """AUD-M2-01 (observed behaviour). The value is causal but silently one day stale."""
     idx = TemporalIndex(_returns(late_last=True))
-    fv = FeatureCompiler(idx).evaluate(Window(Input("return"), "rolling_return", 2), day(6), "X")
+    try:
+        fv = FeatureCompiler(idx).evaluate(
+            Window(Input("return"), "rolling_return", 2), day(6), "X"
+        )
+    except Unavailable:
+        raise AssertionError("stale window rejected: defect no longer observed") from None
     assert fv.observation == day(5)  # the consumer receives day-5 information at the day-6 decision
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M2-01: no staleness bound; stale window not rejected")
 def test_missing_latest_return_is_rejected_or_flagged():
+    """AUD-M2-01 regression (strict xfail until 5e5b763)."""
     idx = TemporalIndex(_returns(late_last=True))
     with pytest.raises(Unavailable):
         FeatureCompiler(idx).evaluate(Window(Input("return"), "rolling_return", 2), day(6), "X")

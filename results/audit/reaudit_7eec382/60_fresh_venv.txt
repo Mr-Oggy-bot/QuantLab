@@ -1,0 +1,9 @@
+STEP 60_fresh_venv
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND python3.12 -m venv /home/wibblebonk/reaudit/freshvenv
+
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 2780

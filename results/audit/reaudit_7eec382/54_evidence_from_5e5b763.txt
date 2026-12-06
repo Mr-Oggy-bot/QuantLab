@@ -1,0 +1,11 @@
+STEP 54_evidence_from_5e5b763
+CWD /home/wibblebonk/reaudit/audit
+HEAD 5fe0ac217df12b967f3e09439507b6684cce80e5
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/verify_evidence.py 5e5b763 7eec382 --repo /home/wibblebonk/reaudit/audit
+
+BASE 5e5b763 files=440  NEW 7eec382 files=440  added=0
+RESULT PASS
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 53

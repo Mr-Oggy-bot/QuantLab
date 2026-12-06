@@ -12,7 +12,9 @@ import test_remediation_semantics as m  # noqa: E402
 import quantlab  # noqa: E402
 
 print("QUANTLAB", Path(quantlab.__file__).resolve().parent)
-print("FRESHNESS", m._freshness_counts())
+for policy in ("default", "scheduled"):
+    counts, fresh = m._freshness_sweep(policy)
+    print("FRESHNESS", policy, counts, "fresh_rejected", len(fresh))
 sweep = m._lot_sweep()
 miss = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in sweep if g != o]
 print("LOT grid points", len(sweep), "mismatches", len(miss))

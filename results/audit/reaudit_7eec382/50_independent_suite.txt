@@ -1,0 +1,65 @@
+STEP 50_independent_suite
+CWD /home/wibblebonk/reaudit/audit
+HEAD 5fe0ac217df12b967f3e09439507b6684cce80e5
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/run_subject.py /home/wibblebonk/reaudit/inner_suite.txt 7eec382
+
+ta.records import Clock, Provenance, TotalReturn
+    
+        prov = Provenance(source="audit", raw_sha256="0" * 64, locator="fixture", terms="synthetic")
+    
+        def at(d):
+            return datetime(2026, 1, d, 21, tzinfo=UTC)
+    
+        counts = {"ok": 0, "stale_returned": 0, "stale_rejected": 0, "unavailable_ok": 0}
+        for recs, dday, dhour, width in _freshness_cases():
+            records = [
+                TotalReturn(
+                    series="X",
+                    clock=Clock(
+                        observation=at(d),
+                        availability=at(d) + timedelta(hours=h),
+                        ingestion=at(d) + timedelta(hours=h),
+                    ),
+                    provenance=prov,
+                    start=at(p),
+                    value=v,
+                    basis="synthetic",
+                )
+                for d, p, h, v in recs
+            ]
+            decision = datetime(2026, 1, dday, dhour, tzinfo=UTC)
+            status, value, newest, stale = _oracle_window(recs, decision, width, at)
+            try:
+                fv = FeatureCompiler(m2.TemporalIndex(records)).evaluate(
+                    Window(Input("return"), "rolling_return", width), decision, "X"
+                )
+            except m2.Unavailable:
+>               assert status != "ok" or stale, (recs, decision, width)  # rejection must be justified
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: ([(2, 1, 0, 0.00153), (3, 2, 3, 0.029239), (4, 3, 50, 0.008434), (5, 4, 0, 0.029682), (6, 5, 30, -0.013953), (7, 6, 30, 0.000832), ...], datetime.datetime(2026, 1, 10, 20, 0, tzinfo=datetime.timezone.utc), 2)
+E               assert ('ok' != 'ok' or False)
+
+audit_lab/tests/test_remediation_semantics.py:101: AssertionError
+______ test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points _______
+
+    def test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points():
+        """Observed (AUD-M3-01): every mismatch is exactly one lot short on an exact grid point."""
+        misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
+>       assert misses
+E       assert []
+
+audit_lab/tests/test_remediation_semantics.py:172: AssertionError
+______________ test_lot_rounding_reaches_every_exact_grid_target _______________
+[XPASS(strict)] AUD-M3-01: floor(x/lot) loses a lot on float grid points
+=========================== short test summary info ============================
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments - AUD-M5-01/03: coverage judged on instrument 0 only
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m503_masked_copy_cannot_outrank_its_source_on_common_rows - AUD-M5-03: no common-eligible-row ranking
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_no_stale_window_is_returned_unflagged - AUD-M2-01: no staleness bound or flag
+22 failed, 101 passed, 3 xfailed in 9.13s
+
+EXIT: 1; elapsed_seconds: 9.8
+
+
+STATUS_AFTER 0 changed paths
+EXIT 1 elapsed_ms 10767

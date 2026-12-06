@@ -25,16 +25,19 @@ MUTANTS = [
         "src/quantlab/data/temporal.py",
         "if row.clock.availability <= self.decision:",
         "if True:",
-        # Unavailable rows enter the history, but a second availability check rejects the
-        # window (defence in depth), so the visible effect is: stale windows now rejected.
-        SEM + "test_freshness_stale_windows_are_returned_today",
+        # Retargeted at 7eec382: the original target is now a strict characterization xfail,
+        # which exits 0 whether or not the code is mutated (see
+        # windows_mutation_reaudit_7eec382_attempt1_xfail_targets.txt). Under fail-closed exact
+        # freshness the sweep cannot see it (attempt2); the vintage oracle does.
+        T + "test_oracle_m2_temporal.py::test_s02_revision_is_used_only_after_it_is_available",
     ),
     (
         "freshness_strict_availability_boundary",
         "src/quantlab/data/temporal.py",
         "if row.clock.availability <= self.decision:",
         "if row.clock.availability < self.decision:",
-        SEM + "test_freshness_sweep_matches_brute_force_and_reports_true_observation",
+        # Retargeted at 7eec382 (original target is now a strict CONTRACT xfail).
+        SEM + "test_freshness_scheduled_reference_sweep_is_exact_safe_and_live",
     ),
     (
         "lot_overbuys_one_lot",
@@ -81,6 +84,68 @@ MUTANTS = [
 ]
 
 
+RA = T + "test_reaudit_7eec382.py::"
+# Mutants of the remediated code (7eec382). Each reverts one remediation property.
+MUTANTS += [
+    (
+        "assessment_receipt_keeps_objective",
+        "src/quantlab/discovery/search.py",
+        "objective=None,\n        direction=direction,",
+        "direction=direction,",
+        RA + "test_m505_assessment_receipt_carries_no_ranking_objective",
+    ),
+    (
+        "assessment_direction_re_estimated",
+        "src/quantlab/discovery/search.py",
+        "    direction = candidate.score.direction\n",
+        "    direction = 0 if score.pearson is None else (1 if score.pearson > 0 else -1)\n",
+        RA + "test_m505_frozen_direction_and_status",
+    ),
+    (
+        "scheduled_reference_ignored",
+        "src/quantlab/data/features.py",
+        "expected = self.expected_reference or decision",
+        "expected = decision",
+        SEM + "test_freshness_scheduled_reference_sweep_is_exact_safe_and_live",
+    ),
+    (
+        "scheduled_reference_accepts_newer_close",
+        "src/quantlab/data/features.py",
+        '(self.mode == "exact" and reference != expected)',
+        '(self.mode == "exact" and reference < expected)',
+        RA + "test_scheduled_reference_never_returns_unpublished_or_future_information",
+    ),
+    (
+        "lot_grid_uses_binary_values",
+        "src/quantlab/backtest/accounting.py",
+        "(Fraction(str(value)) for value in (weight, nav, price, projected, lot))",
+        "(Fraction(value) for value in (weight, nav, price, projected, lot))",
+        SEM + "test_lot_rounding_reaches_every_exact_grid_target",
+    ),
+    (
+        "panel_score_first_asset_only",
+        "src/quantlab/discovery/scoring.py",
+        "marginal = fsum(a.pearson or 0.0 for a in eligible_assets) / weight",
+        "marginal = eligible_assets[0].pearson or 0.0",
+        T + "test_remediation_m5.py::test_m501_score_matches_a_documented_panel_aggregation",
+    ),
+    (
+        "feasibility_tolerance_loosened",
+        "src/quantlab/backtest/intents.py",
+        "SOLVER_BUDGET_TOLERANCE = 1e-9",
+        "SOLVER_BUDGET_TOLERANCE = 1e-3",
+        RA + "test_x02_material_budget_violation_is_rejected",
+    ),
+    (
+        "horizon_binding_relaxed",
+        "src/quantlab/integration/timing.py",
+        'if config.timing != "close" or horizon != config.delay + 1:',
+        'if config.timing != "close" or horizon < 1:',
+        RA + "test_x01_execution_binding_and_bound_horizon_ic_match_oracle",
+    ),
+]
+
+
 def run_test(subject, test):
     env = dict(os.environ)
     env.update(
@@ -121,11 +186,12 @@ def main(outfile, commit):
                 f"MUTANT {name}: mutated_exit={mutated} restored_exit={restored} "
                 f"{'KILLED' if ok else 'SURVIVED'}  test={test}"
             )
-    lines.append(f"RESULT killed {killed}/{len(MUTANTS)}")
+    applicable = sum("NOT APPLICABLE" not in x for x in lines if x.startswith("MUTANT"))
+    lines.append(f"RESULT killed {killed}/{applicable} applicable ({len(MUTANTS)} defined)")
     with out.open("x", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    return 0 if killed == len(MUTANTS) else 1
+    return 0 if killed == applicable else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+STEP 20_ruff_check
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m ruff check src tests
+
+All checks passed!
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 113

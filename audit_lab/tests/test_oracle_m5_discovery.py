@@ -188,6 +188,11 @@ def _column_zero_market():
     return r, s
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01",
+)
 def test_m5_score_uses_only_first_instrument():
     """AUD-M5-01 (observed). Reference: pooled panel IC computed independently."""
     r, s = _column_zero_market()
@@ -197,8 +202,8 @@ def test_m5_score_uses_only_first_instrument():
     assert pooled > 0.3 and abs(got.pearson) < 0.05
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-01: score is not invariant to instrument order")
 def test_m5_score_is_permutation_invariant():
+    """AUD-M5-01 regression (strict xfail until 5e5b763)."""
     r, s = _column_zero_market()
     perm = [1, 0, 2, 3]
     a = _score(program(inp("signal0"), market(r, s)), market(r, s), BUDGET)
@@ -232,6 +237,11 @@ def _rename(obj, mapping):
     return mapping.get(obj, obj) if isinstance(obj, str) else obj
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02",
+)
 def test_search_offers_a_hand_built_gate_on_signal0(tmp_path):
     rng = np.random.default_rng(2)
     props = _proposals(
@@ -241,8 +251,8 @@ def test_search_offers_a_hand_built_gate_on_signal0(tmp_path):
     assert gates and "signal0" in json.dumps(gates[0]) and "signal1" not in json.dumps(gates[0])
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-02: proposals depend on the column name signal0")
 def test_search_is_equivariant_to_relabelling_signals(tmp_path):
+    """AUD-M5-02 regression (strict xfail until 5e5b763)."""
     rng = np.random.default_rng(2)
     r, s = rng.normal(0, 0.01, (60, 2)), rng.normal(size=(60, 2, 2))
     a = _proposals(market(r, s), tmp_path, "a")
@@ -252,6 +262,11 @@ def test_search_is_equivariant_to_relabelling_signals(tmp_path):
 
 
 # Scenario 12: candidate-specific missingness -----------------------------------------------------
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03",
+)
 def test_s12_candidates_are_scored_on_candidate_specific_rows():
     """AUD-M5-03 (observed). Spec: 'rank ... on common eligible observations'."""
     rng = np.random.default_rng(3)

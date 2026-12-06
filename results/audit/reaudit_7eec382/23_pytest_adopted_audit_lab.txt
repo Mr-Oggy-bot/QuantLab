@@ -1,0 +1,12 @@
+STEP 23_pytest_adopted_audit_lab
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m pytest -q -p no:cacheprovider audit_lab/tests
+
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 1.83s
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 2294

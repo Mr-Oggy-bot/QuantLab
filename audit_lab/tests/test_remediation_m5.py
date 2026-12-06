@@ -39,6 +39,10 @@ class InterfaceChangedError(AssertionError):
     pass
 
 
+CHARACTERIZATION = "DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated:"
+POLICY = "POLICY SUPERSEDED (documented fixed complete-cohort abstention, 5e5b763):"
+
+
 def market(returns, signals):
     t = np.arange(len(returns))
     return MarketData.from_observations(Observations(returns, signals, t, t))
@@ -122,6 +126,7 @@ def _conventions(r, s, h=1):
     }
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-01")
 def test_m501_score_tracks_column_zero_under_every_rotation(tmp_path):
     """Observed (AUD-M5-01): the reported IC follows whichever instrument is placed first."""
     r, s = _heterogeneous_panel()
@@ -136,8 +141,8 @@ def test_m501_score_tracks_column_zero_under_every_rotation(tmp_path):
     assert max(seen) - min(seen) > 0.3  # spread across rotations of one and the same panel
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-01: score is not invariant to instrument order")
 def test_m501_score_invariant_under_all_24_instrument_permutations(tmp_path):
+    """AUD-M5-01 regression (strict xfail until 5e5b763)."""
     r, s = _heterogeneous_panel()
     values = set()
     for i, perm in enumerate(itertools.permutations(range(4))):
@@ -147,9 +152,11 @@ def test_m501_score_invariant_under_all_24_instrument_permutations(tmp_path):
     assert len(values) == 1
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-01: score is no documented panel aggregation")
 def test_m501_score_matches_a_documented_panel_aggregation(tmp_path):
-    """Pooled, mean time-series or mean cross-sectional IC is acceptable; column 0 is not."""
+    """AUD-M5-01 regression (strict xfail until 5e5b763).
+
+    Pooled, mean time-series or mean cross-sectional IC is acceptable; column 0 is not.
+    """
     r, s = _heterogeneous_panel()
     _, rows = search(market(r, s), tmp_path / "a.jsonl", attempts=2)
     got, _ = _pearson(rows, inp("signal0"))
@@ -189,6 +196,7 @@ def _instrument_zero_masked_panel():
     return r, s
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-01")
 def test_m501_invalid_first_instrument_hides_a_valid_panel(tmp_path):
     """Observed: 3 of 4 instruments are fully valid, yet the candidate is never scored."""
     r, s = _instrument_zero_masked_panel()
@@ -198,7 +206,12 @@ def test_m501_invalid_first_instrument_hides_a_valid_panel(tmp_path):
     assert status == "insufficient_coverage"
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-01/03: coverage judged on instrument 0 only")
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason=POLICY + " a 3-of-4 complete candidate abstains instead of being scored. The "
+    "coverage half of this assertion is a regression in test_m501_coverage_*",
+)
 def test_m501_panel_coverage_counts_all_instruments(tmp_path):
     r, s = _instrument_zero_masked_panel()
     expr = Expr("div", (inp("signal0"), inp("signal1")))
@@ -217,6 +230,7 @@ def _string_constants(path):
     }
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-02")
 def test_m502_search_source_names_a_specific_signal():
     """Observed: discovery code contains a literal signal name."""
     root = Path(discovery_pkg.__file__).resolve().parent
@@ -226,8 +240,8 @@ def test_m502_search_source_names_a_specific_signal():
     assert names == {"signal0"}
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-02: search hard-codes the name signal0")
 def test_m502_search_source_is_name_blind():
+    """AUD-M5-02 regression (strict xfail until 5e5b763)."""
     root = Path(discovery_pkg.__file__).resolve().parent
     names = {
         c for f in root.glob("*.py") for c in _string_constants(f) if re.fullmatch(r"signal\d+", c)
@@ -280,17 +294,18 @@ def _freeze_and_assess(tmp_path, r, s, split):
     return frozen.score, score
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-05")
 def test_m505_sign_reversed_candidate_keeps_a_high_objective(tmp_path):
     """Observed: discovery IC > 0, assessment IC < 0, assessment objective stays large."""
     r, s = _reversal_market()
     disc, test = _freeze_and_assess(tmp_path, r, s, 400)
     assert disc.pearson > 0.3 and test.pearson < -0.3
-    assert test.objective > 0.3
+    assert test.objective is not None and test.objective > 0.3
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-05: assessment objective is sign-free")
 def test_m505_sign_reversal_never_yields_a_positive_assessment_objective(tmp_path):
-    """Library-level criterion. A run-level fix (screen only) leaves this xfail: see handoff §3."""
+    """AUD-M5-05 regression (strict xfail until 7eec382). Satisfied by objective None; the
+    directional semantics are checked separately in test_m505_frozen_direction_*."""
     r, s = _reversal_market()
     _, test = _freeze_and_assess(tmp_path, r, s, 400)
     assert test.objective is None or test.objective <= 0
@@ -341,6 +356,7 @@ def _objectives(tmp_path):
     return full, masked, status
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-03")
 def test_m503_selective_invalidity_outranks_identical_signal(tmp_path):
     """Observed. On their common eligible rows the two candidates are *identical*, yet the
     masked one wins by a wide margin because each is scored on its own rows."""
@@ -349,10 +365,17 @@ def test_m503_selective_invalidity_outranks_identical_signal(tmp_path):
     assert masked["objective"] > 2 * full["objective"]
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M5-03: no common-eligible-row ranking")
 def test_m503_masked_copy_cannot_outrank_its_source_on_common_rows(tmp_path):
+    """AUD-M5-03 regression (strict xfail until 5e5b763).
+
+    Meaning preserved: the selectively masked copy must not outrank its identical source.
+    The original comparison assumed both are ranked; under the fixed complete cohort the copy
+    abstains (no objective), which cannot outrank. The source must still be ranked, so the
+    assertion cannot pass vacuously.
+    """
     full, masked, _ = _objectives(tmp_path)
-    assert masked["objective"] <= full["objective"] + 1e-12
+    assert full is not None and full["objective"] is not None
+    assert masked["objective"] is None or masked["objective"] <= full["objective"] + 1e-12
 
 
 # =================================================================================================

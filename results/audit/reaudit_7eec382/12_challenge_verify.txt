@@ -1,0 +1,12 @@
+STEP 12_challenge_verify
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python scripts/m5_discovery_challenge.py --verify /home/wibblebonk/reaudit/challenge_subject_a/20261206T002845154311Z_m5_discovery_challenge_v1 /home/wibblebonk/reaudit/challenge_subject_b/20261206T002941819136Z_m5_discovery_challenge_v1
+
+M5 CHALLENGE CHAINS VERIFIED 20261206T002845154311Z_m5_discovery_challenge_v1 96
+M5 CHALLENGE CHAINS VERIFIED 20261206T002941819136Z_m5_discovery_challenge_v1 96
+M5 CHALLENGE REPLAY MATCHES ALL TRIAL RECEIPTS
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 2466

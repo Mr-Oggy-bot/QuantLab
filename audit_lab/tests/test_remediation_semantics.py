@@ -62,12 +62,29 @@ def _oracle_window(recs, decision, width, at):
     return "ok", float(value - 1), newest, stale
 
 
+CHARACTERIZATION = "DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated"
+CALENDAR = range(2, 16)  # every scheduled close in the fixture, including deliberately missing ones
+
+
 @functools.cache
-def _freshness_counts():
-    """Run the sweep once; every returned value is checked against the oracle on the way."""
+def _freshness_sweep(policy="default"):
+    """Run the sweep once per policy; every returned value is checked against the oracle.
+
+    ``default``: the original call, ``Input("return")`` with the subject's default freshness.
+    ``scheduled``: from 7eec382, the caller declares the latest *scheduled* close at or before
+    the decision (taken from the fixture calendar, never from availability) as the expected
+    reference. Under it a window is stale if its newest observation is not that close.
+    Returns the case-mix counts and the list of unjustified rejections of fresh windows.
+    """
     m2 = pytest.importorskip("quantlab.data.temporal", reason="M2 not present in this subject")
     from quantlab.data.features import FeatureCompiler, Input, Window
     from quantlab.data.records import Clock, Provenance, TotalReturn
+
+    if policy == "scheduled":
+        try:
+            from quantlab.data.features import Freshness
+        except ImportError:
+            pytest.skip("subject predates the declared-schedule freshness contract")
 
     prov = Provenance(source="audit", raw_sha256="0" * 64, locator="fixture", terms="synthetic")
 
@@ -75,6 +92,7 @@ def _freshness_counts():
         return datetime(2026, 1, d, 21, tzinfo=UTC)
 
     counts = {"ok": 0, "stale_returned": 0, "stale_rejected": 0, "unavailable_ok": 0}
+    fresh_rejected = []
     for recs, dday, dhour, width in _freshness_cases():
         records = [
             TotalReturn(
@@ -93,37 +111,68 @@ def _freshness_counts():
         ]
         decision = datetime(2026, 1, dday, dhour, tzinfo=UTC)
         status, value, newest, stale = _oracle_window(recs, decision, width, at)
+        source = Input("return")
+        if policy == "scheduled":
+            scheduled = max(d for d in CALENDAR if at(d) <= decision)
+            source = Input("return", freshness=Freshness("exact", expected_reference=at(scheduled)))
+            stale = stale or (status == "ok" and newest != scheduled)
         try:
             fv = FeatureCompiler(m2.TemporalIndex(records)).evaluate(
-                Window(Input("return"), "rolling_return", width), decision, "X"
+                Window(source, "rolling_return", width), decision, "X"
             )
         except m2.Unavailable:
-            assert status != "ok" or stale, (recs, decision, width)  # rejection must be justified
+            if status == "ok" and not stale:  # rejection of a fresh, complete window
+                fresh_rejected.append((dday, dhour, width))
             counts["stale_rejected" if status == "ok" else "unavailable_ok"] += 1
             continue
         assert status == "ok", (status, recs, decision, width)  # never a value from a bad window
         assert fv.value == pytest.approx(value, rel=1e-12, abs=1e-15)
         assert fv.observation == at(newest)  # the reported observation is truthful
         counts["stale_returned" if stale else "ok"] += 1
-    # Record the case mix so a degenerate sweep cannot pass silently.
-    assert counts["ok"] > 50 and counts["unavailable_ok"] > 20, counts
-    return counts
+    # Record the case mix so a degenerate sweep cannot pass silently. Under the 7eec382 default
+    # contract (exact reference == decision instant) only the ~1/3 of decisions taken exactly
+    # at the 21:00 close can return a value, so the returned-window floor is policy-specific.
+    # This is a test-quality guard, not a property of the subject.
+    floor = 20 if policy == "default" else 50
+    assert counts["ok"] > floor and counts["unavailable_ok"] > 20, counts
+    return counts, tuple(fresh_rejected)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="CONTRACT 7eec382 (AUD-RA-05): default exact freshness requires the newest close to "
+    "equal the decision instant, so fresh off-close decisions are rejected unless a schedule is "
+    "declared. Original assertion kept; replacement: test_freshness_scheduled_reference_*",
+)
 def test_freshness_sweep_matches_brute_force_and_reports_true_observation():
-    _freshness_counts()
+    """Original guard: every rejection must be justified by the oracle (gap, short, stale)."""
+    _, fresh_rejected = _freshness_sweep("default")
+    assert fresh_rejected == (), f"{len(fresh_rejected)} fresh windows rejected"
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M2-01")
 def test_freshness_stale_windows_are_returned_today():
-    """Observed (AUD-M2-01): stale-but-contiguous windows are returned without a flag."""
-    counts = _freshness_counts()
+    """Observed (AUD-M2-01) at 013b0e7: stale-but-contiguous windows returned without a flag."""
+    counts, _ = _freshness_sweep("default")
     assert counts["stale_returned"] > 0 and counts["stale_rejected"] == 0, counts
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M2-01: no staleness bound or flag")
 def test_freshness_no_stale_window_is_returned_unflagged():
-    counts = _freshness_counts()
+    """AUD-M2-01 regression (was strict xfail until 7eec382)."""
+    counts, _ = _freshness_sweep("default")
     assert counts["stale_returned"] == 0, counts
+
+
+def test_freshness_scheduled_reference_sweep_is_exact_safe_and_live():
+    """Replacement for the original guard under the declared-schedule contract.
+
+    Safety: no stale or incomplete window is ever returned, and every returned value and
+    observation equals the brute-force oracle. Liveness: no fresh, complete window is rejected.
+    """
+    counts, fresh_rejected = _freshness_sweep("scheduled")
+    assert counts["stale_returned"] == 0, counts
+    assert fresh_rejected == (), fresh_rejected
 
 
 # =================================================================================================
@@ -166,6 +215,7 @@ def test_lot_rounding_guard_never_overbuys_and_never_overdraws():
         assert abs(got / float(lot) - round(got / float(lot))) < 1e-9  # whole lots only
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M3-01")
 def test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points():
     """Observed (AUD-M3-01): every mismatch is exactly one lot short on an exact grid point."""
     misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
@@ -173,8 +223,8 @@ def test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points():
     assert all(abs((o - g) - float(lot)) < 1e-9 for _, _, lot, _, o, g in misses)
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M3-01: floor(x/lot) loses a lot on float grid points")
 def test_lot_rounding_reaches_every_exact_grid_target():
+    """AUD-M3-01 regression (was strict xfail until 5e5b763)."""
     misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
     assert misses == []
 

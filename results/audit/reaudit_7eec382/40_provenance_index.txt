@@ -1,0 +1,15 @@
+STEP 40_provenance_index
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python scripts/experiment_provenance.py
+
+M0/M1 root VERIFIED c158af4 21
+M3 historical root snapshot VERIFIED 8e5a451 29
+M2 synthetic alignment VERIFIED e5f7866 5
+M4 baseline pilots VERIFIED 0986e77 4
+Historical M5 synthetic recovery VERIFIED 29787c5 4
+PROVENANCE INDEX VERIFIED: 5 historical ledgers, 192 chains
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 956

@@ -1,0 +1,29 @@
+SUBJECT_BASE 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT 5fe0ac217df12b967f3e09439507b6684cce80e5 (audit_lab dirty)
+PYTHON 3.12.10 win32
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest audit_lab/tests -p no:cacheprovider -q -rxXs
+
+..............................x............................x............ [ 49%]
+...x.x.x...........x..x.......x...xxx....x..x...xx...x.................. [ 98%]
+..                                                                       [100%]
+=========================== short test summary info ===========================
+XFAIL audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_yields_value_with_stale_observation - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M2-01
+XFAIL audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M3-01
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_uses_only_first_instrument - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_search_offers_a_hand_built_gate_on_signal0 - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02
+XFAIL audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_are_scored_on_candidate_specific_rows - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03
+XFAIL audit_lab/tests/test_reaudit_7eec382.py::test_ra03_overlapping_assessment_window_is_rejected - AUD-RA-03: assess does not reject an assessment window overlapping discovery rows
+XFAIL audit_lab/tests/test_reaudit_7eec382.py::test_ra01_multi_date_panel_rejects_or_uses_per_origin_references - AUD-RA-01: one declared reference is applied to every origin of a multi-date panel
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_invalid_first_instrument_hides_a_valid_panel - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments - POLICY SUPERSEDED (documented fixed complete-cohort abstention, 5e5b763): a 3-of-4 complete candidate abstains instead of being scored. The coverage half of this assertion is a regression in test_m501_coverage_*
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m502_search_source_names_a_specific_signal - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversed_candidate_keeps_a_high_objective - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-05
+XFAIL audit_lab/tests/test_remediation_m5.py::test_m503_selective_invalidity_outranks_identical_signal - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation - CONTRACT 7eec382 (AUD-RA-05): default exact freshness requires the newest close to equal the decision instant, so fresh off-close decisions are rejected unless a schedule is declared. Original assertion kept; replacement: test_freshness_scheduled_reference_*
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated AUD-M2-01
+XFAIL audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points - DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated AUD-M3-01
+130 passed, 16 xfailed in 44.01s
+
+EXIT: 0; elapsed_seconds: 44.9

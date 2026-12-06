@@ -1,0 +1,48 @@
+STEP 53_evidence_from_013b0e7
+CWD /home/wibblebonk/reaudit/audit
+HEAD 5fe0ac217df12b967f3e09439507b6684cce80e5
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python audit_lab/verify_evidence.py 013b0e7 7eec382 --repo /home/wibblebonk/reaudit/audit
+
+BASE 013b0e7 files=403  NEW 7eec382 files=440  added=37
+  ADDED campaigns/m2_m5_integration_v1/prereg.toml
+  ADDED campaigns/m5_discovery_challenge_v1/prereg.toml
+  ADDED results/integration/m2_m5/audit-original-013b0e7.txt
+  ADDED results/integration/m2_m5/baseline/format.txt
+  ADDED results/integration/m2_m5/baseline/pytest.txt
+  ADDED results/integration/m2_m5/baseline/ruff.txt
+  ADDED results/integration/m2_m5/remediation/preflight/defect_mutations.txt
+  ADDED results/integration/m2_m5/remediation/preflight/focused.txt
+  ADDED results/integration/m2_m5/remediation/preflight/ruff.txt
+  ADDED results/integration/m2_m5/working_tree/format.txt
+  ADDED results/integration/m2_m5/working_tree/fresh_venv.txt
+  ADDED results/integration/m2_m5/working_tree/history.txt
+  ADDED results/integration/m2_m5/working_tree/install.txt
+  ADDED results/integration/m2_m5/working_tree/installed_pip_check.txt
+  ADDED results/integration/m2_m5/working_tree/installed_smoke.txt
+  ADDED results/integration/m2_m5/working_tree/m3_replay.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_integration.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_m1.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_m2.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_m3.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_m4.txt
+  ADDED results/integration/m2_m5/working_tree/mutations_m5.txt
+  ADDED results/integration/m2_m5/working_tree/oracles.txt
+  ADDED results/integration/m2_m5/working_tree/pytest.txt
+  ADDED results/integration/m2_m5/working_tree/ruff.txt
+  ADDED results/integration/m2_m5/working_tree/source.txt
+  ADDED results/integration/m2_m5/working_tree/wheel.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/format.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/historical_baseline.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/history.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/m3_replay.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/mutations_integration.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/mutations_m5.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/oracles.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/pytest.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/ruff.txt
+  ADDED results/integration/m2_m5/working_tree_recheck/source.txt
+RESULT PASS
+
+STATUS_AFTER 0 changed paths
+EXIT 0 elapsed_ms 47

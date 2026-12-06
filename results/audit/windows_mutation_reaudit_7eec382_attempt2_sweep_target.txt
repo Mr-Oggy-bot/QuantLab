@@ -1,0 +1,18 @@
+SUBJECT 7eec382
+PYTHON C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe
+MUTANT freshness_ignores_availability: mutated_exit=0 restored_exit=0 SURVIVED  test=audit_lab/tests/test_remediation_semantics.py::test_freshness_scheduled_reference_sweep_is_exact_safe_and_live
+MUTANT freshness_strict_availability_boundary: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_freshness_scheduled_reference_sweep_is_exact_safe_and_live
+MUTANT lot_overbuys_one_lot: NOT APPLICABLE (pattern count 0)
+MUTANT sortino_downside_subset: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f13_sortino_uses_full_sample_downside_deviation
+MUTANT newey_west_bandwidth_off_by_one: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f14_newey_west_bartlett_weights_hand_case
+MUTANT embargo_before_test_fold: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f15_purged_kfold_matches_double_loop_oracle
+MUTANT adapter_single_precision_index: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_f9_total_return_index_drift_within_forward_error_bound
+MUTANT m5_score_last_instrument: NOT APPLICABLE (pattern count 0)
+MUTANT assessment_receipt_keeps_objective: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_reaudit_7eec382.py::test_m505_assessment_receipt_carries_no_ranking_objective
+MUTANT assessment_direction_re_estimated: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_reaudit_7eec382.py::test_m505_frozen_direction_and_status
+MUTANT scheduled_reference_ignored: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_freshness_scheduled_reference_sweep_is_exact_safe_and_live
+MUTANT lot_grid_uses_binary_values: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_reaches_every_exact_grid_target
+MUTANT panel_score_first_asset_only: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_remediation_m5.py::test_m501_score_matches_a_documented_panel_aggregation
+MUTANT feasibility_tolerance_loosened: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_reaudit_7eec382.py::test_x02_material_budget_violation_is_rejected
+MUTANT horizon_binding_relaxed: mutated_exit=1 restored_exit=0 KILLED  test=audit_lab/tests/test_reaudit_7eec382.py::test_x01_execution_binding_and_bound_horizon_ic_match_oracle
+RESULT killed 12/13 applicable (15 defined)

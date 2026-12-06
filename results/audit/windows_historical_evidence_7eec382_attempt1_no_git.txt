@@ -1,0 +1,17 @@
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "C:\Users\wibblebonk\AppData\Local\Temp\claude\s\696678568741\scratchpad\subjects\7eec382\scripts\m2_m5_evidence.py", line 110, in <module>
+    history_ok = historical() if args.historical else True
+                 ^^^^^^^^^^^^
+  File "C:\Users\wibblebonk\AppData\Local\Temp\claude\s\696678568741\scratchpad\subjects\7eec382\scripts\m2_m5_evidence.py", line 30, in historical
+    blobs = git("ls-tree", "-rz", checkpoint, "--", "experiments", "results", "campaigns")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wibblebonk\AppData\Local\Temp\claude\s\696678568741\scratchpad\subjects\7eec382\scripts\m2_m5_evidence.py", line 23, in git
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wibblebonk\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wibblebonk\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'ls-tree', '-rz', 'c158af4', '--', 'experiments', 'results', 'campaigns']' returned non-zero exit status 128.

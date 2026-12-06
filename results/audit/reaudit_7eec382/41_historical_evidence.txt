@@ -1,0 +1,17 @@
+STEP 41_historical_evidence
+CWD /home/wibblebonk/reaudit/subject
+HEAD 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+STATUS_BEFORE 0 changed paths
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python scripts/m2_m5_evidence.py --historical
+
+HISTORICAL REPLAY DIFFERS 20261205T163601812681Z_m0_null_market_smoke_fd9bac18: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T163602575967Z_m0_null_market_fat_tails_e968951b: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170851636744Z_m0_null_market_smoke_fd9bac18: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170852685556Z_m0_null_market_fat_tails_e968951b: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170853533279Z_m0_planted_signal_smoke_6f7bec63: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T180619627165Z_m1_3_sv_smoke_16f23681: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': False, 'regenerated_signals_hash_matches': True, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL EVIDENCE CHECKED: 402 exact blobs, 3 matching M1 replays, 7 differing, 192 M5 chains
+
+STATUS_AFTER 0 changed paths
+EXIT 1 elapsed_ms 2500

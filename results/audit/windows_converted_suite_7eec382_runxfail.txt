@@ -1,0 +1,356 @@
+SUBJECT_BASE 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+SUBJECT_OVERLAY_M3 none
+AUDIT_SUITE_COMMIT 5fe0ac217df12b967f3e09439507b6684cce80e5 (audit_lab dirty)
+PYTHON 3.12.10 win32
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest audit_lab/tests -p no:cacheprovider --runxfail
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+audit subject: quantlab at C:\Users\wibblebonk\AppData\Local\Temp\quantlab_audit_subject_b_22s02y\src\quantlab
+rootdir: C:\Projects\QuantLab-Audit
+configfile: pyproject.toml
+plugins: hypothesis-6.170.28
+collected 146 items
+
+audit_lab\tests\test_evidence_verifiers.py .......                       [  4%]
+audit_lab\tests\test_metamorphic_cross_component.py ...........          [ 12%]
+audit_lab\tests\test_oracle_m2_temporal.py ............F....             [ 23%]
+audit_lab\tests\test_oracle_m3_execution.py ........................F... [ 43%]
+..                                                                       [ 44%]
+audit_lab\tests\test_oracle_m5_discovery.py ..........F.F.F...           [ 56%]
+audit_lab\tests\test_reaudit_7eec382.py ........F..F.......              [ 69%]
+audit_lab\tests\test_remediation_m5.py F...FFF....F..F...                [ 82%]
+audit_lab\tests\test_remediation_semantics.py FF...F.................... [100%]
+
+================================== FAILURES ===================================
+_______ test_missing_latest_return_yields_value_with_stale_observation ________
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M2-01",
+    )
+    def test_missing_latest_return_yields_value_with_stale_observation():
+        """AUD-M2-01 (observed behaviour). The value is causal but silently one day stale."""
+        idx = TemporalIndex(_returns(late_last=True))
+        try:
+            fv = FeatureCompiler(idx).evaluate(
+                Window(Input("return"), "rolling_return", 2), day(6), "X"
+            )
+        except Unavailable:
+>           raise AssertionError("stale window rejected: defect no longer observed") from None
+E           AssertionError: stale window rejected: defect no longer observed
+
+audit_lab\tests\test_oracle_m2_temporal.py:166: AssertionError
+_________ test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error _________
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M3-01",
+    )
+    def test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error():
+        """AUD-M3-01. Target 0.29*NAV/P = 29 lots of 1 share exactly; float gives 28.999999999999996."""
+        p = panel([1.0, 1.0, 1.0])
+        r = BacktestEngine(
+            p,
+            ExecutionConditions.constant(3, 1),
+            ExecutionConfig(delay=0, initial_cash=100.0, lot_size=1.0),
+        ).run(ScheduleStrategy(np.array([[0.29], [NAN], [NAN]])))
+>       assert r.positions[0, 0] == 28.0  # observed today; the economic target is 29
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert np.float64(29.0) == 28.0
+
+audit_lab\tests\test_oracle_m3_execution.py:305: AssertionError
+__________________ test_m5_score_uses_only_first_instrument ___________________
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-01",
+    )
+    def test_m5_score_uses_only_first_instrument():
+        """AUD-M5-01 (observed). Reference: pooled panel IC computed independently."""
+        r, s = _column_zero_market()
+        got = _score(program(inp("signal0"), market(r, s)), market(r, s), BUDGET)
+>       assert got.pearson == pytest.approx(pearson(list(s[:-1, 0, 0]), list(r[1:, 0])), abs=1e-12)
+E       assert 0.353770319725596 == -0.0087327925...5117 ± 1.0e-12
+E         
+E         comparison failed
+E         Obtained: 0.353770319725596
+E         Expected: -0.008732792582465117 ± 1.0e-12
+
+audit_lab\tests\test_oracle_m5_discovery.py:200: AssertionError
+_______________ test_search_offers_a_hand_built_gate_on_signal0 _______________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_search_offers_a_hand_buil0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-02",
+    )
+    def test_search_offers_a_hand_built_gate_on_signal0(tmp_path):
+        rng = np.random.default_rng(2)
+        props = _proposals(
+            market(rng.normal(0, 0.01, (60, 2)), rng.normal(size=(60, 2, 2))), tmp_path, "a"
+        )
+        gates = [p for p in props if p[0] == "where"]
+>       assert gates and "signal0" in json.dumps(gates[0]) and "signal1" not in json.dumps(gates[0])
+E       assert ([['where', None, [['gt', None, [['input', 'signal1', []], ['constant', 0, []]]], ['input', 'signal0', []], ['neg', Non...['input', 'signal0', []], ['constant', 0, []]]], ['input', 'signal1', []], ['neg', None, [['input', 'signal1', []]]]]]] and 'signal0' in '["where", null, [["gt", null, [["input", "signal1", []], ["constant", 0, []]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]' and 'signal1' not in '["where", n...l0", []]]]]]'
+E        +  where '["where", null, [["gt", null, [["input", "signal1", []], ["constant", 0, []]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]' = <function dumps at 0x000001D42EFAF380>(['where', None, [['gt', None, [['input', 'signal1', []], ['constant', 0, []]]], ['input', 'signal0', []], ['neg', None, [['input', 'signal0', []]]]]])
+E        +    where <function dumps at 0x000001D42EFAF380> = json.dumps
+E         
+E         'signal1' is contained here:
+E           ["where", null, [["gt", null, [["input", "signal1", []], ["constant", 0, []]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]
+E         ?                                           +++++++)
+
+audit_lab\tests\test_oracle_m5_discovery.py:251: AssertionError
+__________ test_s12_candidates_are_scored_on_candidate_specific_rows __________
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M5-03",
+    )
+    def test_s12_candidates_are_scored_on_candidate_specific_rows():
+        """AUD-M5-03 (observed). Spec: 'rank ... on common eligible observations'."""
+        rng = np.random.default_rng(3)
+        data = market(rng.normal(0, 0.01, (300, 2)), rng.normal(size=(300, 2, 1)))
+        a = _score(program(inp("signal0"), data), data, BUDGET)
+        masked = Expr(
+            "add",
+            (
+                inp("signal0"),
+                Expr("mul", (Expr("constant", (), 0), Expr("mean", (inp("signal0"),), 64))),
+            ),
+        )
+        b = _score(program(masked, data), data, BUDGET)
+>       assert a.count == 299 and b.count == 299 - 63  # identical signal, different evaluation samples
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert (598 == 299)
+E        +  where 598 = Score(count=598, coverage=1.0, pearson=0.018147072278880814, incremental=0.018341159237405088, invalid_operations=0, o...015049452167533945, cohort_count=598, missing_on_cohort=0, direction=1, oriented_pearson=None, directional_status=None).count
+
+audit_lab\tests\test_oracle_m5_discovery.py:283: AssertionError
+_____________ test_ra03_overlapping_assessment_window_is_rejected _____________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_ra03_overlapping_assessme0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="AUD-RA-03: assess does not reject an assessment window overlapping discovery rows",
+    )
+    def test_ra03_overlapping_assessment_window_is_rejected(tmp_path):
+        r, s = _panel(0.008, 0.008)
+        try:
+            _freeze_assess(tmp_path, r, s, start=0)
+        except ValueError:
+            return
+>       raise AssertionError("overlapping assessment accepted")
+E       AssertionError: overlapping assessment accepted
+
+audit_lab\tests\test_reaudit_7eec382.py:147: AssertionError
+______ test_ra01_multi_date_panel_rejects_or_uses_per_origin_references _______
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_ra01_multi_date_panel_rej0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="AUD-RA-01: one declared reference is applied to every origin of a multi-date panel",
+    )
+    def test_ra01_multi_date_panel_rejects_or_uses_per_origin_references(tmp_path):
+        try:
+            data = _scheduled_panel(tmp_path, 1)
+        except ImportError:
+            pytest.skip("subject predates declared schedules")
+        except ValueError:
+            return  # rejecting a single reference for many origins is acceptable
+>       np.testing.assert_array_equal(data.field("price").values[:, 0], [11.0, 12, 13, 14, 15])
+E       AssertionError: 
+E       Arrays are not equal
+E       
+E       Mismatched elements: 4 / 5 (80%)
+E       Mismatch at indices:
+E        [1]: 11.0 (ACTUAL), 12.0 (DESIRED)
+E        [2]: 11.0 (ACTUAL), 13.0 (DESIRED)
+E        [3]: 11.0 (ACTUAL), 14.0 (DESIRED)
+E        [4]: 11.0 (ACTUAL), 15.0 (DESIRED)
+E       Max absolute difference among violations: 4.
+E       Max relative difference among violations: 0.26666667
+E        ACTUAL: array([11., 11., 11., 11., 11.])
+E        DESIRED: array([11., 12., 13., 14., 15.])
+
+audit_lab\tests\test_reaudit_7eec382.py:287: AssertionError
+___________ test_m501_score_tracks_column_zero_under_every_rotation ___________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_m501_score_tracks_column_0')
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-01")
+    def test_m501_score_tracks_column_zero_under_every_rotation(tmp_path):
+        """Observed (AUD-M5-01): the reported IC follows whichever instrument is placed first."""
+        r, s = _heterogeneous_panel()
+        seen = []
+        for k in range(4):
+            perm = [(j + k) % 4 for j in range(4)]
+            _, rows = search(market(r[:, perm], s[:, perm]), tmp_path / f"r{k}.jsonl", attempts=2)
+            got, _ = _pearson(rows, inp("signal0"))
+            ref = pearson(list(s[:-1, perm[0], 0]), list(r[1:, perm[0]]))
+>           assert got == pytest.approx(ref, abs=1e-12)
+E           assert 0.43291711157798446 == -0.0047414080...4762 ± 1.0e-12
+E             
+E             comparison failed
+E             Obtained: 0.43291711157798446
+E             Expected: -0.004741408076364762 ± 1.0e-12
+
+audit_lab\tests\test_remediation_m5.py:139: AssertionError
+___________ test_m501_invalid_first_instrument_hides_a_valid_panel ____________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_m501_invalid_first_instru0')
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-01")
+    def test_m501_invalid_first_instrument_hides_a_valid_panel(tmp_path):
+        """Observed: 3 of 4 instruments are fully valid, yet the candidate is never scored."""
+        r, s = _instrument_zero_masked_panel()
+        expr = Expr("div", (inp("signal0"), inp("signal1")))
+        _, rows = search(market(r, s), tmp_path / "a.jsonl", attempts=80)
+        _, status = _evidence(rows, expr)
+>       assert status == "insufficient_coverage"
+E       AssertionError: assert 'missing_on_cohort' == 'insufficient_coverage'
+E         
+E         - insufficient_coverage
+E         + missing_on_cohort
+
+audit_lab\tests\test_remediation_m5.py:206: AssertionError
+_______________ test_m501_panel_coverage_counts_all_instruments _______________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_m501_panel_coverage_count0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason=POLICY + " a 3-of-4 complete candidate abstains instead of being scored. The "
+        "coverage half of this assertion is a regression in test_m501_coverage_*",
+    )
+    def test_m501_panel_coverage_counts_all_instruments(tmp_path):
+        r, s = _instrument_zero_masked_panel()
+        expr = Expr("div", (inp("signal0"), inp("signal1")))
+        _, rows = search(market(r, s), tmp_path / "a.jsonl", attempts=80)
+        ev, status = _evidence(rows, expr)
+>       assert status == "scored" and ev["coverage"] == pytest.approx(0.75, abs=0.01)
+E       AssertionError: assert ('missing_on_cohort' == 'scored'
+E         
+E         - scored
+E         + missing_on_cohort)
+
+audit_lab\tests\test_remediation_m5.py:220: AssertionError
+_______________ test_m502_search_source_names_a_specific_signal _______________
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-02")
+    def test_m502_search_source_names_a_specific_signal():
+        """Observed: discovery code contains a literal signal name."""
+        root = Path(discovery_pkg.__file__).resolve().parent
+        names = {
+            c for f in root.glob("*.py") for c in _string_constants(f) if re.fullmatch(r"signal\d+", c)
+        }
+>       assert names == {"signal0"}
+E       AssertionError: assert set() == {'signal0'}
+E         
+E         Extra items in the right set:
+E         'signal0'
+E         Use -v to get more diff
+
+audit_lab\tests\test_remediation_m5.py:240: AssertionError
+__________ test_m505_sign_reversed_candidate_keeps_a_high_objective ___________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_m505_sign_reversed_candid0')
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-05")
+    def test_m505_sign_reversed_candidate_keeps_a_high_objective(tmp_path):
+        """Observed: discovery IC > 0, assessment IC < 0, assessment objective stays large."""
+        r, s = _reversal_market()
+        disc, test = _freeze_and_assess(tmp_path, r, s, 400)
+        assert disc.pearson > 0.3 and test.pearson < -0.3
+>       assert test.objective is not None and test.objective > 0.3
+E       AssertionError: assert (None is not None)
+E        +  where None = Score(count=400, coverage=1.0, pearson=-0.616876430812322, incremental=-0.616373437560907, invalid_operations=0, objec...ount=400, missing_on_cohort=0, direction=1, oriented_pearson=-0.616876430812322, directional_status='sign_instability').objective
+
+audit_lab\tests\test_remediation_m5.py:303: AssertionError
+__________ test_m503_selective_invalidity_outranks_identical_signal ___________
+
+tmp_path = WindowsPath('C:/Users/wibblebonk/AppData/Local/Temp/pytest-of-wibblebonk/pytest-63/test_m503_selective_invalidity0')
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M5-03")
+    def test_m503_selective_invalidity_outranks_identical_signal(tmp_path):
+        """Observed. On their common eligible rows the two candidates are *identical*, yet the
+        masked one wins by a wide margin because each is scored on its own rows."""
+        full, masked, status = _objectives(tmp_path)
+>       assert status == "scored" and 0.5 <= masked["coverage"] < 0.7
+E       AssertionError: assert ('missing_on_cohort' == 'scored'
+E         
+E         - scored
+E         + missing_on_cohort)
+
+audit_lab\tests\test_remediation_m5.py:364: AssertionError
+____ test_freshness_sweep_matches_brute_force_and_reports_true_observation ____
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason="CONTRACT 7eec382 (AUD-RA-05): default exact freshness requires the newest close to "
+        "equal the decision instant, so fresh off-close decisions are rejected unless a schedule is "
+        "declared. Original assertion kept; replacement: test_freshness_scheduled_reference_*",
+    )
+    def test_freshness_sweep_matches_brute_force_and_reports_true_observation():
+        """Original guard: every rejection must be justified by the oracle (gap, short, stale)."""
+        _, fresh_rejected = _freshness_sweep("default")
+>       assert fresh_rejected == (), f"{len(fresh_rejected)} fresh windows rejected"
+E       AssertionError: 99 fresh windows rejected
+E       assert ((10, 20, 2),..., 20, 3), ...) == ()
+E         
+E         Left contains 99 more items, first extra item: (10, 20, 2)
+E         Use -v to get more diff
+
+audit_lab\tests\test_remediation_semantics.py:151: AssertionError
+_______________ test_freshness_stale_windows_are_returned_today _______________
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M2-01")
+    def test_freshness_stale_windows_are_returned_today():
+        """Observed (AUD-M2-01) at 013b0e7: stale-but-contiguous windows returned without a flag."""
+        counts, _ = _freshness_sweep("default")
+>       assert counts["stale_returned"] > 0 and counts["stale_rejected"] == 0, counts
+E       AssertionError: {'ok': 30, 'stale_returned': 0, 'stale_rejected': 235, 'unavailable_ok': 35}
+E       assert (0 > 0)
+
+audit_lab\tests\test_remediation_semantics.py:158: AssertionError
+______ test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points ______
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=CHARACTERIZATION + " AUD-M3-01")
+    def test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points():
+        """Observed (AUD-M3-01): every mismatch is exactly one lot short on an exact grid point."""
+        misses = [(n, p, lot, k, o, g) for n, p, lot, k, o, g, _ in _lot_sweep() if g != o]
+>       assert misses
+E       assert []
+
+audit_lab\tests\test_remediation_semantics.py:222: AssertionError
+=========================== short test summary info ===========================
+FAILED audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_yields_value_with_stale_observation
+FAILED audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_m5_score_uses_only_first_instrument
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_search_offers_a_hand_built_gate_on_signal0
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_are_scored_on_candidate_specific_rows
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_ra03_overlapping_assessment_window_is_rejected
+FAILED audit_lab/tests/test_reaudit_7eec382.py::test_ra01_multi_date_panel_rejects_or_uses_per_origin_references
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_score_tracks_column_zero_under_every_rotation
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_invalid_first_instrument_hides_a_valid_panel
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments
+FAILED audit_lab/tests/test_remediation_m5.py::test_m502_search_source_names_a_specific_signal
+FAILED audit_lab/tests/test_remediation_m5.py::test_m505_sign_reversed_candidate_keeps_a_high_objective
+FAILED audit_lab/tests/test_remediation_m5.py::test_m503_selective_invalidity_outranks_identical_signal
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_sweep_matches_brute_force_and_reports_true_observation
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_stale_windows_are_returned_today
+FAILED audit_lab/tests/test_remediation_semantics.py::test_lot_rounding_losses_are_exactly_one_lot_on_exact_grid_points
+======================= 16 failed, 130 passed in 42.39s =======================
+
+EXIT: 1; elapsed_seconds: 43.2

@@ -289,6 +289,11 @@ def test_s13_conservation_against_exact_ledger(seed):
 
 
 # Uncovered failure modes from the M3 review (§B) -------------------------------------------
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason="DEFECT CHARACTERIZATION (observed at 013b0e7); must fail once remediated: AUD-M3-01",
+)
 def test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error():
     """AUD-M3-01. Target 0.29*NAV/P = 29 lots of 1 share exactly; float gives 28.999999999999996."""
     p = panel([1.0, 1.0, 1.0])
@@ -300,8 +305,8 @@ def test_f08_lot_rounding_drops_a_whole_lot_on_float_grid_error():
     assert r.positions[0, 0] == 28.0  # observed today; the economic target is 29
 
 
-@pytest.mark.xfail(strict=True, reason="AUD-M3-01: floor(x/lot) loses a lot on a float grid point")
 def test_f08_lot_rounding_reaches_exact_grid_target():
+    """AUD-M3-01 regression (strict xfail until 5e5b763)."""
     p = panel([1.0, 1.0, 1.0])
     r = BacktestEngine(
         p,
