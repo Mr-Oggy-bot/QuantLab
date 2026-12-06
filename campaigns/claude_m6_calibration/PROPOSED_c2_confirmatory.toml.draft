@@ -3,6 +3,8 @@
 # harness from loading it; the harness also refuses stage = "confirmatory" by design.
 # Must not be frozen before the v5 production pilot has been run and reviewed (gated on
 # PRQ-01/03/04). Values marked TBD are fixed at freeze from v5 development evidence only.
+# v5 has run (batch_v5_1bdce9b); values marked PROPOSED await owner review. Thresholds unchanged.
+# Owner decision pending: optional report-only secondary setting short (n = 250, N = 1) - see P-08.
 name = "c2_confirmatory_PROPOSED"
 stage = "proposal"
 root_seed = "DERIVED at freeze: int(sha256('QuantLab M6 C2 confirmatory' + freeze_commit)[:16], 16) mod 2**63; never 6062026"
@@ -10,7 +12,7 @@ replications = 2000
 instruments = 10
 pool = 50
 workers = 2
-subject_commit = "TBD: a commit that fixes PRQ-01/03/04 and passes calibration_lab.compare_production"
+subject_commit = "PROPOSED (v5, owner review pending): ffeeae8403f1b52ec781c3558501ca663ecaf5cc"
 arms = ["C", "D", "P", "P_HOLM"]
 gating_nulls = ["N1_iid_gaussian", "N2_factor", "N3_garch", "N4_heavy_tails", "N5_persistent", "N6_stambaugh", "N7_redundant", "N8_overlapping_horizon"]
 report_only_stress = ["S1_break", "S2_regime", "S3_stambaugh_insample_demeaned"]
@@ -27,8 +29,8 @@ draws = 999              # B; v5 compares 499
 mean_block = 5.0         # comparator D only
 dedup_corr = 0.9
 production_method = "moving"
-production_block = "TBD from v5: one of 5, 10, 25"
-production_lag = "TBD from v5: one of 2, 5, 12 (paired with the block)"
+production_block = "PROPOSED 10 (v5; owner review pending; 5 excluded by Q2)"
+production_lag = "PROPOSED 5 (paired with the block)"
 production_span = 0
 
 [criteria.error_control]
