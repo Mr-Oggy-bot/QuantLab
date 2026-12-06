@@ -1,0 +1,88 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc STATUS 0 changed paths
+LAB_HEAD 56a6cbe267766f852abfcd0f3fe3f7fb35f85a95 STATUS 0 changed lab paths
+PLATFORM Windows Python 3.12.10
+COMMAND PYTHONPATH=<subject>/src python -m calibration_lab.compare_production
+KERNEL CHECKS mismatches=0
+CASE N1_iid_gaussian moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N3_garch moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N3_garch iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 romano_wolf: decision=inconclusive rejected=5 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE A1_moderate moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE N8 n=1000 B=999 moving l=10 q=5 romano_wolf: worst_rel=1.45e-14 OK
+SHARED N1_iid_gaussian stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N1_iid_gaussian stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N1_iid_gaussian circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N1_iid_gaussian circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N1_iid_gaussian iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=1.80e-14 OK
+SHARED N1_iid_gaussian iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N1_iid_gaussian iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=1.76e-14 OK
+SHARED N3_garch stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N3_garch stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N3_garch circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N3_garch circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N3_garch iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=3.14e-14 OK
+SHARED N3_garch iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N3_garch iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=3.12e-14 OK
+SHARED N8_overlapping_horizon stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=7.40e-15 OK
+SHARED N8_overlapping_horizon stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.40e-15 OK
+SHARED N8_overlapping_horizon circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=8.11e-15 OK
+SHARED N8_overlapping_horizon circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.40e-15 OK
+SHARED N8_overlapping_horizon iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.68e-15 OK
+SHARED N8_overlapping_horizon iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=3 worst_rel=2.08e-13 OK
+SHARED N8_overlapping_horizon iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.40e-15 OK
+SHARED A1_moderate stationary_sb10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=7.48e-15 OK
+SHARED A1_moderate stationary_sb10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.48e-15 OK
+SHARED A1_moderate stationary_sb10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=1.93e-14 OK
+SHARED A1_moderate stationary_sb10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.57e-15 OK
+SHARED A1_moderate circular_l10 hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=7.48e-15 OK
+SHARED A1_moderate circular_l10 hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.48e-15 OK
+SHARED A1_moderate circular_l10 iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=7.57e-15 OK
+SHARED A1_moderate circular_l10 iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.57e-15 OK
+SHARED A1_moderate iid hac_bartlett_per_draw romano_wolf: decision=inconclusive rejected=1 worst_rel=7.48e-15 OK
+SHARED A1_moderate iid hac_bartlett_per_draw holm: decision=inconclusive rejected=0 worst_rel=7.48e-15 OK
+SHARED A1_moderate iid iid_per_draw_experimental romano_wolf: decision=inconclusive rejected=0 worst_rel=7.57e-15 OK
+SHARED A1_moderate iid iid_per_draw_experimental holm: decision=inconclusive rejected=0 worst_rel=7.57e-15 OK
+RESULT 81 end-to-end cases, 0 mismatches (rtol 1e-12; p-values and index digests exact)
+EXIT 0
