@@ -72,7 +72,10 @@ def test_assessment_uses_frozen_discovery_direction(tmp_path, discovery_sign, ev
     x = np.array([[2.0], [-1.0], [3.0], [0.0], [4.0], [1.0], [-2.0], [5.0], [6.0]])
     discovery = shaped(x, discovery_sign * x)
     held_out_signal = 20 - 2 * x
-    assessment = shaped(held_out_signal, eval_sign * held_out_signal, role=PartitionRole.ASSESSMENT)
+    # Use disjoint labels even when the assessment case is constant. The 0.5 shift
+    # preserves every correlation and the constant-label abstention.
+    held_out_label = 0.5 + eval_sign * held_out_signal
+    assessment = shaped(held_out_signal, held_out_label, role=PartitionRole.ASSESSMENT)
     program = signal_program(discovery)
     candidate = Candidate(
         program,
