@@ -78,6 +78,16 @@ The engine runs on the lab's environments with its own resampling seed. The lab 
   * non-circular moving blocks with exact centring.
 * **Calibration (§2.2): NOT EXECUTED.** Pilot v5 is committed and gated on PRQ-01/03/04 and the new PRQ-05.
 
+### 4.1 Update at `ffeeae8` (public calibration API v1)
+
+* **The adapter now calls `quantlab.falsification.calibration.evaluate_calibration`.** It falls back to `evaluate_differences` for older subjects.
+* **§2.1 external indices:** met. The API accepts a `(B, n)` joint index matrix, reports `resampling_source = "supplied_joint_indices"` and the supplied-index digest, and returns t\* when `retain_bootstrap=True`.
+  * Result: 81 cases (33 replay + 48 shared-index), 0 mismatches (`results/claude_m6_calibration/production_comparison_ffeeae8_lab56a6cbe.txt`).
+  * t\* is compared normwise at 1e-12, with exact exceedance relations (D-CAL-10).
+* **Simultaneous lower bounds:** provided (or `None` below the finite-draw resolution). Coverage is measured in v5.
+* **Experimental studentisations** (`PER_DRAW_IID_EXPERIMENTAL`, `FIXED_HAC_EXPERIMENTAL`) are available only through the calibration API. `assess_family` accepts only `PER_DRAW_HAC`.
+* **§2.2 calibration:** exploratory v5 executed (report §5). Confirmatory: NOT EXECUTED and not authorised.
+
 ## 5. Change control
 
 Changes to this contract are made by new commits on the lab branch, recorded in `docs/DECISIONS.md`. Once a preregistration is frozen, its tolerances change only through a new exploratory experiment (AGENTS.md §4).

@@ -334,3 +334,11 @@ The section above is kept as recorded. These updates apply to the production eng
   * Source: `results/claude_m6_calibration/e2e_abstention_ffeeae8_lab1bdce9b.txt`.
   * The low null FWER (≤ 0.006) in this path comes from abstention, not size control. Whether a constrained zero fit is a per-hypothesis non-rejection or a family numerical failure is a production decision for the owner and Codex. The lab has not changed it.
 * **The lab's DGPs do not exercise the validation fit.** Arms P and P_HOLM calibrate `evaluate_calibration` on supplied differences. They do not calibrate the full `assess_family` path, whose behaviour is shown by the P-02 experiment above.
+* **The v5 production pilots are exploratory** (development seed, R = 500), and the production engine is **not accepted**. See `docs/calibration/M6_PRODUCTION_CALIBRATION.md` §5.
+  * Within the main setting every family point estimate is ≤ 0.066.
+  * If the true rates equalled those estimates, the C2 gate would pass with probability about 0.44 (illustration only).
+* **P-08: short single-instrument designs.** At n = 250 and N = 1, the production engine's FWER on the Stambaugh null (N6) was 0.110 [0.085, 0.140]. No error-control claim is made for that design.
+* **Block length under serial correlation.** (l, q) = (5, 2) over-rejects on overlapping-horizon dependence (N8 0.108). The engine's level depends on choosing l against a declared dependence span, which the lab's DGPs fix but real data does not.
+* **P-09:** N2 (factor) is the production engine's highest family (0.060–0.070) in four of six settings, all sharing markets. This is unreplicated.
+* **Not measured under the production engine:** stress families S1–S3; alternatives A2, A4, A5, A7, A8; a declared-span-4 N8 setting.
+

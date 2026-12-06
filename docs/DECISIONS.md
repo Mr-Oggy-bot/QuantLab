@@ -591,3 +591,20 @@ The proper per-draw long-run-variance studentiser is future work (`NOT EXECUTED`
 * Only the `subject_commit`, the subject description and the launch-gate comment changed (`git diff 0e196e4 56a6cbe -- campaigns/claude_m6_calibration/`).
 * The design, seeds, environments, arms, (l, q, B, n) and the predictions Q1–Q4 are unchanged.
 * The launch gate (PRQ-01/03/04 resolved) was met by D-CAL-11, and the owner authorised the run.
+
+**D-CAL-13. The v5 exploratory production pilot outcome is recorded as exploratory evidence.**
+* Batch `experiments/claude_m6_calibration/batch_v5_1bdce9b`: 6 runs, lab `1bdce9b`, subject `ffeeae8`, seed 6062026, R = 500. Report §5.
+* Q1, Q3 and Q4 were supported. Q2 was supported at (5, 2) and not established as "above 0.05" at (10, 5).
+* The P-04 variance-ratio predictions for N8 (0.104, 0.058, 0.051) lie inside the observed intervals (0.108, 0.062, 0.058).
+* New findings: P-08 (short single-instrument N6 at 0.110) and P-09 (N2 the highest family, not replicated evidence).
+* **No lab default, threshold or criterion was changed in response.**
+* Two read-only analysis tools were added after the runs: `calibration_lab.paired` and `calibration_lab.cost`. `run_summary` now also prints coverage and seconds. These describe the recorded output; they do not change any statistic used for a decision.
+
+**D-CAL-14. The C2 proposal update applies rules stated before v5 and adds scope proposals. It changes no threshold.**
+* (l, q) = (10, 5) is proposed: (5, 2) is excluded by Q2, and (25, 12) is indistinguishable in paired comparison.
+* B = 999 is retained by the C2 §5 rule.
+* A report-only short setting, or a declared scope limit, is proposed for P-08.
+* An explicit §10 states what a C2 pass could support.
+* The plug-in acceptance probability (about 0.44 at main) is recorded so that any tolerance discussion happens before the freeze. It is not a reason to change E1 or E2.
+* The proposal is not frozen. Owner review is pending.
+
