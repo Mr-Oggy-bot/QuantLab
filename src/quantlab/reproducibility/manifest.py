@@ -18,7 +18,6 @@ import os
 import platform
 import subprocess
 import sys
-import sysconfig
 from pathlib import Path
 from typing import Any, Literal
 
@@ -26,6 +25,7 @@ from pydantic import BaseModel, ConfigDict
 
 import quantlab
 from quantlab.reproducibility.config import canonical_json
+from quantlab.reproducibility.executables import ExecutableInventory
 
 SCHEMA_VERSION = "2"
 _TRACKED_PACKAGES = ("numpy", "scipy", "pydantic")
@@ -138,43 +138,28 @@ def git_state(start: Path) -> dict[str, Any]:
     }
 
 
-def require_tracked_executables(root: Path, *inputs: Path) -> None:
-    """Refuse untracked project code, entrypoints and declared executable inputs."""
-    root = root.resolve()
-    tracked = set(
-        subprocess.check_output(["git", "ls-files", "-z", "--cached"], cwd=root)
-        .decode("utf-8")
-        .split("\0")
-    )
-    environment = tuple(
-        Path(sysconfig.get_path(key)).resolve()
-        for key in ("stdlib", "platstdlib", "purelib", "platlib")
-    )
-
-    def check(path: Path, *, dependency: bool = False) -> None:
-        resolved = path.resolve()
-        if resolved.is_relative_to(root):
-            relative = resolved.relative_to(root)
-            if relative.parts[0] in {"experiments", "results"}:
-                raise ValueError(f"executable input outside the source inventory: {path}")
-            if relative.as_posix() in tracked and resolved.is_file():
-                return
-        elif dependency and any(resolved.is_relative_to(base) for base in environment):
-            return
-        raise ValueError(f"untracked or external executable experiment input: {path}")
-
+def require_tracked_executables(root: Path, *inputs: Path, previous=None) -> dict[str, Any]:
+    """Verify the registered inputs and receipt all identifiable loaded Python code."""
+    inventory = ExecutableInventory(root)
     for path in inputs:
-        check(path)
-    for module in tuple(sys.modules.values()):
+        inventory.add(path, project_only=True)
+    for name, module in tuple(sys.modules.items()):
         path = getattr(module, "__file__", None)
         if path and not path.startswith("<"):
-            check(Path(path), dependency=True)
+            inventory.add(Path(path), startup=name in {"sitecustomize", "usercustomize"})
     frame = sys._getframe(1)
     while frame is not None:
         path = frame.f_code.co_filename
         if not path.startswith("<"):
-            check(Path(path), dependency=True)
+            inventory.add(Path(path))
         frame = frame.f_back
+    receipt = inventory.receipt()
+    if previous is not None and (
+        receipt["python"] != previous["python"]
+        or any(receipt["files"].get(path) != record for path, record in previous["files"].items())
+    ):
+        raise ValueError("registered runtime sources or startup hooks changed during the run")
+    return receipt
 
 
 def write_manifest(manifest: ExperimentManifest, run_dir: Path) -> Path:

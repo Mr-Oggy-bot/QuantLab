@@ -19,6 +19,7 @@ from quantlab.falsification.testing import (
     MAX_TESTS,
     Decision,
     Resampling,
+    Studentization,
     TestPlan,
     TestResult,
     evaluate_differences,
@@ -82,6 +83,12 @@ def _boundary_receipt(boundary):
         "last": boundary.last,
         "plan": asdict(boundary.plan) if boundary.plan else None,
         "row_fingerprint_sha256": sha256(canonical(sorted(boundary.observable_rows))),
+        "source": boundary.source,
+        "tape": boundary.tape,
+        "instruments": boundary.instruments,
+        "label_intervals_sha256": boundary.label_intervals_sha256,
+        "label_span": boundary.label_span,
+        "feature_context_rows": boundary.feature_context,
     }
 
 
@@ -274,7 +281,8 @@ def freeze_family(
         raise ValueError(
             "freeze needs distinct registered partitions, matched schema and bounded selection"
         )
-    before, fitted = discovery.partition_boundary(), validation.partition_boundary()
+    before = discovery.partition_boundary(search.horizon, start=search.first_origin)
+    fitted = validation.partition_boundary(search.horizon, start=validation_start)
     before.require_disjoint(fitted)
     if (before.plan or before.clock == "utc_microseconds") and fitted.last >= cohort.origins[0]:
         raise ValueError("registered assessment cohort must follow validation")
@@ -361,7 +369,7 @@ def assess_family(family: FrozenFamily, assessment: MarketData) -> FamilyReport:
         or assessment.instruments != cohort.instruments
     ):
         return abstain(Decision.INVALID, "assessment role or roster differs from the frozen family")
-    boundary = assessment.partition_boundary()
+    boundary = assessment.partition_boundary(family.horizon, start=cohort.start)
     try:
         family.discovery.require_disjoint(boundary)
         family.validation.require_disjoint(boundary)
@@ -373,7 +381,13 @@ def assess_family(family: FrozenFamily, assessment: MarketData) -> FamilyReport:
     if (
         plan.estimand != ESTIMAND
         or plan.dependence_span < span
-        or (plan.bootstrap and plan.bootstrap.method == Resampling.IID)
+        or (
+            plan.bootstrap
+            and (
+                plan.bootstrap.method == Resampling.IID
+                or plan.bootstrap.studentization != Studentization.PER_DRAW_HAC
+            )
+        )
     ):
         return abstain(
             Decision.UNSUPPORTED,

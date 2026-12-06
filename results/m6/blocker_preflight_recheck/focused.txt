@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/integration/test_partition_lineage.py tests/integration/test_executable_provenance.py tests/integration/test_m6_prerequisites.py tests/test_m6_calibration_api.py tests/test_m6_falsification.py tests/test_m5_discovery.py
+................................................                         [100%]
+48 passed in 20.34s
+EXIT: 0

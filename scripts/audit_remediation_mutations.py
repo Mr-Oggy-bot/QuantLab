@@ -14,7 +14,8 @@ INTEGRATION = "tests/integration/test_audit_remediation.py::"
 CASES = (
     (
         "discovery_superset_exposed", "discovery/search.py",
-        "candidate.discovery_boundary.require_disjoint(data.partition_boundary())", "pass",
+        "candidate.discovery_boundary.require_disjoint(\n"
+        "        data.partition_boundary(candidate.program.horizon, start=start)\n    )", "pass",
         "tests/integration/test_m6_prerequisites.py::test_assessment_rejects_observable_superset_before_scoring",
         "An assessment superset carries the earlier discovery observations even with a distinct hash.",
     ),
@@ -26,11 +27,33 @@ CASES = (
         "A purged validation window remains a validation window and cannot become assessment.",
     ),
     (
-        "ignored_import_allowed", "reproducibility/manifest.py",
-        "if relative.as_posix() in tracked and resolved.is_file():",
-        "if resolved.is_file():",
+        "ignored_import_allowed", "reproducibility/executables.py",
+        "if relative.as_posix() not in self.tracked or target != path:",
+        "if target != path:",
         "tests/integration/test_m6_prerequisites.py::test_provenance_rejects_ignored_imports_and_external_entrypoints",
         "Ignoring a program in Git does not authorize executing it in pinned research.",
+    ),
+    (
+        "missing_label_fingerprint", "discovery/market.py",
+        'if labels is not None and clock == "ordinal" and self._plan is None:', "if False:",
+        "tests/integration/test_partition_lineage.py::"
+        "test_reused_labels_are_refused_after_unrelated_predictor_changes[append]",
+        "Appending a predictor cannot erase labels already consumed during discovery.",
+    ),
+    (
+        "source_label_lineage_discarded", "discovery/market.py",
+        "tape = self._lineage.tape if self._lineage else None", "tape = None",
+        "tests/integration/test_partition_lineage.py::"
+        "test_declared_source_interval_overlap_survives_label_and_roster_transforms",
+        "Source intervals remain protected even if the same return observations are transformed.",
+    ),
+    (
+        "historical_context_used_as_labels", "discovery/market.py",
+        "origin_index = np.arange(max(start, self._owned_start), len(self.origins) - horizon)",
+        "origin_index = np.arange(start, len(self.origins) - horizon)",
+        "tests/integration/test_partition_lineage.py::"
+        "test_m5_direction_and_receipts_with_shared_historical_context[1-1-1-positive_predictability]",
+        "Historical feature context must never supply evaluable assessment labels.",
     ),
     (
         "first_asset_only",

@@ -1,0 +1,72 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/integration/test_partition_lineage.py tests/integration/test_executable_provenance.py tests/integration/test_m6_prerequisites.py tests/test_m6_calibration_api.py tests/test_m6_falsification.py tests/test_m5_discovery.py
+............F...................................                         [100%]
+=================================== FAILURES ===================================
+_____ test_installed_modules_and_pth_require_matching_distribution_record ______
+
+repo = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_installed_modules_and_pth0/repo')
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_installed_modules_and_pth0')
+
+    def test_installed_modules_and_pth_require_matching_distribution_record(repo, tmp_path):
+        site = tmp_path / "site-packages"
+        distro = site / "fixture-1.0.dist-info"
+        distro.mkdir(parents=True)
+        (distro / "METADATA").write_text("Name: fixture\nVersion: 1.0\n", encoding="utf-8")
+        code = b"marker = True\n"
+        checksum = base64.urlsafe_b64encode(hashlib.sha256(code).digest()).rstrip(b"=").decode()
+        (distro / "RECORD").write_text(
+            f"fixture.py,sha256={checksum},{len(code)}\nfixture.pth,sha256={checksum},{len(code)}\n",
+            encoding="utf-8",
+        )
+        inventory = executables.ExecutableInventory(repo)
+        inventory.site_dirs = frozenset({site})
+        for name, kind in (
+            ("fixture.py", "installed_dependency"),
+            ("fixture.pth", "installed_startup_hook"),
+        ):
+            path = site / name
+            path.write_bytes(code)
+>           inventory.add(path)
+
+tests/integration/test_executable_provenance.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/quantlab/reproducibility/executables.py:136: in add
+    receipt.update(self._dependency(path, receipt["sha256"]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <quantlab.reproducibility.executables.ExecutableInventory object at 0x7b55983ed790>
+path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_installed_modules_and_pth0/site-packages/fixture.pth')
+digest = '066ce2a1ae366e8c0fb2b8ab6b6c456996a4d21cad26a0cbe512e56aa6511ec3'
+
+    def _dependency(self, path, digest):
+        if self._installed is None:
+            self._installed = {}
+            dirs = [str(directory) for directory in sorted(self.site_dirs)]
+            for distribution in importlib.metadata.distributions(path=dirs):
+                name = distribution.metadata.get("Name")
+                if not name:
+                    continue
+                for file in distribution.files or ():
+                    if file.hash is not None and file.hash.mode == "sha256":
+                        installed = Path(distribution.locate_file(file)).absolute()
+                        self._installed.setdefault(installed, []).append(
+                            (name, distribution.version, file.hash.value)
+                        )
+        hashed = base64.urlsafe_b64encode(bytes.fromhex(digest)).rstrip(b"=").decode("ascii")
+        for name, version, expected in self._installed.get(path, ()):
+            if hashed == expected:
+                return {"distribution": name, "version": version, "record_sha256": digest}
+>       raise ValueError(f"unowned or modified installed executable experiment input: {path}")
+E       ValueError: unowned or modified installed executable experiment input: /tmp/pytest-of-wibblebonk/pytest-0/test_installed_modules_and_pth0/site-packages/fixture.pth
+
+src/quantlab/reproducibility/executables.py:100: ValueError
+=============================== warnings summary ===============================
+src/quantlab/falsification/testing.py:91
+  /tmp/quantlab-m6-blockers.OQnQExTB/subject/src/quantlab/falsification/testing.py:91: PytestCollectionWarning: cannot collect test class 'TestPlan' because it has a __init__ constructor (from: tests/test_m6_calibration_api.py)
+    @dataclass(frozen=True, slots=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_executable_provenance.py::test_installed_modules_and_pth_require_matching_distribution_record
+1 failed, 47 passed, 1 warning in 21.42s
+EXIT: 1

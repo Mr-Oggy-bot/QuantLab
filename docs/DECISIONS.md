@@ -560,3 +560,14 @@ Use shared time indices, explicit finite-draw counts and family-wide numerical
 abstention. Keep statistically significant candidate thresholds unvalidated
 until the independent calibration. Supply a separate M3 net-outcome adapter for
 future SPA calibration. No new runtime dependencies. [M6 specification](M6_STATISTICAL_SPECIFICATION.md)
+
+**D-M6-03, 2026-12-06. Bind assessment to labels and publish a public calibration API.**
+Use source tape, instrument and label-interval provenance plus a label-only
+fingerprint for legacy ordinal paths. Exclude historical feature context from
+eligible evaluation origins and label endpoints. Recognize file-backed runtime
+code through the tracked source tree, interpreter infrastructure and verified
+installation records. Record the distribution-owned Ubuntu hook and standard
+Windows native Python modules. The public numerical interface accepts shared
+indices for reference checks. Per-draw Bartlett HAC remains the production
+default. Alternative studentisers have explicit exploratory names.
+[Calibration handoff](../coordination/CODEX_M6_CALIBRATION_READY.md)

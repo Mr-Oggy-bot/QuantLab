@@ -101,8 +101,7 @@ def run_experiment(
         (repo_root or Path.cwd()).resolve() / "src"
     ):
         raise ValueError("official campaigns must import source from the recorded repository")
-    if official:
-        require_tracked_executables(root, *inputs)
+    executable_start = require_tracked_executables(root, *inputs) if official else None
     market = generate(cfg.market, cfg.seed)
     created = utc_now()
     cfg_hash = cfg.sha256()
@@ -121,6 +120,7 @@ def run_experiment(
             content_sha256=array_sha256(arr), shape=list(arr.shape), dtype=str(arr.dtype), path=rel
         )
 
+    environment = environment_snapshot()
     manifest = ExperimentManifest(
         run_id=run_id,
         created_utc=created.isoformat(),
@@ -135,7 +135,7 @@ def run_experiment(
         ground_truth=market.ground_truth,
         outputs=outputs,
         summary_statistics=describe_market(market),
-        environment=environment_snapshot(),
+        environment=environment,
         git=provenance,
         execution_seconds=time.perf_counter() - started,
         cpu_seconds=time.process_time() - cpu_started,
@@ -149,7 +149,10 @@ def run_experiment(
     if git_state(repo_root or Path.cwd())["source_sha256"] != provenance["source_sha256"]:
         raise RuntimeError("source changed during experiment; refusing completed manifest")
     if official:
-        require_tracked_executables(root, *inputs)
+        environment["executable_provenance"] = require_tracked_executables(
+            root, *inputs, previous=executable_start
+        )
+        manifest = manifest.model_copy(update={"environment": environment})
     write_manifest(manifest, run_dir)
     append_ledger(experiments_dir, manifest, event="run_completed")
     return RunResult(run_dir=run_dir, manifest=manifest)

@@ -1,0 +1,9 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -c from\ pathlib\ import\ Path\;\ import\ quantlab.reproducibility.runner\;\ from\ quantlab.reproducibility.manifest\ import\ require_tracked_executables\;\ r=require_tracked_executables\(Path.cwd\(\)\)\;\ print\(r\[\"policy\"\]\,\ len\(r\[\"files\"\]\)\)\;\ print\(\*\(x\ for\ x\ in\ r\[\"files\"\].values\(\)\ if\ \"startup_hook\"\ in\ x\[\"kind\"\]\)\,\ sep=\"\\n\"\)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/tmp/quantlab-m6-blockers.2HJKf8Ze/subject/src/quantlab/reproducibility/manifest.py", line 149, in require_tracked_executables
+    inventory.add(Path(path))
+  File "/tmp/quantlab-m6-blockers.2HJKf8Ze/subject/src/quantlab/reproducibility/executables.py", line 143, in add
+    raise ValueError(f"untracked or external executable experiment input: {path}")
+ValueError: untracked or external executable experiment input: /usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py
+EXIT: 1

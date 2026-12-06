@@ -343,3 +343,23 @@ Chronological and independent synthetic partitioning remain separate design
 options. The SPA adapter reports aligned after-cost outcomes subject to its
 declared execution and cost identities. SPA calibration and real-market
 acceptance remain open. [M6 specification](M6_STATISTICAL_SPECIFICATION.md)
+
+### Calibration checkpoint limits
+
+The legacy ordinal adapter errs on the side of rejection when two unrelated
+tapes contain an exactly repeated label panel and carry no trusted lineage.
+Use stable source coordinates to document observation reuse through feature
+transformations. The overlap checks enforce label separation. Statistical
+independence can still be affected by historically shared inputs, persistent
+features and short embargoes. The calibration protocol must declare that
+relationship.
+
+The registered executable inventory recognizes installed file hashes, the
+selected Python installation and the recognized platform startup locations.
+It is a file-based research receipt. It cannot account for Python code executed
+from a string and gone before the inventory snapshot, implicit native loads,
+or malicious interpreter behavior. Keep dynamic or external execution outside
+the registered runner. The original PRQ-02 observation is retained. Portability
+on additional Python distributions and platform-specific ownership mechanisms
+requires verification. The seven historical M1 replay hash differences remain
+unresolved.

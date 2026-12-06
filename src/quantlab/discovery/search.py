@@ -211,7 +211,7 @@ def discover(
         raise ValueError("invalid search algorithm, seed, or code version")
     if data.partition != PartitionRole.DISCOVERY:
         raise ValueError("search requires a discovery partition")
-    boundary = data.partition_boundary()
+    boundary = data.partition_boundary(horizon, start=start)
     if boundary.plan is not None and horizon != boundary.plan.horizon:
         raise ValueError("forecast horizon differs from the registered partition plan")
     comparison = comparison_rows(data, horizon, start)
@@ -344,7 +344,9 @@ def assess(
         raise ValueError(
             "assessment requires an assessment partition and frozen discovery boundary"
         )
-    candidate.discovery_boundary.require_disjoint(data.partition_boundary())
+    candidate.discovery_boundary.require_disjoint(
+        data.partition_boundary(candidate.program.horizon, start=start)
+    )
     program = compile_hypothesis(
         Hypothesis(candidate.program.root, candidate.program.horizon),
         data.schema,

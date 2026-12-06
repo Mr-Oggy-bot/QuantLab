@@ -13,6 +13,7 @@ from quantlab.simulation.resampling import moving_block_indices, stationary_indi
 MAX_TESTS = 20
 MAX_ROWS = 8192
 MAX_DRAWS = 4999
+MAX_EXTERNAL_INDEX_CELLS = 8_000_000
 
 
 class Adjustment(StrEnum):
@@ -42,6 +43,12 @@ class Resampling(StrEnum):
     STATIONARY = "stationary"
 
 
+class Studentization(StrEnum):
+    PER_DRAW_HAC = "per_draw_bartlett_hac"
+    PER_DRAW_IID_EXPERIMENTAL = "per_draw_iid_experimental"
+    FIXED_HAC_EXPERIMENTAL = "fixed_observed_bartlett_hac_experimental"
+
+
 class Decision(StrEnum):
     REJECTED = "rejected_null_under_validated_procedure"
     NOT_REJECTED = "not_rejected"
@@ -59,10 +66,12 @@ class BootstrapPlan:
     draws: int
     block_length: int
     lag: int
+    studentization: Studentization = Studentization.PER_DRAW_HAC
 
     def __post_init__(self):
         if (
             not isinstance(self.method, Resampling)
+            or not isinstance(self.studentization, Studentization)
             or type(self.seed) is not int
             or not 0 <= self.seed < 2**128
             or type(self.draws) is not int
@@ -168,7 +177,11 @@ def procedure(plan: TestPlan) -> Procedure:
     return Procedure(
         null="E[d] <= 0",
         alternative="E[d] > 0",
-        statistic="mean / Bartlett HAC standard error" if bootstrap else "one-sample Student t",
+        statistic=(
+            f"mean divided by standard error ({bootstrap.studentization.value})"
+            if bootstrap
+            else "one-sample Student t"
+        ),
         reference="joint null-centered bootstrap" if bootstrap else "Student t with n-1 df",
         estimand=plan.estimand,
         direction="upper tail, orientation fixed before assessment",
@@ -266,7 +279,7 @@ def _moving_center(x, length):
     return (np.cumsum(weights[:-1]) / (n * len(starts))) @ x
 
 
-def _replicates(x, plan):
+def _replicates(x, plan, *, indices=None, observed_error=None):
     rng = np.random.Generator(np.random.PCG64(plan.seed))
     n = len(x)
     moving = plan.method == Resampling.MOVING
@@ -274,7 +287,9 @@ def _replicates(x, plan):
     stats = np.empty((plan.draws, x.shape[1]))
     digest = sha256()
     for draw in range(plan.draws):
-        if moving:
+        if indices is not None:
+            index = indices[draw]
+        elif moving:
             index = moving_block_indices(n, n, plan.block_length, rng)
         elif plan.method == Resampling.STATIONARY:
             index, _ = stationary_indices(n, n, plan.block_length, rng)
@@ -282,7 +297,13 @@ def _replicates(x, plan):
             index = rng.integers(n, size=n, dtype=np.int64)
         digest.update(index.astype("<i8", copy=False).tobytes())
         sample = centered[index]
-        stats[draw] = sample.mean(axis=0) / _standard_error(sample, plan.lag)
+        if plan.studentization == Studentization.PER_DRAW_HAC:
+            error = _standard_error(sample, plan.lag)
+        elif plan.studentization == Studentization.PER_DRAW_IID_EXPERIMENTAL:
+            error = sample.std(axis=0, ddof=1) / sqrt(n)
+        else:
+            error = observed_error
+        stats[draw] = sample.mean(axis=0) / error
     return stats, digest.hexdigest()
 
 
@@ -316,35 +337,57 @@ def _unsupported(plan, seed_roots):
 
 def evaluate_differences(differences, plan: TestPlan, *, seed_roots=()) -> TestResult:
     """Numerical reference API. Assessment provenance is bound by the family adapter."""
+    return _evaluate(differences, plan, seed_roots)[0]
+
+
+def _evaluate(differences, plan, seed_roots, indices=None):
     spec = procedure(plan)
     try:
         x = np.asarray(differences, dtype="<f8")
     except (TypeError, ValueError, OverflowError):
-        return TestResult(Decision.INVALID, "invalid performance differences", spec, plan, 0, 0)
+        return TestResult(
+            Decision.INVALID, "invalid performance differences", spec, plan, 0, 0
+        ), None
     rows, columns = x.shape if x.ndim == 2 else (0, 0)
     receipt = dict(procedure=spec, plan=plan, rows=rows, hypotheses=columns)
+
+    def abstain(status, reason):
+        return TestResult(status, reason, **receipt), None
+
     if not 1 <= columns <= MAX_TESTS or rows > MAX_ROWS:
-        return TestResult(Decision.INVALID, "invalid synchronized sample dimensions", **receipt)
+        return abstain(Decision.INVALID, "invalid synchronized sample dimensions")
     receipt["differences_sha256"] = sha256(x.tobytes(order="C")).hexdigest()
     reason = _unsupported(plan, seed_roots)
     if reason:
-        return TestResult(Decision.UNSUPPORTED, reason, **receipt)
+        return abstain(Decision.UNSUPPORTED, reason)
     if rows < spec.minimum_rows or np.isnan(x).any():
-        return TestResult(Decision.INSUFFICIENT, "complete fixed cohort unavailable", **receipt)
+        return abstain(Decision.INSUFFICIENT, "complete fixed cohort unavailable")
     if not np.isfinite(x).all():
-        return TestResult(Decision.INVALID, "nonfinite input differences", **receipt)
+        return abstain(Decision.INVALID, "nonfinite input differences")
     bootstrap = plan.bootstrap
+    if indices is not None:
+        if (
+            bootstrap is None
+            or indices.shape != (bootstrap.draws, rows)
+            or indices.size > MAX_EXTERNAL_INDEX_CELLS
+            or indices.dtype.kind not in "iu"
+            or indices.min() < 0
+            or indices.max() >= rows
+        ):
+            return abstain(Decision.INVALID, "invalid external joint bootstrap index matrix")
+    draws = None
     try:
         with np.errstate(over="raise", invalid="raise", divide="raise", under="ignore"):
             effect = x.mean(axis=0)
             error = (
                 _standard_error(x, bootstrap.lag)
                 if bootstrap
+                and bootstrap.studentization != Studentization.PER_DRAW_IID_EXPERIMENTAL
                 else x.std(axis=0, ddof=1) / sqrt(rows)
             )
             statistic = effect / error
             if bootstrap:
-                draws, digest = _replicates(x, bootstrap)
+                draws, digest = _replicates(x, bootstrap, indices=indices, observed_error=error)
                 if not np.isfinite(draws).all():
                     raise FloatingPointError("nonfinite bootstrap statistic")
                 counts = np.count_nonzero(draws >= statistic, axis=0)
@@ -358,7 +401,7 @@ def evaluate_differences(differences, plan: TestPlan, *, seed_roots=()) -> TestR
             if not np.isfinite(statistic).all() or not all(map(isfinite, marginal)):
                 raise FloatingPointError("nonfinite statistic or p-value")
     except FloatingPointError as exc:
-        return TestResult(Decision.NUMERICAL_FAILURE, str(exc), **receipt)
+        return abstain(Decision.NUMERICAL_FAILURE, str(exc))
     step = romano_wolf(statistic, draws) if plan.adjustment == Adjustment.ROMANO_WOLF else None
     adjusted = step.adjusted if step else adjust_pvalues(marginal, plan.adjustment)
     outcomes = tuple(
@@ -379,4 +422,4 @@ def evaluate_differences(differences, plan: TestPlan, *, seed_roots=()) -> TestR
         "independent empirical calibration pending",
         outcomes=outcomes,
         **receipt,
-    )
+    ), draws

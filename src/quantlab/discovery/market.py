@@ -11,7 +11,12 @@ from quantlab.data.records import utc
 from quantlab.data.storage import DatasetStore, canonical, sha256
 from quantlab.data.temporal import TemporalIndex, Unavailable
 from quantlab.discovery.language import ValueType
-from quantlab.discovery.partitions import PartitionBoundary, PartitionPlan, PartitionRole
+from quantlab.discovery.partitions import (
+    ObservationLineage,
+    PartitionBoundary,
+    PartitionPlan,
+    PartitionRole,
+)
 from quantlab.observations import Observations, immutable_array
 
 MAX_CELLS = 200_000
@@ -51,7 +56,9 @@ class MarketData:
         "_identity",
         "_instruments",
         "_labels",
+        "_lineage",
         "_origins",
+        "_owned_start",
         "_partition",
         "_plan",
         "_source",
@@ -67,6 +74,8 @@ class MarketData:
         labels=None,
         partition=PartitionRole.DISCOVERY,
         plan=None,
+        lineage=None,
+        owned_start=0,
         _permit=None,
     ):
         if _permit is not _OBSERVABLE_BUILD:
@@ -77,8 +86,10 @@ class MarketData:
         self._origins = immutable_array(np.asarray(origins, dtype=np.int64))
         self._fields = MappingProxyType(fields.copy())
         self._labels = labels
+        self._lineage = lineage
         self._partition = PartitionRole(partition)
         self._plan = plan
+        self._owned_start = owned_start
         self._source = source
         receipts = {}
         for name, field in fields.items():
@@ -93,11 +104,20 @@ class MarketData:
         identity = [self._instruments, self._origins.tolist(), source, receipts]
         if labels is not None:
             identity.append([sha256(a.tobytes()) for a in labels])
-        self._identity = sha256(canonical(identity))
         self._eligible_identity = sha256(canonical([*identity[:2], *identity[3:]]))
+        if lineage is not None or owned_start:
+            identity.append([None if lineage is None else asdict(lineage), owned_start])
+        self._identity = sha256(canonical(identity))
 
     @classmethod
-    def from_observations(cls, data: Observations, *, partition=PartitionRole.DISCOVERY):
+    def from_observations(
+        cls,
+        data: Observations,
+        *,
+        partition=PartitionRole.DISCOVERY,
+        lineage: ObservationLineage | None = None,
+        signal_names: tuple[str, ...] | None = None,
+    ):
         if type(data) is not Observations:
             raise TypeError("discovery requires the observable-only M1 contract")
         rows, width = data.returns.shape
@@ -110,19 +130,41 @@ class MarketData:
             raise ValueError("synthetic availability differs from its declared origin")
         if not np.isfinite(data.returns).all() or not np.isfinite(data.signals).all():
             raise ValueError("synthetic observable fields must be finite")
+        if lineage is not None and (
+            type(lineage) is not ObservationLineage
+            or len(lineage.instruments) != width
+            or len(lineage.timestamps) != rows
+        ):
+            raise ValueError("observable lineage dimensions differ from the panel")
+        names = (
+            signal_names
+            if signal_names is not None
+            else tuple(f"signal{i}" for i in range(data.signals.shape[2]))
+        )
+        if (
+            type(names) is not tuple
+            or len(names) != data.signals.shape[2]
+            or any(
+                type(name) is not str or not 1 <= len(name) <= 64 or name == "return"
+                for name in names
+            )
+            or len(set(names)) != len(names)
+        ):
+            raise ValueError("signal names must uniquely describe the observable predictor columns")
 
         def field(spec, values):
             return Field(spec, immutable_array(np.asarray(values, dtype=float)))
 
         fields = {"return": field(ValueType("excess", "panel"), data.returns)}
-        for i in range(data.signals.shape[2]):
-            fields[f"signal{i}"] = field(ValueType("score", "panel"), data.signals[:, :, i])
+        for i, name in enumerate(names):
+            fields[name] = field(ValueType("score", "panel"), data.signals[:, :, i])
         return cls(
-            tuple(f"asset{i}" for i in range(width)),
+            lineage.instruments if lineage else tuple(f"asset{i}" for i in range(width)),
             times,
             fields,
             "M1 synchronous observables",
             partition=partition,
+            lineage=lineage,
             _permit=_OBSERVABLE_BUILD,
         )
 
@@ -241,12 +283,16 @@ class MarketData:
         labels = _m2_labels(dataset.records, dates, instruments) if as_of_labels else None
         if as_of_labels and "return" not in values:
             raise ValueError("point-in-time training requires an independent return binding")
+        origins = tuple(_micros(t) for t in dates)
         return cls(
             instruments,
-            [_micros(t) for t in dates],
+            origins,
             values,
             f"M2:{version}",
             labels=labels,
+            lineage=ObservationLineage(
+                "M2 content-addressed dataset", version, tuple(instruments), origins
+            ),
             _permit=_OBSERVABLE_BUILD,
         )
 
@@ -271,22 +317,45 @@ class MarketData:
     def partition(self) -> PartitionRole:
         return self._partition
 
-    def partition_boundary(self) -> PartitionBoundary:
+    def partition_boundary(self, horizon=1, *, start=0) -> PartitionBoundary:
+        if type(horizon) is not int or horizon < 1 or type(start) is not int or start < 0:
+            raise ValueError("invalid prediction interval for the partition boundary")
         clock = "utc_microseconds" if self._source.startswith("M2:") else "ordinal"
+        first = max(start, self._owned_start)
+        _, label_index = self._matched_indices(horizon, start)
+        coordinates = self._lineage.timestamps if self._lineage else self.origins.tolist()
+        intervals = tuple((int(coordinates[i - 1]), int(coordinates[i])) for i in label_index)
+        tape = self._lineage.tape if self._lineage else None
+        source = self._lineage.source if self._lineage else self._source
+        labels = self._labels[0] if self._labels is not None else self._fields.get("return")
+        if isinstance(labels, Field):
+            labels = labels.values
         rows = frozenset()
-        if clock == "ordinal" and self._plan is None:
-            fields = [np.sort(field.values, axis=1) for field in self._fields.values()]
-            rows = frozenset(
-                sha256(b"".join(sorted(row.tobytes() for row in cells)))
-                for cells in zip(*fields, strict=True)
+        if labels is not None and clock == "ordinal" and self._plan is None:
+            values = np.sort(labels[label_index], axis=1).astype("<f8", copy=False)
+            values[values == 0] = 0.0
+            rows = frozenset(sha256(row.tobytes()) for row in values)
+        events = frozenset()
+        if tape is not None and clock == "ordinal" and self._plan is None:
+            events = frozenset(
+                sha256(canonical((tape, instrument, left, right)))
+                for left, right in intervals
+                for instrument in self.instruments
             )
         return PartitionBoundary(
             self.partition,
             self._plan,
             clock,
-            int(self.origins[0]),
+            int(self.origins[min(first, len(self.origins) - 1)]),
             int(self.origins[-1]),
             rows,
+            source,
+            tape,
+            self.instruments,
+            sha256(canonical(intervals)),
+            events,
+            (intervals[0][0], intervals[-1][1]) if intervals else None,
+            self._owned_start,
         )
 
     @property
@@ -303,6 +372,14 @@ class MarketData:
         }
         if self._labels is not None:
             info["labels"] = "first-release returns published by cutoff"
+        if self._lineage is not None:
+            info["observation_lineage"] = {
+                "source": self._lineage.source,
+                "tape": self._lineage.tape,
+                "timestamps_sha256": sha256(canonical(self._lineage.timestamps)),
+            }
+        if self._owned_start:
+            info["feature_context_rows"] = self._owned_start
         if any(field.freshness is not None for field in self._fields.values()):
             info["feature_freshness"] = {
                 name: _freshness_receipt(field.freshness) for name, field in self._fields.items()
@@ -319,9 +396,11 @@ class MarketData:
     def prefix(self, count):
         if type(count) is not int or not 1 <= count <= len(self.origins):
             raise ValueError("invalid chronological prefix")
-        return self._subset(0, count, self.partition, self._plan)
+        if count <= self._owned_start:
+            raise ValueError("prefix cannot consist solely of historical feature context")
+        return self._subset(0, count, self.partition, self._plan, owned_start=self._owned_start)
 
-    def _subset(self, start, stop, partition, plan):
+    def _subset(self, start, stop, partition, plan, *, owned_start=0):
         subset = slice(start, stop)
         fields = {
             name: Field(
@@ -349,20 +428,46 @@ class MarketData:
             labels=labels,
             partition=partition,
             plan=plan,
+            lineage=(
+                None
+                if self._lineage is None
+                else ObservationLineage(
+                    self._lineage.source,
+                    self._lineage.tape,
+                    self.instruments,
+                    self._lineage.timestamps[subset],
+                )
+            ),
+            owned_start=owned_start,
             _permit=_OBSERVABLE_BUILD,
         )
 
     def chronological_partitions(
-        self, *, discovery_stop, validation_stop, horizon, embargo, dependence_horizon=0
+        self,
+        *,
+        discovery_stop,
+        validation_stop,
+        horizon,
+        embargo,
+        dependence_horizon=0,
+        feature_context=0,
     ):
         """Split an owned observable tape. Endpoint labels are confined to their own view."""
-        args = (discovery_stop, validation_stop, horizon, embargo, dependence_horizon)
+        args = (
+            discovery_stop,
+            validation_stop,
+            horizon,
+            embargo,
+            dependence_horizon,
+            feature_context,
+        )
         if (
             self.partition != PartitionRole.DISCOVERY
             or self._plan is not None
             or any(type(value) is not int for value in args)
             or horizon < 1
             or dependence_horizon < 0
+            or feature_context < 0
             or embargo < max(horizon, dependence_horizon)
         ):
             raise ValueError("partition embargo must cover the forecast and dependence horizons")
@@ -373,10 +478,19 @@ class MarketData:
         )
         if any(stop - start <= horizon for start, stop in ranges):
             raise ValueError("each partition needs a complete prediction interval after embargo")
-        identity = sha256(canonical([self.prefix(1).identity, args, len(self.origins)]))
+        source = self._lineage.tape if self._lineage else self._source
+        returns = self.field("return").values[:discovery_stop]
+        tape = sha256(np.sort(returns, axis=1).astype("<f8", copy=False).tobytes())
+        identity = sha256(canonical([source, tape, self.origins.tolist(), args]))
         plan = PartitionPlan(identity, horizon, embargo, dependence_horizon)
         return tuple(
-            self._subset(start, stop, role, plan)
+            self._subset(
+                max(0, start - feature_context),
+                stop,
+                role,
+                plan,
+                owned_start=min(start, feature_context),
+            )
             for (start, stop), role in zip(ranges, PartitionRole, strict=True)
         )
 
@@ -386,7 +500,7 @@ class MarketData:
             or horizon < 1
             or type(start) is not int
             or start < 0
-            or start + horizon >= len(self.origins)
+            or max(start, self._owned_start) + horizon >= len(self.origins)
         ):
             raise ValueError("no admissible predictive rows for this horizon and origin range")
         if "return" not in self._fields:
@@ -404,7 +518,7 @@ class MarketData:
         return self._labels[1][label_index]
 
     def _matched_indices(self, horizon, start):
-        origin_index = np.arange(start, len(self.origins) - horizon)
+        origin_index = np.arange(max(start, self._owned_start), len(self.origins) - horizon)
         return origin_index, np.searchsorted(self.origins, self.origins[origin_index + horizon])
 
 

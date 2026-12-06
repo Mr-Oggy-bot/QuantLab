@@ -150,3 +150,34 @@ and validated scope remain required for any M6 acceptance decision.
 [Engineering results](../results/m6/implementation/)
 [Source fingerprints](../results/m6/implementation/source_files.sha256)
 [Example family report](../results/m6/implementation/bound_report_fixture/report.json)
+
+## Public calibration API v1
+
+Published for lab integration against candidate checkpoint
+`2db14394016367fbb529188a8b1205baaa4b77cc`. The implementation will be exposed
+as `quantlab.falsification.calibration`. Use its public imports for the lab adapter.
+
+| Public name | Contract |
+|---|---|
+| `CalibrationCandidate` | Stable string `identifier` and frozen `orientation` in `{-1, +1}`. |
+| `CalibrationFamily` | Ordered `candidates` tuple, `cohort_id`, `benchmark` and `estimand`. `.identity` is a deterministic SHA-256 receipt. `from_frozen(family)` uses the production `FrozenFamily` identity and its frozen metadata. |
+| `EvaluationObservations` | `family_id`, strictly increasing regular `origins` tuple, aligned float64 `differences` matrix and `step` grid spacing. Values are already oriented paired differences on a common cohort. The engine never receives simulation truth or re-estimates direction here. |
+| `evaluate_calibration(family, observations, plan, *, seed_roots=(), indices=None, retain_bootstrap=False)` | Calls the production test engine. A supplied joint integer index matrix has shape `(draws, rows)` with zero-based index values and an eight-million-cell bound. With no matrix, the engine uses the registered plan and PCG64. The supplied matrix and configured method must describe the same design for scientific calibration. |
+| `CalibrationResult` | Identifies the family, cohort, production `TestResult` and computational diagnostics. `.reject_at_alpha` is the tuple of candidate threshold decisions, with `None` for abstentions. `.bootstrap_statistics` is available when explicitly requested. `.single_step_p` and `.simultaneous_lower_bounds` describe the maxT reference when draws are available. |
+| `TestPlan`, `BootstrapPlan`, `Adjustment`, `Dependence`, `PDependence`, `Resampling`, `Studentization`, `Decision` | Public typed design, dependence declarations, explicit seed, draw and block configuration, statistic and outcome vocabulary. |
+
+`Studentization.PER_DRAW_HAC` preserves the production calculation. Two
+separately named diagnostics, `PER_DRAW_IID_EXPERIMENTAL` and
+`FIXED_HAC_EXPERIMENTAL`, support matched exploratory comparisons. They require
+an explicit bootstrap plan and are unavailable on the production assessment
+entry point. Neither inherits the theoretical scope or numerical results of
+the production configuration. Nonfinite or degenerate observations cause
+family-wide abstention in the production engine. Candidate threshold flags
+serve the calibration scorer. They carry `inconclusive` status until separately
+validated by the owner and independent lab.
+
+The public endpoint is score-level. Use `assess_family(frozen, market)` for
+production expression evaluation with lineage. That path enforces partition
+boundaries and never accepts external indices. Claude's independent runner
+retains responsibility for frozen-family chronology, market generation and
+truth scoring on synthetic score-level fixtures.

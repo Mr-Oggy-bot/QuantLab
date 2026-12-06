@@ -184,7 +184,7 @@ def execute(destination):
     git = git_state(ROOT)
     if not git["commit"] or git["dirty"]:
         raise SystemExit("challenge requires a clean pinned analysis commit")
-    require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
+    executable_start = require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
     registration = subprocess.check_output(["git", "show", f"HEAD:{REGISTRATION}"], cwd=ROOT)
     settings = tomllib.loads(registration.decode())
     if tuple(settings["cases"]) != CASES or settings["partition"] != "synthetic_ground_truth":
@@ -226,7 +226,9 @@ def execute(destination):
         "cpu_seconds": cpu,
         "wall_seconds": time.perf_counter() - started,
     }
-    require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
+    manifest["executable_provenance"] = require_tracked_executables(
+        ROOT, Path(__file__), ROOT / REGISTRATION, previous=executable_start
+    )
     if git_state(ROOT)["source_sha256"] != git["source_sha256"]:
         raise RuntimeError("source changed during challenge; receipts retained")
     verify_ledger(events, anchor)

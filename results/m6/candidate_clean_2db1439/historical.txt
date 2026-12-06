@@ -1,0 +1,2 @@
+COMMAND: git diff --exit-code 55af15a HEAD -- experiments campaigns
+EXIT: 0

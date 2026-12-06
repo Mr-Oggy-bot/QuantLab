@@ -638,3 +638,21 @@ was NOT EXECUTED in this session. False Alpha Challenge and SPA calibration
 remain open. The implementation and contract are available locally for
 independent review. [Statistical specification](docs/M6_STATISTICAL_SPECIFICATION.md)
 [Coordination handoff](coordination/CODEX_M6_STATISTICAL_CONTRACT.md)
+
+## M6 candidate checkpoint and blocked-run remediation
+
+The original M6 engine, specification, tests and evidence are committed at
+`2db14394016367fbb529188a8b1205baaa4b77cc`. Its subsequent pristine WSL2
+clone ran `python -m pytest` with `397 passed in 41.49s` and `python -m
+pytest -q audit_lab/tests` with `80 passed in 2.20s`. The legacy experiment
+and campaign paths matched `55af15a` in the clean clone. [Candidate logs](results/m6/candidate_clean_2db1439/)
+
+Claude's `edd3681` audit identified feature-dependent overlap detection and
+registered interpreter compatibility errors. The follow-up uses label lineage,
+preserves permissible historical context, and adds a recorded file-backed
+runtime policy. A public calibration contract permits the independent lab to
+exercise the production numerical kernels with an explicit frozen family and
+joint resampling indices. Bartlett HAC remains the production default. Empirical
+calibration and confirmatory runs remain open.
+[Calibration contract](coordination/CODEX_M6_STATISTICAL_CONTRACT.md)
+[Reviewer handoff](coordination/CODEX_M6_CALIBRATION_READY.md)

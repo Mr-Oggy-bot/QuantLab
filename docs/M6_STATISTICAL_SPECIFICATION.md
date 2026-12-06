@@ -113,3 +113,45 @@ implementation.
 Reference comparisons and mutations establish properties of the implementation.
 The independent False Alpha Challenge and empirical M6 calibration are the
 separate evidence needed for a research decision.
+
+## Studentisation investigation
+
+Claude's exploratory reference results at `edd3681` report pooled Holm FWER
+0.0443 and reference Romano–Wolf FWER 0.0594 on the main null family mix. The
+long-block result was 0.0813 on the three targeted null families. With the
+same simulated markets and per-draw iid studentisation, the corresponding
+Romano–Wolf figures were 0.0526 and 0.0620. The long-block confidence interval
+still excluded 0.05 at its lower endpoint. The study used the lab's own
+scores and bootstrap procedures. Read the run IDs and intervals in §§3 and 5
+of `git show edd3681:docs/calibration/M6_CALIBRATION_REPORT.md`.
+
+Under a stationary short-memory score process, the variance relevant to the
+mean is the long-run variance `Ω = γ(0) + 2 Σ_{k≥1} γ(k)`. An iid denominator
+targets `γ(0)`. For stationary AR(1) with autocorrelation parameter `φ`,
+`Ω/γ(0) = (1+φ)/(1−φ)`. For example, `φ = 1/2` gives a variance ratio of 3.
+The iid standard error can miss serial dependence even if each score has a
+Gaussian marginal. For martingale-difference scores, serial covariances vanish
+when the relevant moments exist. That equality alone leaves conditional
+heteroskedasticity, heavy tails and finite-sample selection to be assessed.
+[Newey and West](https://www.nber.org/papers/t0055)
+
+Per-draw Bartlett HAC remains the production candidate. Blocks preserve part
+of the original covariance within a draw. A lag `k` crosses a stationary
+bootstrap restart with probability `1−(1−1/L)^k`. Moving blocks cross a
+boundary in roughly a fraction `k/L` of pairs, apart from finite-sample edge
+effects. Applying a HAC kernel to the resulting draw estimates a tapered
+dependence structure. A small HAC bandwidth relative to a growing block
+length helps control this truncation, subject to stable short-memory moments,
+enough effective blocks, and variance consistency for the original sample
+and draws. The implemented finite bounds enforce a declared dependence span.
+They do not establish these asymptotic conditions or resolve the lab's
+persistent and Stambaugh cases. Recalibrate before changing the production
+denominator or block and lag settings. [Politis and Romano](https://users.ssc.wisc.edu/~bhansen/718/Politis%20Romano.pdf)
+
+`PER_DRAW_IID_EXPERIMENTAL` estimates the ordinary sample standard deviation
+of each draw and divides by `sqrt(n)`. `FIXED_HAC_EXPERIMENTAL` uses the original
+sample's Bartlett HAC standard error for the observed statistic and every draw.
+The latter requires consistency of the common scale and the unstudentised
+bootstrap distribution. These two public numerical diagnostics are separately
+named and scoped. They remain outside production market assessment. The
+original observed-data and per-draw HAC calculations remain the default.

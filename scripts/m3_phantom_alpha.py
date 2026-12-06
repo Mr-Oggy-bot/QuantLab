@@ -55,18 +55,41 @@ def main() -> int:
     provenance = git_state(ROOT)  # checked BEFORE anything is written to the repository
     if official and (provenance["dirty"] or not provenance["commit"]):
         raise SystemExit("preregistered run requires a clean committed working tree")
-    if official:
-        require_tracked_executables(ROOT, Path(__file__), config)
+    executable_start = (
+        require_tracked_executables(ROOT, Path(__file__), config) if official else None
+    )
     d = ROOT / "experiments" / run_id
     d.mkdir(exist_ok=False)
     ledger_path = d / "events.jsonl"
     with Ledger(ledger_path) as ledger:
         return run_registered(
-            d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger, config
+            d,
+            run_id,
+            spec,
+            spec_sha,
+            reps,
+            official,
+            provenance,
+            ledger_path,
+            ledger,
+            config,
+            executable_start,
         )
 
 
-def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger, config):
+def run_registered(
+    d,
+    run_id,
+    spec,
+    spec_sha,
+    reps,
+    official,
+    provenance,
+    ledger_path,
+    ledger,
+    config,
+    executable_start,
+):
     ledger.append(
         "phantom_alpha_started",
         run_id=run_id,
@@ -90,8 +113,11 @@ def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger
         if git_state(ROOT)["source_sha256"] != provenance["source_sha256"]:
             raise RuntimeError("source changed during the campaign")
         results = analyse(spec, records)
+        environment = environment_snapshot()
         if official:
-            require_tracked_executables(ROOT, Path(__file__), config)
+            environment["executable_provenance"] = require_tracked_executables(
+                ROOT, Path(__file__), config, previous=executable_start
+            )
         ledger.append(
             "phantom_alpha_completed",
             run_id=run_id,
@@ -109,7 +135,7 @@ def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger
             engine_version=ENGINE_VERSION,
             dataset_sha256=hashlib.sha256((d / "backtests.jsonl").read_bytes()).hexdigest(),
             git=provenance,
-            environment=environment_snapshot(),
+            environment=environment,
             results=results,
             events=asdict(ledger.anchor),
             events_sha256=hashlib.sha256(ledger_path.read_bytes()).hexdigest(),
