@@ -240,8 +240,8 @@ MUTANTS = [
     (
         "studentize_config_ignored",
         A,
-        "studentize=cfg.studentize)",
-        'studentize="bootstrap_se")',
+        "studentize=cfg.studentize, block=cfg.block)",
+        'studentize="bootstrap_se", block=cfg.block)',
         AM + "test_arm_d_uses_the_configured_studentisation",
         "the configured studentiser must reach the bootstrap statistics",
     ),
