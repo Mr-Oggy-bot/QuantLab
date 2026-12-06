@@ -1,0 +1,8 @@
+SUBJECT preflight_followup
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q audit_lab/tests tests/integration/test_m2_m5.py tests/integration/test_audit_remediation.py tests/test_m5_discovery.py tests/test_m2_temporal.py tests/test_m4_research.py
+........................................................................ [ 48%]
+........................................................................ [ 96%]
+.....                                                                    [100%]
+149 passed in 11.58s
+wall_seconds=13.46 peak_RSS_KiB=131380
+EXIT: 0

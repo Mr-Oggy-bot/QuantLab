@@ -1,0 +1,3 @@
+COMMAND: python <read unchanged Claude masked-predictor fixture with fixed-cohort abstention expectations>
+CLAUDE SELECTIVE-MISSINGNESS FIXTURE VERIFIED missing_on_cohort coverage 0.5898632877625876 missing 1230
+EXIT: 0

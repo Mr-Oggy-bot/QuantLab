@@ -14,7 +14,7 @@ CASES = (
     (
         "backed_by_assessment_suffix",
         "discovery/market.py",
-        (("immutable_array(f.values[:count])", "f.values[:count]"),),
+        (("immutable_array(f.values[subset])", "f.values[subset]"),),
         "test_discovery_prefix_owns_only_its_eligible_buffer",
     ),
     (

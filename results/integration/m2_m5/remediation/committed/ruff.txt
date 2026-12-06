@@ -1,0 +1,5 @@
+SUBJECT committed
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests
+All checks passed!
+wall_seconds=0.12 peak_RSS_KiB=28716
+EXIT: 0

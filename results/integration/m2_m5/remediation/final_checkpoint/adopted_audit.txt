@@ -1,0 +1,7 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q audit_lab/tests
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 2.07s
+wall_seconds=2.53 peak_RSS_KiB=125940
+EXIT: 0

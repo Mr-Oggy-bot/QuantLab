@@ -260,8 +260,13 @@ def test_m2_panel_uses_scheduled_reference_and_respects_publication(tmp_path):
         ValueType("price", "panel", "USD"),
         freshness=Freshness("exact", expected_reference=close),
     )
-    data = MarketData.from_m2(store, version, (date(0), date(2), published), ("A",), (source,))
-    np.testing.assert_array_equal(data.field("price").values[:, 0], [np.nan, np.nan, 10])
+    with pytest.raises(ValueError, match="single decision date"):
+        MarketData.from_m2(store, version, (date(0), date(2), published), ("A",), (source,))
+    for decision in (date(0), date(2)):
+        before = MarketData.from_m2(store, version, (decision,), ("A",), (source,))
+        assert np.isnan(before.field("price").values[0, 0])
+    data = MarketData.from_m2(store, version, (published,), ("A",), (source,))
+    assert data.field("price").values[0, 0] == 10
     assert data.information_set["feature_freshness"]["price"] == ["exact", None, close.isoformat()]
 
 

@@ -1,0 +1,5 @@
+SUBJECT 5e5b763 with current follow-up files overlaid
+COMMAND: python -m ruff format --check src tests
+118 files already formatted
+wall_seconds=0.09 peak_RSS_KiB=28912
+EXIT: 0

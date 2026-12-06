@@ -562,3 +562,46 @@ existing authorized local workspace. The pre-commit WSL2 overlay ran
 `python -m pytest` with `382 passed in 30.76s` and `python -m pytest -q
 audit_lab/tests` with `80 passed in 2.21s`.
 [Pre-commit command logs](results/integration/m2_m5/remediation/final_precommit/)
+
+The final remediation commit is `7eec382d306d531ccc4f2dc743aeddf32c5890b7`
+on `integration/m2-m5`. It is a single follow-up to `5e5b763`. Existing
+preregistrations and historical experiment files remain unchanged.
+
+Final clean WSL2 verification returned `382 passed in 29.69s` from `python -m
+pytest` and `80 passed in 2.07s` from `python -m pytest -q audit_lab/tests`.
+Ruff, formatting, the original mutation suites, integration and remediation
+mutations, the fresh install and byte-preservation checks completed. The
+unchanged expanded assertions returned `3 failed, 9 passed, 114 deselected in
+5.44s`; the three raw failures and separate schedule and cohort fixture checks
+are recorded in the remediation matrix. Both final campaign replays matched.
+Cross-pin comparison found unchanged scientific payloads and `288` assessment
+objectives changed to `null` with the new source pin. The seven historical M1
+replay hash differences remain open. Formal acceptance awaits Claude's
+independent local disposition for the new commit.
+[Final verification logs](results/integration/m2_m5/remediation/final_checkpoint/)
+
+## M6 prerequisite remediation
+
+The owner acknowledged independent re-audit `72db8ac315b4bef43c39b1e1b3180d06e35ea277`
+of `7eec382d306d531ccc4f2dc743aeddf32c5890b7`, conditionally accepted the
+synthetic foundation and authorized M6 after the prerequisite checkpoint.
+Full real-market acceptance remains open. The prerequisite changes address
+fixed market references, archival evidence, discovery/validation/assessment
+separation, and tracked executable provenance. Original outputs and
+preregistrations remain in their original classifications and locations.
+Earlier remediation run directories and command logs are archived at the
+same paths cited by the previous handoff. The retrospective archive preserves
+the original run receipts. Their registration chronology remains unverified.
+
+The WSL2 prerequisite overlay ran `python -m pytest` with `385 passed in
+35.34s`, `python -m pytest -q audit_lab/tests` with `80 passed in 1.94s`, and
+`python scripts/m5_mutations.py` with `M5 MUTANTS DETECTED: 12/12`. Ruff and
+format checks completed. The first overlay exposed a shared row in an older
+direction-test fixture. The follow-up fixture uses separate observations and
+retains the original direction assertions. The unmodified archived M5 and
+integration run pairs matched, and the M3 smoke event chain, configuration
+and outcome digests verified from the base clean clone. The corrected mutation
+anchor returned `AUDIT REMEDIATION MUTANTS DETECTED: 11/11` from `python
+scripts/audit_remediation_mutations.py`.
+[Prerequisite test logs](results/integration/m2_m5/remediation/m6_prerequisites_verified/)
+[Archive and first overlay logs](results/integration/m2_m5/remediation/m6_prerequisites/)

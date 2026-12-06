@@ -1,0 +1,6 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python /mnt/c/Projects/QuantLab-Integration/build/m2-m5-integration/compare-final-receipts.py /mnt/c/Projects/QuantLab-Integration/experiments/remediation/challenge/20261205T234709927429Z_m5_discovery_challenge_v1 /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/challenge/20261206T002051862894Z_m5_discovery_challenge_v1 /mnt/c/Projects/QuantLab-Integration/experiments/remediation/integration/20261205T234709915746Z_m2_m5_integration_v1 /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/integration/20261206T002051966469Z_m2_m5_integration_v1
+Challenge science matched for 96 trials; 288 formerly numeric assessment objectives are null
+Integration science matched for 10 cases, including fitted forecasts, allocation, timing, costs and NAV
+wall_seconds=5.68 peak_RSS_KiB=17744
+EXIT: 0

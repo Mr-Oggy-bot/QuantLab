@@ -1,0 +1,21 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m3_phantom_alpha.py --replications 2 --tag remediation_ledger
+rep 0 done, 4s
+RUN_ID: 20261205T235605103750Z_m3_phantom_alpha_pilot_v2_smoke_remediation_ledger
+H1a supported mean=29.2889 t=1.21e+03
+H1b supported mean=29.2129 t=6.75e+03
+H2a supported mean=0.00177713 t=170
+H2b inconclusive mean=0.119225 t=21
+H2c supported mean=0.348723 t=489
+H2d supported mean=0.00178021 t=188
+H2e inconclusive mean=0.119208 t=21
+H2f supported mean=0.349503 t=403
+H3 inconclusive mean=0.0925512 t=3.66
+H4a supported mean=0.0156494 t=120
+H4b inconclusive mean=0.0118416 t=32.4
+H4c inconclusive mean=0.0105929 t=39.1
+H4d supported mean=0.0156905 t=133
+H4e inconclusive mean=0.0118306 t=31.7
+H4f inconclusive mean=0.010618 t=41.1
+H5 inconclusive mean=1.08171 t=32.8
+wall_seconds=10.54 peak_RSS_KiB=144728
+EXIT: 0

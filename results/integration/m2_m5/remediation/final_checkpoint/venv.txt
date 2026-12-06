@@ -1,0 +1,4 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m venv /tmp/quantlab-final-checkpoint.7IR4Gr9O/fresh
+wall_seconds=4.28 peak_RSS_KiB=75592
+EXIT: 0

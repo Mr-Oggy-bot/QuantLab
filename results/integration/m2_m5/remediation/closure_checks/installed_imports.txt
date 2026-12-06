@@ -1,0 +1,4 @@
+COMMAND: env -u PYTHONPATH /tmp/quantlab-remediation-closure.kvahfgRS/fresh/bin/python -I -c import\ quantlab.integration.strategy\,\ quantlab.evaluation.discovery_challenge\;\ print\(\"Remediated\ package\ imports\ verified\"\)
+Remediated package imports verified
+wall_seconds=0.91 peak_RSS_KiB=109652
+EXIT: 0

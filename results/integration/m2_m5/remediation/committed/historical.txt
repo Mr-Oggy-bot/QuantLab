@@ -1,0 +1,13 @@
+SUBJECT committed
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_m5_evidence.py --historical
+HISTORICAL REPLAY DIFFERS 20261205T163601812681Z_m0_null_market_smoke_fd9bac18: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T163602575967Z_m0_null_market_fat_tails_e968951b: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T163603342225Z_m0_planted_signal_smoke_6f7bec63: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170851636744Z_m0_null_market_smoke_fd9bac18: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170852685556Z_m0_null_market_fat_tails_e968951b: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T170853533279Z_m0_planted_signal_smoke_6f7bec63: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': True, 'regenerated_signals_hash_matches': False, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL REPLAY DIFFERS 20261205T180619627165Z_m1_3_sv_smoke_16f23681: {'config_hash_matches': True, 'seed_matches_config': True, 'generator_version_matches': True, 'regenerated_returns_hash_matches': False, 'regenerated_signals_hash_matches': True, 'dataset_hash_matches': True, 'ground_truth_matches': True}
+HISTORICAL EVIDENCE CHECKED: 402 exact blobs, 3 matching M1 replays, 7 differing, 192 M5 chains
+Command exited with non-zero status 1
+wall_seconds=2.54 peak_RSS_KiB=128556
+EXIT: 1

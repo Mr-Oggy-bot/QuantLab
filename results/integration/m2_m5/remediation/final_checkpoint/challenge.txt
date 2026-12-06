@@ -1,0 +1,13 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m5_discovery_challenge.py /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/challenge
+interaction recorded
+nonlinear recorded
+redundant recorded
+persistent recorded
+regime recorded
+null recorded
+unstable recorded
+unsupported recorded
+M5 CHALLENGE RECORDED 20261206T002051862894Z_m5_discovery_challenge_v1 trials=96 failures=0
+wall_seconds=65.50 peak_RSS_KiB=111260
+EXIT: 0

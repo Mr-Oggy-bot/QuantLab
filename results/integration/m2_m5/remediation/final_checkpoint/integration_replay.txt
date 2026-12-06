@@ -1,0 +1,15 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_m5_campaign.py /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/integration-replay
+pure_null completed 
+planted_direct completed 
+delayed_publication completed 
+persistent_predictor completed 
+transaction_cost_disturbance completed 
+missing_execution_price expected_refusal 
+instrument_permutation completed 
+model_abstention completed 
+portfolio_boundary completed 
+injected_cross_component_leakage completed 
+20261206T002052134286Z_m2_m5_integration_v1 INTEGRATION CAMPAIGN RECORDED
+wall_seconds=8.23 peak_RSS_KiB=116040
+EXIT: 0

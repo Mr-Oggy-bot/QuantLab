@@ -1,0 +1,5 @@
+SUBJECT preflight_followup
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests audit_lab
+All checks passed!
+wall_seconds=0.40 peak_RSS_KiB=23424
+EXIT: 0

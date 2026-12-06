@@ -1,0 +1,4 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: cmp /mnt/c/Projects/QuantLab-Integration/results/integration/m2_m5/remediation/final_checkpoint/historical_local_before.sha256 /mnt/c/Projects/QuantLab-Integration/results/integration/m2_m5/remediation/final_checkpoint/historical_local_after.sha256
+wall_seconds=0.04 peak_RSS_KiB=1924
+EXIT: 0

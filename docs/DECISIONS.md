@@ -534,3 +534,20 @@ event. Retain candidate abstention on a fixed cohort with missing cells.
 Keep the expanded audit's original failures and demonstrate compatible behavior
 with the same counterexamples and explicit calendar metadata. The original
 campaign runs and locked criteria remain in force at their analysis pin.
+
+The final pin preserves the default freshness receipt shape and adds the
+explicit reference only when supplied. Assessment receipts retain their
+objective field with a null value. Cross-pin comparison verified unchanged
+scientific outcomes under the preserved registrations.
+
+**D-M6-01, 2026-12-06. Enforce the observable partition and source contracts before M6.**
+For an explicit scalar market reference, query a single decision date. Multi-date
+panels use their own matching close at each origin. Time partitions own their
+buffers, purge labels ending outside their partition and apply a gap of at
+least the forecast horizon and the declared dependence horizon. Ordinal
+independent draws use observable row fingerprints to reject reused rows.
+Pinned runners require tracked explicit inputs and reject untracked imported
+project code and external entrypoints. Python dependencies are identified by
+the recorded environment. Preserve timestamped campaign receipts and classify
+the existing challenge and integration evidence as exploratory because the
+original registration chronology cannot be independently reconstructed.

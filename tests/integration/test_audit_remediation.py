@@ -11,6 +11,7 @@ from quantlab.backtest.intents import NoOrder
 from quantlab.discovery.language import Expr, Hypothesis, compile_hypothesis
 from quantlab.discovery.ledger import Ledger, verify_ledger
 from quantlab.discovery.market import MarketData
+from quantlab.discovery.partitions import PartitionRole
 from quantlab.discovery.scoring import _score
 from quantlab.discovery.search import Budget, Candidate, assess
 from quantlab.evaluation.discovery_challenge import CASES, generate_challenge
@@ -21,10 +22,13 @@ from quantlab.observations import Observations
 BUDGET = Budget(16, 10000, 4, 0.75, 0.01)
 
 
-def shaped(signal, label):
+def shaped(signal, label, *, role=PartitionRole.DISCOVERY):
     times = np.arange(len(signal))
     returns = np.vstack((np.zeros(signal.shape[1]), label[:-1]))
-    return MarketData.from_observations(Observations(returns, signal[:, :, None], times, times))
+    return MarketData.from_observations(
+        Observations(returns, signal[:, :, None], times, times),
+        partition=role,
+    )
 
 
 def signal_program(market):
@@ -67,9 +71,15 @@ def test_conflicting_assets_and_constant_signal_keep_fixed_denominator():
 def test_assessment_uses_frozen_discovery_direction(tmp_path, discovery_sign, eval_sign, status):
     x = np.array([[2.0], [-1.0], [3.0], [0.0], [4.0], [1.0], [-2.0], [5.0], [6.0]])
     discovery = shaped(x, discovery_sign * x)
-    assessment = shaped(-2 * x, eval_sign * -2 * x)
+    held_out_signal = 20 - 2 * x
+    assessment = shaped(held_out_signal, eval_sign * held_out_signal, role=PartitionRole.ASSESSMENT)
     program = signal_program(discovery)
-    candidate = Candidate(program, _score(program, discovery, BUDGET), discovery.identity)
+    candidate = Candidate(
+        program,
+        _score(program, discovery, BUDGET),
+        discovery.identity,
+        discovery_boundary=discovery.partition_boundary(),
+    )
     path = tmp_path / "direction.jsonl"
     with Ledger(path) as ledger:
         measured = assess(candidate, assessment, BUDGET, ledger, start=0, minimum_ic=0.2)

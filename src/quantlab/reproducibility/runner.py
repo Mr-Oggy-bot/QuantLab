@@ -27,6 +27,7 @@ from quantlab.reproducibility.manifest import (
     environment_snapshot,
     git_state,
     load_manifest,
+    require_tracked_executables,
     utc_now,
     write_manifest,
 )
@@ -88,15 +89,20 @@ def run_experiment(
     persist_data: bool = True,
     repo_root: Path | None = None,
     official: bool = False,
+    config_source: Path | None = None,
 ) -> RunResult:
     started, cpu_started = time.perf_counter(), time.process_time()
-    provenance = git_state(repo_root or Path.cwd())
+    root = repo_root or Path.cwd()
+    inputs = (config_source,) if config_source else ()
+    provenance = git_state(root)
     if official and (not provenance["commit"] or provenance["dirty"] is not False):
         raise ValueError("official campaigns require a committed, clean working tree")
     if official and not Path(quantlab.__file__).resolve().is_relative_to(
         (repo_root or Path.cwd()).resolve() / "src"
     ):
         raise ValueError("official campaigns must import source from the recorded repository")
+    if official:
+        require_tracked_executables(root, *inputs)
     market = generate(cfg.market, cfg.seed)
     created = utc_now()
     cfg_hash = cfg.sha256()
@@ -142,6 +148,8 @@ def run_experiment(
     )
     if git_state(repo_root or Path.cwd())["source_sha256"] != provenance["source_sha256"]:
         raise RuntimeError("source changed during experiment; refusing completed manifest")
+    if official:
+        require_tracked_executables(root, *inputs)
     write_manifest(manifest, run_dir)
     append_ledger(experiments_dir, manifest, event="run_completed")
     return RunResult(run_dir=run_dir, manifest=manifest)
@@ -197,4 +205,6 @@ def verify_run(manifest_path: str | Path) -> VerificationReport:
 
 
 def run_from_file(config_path: str | Path, experiments_dir: str | Path, **kw: Any) -> RunResult:
-    return run_experiment(load_config(config_path), Path(experiments_dir), **kw)
+    return run_experiment(
+        load_config(config_path), Path(experiments_dir), config_source=Path(config_path), **kw
+    )

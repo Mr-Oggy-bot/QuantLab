@@ -13,6 +13,26 @@ INTEGRATION = "tests/integration/test_audit_remediation.py::"
 
 CASES = (
     (
+        "discovery_superset_exposed", "discovery/search.py",
+        "candidate.discovery_boundary.require_disjoint(data.partition_boundary())", "pass",
+        "tests/integration/test_m6_prerequisites.py::test_assessment_rejects_observable_superset_before_scoring",
+        "An assessment superset carries the earlier discovery observations even with a distinct hash.",
+    ),
+    (
+        "validation_relabelled_assessment", "discovery/search.py",
+        "if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:",
+        "if candidate.discovery_boundary is None:",
+        "tests/integration/test_m6_prerequisites.py::test_chronological_partitions_purge_label_endpoints_and_bind_embargo",
+        "A purged validation window remains a validation window and cannot become assessment.",
+    ),
+    (
+        "ignored_import_allowed", "reproducibility/manifest.py",
+        "if relative.as_posix() in tracked and resolved.is_file():",
+        "if resolved.is_file():",
+        "tests/integration/test_m6_prerequisites.py::test_provenance_rejects_ignored_imports_and_external_entrypoints",
+        "Ignoring a program in Git does not authorize executing it in pinned research.",
+    ),
+    (
         "first_asset_only",
         "discovery/scoring.py",
         "marginal = fsum(a.pearson or 0.0 for a in eligible_assets) / weight",

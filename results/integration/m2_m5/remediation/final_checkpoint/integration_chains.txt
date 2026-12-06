@@ -1,0 +1,7 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m2_m5_evidence.py --runs /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/integration/20261206T002051966469Z_m2_m5_integration_v1 /mnt/c/Projects/QuantLab-Integration/experiments/remediation/final_checkpoint/integration-replay/20261206T002052134286Z_m2_m5_integration_v1
+INTEGRATION EVIDENCE VERIFIED: 20261206T002051966469Z_m2_m5_integration_v1 10 cases
+INTEGRATION EVIDENCE VERIFIED: 20261206T002052134286Z_m2_m5_integration_v1 10 cases
+INTEGRATION REPLAY MATCHES ALL CASE HASHES
+wall_seconds=1.96 peak_RSS_KiB=67240
+EXIT: 0

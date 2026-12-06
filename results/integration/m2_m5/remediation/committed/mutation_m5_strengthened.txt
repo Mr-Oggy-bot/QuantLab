@@ -1,0 +1,196 @@
+[
+  {
+    "mutation": "backed_by_assessment_suffix",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_discovery_prefix_owns_only_its_eligible_buffer"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_discovery_prefix_owns_only_its_eligible_buffer ______________\n\n    def test_discovery_prefix_owns_only_its_eligible_buffer():\n        market = _market()\n        prefix = market.prefix(12)\n        for name in prefix.schema:\n>           assert not np.shares_memory(prefix.field(name).values, market.field(name).values)\nE           AssertionError: assert not True\nE            +  where True = <function shares_memory at 0x7c326d29d5f0>(array([[0.   , 0.002],\\n       [0.016, 0.02 ],\\n       [0.026, 0.012],\\n       [0.024, 0.006],\\n       [0.004, 0.03 ],\\n   ...8],\\n       [0.014, 0.018],\\n       [0.032, 0.   ],\\n       [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024]]), array([[0.   , 0.002],\\n       [0.016, 0.02 ],\\n       [0.026, 0.012],\\n       [0.024, 0.006],\\n       [0.004, 0.03 ],\\n   ...8],\\n       [0.032, 0.   ],\\n       [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024],\\n       [0.006, 0.004]]))\nE            +    where <function shares_memory at 0x7c326d29d5f0> = np.shares_memory\nE            +    and   array([[0.   , 0.002],\\n       [0.016, 0.02 ],\\n       [0.026, 0.012],\\n       [0.024, 0.006],\\n       [0.004, 0.03 ],\\n   ...8],\\n       [0.014, 0.018],\\n       [0.032, 0.   ],\\n       [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024]]) = Field(spec=ValueType(unit='excess', axis='panel', currency=None), values=array([[0.   , 0.002],\\n       [0.016, 0.02 ],...    [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024]]), references=None, availability=None, freshness=None).values\nE            +      where Field(spec=ValueType(unit='excess', axis='panel', currency=None), values=array([[0.   , 0.002],\\n       [0.016, 0.02 ],...    [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024]]), references=None, availability=None, freshness=None) = field('return')\nE            +        where field = <quantlab.discovery.market.MarketData object at 0x7c3260b91fc0>.field\nE            +    and   array([[0.   , 0.002],\\n       [0.016, 0.02 ],\\n       [0.026, 0.012],\\n       [0.024, 0.006],\\n       [0.004, 0.03 ],\\n   ...8],\\n       [0.032, 0.   ],\\n       [0.002, 0.016],\\n       [0.02 , 0.026],\\n       [0.012, 0.024],\\n       [0.006, 0.004]]) = Field(spec=ValueType(unit='excess', axis='panel', currency=None), values=array([[0.   , 0.002],\\n       [0.016, 0.02 ],...    [0.02 , 0.026],\\n       [0.012, 0.024],\\n       [0.006, 0.004]]), references=None, availability=None, freshness=None).values\nE            +      where Field(spec=ValueType(unit='excess', axis='panel', currency=None), values=array([[0.   , 0.002],\\n       [0.016, 0.02 ],...    [0.02 , 0.026],\\n       [0.012, 0.024],\\n       [0.006, 0.004]]), references=None, availability=None, freshness=None) = field('return')\nE            +        where field = <quantlab.discovery.market.MarketData object at 0x7c3260b92440>.field\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:278: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_discovery_prefix_owns_only_its_eligible_buffer\n1 failed in 2.70s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "future_lag",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_parser_future_and_dimension_rejection"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________ test_parser_future_and_dimension_rejection __________________\n\n    def test_parser_future_and_dimension_rejection():\n        schema = {\"a\": ValueType(\"price\", \"panel\", \"USD\"), \"r\": ValueType(\"excess\", \"panel\")}\n        with pytest.raises(ValueError, match=\"unknown operation\"):\n            parse_expression('[\"exec\",null,[]]')\n>       with pytest.raises(ValueError, match=\"positive\"):\nE       Failed: DID NOT RAISE ValueError\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:51: Failed\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_parser_future_and_dimension_rejection\n1 failed in 1.41s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "premature_label",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_label_realization_follows_decision_horizon"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______________ test_label_realization_follows_decision_horizon ________________\n\n    def test_label_realization_follows_decision_horizon():\n        data = _market()\n        origin, labels = data.predictive_rows(2, start=3)\n        assert origin[0] == 3\n        for pos, label in zip(origin, labels, strict=True):\n            expected = [((2 * (int(pos) + 2) + asset) ** 3) % 17 / 500 for asset in range(2)]\n>           np.testing.assert_array_equal(label, expected)\nE           AssertionError: \nE           Arrays are not equal\nE           \nE           Mismatched elements: 2 / 2 (100%)\nE           Mismatch at indices:\nE            [0]: 0.004 (ACTUAL), 0.028 (DESIRED)\nE            [1]: 0.03 (ACTUAL), 0.01 (DESIRED)\nE           Max absolute difference among violations: 0.024\nE           Max relative difference among violations: 2.\nE            ACTUAL: array([0.004, 0.03 ])\nE            DESIRED: array([0.028, 0.01 ])\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:271: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_label_realization_follows_decision_horizon\n1 failed in 1.77s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "dimension_erasure",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_parser_future_and_dimension_rejection"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________ test_parser_future_and_dimension_rejection __________________\n\n    def test_parser_future_and_dimension_rejection():\n        schema = {\"a\": ValueType(\"price\", \"panel\", \"USD\"), \"r\": ValueType(\"excess\", \"panel\")}\n        with pytest.raises(ValueError, match=\"unknown operation\"):\n            parse_expression('[\"exec\",null,[]]')\n        with pytest.raises(ValueError, match=\"positive\"):\n            compile_hypothesis(Hypothesis(Expr(\"lag\", (_input(\"r\"),), -1)), schema, width=2)\n        with pytest.raises(ValueError, match=\"positive\"):\n            Hypothesis(_input(\"r\"), 0)\n>       with pytest.raises(ValueError, match=\"dimensions\"):\nE       Failed: DID NOT RAISE ValueError\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:55: Failed\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_parser_future_and_dimension_rejection\n1 failed in 1.29s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "forward_window",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_generated_temporal_trees_match_independent_scalar_oracle"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________ test_generated_temporal_trees_match_independent_scalar_oracle _________\n\n    @given(\n>       st.lists(st.sampled_from((\"neg\", \"lag\", \"mean\", \"ewmean\")), min_size=1, max_size=5),\n                   ^^^\n        st.integers(8, 25),\n    )\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:79: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nops = ['mean'], cut = 8\n\n    @given(\n        st.lists(st.sampled_from((\"neg\", \"lag\", \"mean\", \"ewmean\")), min_size=1, max_size=5),\n        st.integers(8, 25),\n    )\n    def test_generated_temporal_trees_match_independent_scalar_oracle(ops, cut):\n        data = _market()\n        x = data.field(\"signal0\").values[:, 0].tolist()\n        tree = _input(\"signal0\")\n        for op in ops:\n            width = None if op == \"neg\" else (3, 0.5) if op == \"ewmean\" else 3\n            tree = Expr(op, (tree,), width)\n            prior, x = x, []\n            for t, z in enumerate(prior):\n                if op == \"neg\":\n                    x.append(-z)\n                elif op == \"lag\":\n                    x.append(prior[t - 3] if t >= 3 else np.nan)\n                elif t < 2:\n                    x.append(np.nan)\n                elif op == \"mean\":\n                    x.append(sum(prior[t - 2 : t + 1]) / 3)\n                else:\n                    x.append((prior[t - 2] + 2 * prior[t - 1] + 4 * z) / 7)\n        full = evaluate(Hypothesis(tree), data).values\n        prefix = evaluate(Hypothesis(tree), data.prefix(cut)).values\n>       np.testing.assert_allclose(full[:, 0], x, rtol=1e-13, atol=1e-14, equal_nan=True)\nE       AssertionError: \nE       Not equal to tolerance rtol=1e-13, atol=1e-14\nE       \nE       nan location mismatch:\nE        ACTUAL: array([ 1.666667,  4.666667,  5.333333,  8.      ,  8.333333, 10.666667,\nE              10.666667,  8.333333,  8.      ,  5.333333,  4.666667,  1.666667,\nE               0.666667,  1.666667,  4.666667,  5.333333,  8.      ,  8.333333,...\nE        DESIRED: array([      nan,       nan,  1.666667,  4.666667,  5.333333,  8.      ,\nE               8.333333, 10.666667, 10.666667,  8.333333,  8.      ,  5.333333,\nE               4.666667,  1.666667,  0.666667,  1.666667,  4.666667,  5.333333,...\nE       Failing test case: test_generated_temporal_trees_match_independent_scalar_oracle(\nE           ops=['mean'],\nE           cut=8,  # or any other generated value\nE       )\nE       Explanation:\nE           These lines were always and only run by failing test cases:\nE               /mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:95\nE               /tmp/quantlab-m5-mutant-ee7ggio2/quantlab/discovery/evaluator.py:43\nE               /tmp/quantlab-m5-mutant-ee7ggio2/quantlab/discovery/evaluator.py:49\nE               /tmp/quantlab-m5-mutant-ee7ggio2/quantlab/discovery/evaluator.py:67\nE               /tmp/quantlab-m5-mutant-ee7ggio2/quantlab/discovery/evaluator.py:68\nE               (and 9 more with settings.verbosity >= verbose)\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:103: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_generated_temporal_trees_match_independent_scalar_oracle\n1 failed in 1.76s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "escaped_duplicate",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_canonicalization_roundtrip_and_no_unsafe_identity"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_canonicalization_roundtrip_and_no_unsafe_identity ____________\n\n    def test_canonicalization_roundtrip_and_no_unsafe_identity():\n        data = _market()\n        source = _input(\"signal0\")\n        scalar = Expr(\"constant\", (), 2)\n        a = Expr(\"add\", (source, scalar))\n        b = Expr(\"add\", (scalar, source))\n>       assert _program(a, data).key == _program(b, data).key\nE       AssertionError: assert '8a67341510de...1c7b4ccc1b2df' == '56518aeb794a...d178fbe47f9b9'\nE         \nE         - 56518aeb794ae30f63469044ef300f454af5763391a1ceab153d178fbe47f9b9\nE         + 8a67341510de06cfc96d342f5a6b3103215e86e65f0fc85829c1c7b4ccc1b2df\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_canonicalization_roundtrip_and_no_unsafe_identity\n1 failed in 1.87s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "partition_bypass",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_sealed_and_non_synthetic_adapters_are_unreachable"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_sealed_and_non_synthetic_adapters_are_unreachable ____________\n\ntmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_sealed_and_non_synthetic_0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x730802408a70>\n\n    def test_sealed_and_non_synthetic_adapters_are_unreachable(tmp_path, monkeypatch):\n        from quantlab.data import confirmation\n    \n        def forbidden(*_args, **_kwargs):\n            pytest.fail(\"discovery attempted to call the confirmation loader\")\n    \n        monkeypatch.setattr(confirmation, \"open_once\", forbidden)\n        store, parent, _ = _m2_store(tmp_path)\n        version = store.publish(\n            name=\"dummy\", partition=\"macro_snapshot\", transform=\"test\", rows=(), raw_parents=(parent,)\n        )\n        specs = (M2Input(\"rate\", \"treasury_yield\", (\"curve\",), ValueType(\"yield\", \"shared\"), \"2 Yr\"),)\n>       with pytest.raises(PermissionError, match=\"only synthetic\"):\nE       Failed: DID NOT RAISE PermissionError\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:244: Failed\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_sealed_and_non_synthetic_adapters_are_unreachable\n1 failed in 1.82s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "missing_failed_receipt",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_all_searches_retained_and_reproducible"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_all_searches_retained_and_reproducible __________________\n\npath = PosixPath('/tmp/pytest-of-wibblebonk/pytest-1/test_all_searches_retained_and0/random_0.jsonl')\nexpected = Anchor(events=46, head='f115504243e8263958ce9baf3b3f2e9e25d7e9f2b3c430c7e372fc0f6c541a42')\n\n    def verify_ledger(path: Path, expected: Anchor):\n        \"\"\"Verify the anchored count, chain, encoding, and final digest.\"\"\"\n        count, previous, pending = 0, _GENESIS, None\n        with Path(path).open(\"rb\") as stream:\n            for line in stream:\n                count += 1\n                try:\n                    row = json.loads(line)\n                    original = canonical(row) + b\"\\n\"\n                    digest = row.pop(\"sha256\")\n                    if (\n                        original != line\n                        or set(row) != {\"sequence\", \"previous\", \"event\", \"payload\"}\n                        or row[\"sequence\"] != count\n                        or row[\"previous\"] != previous\n                        or sha256(canonical(row)) != digest\n                    ):\n                        raise ValueError(\"ledger encoding or chain mismatch\")\n                    event, payload = row[\"event\"], row[\"payload\"]\n                    if event in {\"proposal\", \"outcome\"}:\n                        key = (\n                            \"proposal\",\n                            payload[\"dataset\"],\n                            payload[\"algorithm\"],\n                            payload[\"generation\"],\n                        )\n                    elif event in {\"assessment_started\", \"assessment_finished\"}:\n                        key = (\"assessment_started\", payload[\"dataset\"], payload[\"identity\"])\n                    else:\n                        key = None\n                    if pending is not None:\n                        if key != pending or event not in {\"outcome\", \"assessment_finished\"}:\n>                           raise ValueError(\"attempt lacks its paired outcome\")\nE                           ValueError: attempt lacks its paired outcome\n\nquantlab/discovery/ledger.py:90: ValueError\n\nThe above exception was the direct cause of the following exception:\n\ntmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-1/test_all_searches_retained_and0')\n\n    def test_all_searches_retained_and_reproducible(tmp_path):\n        data = _market().prefix(20)\n        budget = Budget(30, 14000, 4, 0.7, 0.01)\n        for algorithm in ALGORITHMS:\n            artifacts = []\n            for replay in range(2):\n                dest = tmp_path / f\"{algorithm}_{replay}.jsonl\"\n                with Ledger(dest) as ledger:\n                    result = discover(\n                        data, ledger, algorithm=algorithm, seed=4, budget=budget, code_version=\"test\"\n                    )\n                    anchor = ledger.anchor\n>               verify_ledger(dest, anchor)\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:296: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = PosixPath('/tmp/pytest-of-wibblebonk/pytest-1/test_all_searches_retained_and0/random_0.jsonl')\nexpected = Anchor(events=46, head='f115504243e8263958ce9baf3b3f2e9e25d7e9f2b3c430c7e372fc0f6c541a42')\n\n    def verify_ledger(path: Path, expected: Anchor):\n        \"\"\"Verify the anchored count, chain, encoding, and final digest.\"\"\"\n        count, previous, pending = 0, _GENESIS, None\n        with Path(path).open(\"rb\") as stream:\n            for line in stream:\n                count += 1\n                try:\n                    row = json.loads(line)\n                    original = canonical(row) + b\"\\n\"\n                    digest = row.pop(\"sha256\")\n                    if (\n                        original != line\n                        or set(row) != {\"sequence\", \"previous\", \"event\", \"payload\"}\n                        or row[\"sequence\"] != count\n                        or row[\"previous\"] != previous\n                        or sha256(canonical(row)) != digest\n                    ):\n                        raise ValueError(\"ledger encoding or chain mismatch\")\n                    event, payload = row[\"event\"], row[\"payload\"]\n                    if event in {\"proposal\", \"outcome\"}:\n                        key = (\n                            \"proposal\",\n                            payload[\"dataset\"],\n                            payload[\"algorithm\"],\n                            payload[\"generation\"],\n                        )\n                    elif event in {\"assessment_started\", \"assessment_finished\"}:\n                        key = (\"assessment_started\", payload[\"dataset\"], payload[\"identity\"])\n                    else:\n                        key = None\n                    if pending is not None:\n                        if key != pending or event not in {\"outcome\", \"assessment_finished\"}:\n                            raise ValueError(\"attempt lacks its paired outcome\")\n                        pending = None\n                    elif event in {\"proposal\", \"assessment_started\"}:\n                        pending = key\n                    elif event in {\"outcome\", \"assessment_finished\"}:\n                        raise ValueError(\"outcome has no matching attempt\")\n                    previous = digest\n                except (ValueError, KeyError, TypeError) as exc:\n>                   raise ValueError(f\"invalid ledger event {count}\") from exc\nE                   ValueError: invalid ledger event 9\n\nquantlab/discovery/ledger.py:98: ValueError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_all_searches_retained_and_reproducible\n1 failed in 1.51s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "false_incremental_truth",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_attribution_distinguishes_inheritance_and_redundancy"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_attribution_distinguishes_inheritance_and_redundancy ___________\n\n    def test_attribution_distinguishes_inheritance_and_redundancy():\n        cfg = PlantedSignalConfig(\n            n_periods=100,\n            n_assets=2,\n            n_signals=2,\n            volatility=0.02,\n            signal_ic=0.4,\n            signal_persistence=0.8,\n        )\n        schema = {\n            \"return\": ValueType(\"excess\", \"panel\"),\n            \"signal0\": ValueType(\"score\", \"panel\"),\n            \"signal1\": ValueType(\"score\", \"panel\"),\n        }\n        expected = {\n            \"signal0\": (\"direct\", \"incremental_prediction\"),\n            \"return\": (\"inherited\", \"conditionally_redundant\"),\n            \"signal1\": (\"redundant\", \"conditionally_redundant\"),\n        }\n        for name, (label, relation) in expected.items():\n            program = compile_hypothesis(Hypothesis(_input(name)), schema, width=2)\n            graph = attribution_graph(\n                program, cfg, probe=\"exact_copy\", evidence_run=\"test\", generator_version=\"0.1.0\"\n            )\n            assert graph.classification == label\n>           assert relation in {item.relation for item in graph.edges}\nE           AssertionError: assert 'conditionally_redundant' in {'incremental_prediction', 'marginal_prediction', 'same_observations'}\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:362: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_attribution_distinguishes_inheritance_and_redundancy\n1 failed in 1.28s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "latent_transport",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_latent_transport_rejected"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________ test_latent_transport_rejected ________________________\n\n    def test_latent_transport_rejected():\n        times = np.arange(6)\n        forged = SimpleNamespace(\n            returns=np.ones((6, 1)),\n            signals=np.zeros((6, 1, 1)),\n            ground_truth={\"secret\": True},\n            return_available=times,\n            signal_available=times,\n        )\n>       with pytest.raises(TypeError, match=\"observable-only\"):\nE       Failed: DID NOT RAISE TypeError\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:261: Failed\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_latent_transport_rejected\n1 failed in 1.43s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "stale_cross_section",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_m2_cross_section_and_yield_reference_alignment"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_m2_cross_section_and_yield_reference_alignment ______________\n\ntmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-2/test_m2_cross_section_and_yiel0')\n\n    def test_m2_cross_section_and_yield_reference_alignment(tmp_path):\n        store, parent, receipt = _m2_store(tmp_path)\n    \n        def clock(observed, available):\n            return Clock(observation=date(observed), availability=date(available), ingestion=date(8))\n    \n        def bar(series, day, close):\n            return PriceBar(\n                series=series,\n                venue=\"TEST\",\n                currency=\"USD\",\n                open=close,\n                high=close,\n                low=close,\n                close=close,\n                start=date(day - 1),\n                clock=clock(day, day),\n                provenance=receipt,\n            )\n    \n        def yield_record(tenor, day, available, value):\n            return TreasuryYield(\n                series=\"curve\",\n                tenor=tenor,\n                value=value,\n                clock=clock(day, available),\n                provenance=receipt,\n            )\n    \n        rows = (\n            bar(\"A\", 0, 10),\n            bar(\"B\", 0, 12),\n            bar(\"A\", 1, 13),\n            bar(\"A\", 2, 14),\n            bar(\"B\", 2, 15),\n            yield_record(\"2 Yr\", 0, 0, 2),\n            yield_record(\"10 Yr\", 0, 0, 4),\n            yield_record(\"2 Yr\", 1, 1, 3),\n            yield_record(\"10 Yr\", 1, 2, 6),\n        )\n        version = store.publish(\n            name=\"synthetic\",\n            partition=\"synthetic_ground_truth\",\n            transform=\"test\",\n            rows=rows,\n            raw_parents=(parent,),\n        )\n        data = MarketData.from_m2(\n            store,\n            version,\n            (date(0), date(1), date(2)),\n            (\"A\", \"B\"),\n            (\n                M2Input(\"price\", \"bar\", (\"A\", \"B\"), ValueType(\"price\", \"panel\", \"USD\")),\n                M2Input(\"short\", \"treasury_yield\", (\"curve\",), ValueType(\"yield\", \"shared\"), \"2 Yr\"),\n                M2Input(\"long\", \"treasury_yield\", (\"curve\",), ValueType(\"yield\", \"shared\"), \"10 Yr\"),\n            ),\n        )\n>       assert np.isnan(data.field(\"price\").values[1, 1])\nE       AssertionError: assert np.False_\nE        +  where np.False_ = <ufunc 'isnan'>(np.float64(12.0))\nE        +    where <ufunc 'isnan'> = np.isnan\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:226: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_m2_cross_section_and_yield_reference_alignment\n1 failed in 2.08s\n",
+    "stderr": ""
+  },
+  {
+    "mutation": "division_manufactures_value",
+    "command": [
+      "/home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_conditional_validity_and_division_failure"
+    ],
+    "detected": true,
+    "exit": 1,
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_conditional_validity_and_division_failure ________________\n\n    def test_conditional_validity_and_division_failure():\n        data = _market()\n        a = _input(\"signal0\")\n        zero = Expr(\"sub\", (a, a))\n        ratio = Expr(\"div\", (a, zero))\n        output = evaluate(Hypothesis(ratio), data)\n>       assert np.isnan(output.values).all()\nE       AssertionError: assert np.False_\nE        +  where np.False_ = <built-in method all of numpy.ndarray object at 0x7704e0eae370>()\nE        +    where <built-in method all of numpy.ndarray object at 0x7704e0eae370> = array([[False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n   ...e],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False]]).all\nE        +      where array([[False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n   ...e],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False],\\n       [False, False]]) = <ufunc 'isnan'>(array([[ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.],\\n       [ 3., 11.],\\n       [12.,  9.],\\n    ...3.],\\n       [ 4.,  0.],\\n       [ 1., -1.],\\n       [ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.]]))\nE        +        where <ufunc 'isnan'> = np.isnan\nE        +        and   array([[ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.],\\n       [ 3., 11.],\\n       [12.,  9.],\\n    ...3.],\\n       [ 4.,  0.],\\n       [ 1., -1.],\\n       [ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.]]) = Evaluation(values=array([[ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.],\\n       [ 3., 11.],\\n     ...\\n       [ 1., -1.],\\n       [ 0.,  0.],\\n       [ 1.,  3.],\\n       [ 4.,  8.],\\n       [ 9.,  2.]]), invalid_operations=0).values\n\n/mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py:140: AssertionError\n=========================== short test summary info ============================\nFAILED ../../mnt/c/Projects/QuantLab-Integration/tests/test_m5_discovery.py::test_conditional_validity_and_division_failure\n1 failed in 2.02s\n",
+    "stderr": ""
+  }
+]
+M5 MUTANTS DETECTED: 12/12
+wall_seconds=55.57

@@ -1,6 +1,6 @@
 """Observable discovery input from M1 arrays or synthetic M2 dataset versions."""
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from types import MappingProxyType
 
@@ -11,6 +11,7 @@ from quantlab.data.records import utc
 from quantlab.data.storage import DatasetStore, canonical, sha256
 from quantlab.data.temporal import TemporalIndex, Unavailable
 from quantlab.discovery.language import ValueType
+from quantlab.discovery.partitions import PartitionBoundary, PartitionPlan, PartitionRole
 from quantlab.observations import Observations, immutable_array
 
 MAX_CELLS = 200_000
@@ -51,10 +52,23 @@ class MarketData:
         "_instruments",
         "_labels",
         "_origins",
+        "_partition",
+        "_plan",
         "_source",
     )
 
-    def __init__(self, instruments, origins, fields, source, *, labels=None, _permit=None):
+    def __init__(
+        self,
+        instruments,
+        origins,
+        fields,
+        source,
+        *,
+        labels=None,
+        partition=PartitionRole.DISCOVERY,
+        plan=None,
+        _permit=None,
+    ):
         if _permit is not _OBSERVABLE_BUILD:
             raise TypeError("use a registered observable data adapter")
         rows, width = len(origins), len(instruments)
@@ -63,6 +77,8 @@ class MarketData:
         self._origins = immutable_array(np.asarray(origins, dtype=np.int64))
         self._fields = MappingProxyType(fields.copy())
         self._labels = labels
+        self._partition = PartitionRole(partition)
+        self._plan = plan
         self._source = source
         receipts = {}
         for name, field in fields.items():
@@ -81,7 +97,7 @@ class MarketData:
         self._eligible_identity = sha256(canonical([*identity[:2], *identity[3:]]))
 
     @classmethod
-    def from_observations(cls, data: Observations):
+    def from_observations(cls, data: Observations, *, partition=PartitionRole.DISCOVERY):
         if type(data) is not Observations:
             raise TypeError("discovery requires the observable-only M1 contract")
         rows, width = data.returns.shape
@@ -106,6 +122,7 @@ class MarketData:
             times,
             fields,
             "M1 synchronous observables",
+            partition=partition,
             _permit=_OBSERVABLE_BUILD,
         )
 
@@ -137,6 +154,8 @@ class MarketData:
         for source in sources:
             spec = source.spec
             freshness = source.freshness or source_freshness(source.kind)
+            if freshness.expected_reference is not None and len(dates) != 1:
+                raise ValueError("a fixed expected reference requires a single decision date")
             expected = {
                 "bar": ("price", "panel"),
                 "return": ("return", "panel"),
@@ -249,6 +268,28 @@ class MarketData:
         return self._eligible_identity
 
     @property
+    def partition(self) -> PartitionRole:
+        return self._partition
+
+    def partition_boundary(self) -> PartitionBoundary:
+        clock = "utc_microseconds" if self._source.startswith("M2:") else "ordinal"
+        rows = frozenset()
+        if clock == "ordinal" and self._plan is None:
+            fields = [np.sort(field.values, axis=1) for field in self._fields.values()]
+            rows = frozenset(
+                sha256(b"".join(sorted(row.tobytes() for row in cells)))
+                for cells in zip(*fields, strict=True)
+            )
+        return PartitionBoundary(
+            self.partition,
+            self._plan,
+            clock,
+            int(self.origins[0]),
+            int(self.origins[-1]),
+            rows,
+        )
+
+    @property
     def information_set(self):
         info = {
             "source": self._source,
@@ -257,6 +298,8 @@ class MarketData:
             "instruments": self.instruments,
             "inputs": tuple(sorted(self._fields)),
             "partition": "synthetic_ground_truth",
+            "research_role": self.partition.value,
+            "partition_plan": None if self._plan is None else asdict(self._plan),
         }
         if self._labels is not None:
             info["labels"] = "first-release returns published by cutoff"
@@ -276,31 +319,65 @@ class MarketData:
     def prefix(self, count):
         if type(count) is not int or not 1 <= count <= len(self.origins):
             raise ValueError("invalid chronological prefix")
+        return self._subset(0, count, self.partition, self._plan)
+
+    def _subset(self, start, stop, partition, plan):
+        subset = slice(start, stop)
         fields = {
             name: Field(
                 f.spec,
-                immutable_array(f.values[:count]),
-                None if f.references is None else immutable_array(f.references[:count]),
-                None if f.availability is None else immutable_array(f.availability[:count]),
+                immutable_array(f.values[subset]),
+                None if f.references is None else immutable_array(f.references[subset]),
+                None if f.availability is None else immutable_array(f.availability[subset]),
                 f.freshness,
             )
             for name, f in self._fields.items()
         }
         labels = None
         if self._labels is not None:
-            outcomes, availability = (array[:count] for array in self._labels)
-            known = availability <= self.origins[count - 1]
+            outcomes, availability = (array[subset] for array in self._labels)
+            known = availability <= self.origins[stop - 1]
             labels = (
                 immutable_array(np.where(known, outcomes, np.nan)),
                 immutable_array(np.where(known, availability, np.iinfo(np.int64).max)),
             )
         return MarketData(
             self.instruments,
-            self.origins[:count],
+            self.origins[subset],
             fields,
             self._source,
             labels=labels,
+            partition=partition,
+            plan=plan,
             _permit=_OBSERVABLE_BUILD,
+        )
+
+    def chronological_partitions(
+        self, *, discovery_stop, validation_stop, horizon, embargo, dependence_horizon=0
+    ):
+        """Split an owned observable tape. Endpoint labels are confined to their own view."""
+        args = (discovery_stop, validation_stop, horizon, embargo, dependence_horizon)
+        if (
+            self.partition != PartitionRole.DISCOVERY
+            or self._plan is not None
+            or any(type(value) is not int for value in args)
+            or horizon < 1
+            or dependence_horizon < 0
+            or embargo < max(horizon, dependence_horizon)
+        ):
+            raise ValueError("partition embargo must cover the forecast and dependence horizons")
+        ranges = (
+            (0, discovery_stop),
+            (discovery_stop + embargo, validation_stop),
+            (validation_stop + embargo, len(self.origins)),
+        )
+        if any(stop - start <= horizon for start, stop in ranges):
+            raise ValueError("each partition needs a complete prediction interval after embargo")
+        identity = sha256(canonical([self.prefix(1).identity, args, len(self.origins)]))
+        plan = PartitionPlan(identity, horizon, embargo, dependence_horizon)
+        return tuple(
+            self._subset(start, stop, role, plan)
+            for (start, stop), role in zip(ranges, PartitionRole, strict=True)
         )
 
     def predictive_rows(self, horizon, *, start=0):

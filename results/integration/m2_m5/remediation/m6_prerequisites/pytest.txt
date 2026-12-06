@@ -1,0 +1,106 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/quantlab-m6-prerequisites.aw8cK2SP/subject
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.28
+collected 385 items
+
+tests/backtest/test_accounting_handcalc.py ....................          [  5%]
+tests/backtest/test_defects.py .......                                   [  7%]
+tests/backtest/test_metrics.py .............                             [ 10%]
+tests/backtest/test_oracle_agreement.py ................................ [ 18%]
+...........                                                              [ 21%]
+tests/backtest/test_phantom_alpha_analysis.py ...                        [ 22%]
+tests/backtest/test_splits.py ....                                       [ 23%]
+tests/backtest/test_strategies.py ..                                     [ 23%]
+tests/backtest/test_timing_and_leakage.py ..............                 [ 27%]
+tests/integration/test_audit_remediation.py ....F.........               [ 31%]
+tests/integration/test_m2_datasets.py ...                                [ 31%]
+tests/integration/test_m2_m5.py ............                             [ 35%]
+tests/integration/test_m6_prerequisites.py ...                           [ 35%]
+tests/integration/test_provenance.py .....                               [ 37%]
+tests/integration/test_run_and_verify.py .......                         [ 38%]
+tests/leakage/test_timing.py ...                                         [ 39%]
+tests/mathematical/test_closed_forms.py ...............                  [ 43%]
+tests/property_based/test_generator_properties.py .....                  [ 44%]
+tests/statistical/test_null_market.py ................                   [ 49%]
+tests/statistical/test_planted_signal.py ..........                      [ 51%]
+tests/test_calibration.py .                                              [ 51%]
+tests/test_correlated_predictive.py .......                              [ 53%]
+tests/test_execution_costs.py ............                               [ 56%]
+tests/test_factor_market.py ..............                               [ 60%]
+tests/test_final_leakage_audit.py ..                                     [ 61%]
+tests/test_garch_market.py .............                                 [ 64%]
+tests/test_hypothesis_registry.py ...                                    [ 65%]
+tests/test_m2_temporal.py ...............                                [ 69%]
+tests/test_m4_arch.py ...                                                [ 69%]
+tests/test_m4_research.py ...............                                [ 73%]
+tests/test_m5_discovery.py ..............                                [ 77%]
+tests/test_pilot_evidence.py .                                           [ 77%]
+tests/test_regime_market.py ...............                              [ 81%]
+tests/test_resampling.py ...........                                     [ 84%]
+tests/test_stochastic_volatility.py ............                         [ 87%]
+tests/test_structural_break.py .........                                 [ 89%]
+tests/test_truth_and_boundary.py ........                                [ 91%]
+tests/unit/test_config.py .....................                          [ 97%]
+tests/unit/test_determinism.py ..........                                [100%]
+
+=================================== FAILURES ===================================
+______ test_assessment_uses_frozen_discovery_direction[-1-0-inconclusive] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_assessment_uses_frozen_di3')
+discovery_sign = -1, eval_sign = 0, status = 'inconclusive'
+
+    @pytest.mark.parametrize(
+        "discovery_sign, eval_sign, status",
+        [
+            (1, 1, "positive_predictability"),
+            (1, -1, "sign_instability"),
+            (-1, -1, "negative_predictability"),
+            (-1, 0, "inconclusive"),
+        ],
+    )
+    def test_assessment_uses_frozen_discovery_direction(tmp_path, discovery_sign, eval_sign, status):
+        x = np.array([[2.0], [-1.0], [3.0], [0.0], [4.0], [1.0], [-2.0], [5.0], [6.0]])
+        discovery = shaped(x, discovery_sign * x)
+        assessment = shaped(-2 * x, eval_sign * -2 * x, role=PartitionRole.ASSESSMENT)
+        program = signal_program(discovery)
+        candidate = Candidate(
+            program,
+            _score(program, discovery, BUDGET),
+            discovery.identity,
+            discovery_boundary=discovery.partition_boundary(),
+        )
+        path = tmp_path / "direction.jsonl"
+        with Ledger(path) as ledger:
+>           measured = assess(candidate, assessment, BUDGET, ledger, start=0, minimum_ic=0.2)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_audit_remediation.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/quantlab/discovery/search.py:347: in assess
+    candidate.discovery_boundary.require_disjoint(data.partition_boundary())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PartitionBoundary(role=<PartitionRole.DISCOVERY: 'discovery'>, plan=None, clock='ordinal', first=0, last=8, observable...1ade27a7a079b7370d47928e117ad1a1a5223a88096fe85', 'f7d832f7649ae06c2b1c73734b4ec5ec30fc10bc6dd6578b9795214779c2594c'}))
+later = PartitionBoundary(role=<PartitionRole.ASSESSMENT: 'assessment'>, plan=None, clock='ordinal', first=0, last=8, observab...ffeb1bc0902baeaa9e371988c7b58c8b9b4a541c4b9d881', '2a7f80225622d5bb8538a6ee8791e3e4afef6f5952bc2341f57ed0bdd0466954'}))
+
+    def require_disjoint(self, later: "PartitionBoundary") -> None:
+        if self.plan != later.plan or self.clock != later.clock:
+            raise ValueError("research partitions have incompatible plans or clocks")
+        if self.plan is not None or self.clock == "utc_microseconds":
+            if self.last >= later.first:
+                raise ValueError("research partition time ranges overlap or are out of order")
+        elif not self.observable_rows.isdisjoint(later.observable_rows):
+>           raise ValueError("research partitions contain overlapping observable rows")
+E           ValueError: research partitions contain overlapping observable rows
+
+src/quantlab/discovery/partitions.py:37: ValueError
+=========================== short test summary info ============================
+FAILED tests/integration/test_audit_remediation.py::test_assessment_uses_frozen_discovery_direction[-1-0-inconclusive]
+======================== 1 failed, 384 passed in 32.49s ========================
+Command exited with non-zero status 1
+wall_seconds=33.95 peak_RSS_KiB=285984
+EXIT: 1

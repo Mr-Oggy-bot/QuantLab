@@ -13,6 +13,12 @@ not sufficient. Tests of statistical procedures must show both size and power.
 * G4 DECISIONS.md, KNOWN_LIMITATIONS.md and PROGRESS.md are updated.
 * G5 No tolerance or threshold is loosened without a justification comment and an ADR.
 
+The owner conditionally accepted the synthetic M2–M5 foundation on December 6,
+2026, following independent re-audit `72db8ac315b4bef43c39b1e1b3180d06e35ea277`
+of `7eec382d306d531ccc4f2dc743aeddf32c5890b7`. Synthetic M6 development is
+authorized after the prerequisite checkpoint. Full real-market and formal
+research gates remain open. See [the blocker register](INTEGRATION_BLOCKER_REGISTER.md).
+
 ## M0 — Specification and environment
 
 | # | Criterion | Evidence required | Status |

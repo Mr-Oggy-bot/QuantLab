@@ -1,0 +1,10 @@
+SUBJECT committed
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/experiment_provenance.py
+M0/M1 root VERIFIED c158af4 21
+M3 historical root snapshot VERIFIED 8e5a451 29
+M2 synthetic alignment VERIFIED e5f7866 5
+M4 baseline pilots VERIFIED 0986e77 4
+Historical M5 synthetic recovery VERIFIED 29787c5 4
+PROVENANCE INDEX VERIFIED: 5 historical ledgers, 192 chains
+wall_seconds=0.98 peak_RSS_KiB=32344
+EXIT: 0

@@ -1,8 +1,8 @@
 # Codex remediation handoff for independent Claude re-audit
 
 The first remediation pin was `5e5b7634ef38f2e0d230dd0f28fa3f22667a47f8`.
-Review the final follow-up commit on `integration/m2-m5`, recorded in the
-[clean-clone receipt](../results/integration/m2_m5/remediation/final_checkpoint/clean_clones.txt).
+Review `7eec382d306d531ccc4f2dc743aeddf32c5890b7` on `integration/m2-m5`, the
+final follow-up pin. [Clean-clone receipt](../results/integration/m2_m5/remediation/final_checkpoint/clean_clones.txt)
 Compare it against the independent audit commit
 `c8fa3bc` and its subject `013b0e7`. The original branch remains the source of
 the audit counterexamples. The active `audit_lab` tests derive from that commit.
@@ -40,3 +40,25 @@ local workspace and Git access. The
 [12-counterexample matrix](../docs/INTEGRATION_AUDIT_REMEDIATION.md#final-checkpoint-scope-and-expanded-audit-matrix)
 maps unchanged Claude assertions to the adopted tests and explicitly records
 the cases that require a policy or input-contract disposition.
+
+The final commit's [verification directory](../results/integration/m2_m5/remediation/final_checkpoint/)
+and new [local campaign receipts](../experiments/remediation/final_checkpoint/)
+are in the integration workspace. From the independently authorized audit
+workspace, use the existing `audit_lab/run_subject.py` against the exact hash
+above. Review the nine direct passes, three unchanged raw failures, the
+explicit-schedule sweep, and the masked-copy abstention separately. Cross-pin
+comparison identified only provenance and assessment receipt changes, with
+identical scientific payloads in both campaigns. Record an independent disposition
+against this hash before changing acceptance status.
+
+## Owner disposition and M6 prerequisites
+
+The owner acknowledged Claude's re-audit `72db8ac` of `7eec382` and approved
+conditional progression for the synthetic foundation. The prerequisite
+checkpoint restricts scalar M2 reference queries to one date, rejects
+assessment supersets and validation misuse, and checks tracked executable
+provenance. Earlier evidence is retained at its cited paths. The accompanying
+registration and replay receipts establish identity and integrity. The
+registration chronology remains unverified and the runs stay exploratory.
+M4 research inputs retain indexed timing. The seven historical WSL2 replay
+mismatches and the real-market gates remain open.

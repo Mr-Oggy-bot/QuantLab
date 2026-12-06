@@ -1,0 +1,4 @@
+COMMAND: env -u PYTHONPATH /tmp/quantlab-remediation-closure.kvahfgRS/fresh/bin/python -m pip check
+No broken requirements found.
+wall_seconds=0.36 peak_RSS_KiB=46144
+EXIT: 0

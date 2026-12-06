@@ -1,0 +1,5 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: env -u PYTHONPATH /tmp/quantlab-final-checkpoint.7IR4Gr9O/fresh/bin/python -I -c import\ quantlab.integration.strategy\,\ quantlab.discovery.search\;\ from\ quantlab.data.features\ import\ Freshness\;\ assert\ Freshness\(\"exact\"\).expected_reference\ is\ None\;\ print\(\"Final\ checkpoint\ package\ imports\ verified\"\)
+Final checkpoint package imports verified
+wall_seconds=1.33 peak_RSS_KiB=109356
+EXIT: 0

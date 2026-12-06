@@ -146,8 +146,8 @@ the documented abstention behavior. The independent archive verifiers returned
 `RESULT PASS` for the integration merge, the preserved M3 ledger and both M5
 historical trial sets. [Unchanged expanded suite and archive checks](../results/integration/m2_m5/remediation/expanded_audit/)
 
-Two findings warranted follow-up corrections. Assessments now omit the
-exploratory ranking objective entirely; the assessment returns the frozen sign,
+Two findings warranted follow-up corrections. Assessments now clear the
+exploratory ranking objective; the assessment returns the frozen sign,
 signed IC and directional outcome. Exact market freshness now accepts an
 explicit expected reference from a declared session schedule, so pre-close
 decisions can use the last scheduled close without relying on the presence of
@@ -199,3 +199,79 @@ bypassing both restored guards. Its regression assertions are unchanged.
 AUD-X-01 has counterexamples and timing guards in the handoff and no strict xfail
 in the expanded suite. The remediation retains the explicit delayed-close
 execution mapping and separately records the synthetic accounting outcomes.
+
+### Observed dispositions at `7eec382d306d531ccc4f2dc743aeddf32c5890b7`
+
+The unchanged expanded suite ran all 12 selected assertions with `--runxfail`.
+It reported `3 failed, 9 passed, 114 deselected in 5.44s`. The nine passing
+rows are all matrix rows except `test_m501_panel_coverage_counts_all_instruments`,
+`test_m503_masked_copy_cannot_outrank_its_source_on_common_rows`, and
+`test_freshness_no_stale_window_is_returned_unflagged`. These three unchanged
+assertions remain open for reviewer disposition. The panel-coverage probe
+requires an eligible ranking at partial coverage, the masked-copy probe tries
+to compare `None` to a number, and the freshness sweep omits the expected close
+for off-close decisions. No original assertion was changed or marked passing.
+[Verbatim expanded assertions](../results/integration/m2_m5/remediation/final_checkpoint/expanded_original_assertions.txt)
+
+The same clean checkpoint returned `29 passed, 14 deselected in 5.79s` for
+the compatible expanded assertions and guards. With the calendar supplied
+explicitly, the original freshness oracle verified `136` stale rejections,
+`129` eligible observations, and `35` otherwise unavailable cases. The original
+selective-missingness fixture returned `missing_on_cohort`, coverage
+`0.5898632877625876`, and `1230` missing cells. Its complete candidate retained
+a ranking objective. [Separate fixture checks](../results/integration/m2_m5/remediation/expanded_followup_final/)
+
+### Clean-clone verification
+
+| Command | Recorded result |
+|---|---|
+| `python -m ruff check src tests` | `All checks passed!` |
+| `python -m ruff format --check src tests` | `118 files already formatted` |
+| `python -m pytest` | `382 passed in 29.69s`, maximum RSS `284716 KiB` |
+| `python -m pytest -q audit_lab/tests` | `80 passed in 2.07s` |
+| `python -m pytest -q tests/test_garch_market.py tests/test_m4_arch.py tests/backtest/test_metrics.py::test_newey_west_matches_statsmodels` | `17 passed in 3.90s` |
+| `python scripts/audit_remediation_mutations.py` | `AUDIT REMEDIATION MUTANTS DETECTED: 8/8` |
+| `python scripts/m2_m5_mutations.py` | `INTEGRATION MUTANTS DETECTED: 12/12` |
+| `python scripts/m5_mutations.py` | `M5 MUTANTS DETECTED: 12/12` |
+| `python scripts/mutation_check.py` and `python scripts/m3_mutation_check.py` | Both returned `ALL MUTANTS DETECTED`. |
+| `python scripts/m2_mutations.py` and `python scripts/m4_mutations.py` | `M2 MUTANTS DETECTED: 11/11` and `M4 MUTANTS DETECTED: 11/11`. |
+| `python scripts/experiment_provenance.py` | `PROVENANCE INDEX VERIFIED: 5 historical ledgers, 192 chains` |
+| `python scripts/m2_m5_evidence.py --historical` | `402 exact blobs, 3 matching M1 replays, 7 differing, 192 M5 chains`. Exit `1` records the same regenerated hash differences observed at the original M1 checkpoint. |
+| Claude's `verify_evidence.py` for `013b0e7` and `8e5a451` with the M3 ledger mapping | `RESULT PASS` for both comparisons. |
+| Claude's `verify_m5_chains.py` for the final commit | `RESULT PASS` for both historical runs, with `problems=0` for each. |
+| Fresh wheel build and isolated `pip install <wheel>` | `Successfully built quantlab` and `Successfully installed ... quantlab-0.0.1 ...`. |
+| Fresh environment `python -m pip check` and isolated import command | `No broken requirements found.` and `Final checkpoint package imports verified`. |
+
+[Final checkpoint command logs](../results/integration/m2_m5/remediation/final_checkpoint/)
+
+### Receipt differences and preservation
+
+Both preregistered campaigns ran twice on `7eec382d306d531ccc4f2dc743aeddf32c5890b7`
+with separate run directories. The challenge produced
+`20261206T002051862894Z_m5_discovery_challenge_v1` and replay
+`20261206T002052067136Z_m5_discovery_challenge_v1`. The integration campaign
+produced `20261206T002051966469Z_m2_m5_integration_v1` and replay
+`20261206T002052134286Z_m2_m5_integration_v1`. Within the final commit,
+verification matched all trial and case receipt hashes across the paired runs.
+
+Against `5e5b763`, the comparator found identical scientific payloads across
+all `96` discovery trials and all `10` integration cases, including fitted
+forecasts, allocations, timing, costs and NAV. It verified exactly `288`
+formerly numeric assessment objectives now serialized as JSON `null`. The
+field already existed. Its new value separates assessment from ranking, with
+no change to signs, estimates, selection, recovery or false-lead outcomes.
+Discovery event receipts pin the new source hash, so their chain digests and
+the encompassing receipt hashes change. The off-close reference adds optional
+provenance only when a reference is supplied. The preregistered close-grid runs
+did not supply one and kept their previous freshness receipt shape.
+[Cross-pin comparison](../results/integration/m2_m5/remediation/final_checkpoint/receipt_comparison.txt),
+[Challenge replay verification](../results/integration/m2_m5/remediation/final_checkpoint/challenge_chains.txt),
+[Integration replay verification](../results/integration/m2_m5/remediation/final_checkpoint/integration_chains.txt)
+
+The Git diff across `experiments` and `campaigns` exited `0`. Separately, `cmp`
+exited `0` for the before/after SHA-256 inventories of the previous local M3
+smoke, challenge, integration and replay outputs. Historical preregistrations,
+experiment files and raw failure evidence were preserved. Independent review
+of the final pin remains the acceptance gate.
+[Tracked preservation check](../results/integration/m2_m5/remediation/final_checkpoint/scope.txt),
+[Local evidence preservation check](../results/integration/m2_m5/remediation/final_checkpoint/previous_local_evidence.txt)

@@ -1,0 +1,4 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: git diff --exit-code 5e5b763 7eec382d306d531ccc4f2dc743aeddf32c5890b7 -- experiments campaigns
+wall_seconds=0.00 peak_RSS_KiB=4992
+EXIT: 0

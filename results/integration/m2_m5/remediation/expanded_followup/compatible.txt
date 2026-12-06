@@ -1,0 +1,5 @@
+AUDIT_SUITE 5fe0ac2 SUBJECT integration remediation follow-up working tree
+COMMAND: python -m pytest -q --runxfail <compatible independent counterexamples and guards>
+.............................                                            [100%]
+29 passed, 14 deselected in 9.38s
+EXIT: 0

@@ -1,0 +1,3 @@
+COMMAND: python <adapt the unchanged Claude freshness fixtures to explicitly declared scheduled references>
+SCHEDULED FRESHNESS SWEEP VERIFIED {'stale_rejected': 136, 'ok': 129, 'unavailable_ok': 35}
+EXIT: 0

@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python - /mnt/c/Projects/QuantLab-Integration/experiments/remediation/m3_ledger_smoke/20261205T235605103750Z_m3_phantom_alpha_pilot_v2_smoke_remediation_ledger
+M3 EVENT CHAIN, CONFIGURATION AND OUTCOME DIGESTS VERIFIED: 20261205T235605103750Z_m3_phantom_alpha_pilot_v2_smoke_remediation_ledger
+wall_seconds=0.28 peak_RSS_KiB=32616
+EXIT: 0

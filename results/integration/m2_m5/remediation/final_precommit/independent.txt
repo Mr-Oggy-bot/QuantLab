@@ -1,0 +1,7 @@
+SUBJECT 5e5b763 with current follow-up files overlaid
+COMMAND: python -m pytest -q audit_lab/tests
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 2.21s
+wall_seconds=2.70 peak_RSS_KiB=125028
+EXIT: 0

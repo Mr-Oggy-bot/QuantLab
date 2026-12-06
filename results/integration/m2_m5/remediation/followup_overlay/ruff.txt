@@ -1,0 +1,5 @@
+SUBJECT 5e5b763 with current follow-up files overlaid
+COMMAND: python -m ruff check src tests
+All checks passed!
+wall_seconds=0.11 peak_RSS_KiB=29800
+EXIT: 0

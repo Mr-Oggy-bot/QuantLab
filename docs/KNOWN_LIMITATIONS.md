@@ -305,3 +305,28 @@ declare a carry policy or use the matching close timestamp. Fixed-cohort
 abstention deliberately excludes incomplete candidates even when many assets
 remain eligible. The expanded audit's alternative partial-panel policy has
 not been adopted. The pinned challenge and its replay remain descriptive.
+
+At the final pin, three unchanged expanded assertions still require Claude's
+independent disposition. They exercise a different incomplete-panel ranking
+policy or omit a scheduled reference on off-close decisions. The separate
+fixture checks document the implemented contracts. Historical replay under
+the current WSL2 environment still has the same seven M1 hash mismatches.
+
+## Conditional synthetic foundation and M6 prerequisites
+
+The owner's acknowledgment of `72db8ac` allows synthetic M6 development after
+the prerequisite checkpoint. A fixed reference supplied to M2 is restricted
+to a single decision date. Automatic off-close schedule mapping across dates
+is outside the adapter's contract. A chronological embargo applies the
+declared dependence horizon. It cannot establish independence for arbitrary
+processes. Disjoint observable row fingerprints screen for reuse on ordinal
+paths, and the experiment protocol must independently justify their sampling.
+
+Tracked source and live module/stack checks harden supported Python campaign
+entrypoints. The declared Python installation is a trust boundary. Unregistered
+dynamic code execution, arbitrary subprocesses and native dependency internals
+require a separately controlled runner. For M4, values-only momentum remains
+available for legacy callers. Research joins must use the indexed interface
+with observation, availability and label times. The seven historical Linux
+replay mismatches, synthetic-only challenge scope and external-data requirements
+remain open.

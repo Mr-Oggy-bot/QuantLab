@@ -1,0 +1,16 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests
+E501 Line too long (101 > 100)
+   --> src/quantlab/reproducibility/manifest.py:159:101
+    |
+157 |             relative = resolved.relative_to(root)
+158 |             if relative.parts[0] in {"experiments", "results"}:
+159 |                 raise ValueError(f"executable experiment input outside the source inventory: {path}")
+    |                                                                                                     ^
+160 |             if relative.as_posix() in tracked and resolved.is_file():
+161 |                 return
+    |
+
+Found 1 error.
+Command exited with non-zero status 1
+wall_seconds=0.16 peak_RSS_KiB=30112
+EXIT: 1

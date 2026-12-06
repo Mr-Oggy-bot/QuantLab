@@ -1,0 +1,6 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m5_discovery_challenge.py --verify /mnt/c/Projects/QuantLab-Integration/experiments/remediation/challenge/20261205T234709927429Z_m5_discovery_challenge_v1 /mnt/c/Projects/QuantLab-Integration/experiments/remediation/challenge-replay/20261205T234710013320Z_m5_discovery_challenge_v1
+M5 CHALLENGE CHAINS VERIFIED 20261205T234709927429Z_m5_discovery_challenge_v1 96
+M5 CHALLENGE CHAINS VERIFIED 20261205T234710013320Z_m5_discovery_challenge_v1 96
+M5 CHALLENGE REPLAY MATCHES ALL TRIAL RECEIPTS
+wall_seconds=19.19 peak_RSS_KiB=108532
+EXIT: 0

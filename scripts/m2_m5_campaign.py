@@ -35,7 +35,7 @@ from quantlab.integration.synthetic import (
     publish_fixture,
 )
 from quantlab.reproducibility.config import NullMarketConfig, PlantedSignalConfig
-from quantlab.reproducibility.manifest import git_state
+from quantlab.reproducibility.manifest import git_state, require_tracked_executables
 from quantlab.simulation import generate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -382,6 +382,7 @@ def main():
     git = git_state(ROOT)
     if not git["commit"] or git["dirty"]:
         raise SystemExit("campaign requires a clean pinned Git checkout")
+    require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
     registration = subprocess.check_output(["git", "show", f"HEAD:{REGISTRATION}"], cwd=ROOT)
     settings = tomllib.loads(registration.decode())
     now = datetime.now(UTC)
@@ -412,6 +413,9 @@ def main():
             print(case_id, detail["status"], detail.get("error", ""), flush=True)
         ledger.append("campaign_finished", failures=failures)
         anchor = ledger.anchor
+    require_tracked_executables(ROOT, Path(__file__), ROOT / REGISTRATION)
+    if git_state(ROOT)["source_sha256"] != git["source_sha256"]:
+        raise RuntimeError("source changed during integration campaign; receipts retained")
     verify_ledger(events, anchor)
     write(
         run / "manifest.json",

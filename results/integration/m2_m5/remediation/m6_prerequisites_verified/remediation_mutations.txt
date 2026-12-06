@@ -1,0 +1,79 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/audit_remediation_mutations.py
+discovery_superset_exposed An assessment superset carries the earlier discovery observations even with a distinct hash.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_assessment_rejects_observable_superset_before_scoring __________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-5/test_assessment_rejects_observ0')
+
+    def test_assessment_rejects_observable_superset_before_scoring(tmp_path):
+        returns, signal = _tape()
+        discovery = MarketData.from_observations(_observations(returns[:24], signal[:24]))
+        candidate = _ranked(discovery, tmp_path / "discovery.jsonl")
+        superset = MarketData.from_observations(
+            _observations(returns, signal),
+            partition=PartitionRole.ASSESSMENT,
+        )
+        assert discovery.identity != superset.identity
+        with Ledger(tmp_path / "assess.jsonl") as ledger:
+>           with pytest.raises(ValueError, match="overlapping observable rows"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/integration/test_m6_prerequisites.py:56: Failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_m6_prerequisites.py::test_assessment_rejects_observable_superset_before_scoring
+1 failed in 0.83s 
+DETECTED discovery_superset_exposed
+validation_relabelled_assessment A purged validation window remains a validation window and cannot become assessment.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_chronological_partitions_purge_label_endpoints_and_bind_embargo _____
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-6/test_chronological_partitions_0')
+
+    def test_chronological_partitions_purge_label_endpoints_and_bind_embargo(tmp_path):
+        returns, signal = _tape()
+        base = MarketData.from_observations(_observations(returns, signal))
+        split = dict(discovery_stop=14, validation_stop=29, horizon=2, dependence_horizon=3)
+        with pytest.raises(ValueError, match="embargo"):
+            base.chronological_partitions(embargo=2, **split)
+        discovery, validation, assessment = base.chronological_partitions(embargo=3, **split)
+        assert tuple(v.partition for v in (discovery, validation, assessment)) == tuple(PartitionRole)
+        for view, first, last in ((discovery, 0, 13), (validation, 17, 28), (assessment, 32, 47)):
+            origin, labels = view.predictive_rows(2)
+            assert view.origins[0] == first and view.origins[-1] == last
+            assert view.origins[origin[-1]] == last - 2 and labels[-1, 0] == returns[last, 0]
+            assert not np.shares_memory(view.field("return").values, base.field("return").values)
+        with (
+            Ledger(tmp_path / "role.jsonl") as ledger,
+            pytest.raises(ValueError, match="discovery partition"),
+        ):
+            discover(
+                validation,
+                ledger,
+                algorithm="exhaustive",
+                seed=1,
+                budget=BUDGET,
+                code_version="fixture",
+            )
+        candidate = _ranked(discovery, tmp_path / "search.jsonl", horizon=2)
+        with Ledger(tmp_path / "assessment.jsonl") as ledger:
+>           with pytest.raises(ValueError, match="assessment partition"):
+E           Failed: DID NOT RAISE ValueError
+
+tests/integration/test_m6_prerequisites.py:88: Failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_m6_prerequisites.py::test_chronological_partitions_purge_label_endpoints_and_bind_embargo
+1 failed in 0.89s 
+DETECTED validation_relabelled_assessment
+ignored_import_allowed Ignoring a program in Git does not authorize executing it in pinned research.
+Traceback (most recent call last):
+  File "/tmp/quantlab-m6-prerequisites.RwNbzgnL/subject/scripts/audit_remediation_mutations.py", line 141, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/tmp/quantlab-m6-prerequisites.RwNbzgnL/subject/scripts/audit_remediation_mutations.py", line 118, in main
+    raise ValueError(f"{name} needs one mutation site")
+ValueError: ignored_import_allowed needs one mutation site
+Command exited with non-zero status 1
+wall_seconds=2.97 peak_RSS_KiB=122156
+EXIT: 1

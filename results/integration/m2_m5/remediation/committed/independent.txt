@@ -1,0 +1,7 @@
+SUBJECT committed
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q audit_lab/tests
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 2.14s
+wall_seconds=2.66 peak_RSS_KiB=126280
+EXIT: 0

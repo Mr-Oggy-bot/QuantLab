@@ -1,0 +1,52 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python audit_lab/run_subject.py /mnt/c/Projects/QuantLab-Integration/results/integration/m2_m5/remediation/final_checkpoint/expanded_original_assertions.txt 7eec382d306d531ccc4f2dc743aeddf32c5890b7 -- --runxfail -vv -k test_m5_score_is_permutation_invariant\ or\ test_m501_score_invariant_under_all_24_instrument_permutations\ or\ test_m501_score_matches_a_documented_panel_aggregation\ or\ test_m501_panel_coverage_counts_all_instruments\ or\ test_search_is_equivariant_to_relabelling_signals\ or\ test_m502_search_source_is_name_blind\ or\ test_m505_sign_reversal_never_yields_a_positive_assessment_objective\ or\ test_m503_masked_copy_cannot_outrank_its_source_on_common_rows\ or\ test_missing_latest_return_is_rejected_or_flagged\ or\ test_freshness_no_stale_window_is_returned_unflagged\ or\ test_f08_lot_rounding_reaches_exact_grid_target\ or\ test_lot_rounding_reaches_every_exact_grid_target
+nce(source="audit", raw_sha256="0" * 64, locator="fixture", terms="synthetic")
+    
+        def at(d):
+            return datetime(2026, 1, d, 21, tzinfo=UTC)
+    
+        counts = {"ok": 0, "stale_returned": 0, "stale_rejected": 0, "unavailable_ok": 0}
+        for recs, dday, dhour, width in _freshness_cases():
+            records = [
+                TotalReturn(
+                    series="X",
+                    clock=Clock(
+                        observation=at(d),
+                        availability=at(d) + timedelta(hours=h),
+                        ingestion=at(d) + timedelta(hours=h),
+                    ),
+                    provenance=prov,
+                    start=at(p),
+                    value=v,
+                    basis="synthetic",
+                )
+                for d, p, h, v in recs
+            ]
+            decision = datetime(2026, 1, dday, dhour, tzinfo=UTC)
+            status, value, newest, stale = _oracle_window(recs, decision, width, at)
+            try:
+                fv = FeatureCompiler(m2.TemporalIndex(records)).evaluate(
+                    Window(Input("return"), "rolling_return", width), decision, "X"
+                )
+            except m2.Unavailable:
+>               assert status != "ok" or stale, (recs, decision, width)  # rejection must be justified
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: ([(2, 1, 0, 0.00153), (3, 2, 3, 0.029239), (4, 3, 50, 0.008434), (5, 4, 0, 0.029682), (6, 5, 30, -0.013953), (7, 6, 30, 0.000832), (8, 7, 30, 0.015104), (9, 8, 0, 0.021142), (10, 9, 50, 0.014221), (11, 10, 50, 0.001449), (12, 11, 0, -0.018217), (13, 12, 0, 0.002845), (14, 13, 0, 0.024124), (15, 14, 50, 0.0243)], datetime.datetime(2026, 1, 10, 20, 0, tzinfo=datetime.timezone.utc), 2)
+E               assert ('ok' != 'ok' or False)
+
+audit_lab/tests/test_remediation_semantics.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_remediation_m5.py::test_m501_panel_coverage_counts_all_instruments - AssertionError: assert ('missing_on_cohort' == 'scored'
+  
+  - scored
+  + missing_on_cohort)
+FAILED audit_lab/tests/test_remediation_m5.py::test_m503_masked_copy_cannot_outrank_its_source_on_common_rows - TypeError: '<=' not supported between instances of 'NoneType' and 'float'
+FAILED audit_lab/tests/test_remediation_semantics.py::test_freshness_no_stale_window_is_returned_unflagged - AssertionError: ([(2, 1, 0, 0.00153), (3, 2, 3, 0.029239), (4, 3, 50, 0.008434), (5, 4, 0, 0.029682), (6, 5, 30, -0.013953), (7, 6, 30, 0.000832), (8, 7, 30, 0.015104), (9, 8, 0, 0.021142), (10, 9, 50, 0.014221), (11, 10, 50, 0.001449), (12, 11, 0, -0.018217), (13, 12, 0, 0.002845), (14, 13, 0, 0.024124), (15, 14, 50, 0.0243)], datetime.datetime(2026, 1, 10, 20, 0, tzinfo=datetime.timezone.utc), 2)
+assert ('ok' != 'ok' or False)
+================= 3 failed, 9 passed, 114 deselected in 5.44s ==================
+
+EXIT: 1; elapsed_seconds: 6.1
+
+Command exited with non-zero status 1
+wall_seconds=6.89 peak_RSS_KiB=126156
+EXIT: 1

@@ -1,0 +1,5 @@
+AUDIT_SUITE 5fe0ac2 SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: python -m pytest -q --runxfail <compatible independent counterexamples and guards>
+.............................                                            [100%]
+29 passed, 14 deselected in 5.79s
+EXIT: 0

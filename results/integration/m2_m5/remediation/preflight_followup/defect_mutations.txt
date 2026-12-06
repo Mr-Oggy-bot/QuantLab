@@ -1,0 +1,223 @@
+SUBJECT preflight_followup
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/audit_remediation_mutations.py
+first_asset_only The two opposite within-asset effects cancel in the registered panel mean.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_conflicting_assets_and_constant_signal_keep_fixed_denominator ______
+
+    def test_conflicting_assets_and_constant_signal_keep_fixed_denominator():
+        x = np.array([3.0, -2, 4, -1, 0, 5, 1, -3, 2, 6])
+        signal = np.column_stack((x, x, np.ones_like(x)))
+        label = np.column_stack((x, -x, x))
+        market = shaped(signal, label)
+        result = _score(signal_program(market), market, BUDGET)
+>       assert result.pearson == pytest.approx(0.0, abs=1e-15)
+E       assert 1.0 == 0.0 ± 1.0e-15
+E         
+E         comparison failed
+E         Obtained: 1.0
+E         Expected: 0.0 ± 1.0e-15
+
+tests/integration/test_audit_remediation.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_audit_remediation.py::test_conflicting_assets_and_constant_signal_keep_fixed_denominator
+1 failed in 1.32s 
+DETECTED first_asset_only
+late_reorientation An equal-magnitude opposite held-out direction is recorded as instability.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_assessment_uses_frozen_discovery_direction[1--1-sign_instability] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-0/test_assessment_uses_frozen_di0')
+discovery_sign = 1, eval_sign = -1, status = 'sign_instability'
+
+    @pytest.mark.parametrize(
+        "discovery_sign, eval_sign, status",
+        [
+            (1, 1, "positive_predictability"),
+            (1, -1, "sign_instability"),
+            (-1, -1, "negative_predictability"),
+            (-1, 0, "inconclusive"),
+        ],
+    )
+    def test_assessment_uses_frozen_discovery_direction(tmp_path, discovery_sign, eval_sign, status):
+        x = np.array([[2.0], [-1.0], [3.0], [0.0], [4.0], [1.0], [-2.0], [5.0], [6.0]])
+        discovery = shaped(x, discovery_sign * x)
+        assessment = shaped(-2 * x, eval_sign * -2 * x)
+        program = signal_program(discovery)
+        candidate = Candidate(program, _score(program, discovery, BUDGET), discovery.identity)
+        path = tmp_path / "direction.jsonl"
+        with Ledger(path) as ledger:
+            measured = assess(candidate, assessment, BUDGET, ledger, start=0, minimum_ic=0.2)
+            anchor = ledger.anchor
+        verify_ledger(path, anchor)
+        assert measured.direction == discovery_sign
+>       assert measured.directional_status == status
+E       AssertionError: assert 'positive_predictability' == 'sign_instability'
+E         
+E         - sign_instability
+E         + positive_predictability
+
+tests/integration/test_audit_remediation.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_audit_remediation.py::test_assessment_uses_frozen_discovery_direction[1--1-sign_instability]
+1 failed in 0.92s 
+DETECTED late_reorientation
+favored_signal_name Swapping input names preserves the generic proposal family after inverse relabelling.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_search_is_equivariant_to_relabelling_signals _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-wibblebonk/pytest-2/test_search_is_equivariant_to_0')
+
+    def test_search_is_equivariant_to_relabelling_signals(tmp_path):
+        rng = np.random.default_rng(2)
+        r, s = rng.normal(0, 0.01, (60, 2)), rng.normal(size=(60, 2, 2))
+        a = _proposals(market(r, s), tmp_path, "a")
+        b = _proposals(market(r, s[:, :, ::-1]), tmp_path, "b")
+        swap = {"signal0": "signal1", "signal1": "signal0"}
+>       assert sorted(map(json.dumps, a)) == sorted(json.dumps(_rename(x, swap)) for x in b)
+E       assert ['["input", "..., []]]]', ...] == ['["input", "..., []]]]', ...]
+E         
+E         At index 11 diff: '["where", null, [["gt", null, [["input", "signal1", []], ["constant", 0, []]]], ["input", "signal0", []], ["neg", null, [["input", "signal0", []]]]]]' != '["where", null, [["gt", null, [["input", "signal0", []], ["constant", 0, []]]], ["input", "signal1", []], ["neg", null, [["input", "signal1", []]]]]]'
+E         Use -v to get more diff
+
+audit_lab/tests/test_oracle_m5_discovery.py:251: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_search_is_equivariant_to_relabelling_signals
+1 failed in 1.10s 
+DETECTED favored_signal_name
+ignore_cohort_gap A candidate that drops the first sixty-three rows may participate only after a common warmup.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_s12_candidates_cannot_improve_rank_by_dropping_comparison_rows ______
+
+    def test_s12_candidates_cannot_improve_rank_by_dropping_comparison_rows():
+        """AUD-M5-03. Fix a common warmup or require incomplete candidates to abstain."""
+        rng = np.random.default_rng(3)
+        data = market(rng.normal(0, 0.01, (300, 2)), rng.normal(size=(300, 2, 1)))
+        a = _score(program(inp("signal0"), data), data, BUDGET)
+        masked = Expr(
+            "add",
+            (
+                inp("signal0"),
+                Expr("mul", (Expr("constant", (), 0), Expr("mean", (inp("signal0"),), 64))),
+            ),
+        )
+        b = _score(program(masked, data), data, BUDGET)
+        assert a.cohort_count == b.cohort_count == 2 * 299
+        assert b.count == 2 * (299 - 63) and b.missing_on_cohort == 2 * 63
+>       assert b.objective is None and b.status == "missing_on_cohort"
+E       AssertionError: assert (None is None and 'insufficient_coverage' == 'missing_on_cohort'
+E        +  where None = Score(count=472, coverage=0.7892976588628763, pearson=None, incremental=None, invalid_operations=0, objective=None, st...led_pearson=None, cohort_count=598, missing_on_cohort=126, direction=0, oriented_pearson=None, directional_status=None).objective
+E         
+E         - missing_on_cohort
+E         + insufficient_coverage)
+
+audit_lab/tests/test_oracle_m5_discovery.py:270: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m5_discovery.py::test_s12_candidates_cannot_improve_rank_by_dropping_comparison_rows
+1 failed in 1.03s 
+DETECTED ignore_cohort_gap
+ignore_execution_delay One-session close delay misses the return ending at the next close.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__ test_delayed_fill_changes_earned_label_and_idealized_has_no_economic_class __
+
+    def test_delayed_fill_changes_earned_label_and_idealized_has_no_economic_class():
+        start = datetime(2025, 1, 1, tzinfo=UTC)
+        sessions = [SimpleNamespace(closes=start + timedelta(days=i)) for i in (0, 1, 4)]
+        config = ExecutionConfig(timing="close", delay=1)
+>       with pytest.raises(ValueError, match="execution horizon"):
+E       Failed: DID NOT RAISE ValueError
+
+tests/integration/test_audit_remediation.py:87: Failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_audit_remediation.py::test_delayed_fill_changes_earned_label_and_idealized_has_no_economic_class
+1 failed in 0.84s 
+DETECTED ignore_execution_delay
+silent_market_carry The unpublished latest close cannot silently become the preceding close's feature.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_missing_latest_return_is_rejected_or_flagged _______________
+
+    def test_missing_latest_return_is_rejected_or_flagged():
+        idx = TemporalIndex(_returns(late_last=True))
+>       with pytest.raises(Unavailable):
+E       Failed: DID NOT RAISE Unavailable
+
+audit_lab/tests/test_oracle_m2_temporal.py:166: Failed
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m2_temporal.py::test_missing_latest_return_is_rejected_or_flagged
+1 failed in 0.22s 
+DETECTED silent_market_carry
+binary_lot_floor A decimal 0.29 target at NAV 100 and price 1 requires exactly 29 lots.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_f08_lot_rounding_reaches_exact_grid_target ________________
+
+    def test_f08_lot_rounding_reaches_exact_grid_target():
+        p = panel([1.0, 1.0, 1.0])
+        r = BacktestEngine(
+            p,
+            ExecutionConditions.constant(3, 1),
+            ExecutionConfig(delay=0, initial_cash=100.0, lot_size=1.0),
+        ).run(ScheduleStrategy(np.array([[0.29], [NAN], [NAN]])))
+>       assert r.positions[0, 0] == 29.0
+E       assert np.float64(28.0) == 29.0
+
+audit_lab/tests/test_oracle_m3_execution.py:313: AssertionError
+=========================== short test summary info ============================
+FAILED audit_lab/tests/test_oracle_m3_execution.py::test_f08_lot_rounding_reaches_exact_grid_target
+1 failed in 0.25s 
+DETECTED binary_lot_floor
+wrong_challenge_target The interaction is applied to the next return, so the frozen scalar assignment fails.
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_challenge_dgp_is_deterministic_and_matches_independent_assignment_oracle[interaction] _
+
+case = 'interaction'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_challenge_dgp_is_deterministic_and_matches_independent_assignment_oracle(case):
+        a, b = (generate_challenge(case, 99011, role, 32, 2) for role in (0, 1))
+        replay = generate_challenge(case, 99011, 0, 32, 2)
+        np.testing.assert_array_equal(a.observations.signals, replay.observations.signals)
+        np.testing.assert_array_equal(a.observations.returns, replay.observations.returns)
+        assert not np.array_equal(a.innovation, b.innovation)
+        for path in (a, b):
+            _, label = path.observations.predictive_pairs(0)
+            expected = np.array(
+                [
+                    [e + path.coefficient * s for e, s in zip(noise, driver, strict=True)]
+                    for noise, driver in zip(path.innovation[1:], path.oracle_driver[:-1], strict=True)
+                ]
+            )
+>           np.testing.assert_array_equal(label, expected)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 62 / 62 (100%)
+E           First 5 mismatches are at indices:
+E            [0, 0]: 1.1472088239869667 (ACTUAL), -0.4246520064319286 (DESIRED)
+E            [0, 1]: 0.16133373714748084 (ACTUAL), 1.2375773505328502 (DESIRED)
+E            [1, 0]: -0.7192454487261338 (ACTUAL), 0.49483525752021984 (DESIRED)
+E            [1, 1]: 0.1351338868546686 (ACTUAL), -0.15904985797641943 (DESIRED)
+E            [2, 0]: 0.3965362170153073 (ACTUAL), -0.5054183203956281 (DESIRED)
+E           Max absolute difference among violations: 2.15522086
+E           Max relative difference among violations: 1031.8355015
+E            ACTUAL: array([[ 1.147209,  0.161334],
+E                  [-0.719245,  0.135134],
+E                  [ 0.396536, -0.50046 ],...
+E            DESIRED: array([[-4.246520e-01,  1.237577e+00],
+E                  [ 4.948353e-01, -1.590499e-01],
+E                  [-5.054183e-01, -4.239057e-01],...
+
+tests/integration/test_audit_remediation.py:129: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_audit_remediation.py::test_challenge_dgp_is_deterministic_and_matches_independent_assignment_oracle[interaction]
+1 failed in 0.89s 
+DETECTED wrong_challenge_target
+AUDIT REMEDIATION MUTANTS DETECTED: 8/8
+wall_seconds=26.13 peak_RSS_KiB=122756
+EXIT: 0

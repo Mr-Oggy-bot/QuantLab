@@ -1,0 +1,7 @@
+SUBJECT 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python audit_lab/verify_m5_chains.py 7eec382d306d531ccc4f2dc743aeddf32c5890b7
+RUN 20261205T221000051047Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RUN 20261205T221251135091Z_m5_recovery_v1 trials=96 events=7680 proposals=3072 manifest_summary_events=7680 problems=0
+RESULT PASS
+wall_seconds=1.97 peak_RSS_KiB=17612
+EXIT: 0

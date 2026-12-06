@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -c import\ json\,\ sys\;\ from\ pathlib\ import\ Path\;\ from\ quantlab.discovery.ledger\ import\ Anchor\,\ verify_ledger\;\ from\ quantlab.data.storage\ import\ sha256\;\ d=Path\(sys.argv\[1\]\)\;\ m=json.loads\(\(d/\"manifest.json\"\).read_bytes\(\)\)\;\ p=d/\"events.jsonl\"\;\ assert\ sha256\(p.read_bytes\(\)\)\ ==\ m\[\"events_sha256\"\]\;\ print\(\"Forward\ M3\ event\ chain\ verified\"\,\ verify_ledger\(p\,\ Anchor\(\*\*m\[\"events\"\]\)\)\) experiments/20261205T235605103750Z_m3_phantom_alpha_pilot_v2_smoke_remediation_ledger
+Forward M3 event chain verified Anchor(events=2, head='28403a4a878cbb3411fa408de9b32c1bddd02ed8c64c27fac82742dc0d1c6843')
+wall_seconds=0.18 peak_RSS_KiB=31420
+EXIT: 0

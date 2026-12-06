@@ -19,6 +19,7 @@ from quantlab.discovery.language import (
 )
 from quantlab.discovery.ledger import Ledger
 from quantlab.discovery.market import MarketData
+from quantlab.discovery.partitions import PartitionBoundary, PartitionRole
 from quantlab.discovery.scoring import ESTIMAND, Score, _score, comparison_rows
 
 ALGORITHMS = ("random", "exhaustive", "beam", "evolutionary")
@@ -56,6 +57,7 @@ class Candidate:
     score: Score
     discovery_identity: str = ""
     tie_break: bytes = b""
+    discovery_boundary: PartitionBoundary | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -207,6 +209,11 @@ def discover(
         raise TypeError("discovery requires a typed observable market and an exclusive ledger")
     if algorithm not in ALGORITHMS or type(seed) is not int or not code_version:
         raise ValueError("invalid search algorithm, seed, or code version")
+    if data.partition != PartitionRole.DISCOVERY:
+        raise ValueError("search requires a discovery partition")
+    boundary = data.partition_boundary()
+    if boundary.plan is not None and horizon != boundary.plan.horizon:
+        raise ValueError("forecast horizon differs from the registered partition plan")
     comparison = comparison_rows(data, horizon, start)
     origins, _, _, membership = comparison
     info = {
@@ -279,7 +286,11 @@ def discover(
                     if score.objective is not None:
                         tie = _anonymous_expression(program.root, bindings)
                         archive[program.key] = Candidate(
-                            program, score, data.identity, canonical(expression_object(tie))
+                            program,
+                            score,
+                            data.identity,
+                            canonical(expression_object(tie)),
+                            boundary,
                         )
         except (ValueError, ArithmeticError, np.linalg.LinAlgError) as exc:
             rejected += 1
@@ -329,6 +340,11 @@ def assess(
         raise TypeError("assessment requires a frozen candidate, observable market, and ledger")
     if data.identity == candidate.discovery_identity or not 0 <= minimum_ic <= 1:
         raise ValueError("assessment needs a distinct observable sample and a valid IC floor")
+    if data.partition != PartitionRole.ASSESSMENT or candidate.discovery_boundary is None:
+        raise ValueError(
+            "assessment requires an assessment partition and frozen discovery boundary"
+        )
+    candidate.discovery_boundary.require_disjoint(data.partition_boundary())
     program = compile_hypothesis(
         Hypothesis(candidate.program.root, candidate.program.horizon),
         data.schema,

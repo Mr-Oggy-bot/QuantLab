@@ -24,7 +24,12 @@ from quantlab.backtest import ENGINE_VERSION  # noqa: E402
 from quantlab.discovery.ledger import Ledger, verify_ledger  # noqa: E402
 from quantlab.evaluation.phantom_alpha import analyse, run_seed  # noqa: E402
 from quantlab.reproducibility.config import canonical_json  # noqa: E402
-from quantlab.reproducibility.manifest import environment_snapshot, git_state, utc_now  # noqa: E402
+from quantlab.reproducibility.manifest import (  # noqa: E402
+    environment_snapshot,
+    git_state,
+    require_tracked_executables,
+    utc_now,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +40,8 @@ def main() -> int:
     ap.add_argument("--tag", default="")
     ap.add_argument("--config", default="configs/m3_phantom_alpha_v2.json")
     args = ap.parse_args()
-    spec = json.loads((ROOT / args.config).read_text(encoding="utf-8"))
+    config = ROOT / args.config
+    spec = json.loads(config.read_text(encoding="utf-8"))
     spec_sha = hashlib.sha256(canonical_json(spec).encode()).hexdigest()
     reps = args.replications or spec["replications"]
     official = reps == spec["replications"]
@@ -49,16 +55,18 @@ def main() -> int:
     provenance = git_state(ROOT)  # checked BEFORE anything is written to the repository
     if official and (provenance["dirty"] or not provenance["commit"]):
         raise SystemExit("preregistered run requires a clean committed working tree")
+    if official:
+        require_tracked_executables(ROOT, Path(__file__), config)
     d = ROOT / "experiments" / run_id
     d.mkdir(exist_ok=False)
     ledger_path = d / "events.jsonl"
     with Ledger(ledger_path) as ledger:
         return run_registered(
-            d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger
+            d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger, config
         )
 
 
-def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger):
+def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger_path, ledger, config):
     ledger.append(
         "phantom_alpha_started",
         run_id=run_id,
@@ -82,6 +90,8 @@ def run_registered(d, run_id, spec, spec_sha, reps, official, provenance, ledger
         if git_state(ROOT)["source_sha256"] != provenance["source_sha256"]:
             raise RuntimeError("source changed during the campaign")
         results = analyse(spec, records)
+        if official:
+            require_tracked_executables(ROOT, Path(__file__), config)
         ledger.append(
             "phantom_alpha_completed",
             run_id=run_id,
