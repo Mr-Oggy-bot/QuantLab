@@ -154,6 +154,7 @@ def test_score_outcome_hand_case():
         cands,
     )
     assert (rec["V"], rec["S"], rec["R"], rec["true_nulls"], rec["false_nulls"]) == (2, 1, 3, 2, 2)
+    assert rec["family"] == 4 and rec["abstained"] == 0
     assert rec["mechanisms_recovered"] == ["M"]
 
 
@@ -239,3 +240,23 @@ def test_small_calibration_separates_naive_from_corrected_arms():
         counts["D"] >= counts["C"] - 3
     )  # RW is not more conservative than Holm here (up to MC noise)
     assert math.isfinite(counts["E"])
+
+
+def test_windows_are_disjoint_and_chronological():
+    for cfg in (CFG, am.ArmConfig(discovery=10, gap=0, assessment=7, frozen=2)):
+        d, a = cfg.windows()
+        assert d.start == 0 and d.stop == cfg.discovery
+        assert a.start == cfg.discovery + cfg.gap >= d.stop and a.stop == cfg.periods
+        assert a.stop - a.start == cfg.assessment
+
+
+def test_every_candidate_has_a_provenance_record_including_failures():
+    """A candidate that is degenerate in discovery is recorded, not silently dropped."""
+    m = _market("A3_redundant_true", pool=12)
+    scores = m.scores.copy()
+    scores[: CFG.discovery, 0] = 0.0  # degenerate in discovery
+    out = _run(scores, m)
+    prov = {p["candidate"]: p["decision"] for p in out["E"].provenance}
+    assert len(prov) == len(m.candidates) and prov[0] == "degenerate_in_discovery"
+    frozen = [p for p in out["E"].provenance if p["decision"] == "frozen"]
+    assert len(frozen) == out["E"].selected.size

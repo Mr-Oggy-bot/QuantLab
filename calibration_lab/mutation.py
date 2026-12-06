@@ -1,0 +1,291 @@
+"""Expanded mutation suite: each defect must be caught for its intended mathematical reason.
+
+Usage: python -m calibration_lab.mutation OUTFILE [COMMIT]
+
+``calibration_lab`` and ``pyproject.toml`` are extracted from COMMIT (default HEAD) with
+``git archive`` into a temporary directory, so no worktree is ever modified. For each mutant:
+1. the pattern must occur exactly once;
+2. the targeted test must FAIL on the mutant, **with an AssertionError**. A failure through
+   any other exception (TypeError, IndexError, ...) is recorded as WRONG_REASON and does not
+   count as a kill;
+3. the targeted test must PASS on the restored original.
+"""
+
+from __future__ import annotations
+
+import io
+import os
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+T = "calibration_lab/tests/"
+RS, MT, AM, EV, DZ = (
+    T + "test_oracles_resampling.py::",
+    T + "test_oracles_multiple_testing.py::",
+    T + "test_arms_metrics.py::",
+    T + "test_environments.py::",
+    T + "test_design.py::",
+)
+R, M, A, MX, E = (
+    "calibration_lab/oracles/resampling.py",
+    "calibration_lab/oracles/multiple_testing.py",
+    "calibration_lab/arms.py",
+    "calibration_lab/metrics.py",
+    "calibration_lab/environments.py",
+)
+
+# (name, file, old, new, target test, mathematical reason)
+MUTANTS = [
+    (
+        "null_centring_removed",
+        R,
+        "num = theta_star - theta if centre else theta_star",
+        "num = theta_star",
+        RS + "test_null_centring_removes_the_sample_effect",
+        "uncentred draws reproduce the alternative, so a true effect is never rejected",
+    ),
+    (
+        "independent_column_resampling",
+        R,
+        "theta_star = w @ d / n",
+        "theta_star = np.column_stack([np.roll(w, 7 * j, axis=0) @ d[:, j] for j in range(k)]) / n",
+        RS + "test_joint_resampling_learns_perfect_dependence",
+        "max-T over identical columns must equal the marginal law; independent draws inflate it",
+    ),
+    (
+        "stepdown_order_ascending",
+        R,
+        'order = act[np.argsort(-t[act], kind="stable")]',
+        'order = act[np.argsort(t[act], kind="stable")]',
+        RS + "test_stepdown_equals_closed_testing_and_decisions",
+        "stepdown must start from the largest statistic (closed-testing shortcut)",
+    ),
+    (
+        "stepdown_not_monotone",
+        R,
+        "running = max(running, (1 + np.sum(mx >= t[j])) / (b + 1))",
+        "running = (1 + np.sum(mx >= t[j])) / (b + 1)",
+        RS + "test_stepdown_equals_closed_testing_and_decisions",
+        "adjusted p-values must be monotone in the stepdown order (closed testing)",
+    ),
+    (
+        "holm_not_monotone",
+        M,
+        "running = max(running, min(1.0, (m - rank) * p[idx]))",
+        "running = min(1.0, (m - rank) * p[idx])",
+        MT + "test_hand_case_four_hypotheses",
+        "Holm adjusted p-values take a running max",
+    ),
+    (
+        "bh_no_cumulative_min",
+        M,
+        "running = min(running, min(1.0, m * p[idx] / (rank + 1)))",
+        "running = min(1.0, m * p[idx] / (rank + 1))",
+        MT + "test_hand_case_ties",
+        "BH adjusted p-values take a running min from the top",
+    ),
+    (
+        "bootstrap_ties_favour_rejection",
+        R,
+        "out[j] = (1 + np.sum(col >= t[j])) / (b + 1)",
+        "out[j] = (1 + np.sum(col > t[j])) / (b + 1)",
+        RS + "test_ties_between_statistic_and_draws_count_against_rejection",
+        "ties must count against rejection to keep the p-value valid",
+    ),
+    (
+        "studentisation_removed",
+        R,
+        "se = theta_star.std(axis=0, ddof=1)\n",
+        "se = np.ones(k)\n",
+        RS + "test_studentisation_makes_statistics_scale_invariant",
+        "without studentisation the statistics are not scale-invariant",
+    ),
+    (
+        "stationary_block_probability_wrong",
+        R,
+        "new = rng.random((draws, n)) < 1.0 / mean_block",
+        "new = rng.random((draws, n)) < 1.0 - 1.0 / mean_block",
+        RS + "test_stationary_bootstrap_block_length_is_geometric_with_requested_mean",
+        "block lengths must be geometric with mean L",
+    ),
+    (
+        "degenerate_statistic_not_abstained",
+        R,
+        "degenerate = constant | ~np.isfinite(se) | (se <= 0)",
+        "degenerate = ~np.isfinite(se)",
+        RS + "test_constant_score_abstains_and_is_excluded_from_the_max",
+        "a zero-variance score has t = inf; it must abstain, not be rejected",
+    ),
+    (
+        "degenerate_assessment_not_abstained",
+        A,
+        "degenerate = (np.ptp(x, axis=0) == 0) | ~np.isfinite(se) | (se <= 0)",
+        "degenerate = ~np.isfinite(se)",
+        AM + "test_degenerate_assessment_score_abstains_in_every_arm",
+        "constant assessment scores must abstain in every arm",
+    ),
+    (
+        "discovery_sees_future_rows",
+        A,
+        "disc, assess = scores[dwin], scores[awin]",
+        "disc, assess = scores[: cfg.periods], scores[awin]",
+        AM + "test_discovery_never_reads_gap_or_assessment_rows",
+        "selection must use only the discovery information set",
+    ),
+    (
+        "direction_re_estimated_on_assessment",
+        A,
+        'out["D"] = _bootstrap_arm("D", assess[:, sel] * direction, sel, direction, idx, cfg)',
+        'out["D"] = _bootstrap_arm("D", assess[:, sel] * np.sign(assess[:, sel].mean(0)), '
+        "sel, direction, idx, cfg)",
+        AM + "test_direction_is_frozen_before_assessment",
+        "the tested direction must be frozen before assessment",
+    ),
+    (
+        "overlapping_partitions",
+        A,
+        "a0 = self.discovery + self.gap",
+        "a0 = self.discovery // 2",
+        AM + "test_windows_are_disjoint_and_chronological",
+        "discovery and assessment windows must be disjoint and ordered",
+    ),
+    (
+        "failed_hypotheses_dropped_from_family",
+        MX,
+        '"family": int(sel.size),',
+        '"family": int(np.sum(rej | abst)),',
+        AM + "test_score_outcome_hand_case",
+        "every frozen hypothesis, rejected or not, belongs to the family",
+    ),
+    (
+        "failed_candidates_missing_from_provenance",
+        A,
+        'provenance.append({"candidate": int(j), "decision": "degenerate_in_discovery"})',
+        "pass",
+        AM + "test_every_candidate_has_a_provenance_record_including_failures",
+        "failures must be recorded in the provenance, never silently removed",
+    ),
+    (
+        "fwer_counts_any_rejection",
+        MX,
+        'fw = sum(r["V"] >= 1 for r in records)',
+        'fw = sum(r["R"] >= 1 for r in records)',
+        AM + "test_fdr_is_the_mean_of_per_replication_fdp_not_pooled",
+        "FWER counts replications with at least one FALSE rejection",
+    ),
+    (
+        "fdr_pooled_instead_of_mean_fdp",
+        MX,
+        'fdp = np.array([r["V"] / max(r["R"], 1) for r in records])',
+        'fdp = np.full(n, sum(r["V"] for r in records) / max(1, sum(r["R"] for r in records)))',
+        AM + "test_fdr_is_the_mean_of_per_replication_fdp_not_pooled",
+        "FDR is E[FDP] over replications, not pooled V/R",
+    ),
+    (
+        "abstentions_underreported",
+        MX,
+        '"abstained": int(abst.sum()),',
+        '"abstained": 0,',
+        AM + "test_abstentions_are_counted_not_hidden",
+        "abstentions must be reported",
+    ),
+    (
+        "stress_family_gates_error_control",
+        E,
+        'return self.kind == "null" and self.assumption in {"supported", "supported_slow"}',
+        'return self.kind in {"null", "stress"}',
+        EV + "test_metadata_and_gating",
+        "out-of-assumption (non-stationary) families must never count as confirmatory evidence",
+    ),
+    (
+        "dedup_disabled",
+        A,
+        "        if corr is not None:\n            dup =",
+        "        if False:\n            dup =",
+        AM + "test_e_family_has_one_member_per_correlation_cluster",
+        "arm E freezes one representative per equivalence class",
+    ),
+    (
+        "vault_reusable",
+        A,
+        "        if self.opened:\n",
+        "        if False:\n",
+        AM + "test_vault_is_one_shot_and_requires_a_frozen_family",
+        "the assessment window is opened once",
+    ),
+    (
+        "wilson_gate_off_by_one",
+        "calibration_lab/design.py",
+        "if wilson_upper(mid, n) <= bound:",
+        "if wilson_upper(mid, n) < bound - 1e-3:",
+        DZ + "test_max_passing_count_matches_brute_force",
+        "the gate's passing region must be computed exactly",
+    ),
+]
+
+
+def run_test(root: Path, test: str):
+    env = dict(os.environ, PYTHONPATH=str(root), OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+    cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rf", "-x", test]
+    res = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True)
+    exc = re.findall(r"^FAILED \S+ - (\w+)", res.stdout, re.M)
+    return res.returncode, (exc[0] if exc else None)
+
+
+def git_rev(commit):
+    cmd = ["git", "-C", str(ROOT), "rev-parse", commit]
+    return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+
+
+def main(outfile, commit="HEAD"):
+    lines = [
+        "COMMIT " + git_rev(commit),
+        f"PYTHON {sys.executable}",
+    ]
+    killed = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        blob = subprocess.run(
+            ["git", "-C", str(ROOT), "archive", commit, "calibration_lab", "pyproject.toml"],
+            check=True,
+            capture_output=True,
+        ).stdout
+        with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
+            tar.extractall(tmp, filter="data")
+        root = Path(tmp)
+        for name, rel, old, new, test, reason in MUTANTS:
+            path = root / rel
+            original = path.read_text(encoding="utf-8")
+            count = original.count(old)
+            if count != 1:
+                lines.append(f"MUTANT {name}: NOT APPLICABLE (pattern count {count})")
+                continue
+            path.write_text(original.replace(old, new), encoding="utf-8")
+            code, exc = run_test(root, test)
+            path.write_text(original, encoding="utf-8")
+            restored, _ = run_test(root, test)
+            if code != 0 and exc == "AssertionError" and restored == 0:
+                verdict = "KILLED"
+                killed += 1
+            elif code != 0 and restored == 0:
+                verdict = f"WRONG_REASON ({exc})"
+            else:
+                verdict = "SURVIVED"
+            lines.append(
+                f"MUTANT {name}: mutated_exit={code} exception={exc} "
+                f"restored_exit={restored} {verdict} | {reason}"
+            )
+    applicable = sum("NOT APPLICABLE" not in x for x in lines if x.startswith("MUTANT"))
+    lines.append(f"RESULT killed {killed}/{applicable} applicable ({len(MUTANTS)} defined)")
+    with open(outfile, "x", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0 if killed == applicable == len(MUTANTS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))
