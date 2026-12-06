@@ -605,3 +605,43 @@ Authorized scope: the calibration laboratory, reference oracles, and the False A
   * RA-03 resolved for the tested cases, with PRQ-01 open.
   * F18 not working on either tested platform.
   * The 72db8ac re-audit protocol was rerun (`results/claude_m6_calibration/prereq_55af15a/`).
+
+## M6 production calibration (Claude track, agents/claude-m6-production-cal), 2026-12-06
+
+Successor checkpoint from `edd3681`; that branch is preserved. Subject: the Codex M6 engine at `ffeeae8403f1b52ec781c3558501ca663ecaf5cc`, public calibration API v1, first examined at `2db1439`. No production code changed, no Codex worktree touched, no merge, no push. **M6 is not accepted. No confirmatory run. M7 not started.**
+
+* **Prerequisites.** PRQ-01, PRQ-03, PRQ-04 and PRQ-05 were independently resolved at `ffeeae8`:
+  * Windows: 10 strict XPASS;
+  * Ubuntu: 8 strict XPASS, F18 tests pass;
+  * after conversion to regression tests, Windows `34 passed, 1 xfailed`.
+  New: PRQ-06 (Low, fail-closed): F18 refuses tracked files through a Windows 8.3 short path. At `2db1439` they had been open, and PRQ-05 was found there; that record is kept.
+* **Exact comparison.** `RESULT 81 end-to-end cases, 0 mismatches` (33 replay, 48 shared-index; lab 56a6cbe). Attempt 1 (`48 mismatches`, an ill-conditioned elementwise t\* metric) is kept; see D-CAL-10.
+* **P-02 end to end** (`freeze_family` → `assess_family`, R = 500 per cell). A null family abstains in 1.000, 0.998, 0.944, 0.462 and 0.026 of replications for A = 1, 2, 3, 5 and 10. The prediction was confirmed, and power for a true signal is 0 for A ≤ 3.
+* **v5 exploratory production pilots.** 6 registered runs (`experiments/claude_m6_calibration/batch_v5_1bdce9b`), seed 6062026, R = 500, all `EXIT 0`.
+  * Main (l = 10, q = 5, B = 999): P has N1–N7 pooled 0.0546 [0.0475, 0.0626] and N8 0.062. C has N8 0.122 and D 0.162. Abstention is 0.
+  * Q1, Q3 and Q4 were supported. Q2 was supported at (5, 2) (N8 0.108), and "above 0.05" was not established at (10, 5).
+  * The P-04 predictions (0.104, 0.058, 0.051) lie inside the observed intervals (0.108, 0.062, 0.058).
+  * New: P-08, short single-instrument N6 at 0.110 [0.085, 0.140]; P-09, N2 the highest family, unreplicated.
+  * Cost: P takes 0.47 s per replication (54–137× D). Peak RSS is under 200 MB. The C2 projection is about 5.5 h wall.
+  * Report: `docs/calibration/M6_PRODUCTION_CALIBRATION.md` §5–§8.
+* **C2 proposal updated, not frozen.**
+  * Proposed: (l, q) = (10, 5) and B = 999, by rules stated before v5.
+  * Added a scope section, a runtime section and a short-n proposal. Thresholds are unchanged.
+  * Plug-in acceptance at the main point estimates is about 0.44 (an illustration only).
+* **Execution evidence at lab 78fe96c:**
+  * Clean WSL clone (`results/claude_m6_calibration/final_checks_wsl_78fe96c.txt`):
+    * `ruff check src tests calibration_lab` → `All checks passed!`
+    * `ruff format --check` → `155 files already formatted`
+    * `PYTHONPATH=src pytest` → `382 passed in 30.89s`
+    * lab tests with subject ffeeae8 → `111 passed, 1 skipped`
+    * lab tests without a subject → `105 passed, 7 skipped`
+  * Mutation (`mutation_78fe96c.txt`): `RESULT killed 29/29 applicable (29 defined)`.
+* **Corrections, kept:**
+  * the elementwise t\* metric (attempt 1);
+  * a lab test placed in the project `tests/` directory and moved to `calibration_lab/tests` (78fe96c);
+  * a SyntaxError output file from a broken inline prediction-table command, which I deleted earlier in the session. It was my own malformed output, not evidence, and is noted here for completeness.
+* **Owner decisions needed:**
+  * P-02 policy;
+  * C2 freeze inputs and P-08 scope;
+  * any confirmatory authorisation.
+

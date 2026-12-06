@@ -1,0 +1,22 @@
+CLONE /home/wibblebonk/m6cal_final_78fe96c_20261206T150421
+CLONE_HEAD 78fe96cd11fa230d467a28aa4e694a4b496ad7d6 status=0
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc status=0
+PLATFORM Linux 6.18.58.1-microsoft-standard-WSL2 Python 3.12.3
+COMMAND python -m ruff check src tests calibration_lab
+All checks passed!
+COMMAND python -m ruff format --check src tests calibration_lab
+155 files already formatted
+COMMAND PYTHONPATH=src python -m pytest -q -p no:cacheprovider
+......................                                                   [100%]
+382 passed in 30.89s
+COMMAND python -m pytest -q -p no:cacheprovider calibration_lab/tests  (no subject)
+SKIPPED [1] calibration_lab/tests/test_production_arm.py:52: production subject not on PYTHONPATH
+105 passed, 7 skipped in 9.07s
+COMMAND PYTHONPATH=<subject ffeeae8>/src python -m pytest -q -p no:cacheprovider -rs calibration_lab/tests
+.....s.................................................................. [ 64%]
+........................................                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [1] calibration_lab/tests/test_adapters.py:53: production subject is importable
+111 passed, 1 skipped in 9.38s
+STATUS_AFTER 0
+CLONE_LEFT_FOR_MANUAL_REMOVAL /home/wibblebonk/m6cal_final_78fe96c_20261206T150421

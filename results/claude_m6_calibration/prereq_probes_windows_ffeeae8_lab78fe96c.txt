@@ -1,0 +1,10 @@
+SUBJECT ffeeae8403f1b52ec781c3558501ca663ecaf5cc
+STATUS_BEFORE 0 changed paths
+COMMAND C:\Users\wibblebonk\.venvs\quantlab-claude-m3\Scripts\python.exe -m pytest -q -p no:cacheprovider -rxXfs --tb=line C:\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests
+..................................x                                      [100%]
+=========================== short test summary info ===========================
+XFAIL ..\..\..\..\..\..\..\Projects\QuantLab-M6Cal\calibration_lab\prereq_tests\test_prereq_probes.py::test_f18_tracked_clean_run_through_a_short_path_alias_is_accepted - PRQ-06 (Low, fail-closed): F18 compares os.path.abspath with Path.resolve, so a tracked file reached through an 8.3 short-path alias (e.g. the default TEMP C:\Users\WIBBLE~1\...) is refused as untracked (observed at ffeeae8)
+34 passed, 1 xfailed in 33.32s
+PYTEST_EXIT 0
+RA02 LINKS 23 checked, 0 untracked; mentions 'exploratory': True
+STATUS_AFTER 0 changed paths
