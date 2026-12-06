@@ -1,0 +1,6 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q audit_lab/tests
+........................................................................ [ 90%]
+........                                                                 [100%]
+80 passed in 2.72s
+wall_seconds=3.41 peak_RSS_KiB=125180
+EXIT: 0

@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m ruff check src tests
+All checks passed!
+wall_seconds=0.07 peak_RSS_KiB=29712
+EXIT: 0

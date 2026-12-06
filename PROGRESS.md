@@ -605,3 +605,36 @@ anchor returned `AUDIT REMEDIATION MUTANTS DETECTED: 11/11` from `python
 scripts/audit_remediation_mutations.py`.
 [Prerequisite test logs](results/integration/m2_m5/remediation/m6_prerequisites_verified/)
 [Archive and first overlay logs](results/integration/m2_m5/remediation/m6_prerequisites/)
+
+## M6 candidate implementation
+
+The prerequisite commit is `55af15a0a854ae53ad5ccb9a44c8e03b366ea680`.
+The original Claude RA-01 and RA-03 test nodes from `72db8ac` ran with
+`python -m pytest -q --runxfail` against this clean pin and returned
+`2 passed in 0.88s`. A staged-byte inventory verified 976 archived artifacts
+covering 91,439,313 bytes. `git diff --exit-code` verified the existing
+experiment and campaign paths byte-identical across the checkpoint.
+[Independent prerequisite checks](results/m6/implementation/independent_prerequisites.txt)
+
+The M6 working-tree implementation passed `python -m pytest` with
+`397 passed in 41.15s` on the WSL2 overlay. Ruff lint and format checks
+completed. `python scripts/m6_verify_reference.py` returned `INDEPENDENT
+REFERENCE MATCH: 480 probability vectors and finite maxT matrices; 20 HAC
+panels` against the committed Claude oracle. `python scripts/m6_mutations.py`
+returned `M6 MUTANTS DETECTED: 5/5`. The timing smoke at a single numerical
+thread used 1,000 rows, 20 hypotheses and 999 draws. The moving-block and
+stationary fixtures took 0.4204 and 0.9668 seconds respectively. These times
+exclude discovery, fit and empirical replication overhead.
+The clean prerequisite clone also ran `python scripts/experiment_provenance.py`
+with `PROVENANCE INDEX VERIFIED: 5 historical ledgers, 192 chains`. On the
+M6 overlay, `python -m pytest -q audit_lab/tests` returned `80 passed in 2.72s`.
+The fresh wheel environment's `python -m pip check` returned `No broken
+requirements found.` Its isolated import returned `M6 FRESH WHEEL IMPORTS
+VERIFIED`.
+[Implementation command logs](results/m6/implementation/)
+
+Claude's independent size and power campaign against this implementation
+was NOT EXECUTED in this session. False Alpha Challenge and SPA calibration
+remain open. The implementation and contract are available locally for
+independent review. [Statistical specification](docs/M6_STATISTICAL_SPECIFICATION.md)
+[Coordination handoff](coordination/CODEX_M6_STATISTICAL_CONTRACT.md)

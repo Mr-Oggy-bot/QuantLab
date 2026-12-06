@@ -1,0 +1,3 @@
+COMMAND: git diff --exit-code 7eec382 55af15a0a854ae53ad5ccb9a44c8e03b366ea680 -- experiments :\!experiments/remediation campaigns
+wall_seconds=0.00 peak_RSS_KiB=5132
+EXIT: 0

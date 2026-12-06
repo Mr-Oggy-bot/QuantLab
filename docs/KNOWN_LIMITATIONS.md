@@ -330,3 +330,16 @@ available for legacy callers. Research joins must use the indexed interface
 with observation, availability and label times. The seven historical Linux
 replay mismatches, synthetic-only challenge scope and external-data requirements
 remain open.
+
+## M6 candidate inference
+
+M6 formal acceptance and independent empirical size and power remain open.
+Finite-bootstrap results and descriptive threshold crossings remain
+inconclusive. A supplied design describes stationarity, moments and the
+selection/assessment relationship. The implementation checks dimensions,
+partitions and declared scope. It cannot establish those stochastic assumptions
+from a single path. All tested families require a complete common cohort.
+Chronological and independent synthetic partitioning remain separate design
+options. The SPA adapter reports aligned after-cost outcomes subject to its
+declared execution and cost identities. SPA calibration and real-market
+acceptance remain open. [M6 specification](M6_STATISTICAL_SPECIFICATION.md)

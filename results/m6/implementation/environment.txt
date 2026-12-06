@@ -1,0 +1,5 @@
+55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+Linux 6.18.58.1-microsoft-standard-WSL2
+Python 3.12.3
+Claude independent numerical reference: ec602236940b9bf6ad63b85f8642a6e4053d0dd0
+M6 checks use a working-tree source overlay on the clean base.

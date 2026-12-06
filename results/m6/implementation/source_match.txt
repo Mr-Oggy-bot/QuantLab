@@ -1,0 +1,8 @@
+src/quantlab/discovery/ledger.py: OK
+src/quantlab/falsification/__init__.py: OK
+src/quantlab/falsification/economic.py: OK
+src/quantlab/falsification/family.py: OK
+src/quantlab/falsification/testing.py: OK
+tests/test_m6_falsification.py: OK
+scripts/m6_verify_reference.py: OK
+scripts/m6_mutations.py: OK

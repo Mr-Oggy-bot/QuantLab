@@ -1,0 +1,4 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python - /mnt/c/Projects/QuantLab-Integration/results/m6/implementation
+ENGINEERING REPORT WRITTEN 225267c9c320aeb88ddb7bfb4d090e6e574302e0e4a50a7f15dcf3d4ccdd2a3d inconclusive
+wall_seconds=1.71 peak_RSS_KiB=152528
+EXIT: 0

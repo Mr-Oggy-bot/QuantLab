@@ -551,3 +551,12 @@ project code and external entrypoints. Python dependencies are identified by
 the recorded environment. Preserve timestamped campaign receipts and classify
 the existing challenge and integration evidence as exploratory because the
 original registration chronology cannot be independently reconstructed.
+
+**D-M6-02, 2026-12-06. Freeze the predictive-loss family and evaluate candidate procedures.**
+Anchor the complete M5 search, fix selection and orientation and fit a constrained
+line on validation. Compare paired loss on the complete assessment cohort with
+the validation-mean benchmark. Record the bootstrap plan before assessment.
+Use shared time indices, explicit finite-draw counts and family-wide numerical
+abstention. Keep statistically significant candidate thresholds unvalidated
+until the independent calibration. Supply a separate M3 net-outcome adapter for
+future SPA calibration. No new runtime dependencies. [M6 specification](M6_STATISTICAL_SPECIFICATION.md)

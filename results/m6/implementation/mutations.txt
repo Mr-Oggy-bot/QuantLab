@@ -1,0 +1,9 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m6_mutations.py
+DETECTED pointwise_maximum
+DETECTED remove_monotone_stepdown
+DETECTED drop_finite_draw_correction
+DETECTED uncentered_bootstrap
+DETECTED validation_contamination
+M6 MUTANTS DETECTED: 5/5
+wall_seconds=8.07 peak_RSS_KiB=125040
+EXIT: 0

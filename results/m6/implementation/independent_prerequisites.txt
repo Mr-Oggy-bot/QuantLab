@@ -1,0 +1,5 @@
+Subject: 55af15a0a854ae53ad5ccb9a44c8e03b366ea680
+Audit source: 72db8ac315b4bef43c39b1e1b3180d06e35ea277
+COMMAND: python -m pytest -q --runxfail /tmp/quantlab-m6-audit.SY3AYCd7/audit/audit_lab/tests/test_reaudit_7eec382.py::<RA-01> /tmp/quantlab-m6-audit.SY3AYCd7/audit/audit_lab/tests/test_reaudit_7eec382.py::<RA-03>
+..                                                                       [100%]
+2 passed in 0.88s

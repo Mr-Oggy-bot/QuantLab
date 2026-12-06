@@ -1,0 +1,5 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -m pytest -q tests/integration/test_m6_prerequisites.py tests/test_m5_discovery.py
+.................                                                        [100%]
+17 passed in 2.78s
+wall_seconds=3.83 peak_RSS_KiB=127496
+EXIT: 0

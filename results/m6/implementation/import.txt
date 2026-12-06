@@ -1,0 +1,4 @@
+COMMAND: env -u PYTHONPATH /tmp/quantlab-m6-engine.PJfw7cqg/fresh/bin/python -I -c from\ quantlab.falsification\ import\ economic\,\ family\,\ testing\;\ print\(\"M6\ FRESH\ WHEEL\ IMPORTS\ VERIFIED\"\)
+M6 FRESH WHEEL IMPORTS VERIFIED
+wall_seconds=0.97 peak_RSS_KiB=110848
+EXIT: 0

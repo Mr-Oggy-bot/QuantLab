@@ -1,0 +1,4 @@
+COMMAND: env PYTHONPATH=/tmp/quantlab-m6-engine.PJfw7cqg/subject/src:/tmp/quantlab-m6-engine.PJfw7cqg/oracle /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python scripts/m6_verify_reference.py
+INDEPENDENT REFERENCE MATCH: 480 probability vectors and finite maxT matrices; 20 HAC panels
+wall_seconds=1.36 peak_RSS_KiB=105324
+EXIT: 0

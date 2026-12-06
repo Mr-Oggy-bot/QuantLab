@@ -1,0 +1,5 @@
+COMMAND: /home/wibblebonk/.venvs/quantlab-linux-oracle/bin/python -
+moving_block: 1000 rows, 20 tests, 999 draws, 0.4204 seconds
+stationary: 1000 rows, 20 tests, 999 draws, 0.9668 seconds
+wall_seconds=2.53 peak_RSS_KiB=105612
+EXIT: 0

@@ -3,6 +3,7 @@
 import json
 import os
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
 from quantlab.data.storage import canonical, sha256
@@ -57,45 +58,59 @@ class Ledger:
 
 def verify_ledger(path: Path, expected: Anchor):
     """Verify the anchored count, chain, encoding, and final digest."""
-    count, previous, pending = 0, _GENESIS, None
     with Path(path).open("rb") as stream:
-        for line in stream:
-            count += 1
-            try:
-                row = json.loads(line)
-                original = canonical(row) + b"\n"
-                digest = row.pop("sha256")
-                if (
-                    original != line
-                    or set(row) != {"sequence", "previous", "event", "payload"}
-                    or row["sequence"] != count
-                    or row["previous"] != previous
-                    or sha256(canonical(row)) != digest
-                ):
-                    raise ValueError("ledger encoding or chain mismatch")
-                event, payload = row["event"], row["payload"]
-                if event in {"proposal", "outcome"}:
-                    key = (
-                        "proposal",
-                        payload["dataset"],
-                        payload["algorithm"],
-                        payload["generation"],
-                    )
-                elif event in {"assessment_started", "assessment_finished"}:
-                    key = ("assessment_started", payload["dataset"], payload["identity"])
-                else:
-                    key = None
-                if pending is not None:
-                    if key != pending or event not in {"outcome", "assessment_finished"}:
-                        raise ValueError("attempt lacks its paired outcome")
-                    pending = None
-                elif event in {"proposal", "assessment_started"}:
-                    pending = key
-                elif event in {"outcome", "assessment_finished"}:
-                    raise ValueError("outcome has no matching attempt")
-                previous = digest
-            except (ValueError, KeyError, TypeError) as exc:
-                raise ValueError(f"invalid ledger event {count}") from exc
+        return _verify_stream(stream, expected)
+
+
+def verified_ledger_bytes(path: Path, expected: Anchor, *, max_bytes: int) -> bytes:
+    """Read a bounded ledger snapshot and verify the exact bytes returned."""
+    with Path(path).open("rb") as stream:
+        snapshot = stream.read(max_bytes + 1)
+    if len(snapshot) > max_bytes:
+        raise ValueError("ledger exceeds the snapshot budget")
+    _verify_stream(BytesIO(snapshot), expected)
+    return snapshot
+
+
+def _verify_stream(stream, expected):
+    count, previous, pending = 0, _GENESIS, None
+    for line in stream:
+        count += 1
+        try:
+            row = json.loads(line)
+            original = canonical(row) + b"\n"
+            digest = row.pop("sha256")
+            if (
+                original != line
+                or set(row) != {"sequence", "previous", "event", "payload"}
+                or row["sequence"] != count
+                or row["previous"] != previous
+                or sha256(canonical(row)) != digest
+            ):
+                raise ValueError("ledger encoding or chain mismatch")
+            event, payload = row["event"], row["payload"]
+            if event in {"proposal", "outcome"}:
+                key = (
+                    "proposal",
+                    payload["dataset"],
+                    payload["algorithm"],
+                    payload["generation"],
+                )
+            elif event in {"assessment_started", "assessment_finished"}:
+                key = ("assessment_started", payload["dataset"], payload["identity"])
+            else:
+                key = None
+            if pending is not None:
+                if key != pending or event not in {"outcome", "assessment_finished"}:
+                    raise ValueError("attempt lacks its paired outcome")
+                pending = None
+            elif event in {"proposal", "assessment_started"}:
+                pending = key
+            elif event in {"outcome", "assessment_finished"}:
+                raise ValueError("outcome has no matching attempt")
+            previous = digest
+        except (ValueError, KeyError, TypeError) as exc:
+            raise ValueError(f"invalid ledger event {count}") from exc
     if Anchor(count, previous) != expected:
         raise ValueError("ledger count or head differs from the externally pinned manifest")
     if pending is not None:
