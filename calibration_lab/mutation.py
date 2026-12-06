@@ -122,13 +122,16 @@ MUTANTS = [
         "a zero-variance score has t = inf; it must abstain, not be rejected",
     ),
     (
-        "degenerate_assessment_not_abstained",
+        "assessment_abstention_ignored",
         A,
-        "degenerate = (np.ptp(x, axis=0) == 0) | ~np.isfinite(se) | (se <= 0)",
-        "degenerate = ~np.isfinite(se)",
+        "abst = ~np.isfinite(t)",
+        "abst = np.zeros(t.shape, bool)",
         AM + "test_degenerate_assessment_score_abstains_in_every_arm",
         "constant assessment scores must abstain in every arm",
     ),
+    # Equivalent mutant (recorded, not run): weakening column_t's degenerate test to
+    # ~isfinite(se) survives because t = theta / 0 = inf is caught by the abstention rule
+    # abst = ~isfinite(t) (attempt 1, e488fc3).
     (
         "discovery_sees_future_rows",
         A,
@@ -233,8 +236,16 @@ def run_test(root: Path, test: str):
     env = dict(os.environ, PYTHONPATH=str(root), OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rf", "-x", test]
     res = subprocess.run(cmd, cwd=root, env=env, capture_output=True, text=True)
-    exc = re.findall(r"^FAILED \S+ - (\w+)", res.stdout, re.M)
-    return res.returncode, (exc[0] if exc else None)
+    # Reason = the first exception named on a traceback "E" line. Plain ``assert`` failures
+    # are reported as "E   assert ..." (AssertionError); a failed pytest.raises as "Failed".
+    named = re.findall(r"^E\s+([A-Za-z_][\w.]*(?:Error|Exception|Failed|Exit))", res.stdout, re.M)
+    if named:
+        reason = named[0].split(".")[-1]
+    elif re.search(r"^E\s+assert", res.stdout, re.M):
+        reason = "AssertionError"
+    else:
+        reason = None
+    return res.returncode, reason
 
 
 def git_rev(commit):
@@ -268,7 +279,7 @@ def main(outfile, commit="HEAD"):
             code, exc = run_test(root, test)
             path.write_text(original, encoding="utf-8")
             restored, _ = run_test(root, test)
-            if code != 0 and exc == "AssertionError" and restored == 0:
+            if code != 0 and exc in {"AssertionError", "Failed"} and restored == 0:
                 verdict = "KILLED"
                 killed += 1
             elif code != 0 and restored == 0:
