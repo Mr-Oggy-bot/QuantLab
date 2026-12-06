@@ -104,7 +104,37 @@ The discovery rows, reused with one irrelevant extra column, produce an adjusted
 
   Cross-asset dependence would raise these probabilities.
 * **Consequence:** in few-instrument designs, the end-to-end predictive path would abstain almost always under the null, and the same holds for any family containing null candidates (so also under mixed alternatives). Its power would collapse without any error being visible as a rejection.
-* **End-to-end measurement through `freeze_family` / `assess_family`: NOT EXECUTED.** The lab's DGPs supply differences directly to `evaluate_differences` and do not exercise the validation fit.
+* **End-to-end measurement at subject `ffeeae8` (executed this session).**
+  * Command: `PYTHONPATH=<subject ffeeae8 clean clone>/src python -m calibration_lab.e2e_abstention OUT 500` at lab `1bdce9b`.
+  * Output: `results/claude_m6_calibration/e2e_abstention_ffeeae8_lab1bdce9b.txt`, with the provenance header in `.header`. Wall time 3412.5 s.
+  * Design, fixed before running and stated in the module docstring:
+    * three independent synthetic markets (discovery, validation, assessment), each T = 300;
+    * 20 iid N(0, 1) signals; r = 0.2·e, plus 0.02·signal0 under "alt";
+    * exhaustive terminals-only search, then `freeze_family` (k = 20, moving block l = 10, q = 5, B = 199), then `assess_family`;
+    * R = 500 per cell, development seed 6062026.
+
+  | A | scenario | P(≥1 zeroed) | P(family abstains) [Wilson 95%] | abstain ⇔ ≥1 zeroed | FWER [Wilson 95%] | power (signal0 rejected) | derived P(abstain) |
+  |---|---|---|---|---|---|---|---|
+  | 1 | null | 1.000 | 1.000 [0.992, 1.000] | 500/500 | 0.000 [0.000, 0.008] | — | 1.000 |
+  | 1 | alt | 1.000 | 1.000 [0.992, 1.000] | 500/500 | 0.000 | 0.000 | 1.000 |
+  | 2 | null | 0.998 | 0.998 [0.989, 1.000] | 500/500 | 0.000 | — | 0.997 |
+  | 2 | alt | 0.998 | 0.998 [0.989, 1.000] | 500/500 | 0.000 | 0.000 | 0.997 |
+  | 3 | null | 0.944 | 0.944 [0.920, 0.961] | 500/500 | 0.000 | — | 0.931 |
+  | 3 | alt | 0.938 | 0.938 [0.913, 0.956] | 500/500 | 0.002 | 0.000 | 0.931 |
+  | 5 | null | 0.462 | 0.462 [0.419, 0.506] | 500/500 | 0.002 [0.000, 0.011] | — | 0.470 |
+  | 5 | alt | 0.452 | 0.452 [0.409, 0.496] | 500/500 | 0.000 | 0.044 | 0.470 |
+  | 10 | null | 0.026 | 0.026 [0.015, 0.044] | 500/500 | 0.006 [0.002, 0.017] | — | 0.019 |
+  | 10 | alt | 0.018 | 0.018 [0.009, 0.034] | 500/500 | 0.004 [0.001, 0.014] | 0.130 | 0.019 |
+
+  * The only numerical-failure reason recorded is `nonpositive or nonfinite long-run variance`. No decision other than `numerical_failure` or `inconclusive` occurred.
+  * **The prediction was confirmed.**
+    * In every cell, family abstention coincides with "at least one frozen candidate has a zero validation slope on every instrument" (500/500).
+    * The measured rates agree with the derived 1 − (1 − 0.5^A)^20. Every derived value lies inside or at the edge of the Wilson interval. A = 3 is the closest call: 0.931 against [0.920, 0.961].
+  * **Power consequence.**
+    * With a single true signal at IC ≈ 0.1, power is 0.000 for A ≤ 3, 0.044 at A = 5 and 0.130 at A = 10.
+    * At A ≤ 3 the zero-column abstention alone explains the collapse. At A = 5 and A = 10 the effect is also weak for T = 300 (cf. the weak-signal limitation), so power is low even when the family is assessed.
+    * The rejections are not shown as errors: the null FWER is ≤ 0.006 in every cell. **Conservative-by-abstention is a power failure, not a size success.**
+  * **Scope.** This measures the policy under symmetric independent null slopes and 20 candidates. It does not test cross-asset dependence, which would raise the rate. Changing the policy is a production decision for the owner (finding P-02, §7). The lab does not change it.
 
 ## 4. Dependence-aware studentisation (Task 3)
 
@@ -158,7 +188,47 @@ Row-block resampling keeps whole time rows, so arbitrary cross-sectional and cro
 
 ### 4.3 Pilot v4 measurements (exploratory, development seed)
 
-TO FILL
+* **Setup.** Batch `experiments/claude_m6_calibration/batch_92cacf6`: 12 registered runs at lab 92cacf6, R = 500, seed 6062026, all exit 0.
+  * Three settings: main (L = 10, n = 1000, N = 10), L25 (L = 25), short (L = 10, n = 250, N = 1).
+  * Four studentisers for arms D/E: stationary bootstrap with `bootstrap_se` or `iid`; circular blocks with `block_batch` or `block_overlap`.
+  * Markets are identical across the 12 runs (common random numbers).
+* **Sources.** Tables: `results/claude_m6_calibration/pilot_v4_tables_1bdce9b.txt`. Per-run pooled and per-family lines: `pilot_v4_run_summary.txt`.
+
+**D (lab reference Romano–Wolf), FWER on gating nulls, Wilson 95%:**
+
+| Setting | Studentiser | N1–N7 pooled | N8 | A1_moderate power | A1_weak power |
+|---|---|---|---|---|---|
+| main | sb `bootstrap_se` | 0.0634 [0.0558, 0.0720] | 0.112 [0.087, 0.143] | 0.986 | 0.195 |
+| main | sb `iid` | 0.0531 [0.0462, 0.0611] | 0.098 [0.075, 0.127] | 0.990 | 0.188 |
+| main | cbb `block_batch` | 0.0574 [0.0502, 0.0656] | 0.090 [0.068, 0.118] | 0.986 | 0.183 |
+| main | cbb `block_overlap` | 0.0529 [0.0459, 0.0608] | 0.092 [0.070, 0.121] | 0.984 | 0.181 |
+| L25 | sb `bootstrap_se` | **0.0906 [0.0815, 0.1005]** | 0.106 [0.082, 0.136] | 0.990 | 0.221 |
+| L25 | sb `iid` | 0.0594 [0.0521, 0.0678] | 0.080 [0.059, 0.107] | 0.988 | 0.186 |
+| L25 | cbb `block_batch` | 0.0503 [0.0435, 0.0580] | **0.054 [0.037, 0.077]** | 0.982 | 0.154 |
+| L25 | cbb `block_overlap` | 0.0514 [0.0446, 0.0593] | **0.056 [0.039, 0.080]** | 0.986 | 0.174 |
+| short | sb `bootstrap_se` | **0.1006 [0.0910, 0.1110]** | 0.144 [0.116, 0.177] | 0.054 | 0.006 |
+| short | sb `iid` | 0.0531 [0.0462, 0.0611] | 0.070 [0.051, 0.096] | 0.036 | 0.006 |
+| short | cbb `block_batch` | 0.0423 [0.0361, 0.0495] | 0.042 [0.028, 0.063] | 0.032 | 0.006 |
+| short | cbb `block_overlap` | 0.0371 [0.0314, 0.0439] | 0.036 [0.023, 0.056] | 0.023 | 0.000 |
+
+**Arm C (Holm, HAC normal, Newey–West rule-of-thumb lag), same markets:**
+* N1–N7 pooled: 0.0443 [0.0380, 0.0516] (main and L25); 0.0494 (short).
+* **N8: 0.122 [0.096, 0.154] (main and L25) and 0.146 (short).** The marginal HAC-normal comparator also over-rejects under serial correlation.
+
+**Predictions** (written into the v4 configs before running), judged as written:
+
+| Prediction | Outcome |
+|---|---|
+| **P1:** `iid` over-rejects on N8 with Wilson lower > 0.08 in every setting | **Refuted.** Point estimates are above 0.05 (0.098, 0.080, 0.070), but the lower bounds are 0.075, 0.059 and 0.051. Combined with *block* resampling, the per-draw iid SE is too small in both worlds and the errors partly cancel. This does **not** make `iid` justified for N8 (matrix §4.2): the cancellation is incomplete and setting-dependent |
+| **P2:** block studentisers give N8 Wilson upper ≤ 0.08 at L = 10 and L = 25 | **Partly refuted.** It holds at L = 25 (0.054 and 0.056; upper bounds 0.077 and 0.080) and in the short setting (L = 10, n = 250). **It fails in main (L = 10, n = 1000): 0.090 and 0.092, upper bounds 0.118 and 0.121.** Blocks of 10 are too short for this dependence (ρ₁ = 0.72, LRV factor 4.26) |
+| **P3:** block studentisers are not worse than `bootstrap_se` on N1–N7 pooled | **Supported** in every setting (for example L25: 0.050 and 0.051 against 0.091) |
+| **P4:** block studentisers lose some power on A1_weak relative to `bootstrap_se` | **Supported in direction** (main 0.183 and 0.181 against 0.195; L25 0.154 and 0.174 against 0.221). The main-setting differences are within Monte Carlo error |
+
+**What v4 changes:**
+
+* **The shared bootstrap SE (D's default) is the worst studentiser tested.** N1–N7 pooled FWER is 0.091 at L = 25 and 0.101 at n = 250. This strengthens the exploratory finding that D is over-sized (Decision 1). It remains exploratory.
+* **No studentiser in this grid controls N8 at L = 10 with n = 1000.** At L = 25 both block studentisers do. **Block length, not the studentiser alone, is the binding choice under serial correlation.**
+* **The block studentisers remain experimental** (Decision 2). They are evidence about these DGPs and settings only.
 
 ## 5. Exploratory production calibration (Task 4)
 
