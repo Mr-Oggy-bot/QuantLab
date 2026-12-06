@@ -1,0 +1,9 @@
+LAB b664153552dece5e56e0956f0442bf0e09073bf0
+COMMAND python - <stdin> (plug-in of v5 pilot per-family point estimates of arm P into calibration_lab.design.joint_e1_e2, R = 2000, E1 0.08, E2 0.065)
+CAVEAT: R = 500 pilot point estimates have SE ~0.010; this is an illustration of the gate's sensitivity, not a prediction of C2.
+v5_main     P(E1 and E2) = 0.440; weakest family N2 p=0.066 P(E1)=0.661; rates N1=0.052 N2=0.066 N3=0.052 N4=0.038 N5=0.052 N6=0.064 N7=0.058 N8=0.062
+v5_l5q2     P(E1 and E2) = 0.000; weakest family N8 p=0.108 P(E1)=0.000; rates N1=0.054 N2=0.068 N3=0.048 N4=0.034 N5=0.058 N6=0.054 N7=0.046 N8=0.108
+v5_l25q12   P(E1 and E2) = 0.254; weakest family N2 p=0.070 P(E1)=0.384; rates N1=0.064 N2=0.070 N3=0.056 N4=0.040 N5=0.060 N6=0.060 N7=0.052 N8=0.058
+v5_stationary P(E1 and E2) = 0.466; weakest family N8 p=0.066 P(E1)=0.661; rates N1=0.060 N2=0.064 N3=0.054 N4=0.034 N5=0.056 N6=0.058 N7=0.048 N8=0.066
+v5_B499     P(E1 and E2) = 0.678; weakest family N8 p=0.064 P(E1)=0.783; rates N1=0.056 N2=0.060 N3=0.052 N4=0.036 N5=0.060 N6=0.054 N7=0.052 N8=0.064
+v5_short    P(E1 and E2) = 0.000; weakest family N6 p=0.110 P(E1)=0.000; rates N1=0.038 N2=0.054 N3=0.050 N4=0.032 N5=0.034 N6=0.110 N7=0.048 N8=0.030

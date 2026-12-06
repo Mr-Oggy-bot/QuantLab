@@ -1,0 +1,90 @@
+## 20261206T114648453381Z_pilot_v5_main
+C      N1-N7 pooled 155/3500=0.0443 [0.0380,0.0516] | all gating pooled 216/4000=0.0540 [0.0474,0.0614]
+       per family N1=0.058[0.041,0.082]  N2=0.058[0.041,0.082]  N3=0.056[0.039,0.080]  N4=0.042[0.028,0.063]  N5=0.054[0.037,0.077]  N6=0.028[0.017,0.046]  N7=0.014[0.007,0.029]  N8=0.122[0.096,0.154]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.186(rec 0.166)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.232 (N8_overlapping_horizon), mean 0.427 over 12 environments
+       seconds per replication (mean over environments) 0.0014, max 0.0014
+D      N1-N7 pooled 208/3500=0.0594 [0.0521,0.0678] | all gating pooled 289/4000=0.0722 [0.0646,0.0807]
+       per family N1=0.062[0.044,0.087]  N2=0.072[0.052,0.098]  N3=0.064[0.046,0.089]  N4=0.042[0.028,0.063]  N5=0.066[0.047,0.091]  N6=0.058[0.041,0.082]  N7=0.052[0.036,0.075]  N8=0.162[0.132,0.197]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.195(rec 0.174)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.838 (N8_overlapping_horizon), mean 0.931 over 12 environments
+       seconds per replication (mean over environments) 0.0072, max 0.0074
+P      N1-N7 pooled 191/3500=0.0546 [0.0475,0.0626] | all gating pooled 222/4000=0.0555 [0.0488,0.0630]
+       per family N1=0.052[0.036,0.075]  N2=0.066[0.047,0.091]  N3=0.052[0.036,0.075]  N4=0.038[0.024,0.059]  N5=0.052[0.036,0.075]  N6=0.064[0.046,0.089]  N7=0.058[0.041,0.082]  N8=0.062[0.044,0.087]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.188(rec 0.168)(abst 0.000)  A3_redundant_true=0.998(rec 0.998)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.934 (N2_factor), mean 0.944 over 12 environments
+       seconds per replication (mean over environments) 0.4657, max 0.4697
+P_HOLM N1-N7 pooled 146/3500=0.0417 [0.0356,0.0489] | all gating pooled 175/4000=0.0437 [0.0378,0.0505]
+       per family N1=0.052[0.036,0.075]  N2=0.056[0.039,0.080]  N3=0.044[0.029,0.066]  N4=0.050[0.034,0.073]  N5=0.052[0.036,0.075]  N6=0.022[0.012,0.039]  N7=0.016[0.008,0.031]  N8=0.058[0.041,0.082]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.980(rec 0.980)(abst 0.000)  A1_weak=0.177(rec 0.158)(abst 0.000)  A3_redundant_true=0.994(rec 0.994)(abst 0.000)  A6_mixture=1.000(rec 0.968)(abst 0.000)
+       simultaneous coverage: min 0.934 (N2_factor), mean 0.944 over 12 environments
+       seconds per replication (mean over environments) 0.4649, max 0.4708
+## 20261206T123807092063Z_pilot_v5_l5q2
+D      N1-N7 pooled 208/3500=0.0594 [0.0521,0.0678] | all gating pooled 289/4000=0.0722 [0.0646,0.0807]
+       per family N1=0.062[0.044,0.087]  N2=0.072[0.052,0.098]  N3=0.064[0.046,0.089]  N4=0.042[0.028,0.063]  N5=0.066[0.047,0.091]  N6=0.058[0.041,0.082]  N7=0.052[0.036,0.075]  N8=0.162[0.132,0.197]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.195(rec 0.174)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.838 (N8_overlapping_horizon), mean 0.931 over 12 environments
+       seconds per replication (mean over environments) 0.0072, max 0.0074
+P      N1-N7 pooled 181/3500=0.0517 [0.0449,0.0596] | all gating pooled 235/4000=0.0587 [0.0519,0.0665]
+       per family N1=0.054[0.037,0.077]  N2=0.068[0.049,0.094]  N3=0.048[0.032,0.070]  N4=0.034[0.021,0.054]  N5=0.058[0.041,0.082]  N6=0.054[0.037,0.077]  N7=0.046[0.031,0.068]  N8=0.108[0.084,0.138]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.186(rec 0.166)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.985)(abst 0.000)
+       simultaneous coverage: min 0.892 (N8_overlapping_horizon), mean 0.942 over 12 environments
+       seconds per replication (mean over environments) 0.6886, max 0.7034
+## 20261206T131720442846Z_pilot_v5_l25q12
+D      N1-N7 pooled 208/3500=0.0594 [0.0521,0.0678] | all gating pooled 289/4000=0.0722 [0.0646,0.0807]
+       per family N1=0.062[0.044,0.087]  N2=0.072[0.052,0.098]  N3=0.064[0.046,0.089]  N4=0.042[0.028,0.063]  N5=0.066[0.047,0.091]  N6=0.058[0.041,0.082]  N7=0.052[0.036,0.075]  N8=0.162[0.132,0.197]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.195(rec 0.174)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.838 (N8_overlapping_horizon), mean 0.931 over 12 environments
+       seconds per replication (mean over environments) 0.0071, max 0.0072
+P      N1-N7 pooled 201/3500=0.0574 [0.0502,0.0656] | all gating pooled 230/4000=0.0575 [0.0507,0.0651]
+       per family N1=0.064[0.046,0.089]  N2=0.070[0.051,0.096]  N3=0.056[0.039,0.080]  N4=0.040[0.026,0.061]  N5=0.060[0.042,0.084]  N6=0.060[0.042,0.084]  N7=0.052[0.036,0.075]  N8=0.058[0.041,0.082]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.986(rec 0.986)(abst 0.000)  A1_weak=0.186(rec 0.166)(abst 0.000)  A3_redundant_true=0.998(rec 0.998)(abst 0.000)  A6_mixture=1.000(rec 0.986)(abst 0.000)
+       simultaneous coverage: min 0.930 (N2_factor), mean 0.944 over 12 environments
+       seconds per replication (mean over environments) 0.3816, max 0.3846
+## 20261206T134113284909Z_pilot_v5_stationary
+D      N1-N7 pooled 208/3500=0.0594 [0.0521,0.0678] | all gating pooled 289/4000=0.0722 [0.0646,0.0807]
+       per family N1=0.062[0.044,0.087]  N2=0.072[0.052,0.098]  N3=0.064[0.046,0.089]  N4=0.042[0.028,0.063]  N5=0.066[0.047,0.091]  N6=0.058[0.041,0.082]  N7=0.052[0.036,0.075]  N8=0.162[0.132,0.197]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.988(rec 0.988)(abst 0.000)  A1_weak=0.195(rec 0.174)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.987)(abst 0.000)
+       simultaneous coverage: min 0.838 (N8_overlapping_horizon), mean 0.931 over 12 environments
+       seconds per replication (mean over environments) 0.0071, max 0.0072
+P      N1-N7 pooled 187/3500=0.0534 [0.0465,0.0614] | all gating pooled 220/4000=0.0550 [0.0484,0.0625]
+       per family N1=0.060[0.042,0.084]  N2=0.064[0.046,0.089]  N3=0.054[0.037,0.077]  N4=0.034[0.021,0.054]  N5=0.056[0.039,0.080]  N6=0.058[0.041,0.082]  N7=0.048[0.032,0.070]  N8=0.066[0.047,0.091]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.990(rec 0.990)(abst 0.000)  A1_weak=0.186(rec 0.166)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.985)(abst 0.000)
+       simultaneous coverage: min 0.934 (N8_overlapping_horizon), mean 0.944 over 12 environments
+       seconds per replication (mean over environments) 0.9728, max 0.9756
+## 20261206T143439606619Z_pilot_v5_B499
+D      N1-N7 pooled 211/3500=0.0603 [0.0529,0.0687] | all gating pooled 294/4000=0.0735 [0.0658,0.0820]
+       per family N1=0.072[0.052,0.098]  N2=0.068[0.049,0.094]  N3=0.064[0.046,0.089]  N4=0.040[0.026,0.061]  N5=0.060[0.042,0.084]  N6=0.056[0.039,0.080]  N7=0.062[0.044,0.087]  N8=0.166[0.136,0.201]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.986(rec 0.986)(abst 0.000)  A1_weak=0.192(rec 0.172)(abst 0.000)  A3_redundant_true=0.996(rec 0.996)(abst 0.000)  A6_mixture=1.000(rec 0.988)(abst 0.000)
+       simultaneous coverage: min 0.834 (N8_overlapping_horizon), mean 0.929 over 12 environments
+       seconds per replication (mean over environments) 0.0039, max 0.0040
+P      N1-N7 pooled 185/3500=0.0529 [0.0459,0.0608] | all gating pooled 217/4000=0.0542 [0.0476,0.0617]
+       per family N1=0.056[0.039,0.080]  N2=0.060[0.042,0.084]  N3=0.052[0.036,0.075]  N4=0.036[0.023,0.056]  N5=0.060[0.042,0.084]  N6=0.054[0.037,0.077]  N7=0.052[0.036,0.075]  N8=0.064[0.046,0.089]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.986(rec 0.986)(abst 0.000)  A1_weak=0.177(rec 0.158)(abst 0.000)  A3_redundant_true=0.998(rec 0.998)(abst 0.000)  A6_mixture=1.000(rec 0.988)(abst 0.000)
+       simultaneous coverage: min 0.936 (N8_overlapping_horizon), mean 0.946 over 12 environments
+       seconds per replication (mean over environments) 0.2296, max 0.2308
+## 20261206T145016830618Z_pilot_v5_short
+D      N1-N7 pooled 241/3500=0.0689 [0.0609,0.0777] | all gating pooled 320/4000=0.0800 [0.0720,0.0888]
+       per family N1=0.068[0.049,0.094]  N2=0.074[0.054,0.100]  N3=0.064[0.046,0.089]  N4=0.064[0.046,0.089]  N5=0.050[0.034,0.073]  N6=0.108[0.084,0.138]  N7=0.054[0.037,0.077]  N8=0.158[0.129,0.193]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.054(rec 0.024)(abst 0.000)  A1_weak=0.006(rec 0.002)(abst 0.000)  A3_redundant_true=0.054(rec 0.040)(abst 0.000)  A6_mixture=0.057(rec 0.016)(abst 0.000)
+       simultaneous coverage: min 0.842 (N8_overlapping_horizon), mean 0.924 over 12 environments
+       seconds per replication (mean over environments) 0.0024, max 0.0025
+P      N1-N7 pooled 183/3500=0.0523 [0.0454,0.0602] | all gating pooled 198/4000=0.0495 [0.0432,0.0567]
+       per family N1=0.038[0.024,0.059]  N2=0.054[0.037,0.077]  N3=0.050[0.034,0.073]  N4=0.032[0.020,0.051]  N5=0.034[0.021,0.054]  N6=0.110[0.085,0.140]  N7=0.048[0.032,0.070]  N8=0.030[0.018,0.049]
+       max abstention rate 0.0000, max ineligible rate 0.0000 (gating)
+       power_any A1_moderate=0.041(rec 0.018)(abst 0.000)  A1_weak=0.006(rec 0.002)(abst 0.000)  A3_redundant_true=0.052(rec 0.038)(abst 0.000)  A6_mixture=0.050(rec 0.014)(abst 0.000)
+       simultaneous coverage: min 0.890 (N6_stambaugh), mean 0.950 over 12 environments
+       seconds per replication (mean over environments) 0.1424, max 0.1442

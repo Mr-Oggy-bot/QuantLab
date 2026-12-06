@@ -1,0 +1,274 @@
+# run_id 20261206T114648453381Z_pilot_v5_main
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0 studentize=bootstrap_se resampling=stationary
+production: moving l=10 q=5 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       C                       D                       P                  P_HOLM
+N1_iid_gaussian                  supported           True    0.058[0.041,0.082]      0.062[0.044,0.087] --   0.052[0.036,0.075] -+   0.052[0.036,0.075] -+
+N2_factor                        supported           True    0.058[0.041,0.082]      0.072[0.052,0.098] --   0.066[0.047,0.091] --   0.056[0.039,0.080] -+
+N3_garch                         supported           True    0.056[0.039,0.080]      0.064[0.046,0.089] --   0.052[0.036,0.075] -+   0.044[0.029,0.066] ++
+N4_heavy_tails                   supported_slow      True    0.042[0.028,0.063]      0.042[0.028,0.063] ++   0.038[0.024,0.059] ++   0.050[0.034,0.073] -+
+N5_persistent                    supported_slow      True    0.054[0.037,0.077]      0.066[0.047,0.091] --   0.052[0.036,0.075] -+   0.052[0.036,0.075] -+
+N6_stambaugh                     supported_slow      True    0.028[0.017,0.046]      0.058[0.041,0.082] --   0.064[0.046,0.089] --   0.022[0.012,0.039] ++
+N7_redundant                     supported           True    0.014[0.007,0.029]      0.052[0.036,0.075] -+   0.058[0.041,0.082] --   0.016[0.008,0.031] ++
+N8_overlapping_horizon           supported           True    0.122[0.096,0.154]      0.162[0.132,0.197] --   0.062[0.044,0.087] --   0.058[0.041,0.082] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+C     216/4000 = 0.0540 [0.047,0.061]
+D     289/4000 = 0.0722 [0.065,0.081]
+P     222/4000 = 0.0555 [0.049,0.063]
+P_HOLM 175/4000 = 0.0437 [0.038,0.051]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   C     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.028+-0.005 fwer=0.056 rec=0.988 simcov=0.358 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.058 rec=0.988 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P_HOLM pany=0.980[0.964,0.989] pavg=0.980 fdr=0.018+-0.004 fwer=0.034 rec=0.980 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   C     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.059+-0.011 fwer=0.060 rec=0.166 simcov=0.322 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   D     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P     pany=0.188[0.154,0.227] pavg=0.188 fdr=0.056+-0.010 fwer=0.058 rec=0.168 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P_HOLM pany=0.177[0.144,0.215] pavg=0.177 fdr=0.046+-0.009 fwer=0.046 rec=0.158 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A3_redundant_true  (assumption=supported)
+   C     pany=0.996[0.986,0.999] pavg=0.914 fdr=0.009+-0.002 fwer=0.052 rec=0.996 simcov=0.436 dup=0.796 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.938 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.998[0.989,1.000] pavg=0.913 fdr=0.009+-0.002 fwer=0.050 rec=0.998 simcov=0.944 dup=0.796 abst=0.000 inel=0.000 falsenull_frozen=500
+   P_HOLM pany=0.994[0.983,0.998] pavg=0.890 fdr=0.007+-0.002 fwer=0.048 rec=0.994 simcov=0.944 dup=0.784 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   C     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.012+-0.003 fwer=0.048 rec=0.987 simcov=0.374 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   D     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.012+-0.003 fwer=0.048 rec=0.987 simcov=0.950 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P_HOLM pany=1.000[0.992,1.000] pavg=0.968 fdr=0.009+-0.002 fwer=0.036 rec=0.968 simcov=0.950 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T123807092063Z_pilot_v5_l5q2
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0 studentize=bootstrap_se resampling=stationary
+production: moving l=5 q=2 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       D                       P
+N1_iid_gaussian                  supported           True    0.062[0.044,0.087] --   0.054[0.037,0.077] -+
+N2_factor                        supported           True    0.072[0.052,0.098] --   0.068[0.049,0.094] --
+N3_garch                         supported           True    0.064[0.046,0.089] --   0.048[0.032,0.070] -+
+N4_heavy_tails                   supported_slow      True    0.042[0.028,0.063] ++   0.034[0.021,0.054] ++
+N5_persistent                    supported_slow      True    0.066[0.047,0.091] --   0.058[0.041,0.082] --
+N6_stambaugh                     supported_slow      True    0.058[0.041,0.082] --   0.054[0.037,0.077] -+
+N7_redundant                     supported           True    0.052[0.036,0.075] -+   0.046[0.031,0.068] ++
+N8_overlapping_horizon           supported           True    0.162[0.132,0.197] --   0.108[0.084,0.138] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+D     289/4000 = 0.0722 [0.065,0.081]
+P     235/4000 = 0.0587 [0.052,0.066]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   D     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.027+-0.005 fwer=0.052 rec=0.988 simcov=0.946 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   D     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.059+-0.011 fwer=0.060 rec=0.166 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A3_redundant_true  (assumption=supported)
+   D     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.938 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.052 rec=0.996 simcov=0.944 dup=0.799 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   D     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=1.000[0.992,1.000] pavg=0.985 fdr=0.014+-0.003 fwer=0.054 rec=0.985 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T131720442846Z_pilot_v5_l25q12
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0 studentize=bootstrap_se resampling=stationary
+production: moving l=25 q=12 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       D                       P
+N1_iid_gaussian                  supported           True    0.062[0.044,0.087] --   0.064[0.046,0.089] --
+N2_factor                        supported           True    0.072[0.052,0.098] --   0.070[0.051,0.096] --
+N3_garch                         supported           True    0.064[0.046,0.089] --   0.056[0.039,0.080] -+
+N4_heavy_tails                   supported_slow      True    0.042[0.028,0.063] ++   0.040[0.026,0.061] ++
+N5_persistent                    supported_slow      True    0.066[0.047,0.091] --   0.060[0.042,0.084] --
+N6_stambaugh                     supported_slow      True    0.058[0.041,0.082] --   0.060[0.042,0.084] --
+N7_redundant                     supported           True    0.052[0.036,0.075] -+   0.052[0.036,0.075] -+
+N8_overlapping_horizon           supported           True    0.162[0.132,0.197] --   0.058[0.041,0.082] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+D     289/4000 = 0.0722 [0.065,0.081]
+P     230/4000 = 0.0575 [0.051,0.065]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   D     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.986[0.971,0.993] pavg=0.986 fdr=0.026+-0.005 fwer=0.052 rec=0.986 simcov=0.950 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   D     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.052+-0.010 fwer=0.052 rec=0.166 simcov=0.946 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A3_redundant_true  (assumption=supported)
+   D     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.938 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.998[0.989,1.000] pavg=0.910 fdr=0.009+-0.002 fwer=0.048 rec=0.998 simcov=0.946 dup=0.795 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   D     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=1.000[0.992,1.000] pavg=0.986 fdr=0.012+-0.002 fwer=0.046 rec=0.986 simcov=0.946 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T134113284909Z_pilot_v5_stationary
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=999 L=5.0 studentize=bootstrap_se resampling=stationary
+production: stationary l=10 q=5 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       D                       P
+N1_iid_gaussian                  supported           True    0.062[0.044,0.087] --   0.060[0.042,0.084] --
+N2_factor                        supported           True    0.072[0.052,0.098] --   0.064[0.046,0.089] --
+N3_garch                         supported           True    0.064[0.046,0.089] --   0.054[0.037,0.077] -+
+N4_heavy_tails                   supported_slow      True    0.042[0.028,0.063] ++   0.034[0.021,0.054] ++
+N5_persistent                    supported_slow      True    0.066[0.047,0.091] --   0.056[0.039,0.080] -+
+N6_stambaugh                     supported_slow      True    0.058[0.041,0.082] --   0.058[0.041,0.082] --
+N7_redundant                     supported           True    0.052[0.036,0.075] -+   0.048[0.032,0.070] -+
+N8_overlapping_horizon           supported           True    0.162[0.132,0.197] --   0.066[0.047,0.091] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+D     289/4000 = 0.0722 [0.065,0.081]
+P     220/4000 = 0.0550 [0.048,0.063]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   D     pany=0.988[0.974,0.994] pavg=0.988 fdr=0.029+-0.005 fwer=0.056 rec=0.988 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.990[0.977,0.996] pavg=0.990 fdr=0.030+-0.005 fwer=0.060 rec=0.990 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   D     pany=0.195[0.161,0.234] pavg=0.195 fdr=0.056+-0.010 fwer=0.058 rec=0.174 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P     pany=0.186[0.152,0.224] pavg=0.186 fdr=0.058+-0.010 fwer=0.058 rec=0.166 simcov=0.940 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A3_redundant_true  (assumption=supported)
+   D     pany=0.996[0.986,0.999] pavg=0.917 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.938 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.996[0.986,0.999] pavg=0.915 fdr=0.009+-0.002 fwer=0.054 rec=0.996 simcov=0.948 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   D     pany=1.000[0.992,1.000] pavg=0.987 fdr=0.016+-0.003 fwer=0.062 rec=0.987 simcov=0.936 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=1.000[0.992,1.000] pavg=0.985 fdr=0.013+-0.003 fwer=0.050 rec=0.985 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T143439606619Z_pilot_v5_B499
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=10 K=50 m=20 n_d=1000 gap=5 n_a=1000 B=499 L=5.0 studentize=bootstrap_se resampling=stationary
+production: moving l=10 q=5 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       D                       P
+N1_iid_gaussian                  supported           True    0.072[0.052,0.098] --   0.056[0.039,0.080] -+
+N2_factor                        supported           True    0.068[0.049,0.094] --   0.060[0.042,0.084] --
+N3_garch                         supported           True    0.064[0.046,0.089] --   0.052[0.036,0.075] -+
+N4_heavy_tails                   supported_slow      True    0.040[0.026,0.061] ++   0.036[0.023,0.056] ++
+N5_persistent                    supported_slow      True    0.060[0.042,0.084] --   0.060[0.042,0.084] --
+N6_stambaugh                     supported_slow      True    0.056[0.039,0.080] -+   0.054[0.037,0.077] -+
+N7_redundant                     supported           True    0.062[0.044,0.087] --   0.052[0.036,0.075] -+
+N8_overlapping_horizon           supported           True    0.166[0.136,0.201] --   0.064[0.046,0.089] --
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+D     294/4000 = 0.0735 [0.066,0.082]
+P     217/4000 = 0.0542 [0.048,0.062]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   D     pany=0.986[0.971,0.993] pavg=0.986 fdr=0.031+-0.005 fwer=0.062 rec=0.986 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.986[0.971,0.993] pavg=0.986 fdr=0.029+-0.005 fwer=0.056 rec=0.986 simcov=0.944 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+A1_weak  (assumption=supported)
+   D     pany=0.192[0.159,0.231] pavg=0.192 fdr=0.068+-0.011 fwer=0.070 rec=0.172 simcov=0.928 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+   P     pany=0.177[0.144,0.215] pavg=0.177 fdr=0.056+-0.010 fwer=0.056 rec=0.158 simcov=0.942 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=447
+A3_redundant_true  (assumption=supported)
+   D     pany=0.996[0.986,0.999] pavg=0.914 fdr=0.008+-0.002 fwer=0.048 rec=0.996 simcov=0.938 dup=0.797 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=0.998[0.989,1.000] pavg=0.914 fdr=0.008+-0.002 fwer=0.046 rec=0.998 simcov=0.946 dup=0.798 abst=0.000 inel=0.000 falsenull_frozen=500
+A6_mixture  (assumption=supported)
+   D     pany=1.000[0.992,1.000] pavg=0.988 fdr=0.015+-0.003 fwer=0.056 rec=0.988 simcov=0.932 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+   P     pany=1.000[0.992,1.000] pavg=0.988 fdr=0.012+-0.003 fwer=0.048 rec=0.988 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=500
+
+# run_id 20261206T145016830618Z_pilot_v5_short
+commit 1bdce9b725caa89833f0f729060739e93968da6e clean=True stage=pilot confirmatory=False R=500 N=1 K=50 m=20 n_d=250 gap=5 n_a=250 B=999 L=5.0 studentize=bootstrap_se resampling=stationary
+production: moving l=10 q=5 span=0 subject=ffeeae8403f1b52ec781c3558501ca663ecaf5cc subject_clean=True
+
+## Nulls and stress: FWER (Wilson 95%) per arm; gate marks for D/E/P only on gating nulls
+env                              class               gates                       D                       P
+N1_iid_gaussian                  supported           True    0.068[0.049,0.094] --   0.038[0.024,0.059] ++
+N2_factor                        supported           True    0.074[0.054,0.100] --   0.054[0.037,0.077] -+
+N3_garch                         supported           True    0.064[0.046,0.089] --   0.050[0.034,0.073] -+
+N4_heavy_tails                   supported_slow      True    0.064[0.046,0.089] --   0.032[0.020,0.051] ++
+N5_persistent                    supported_slow      True    0.050[0.034,0.073] -+   0.034[0.021,0.054] ++
+N6_stambaugh                     supported_slow      True    0.108[0.084,0.138] --   0.110[0.085,0.140] --
+N7_redundant                     supported           True    0.054[0.037,0.077] -+   0.048[0.032,0.070] -+
+N8_overlapping_horizon           supported           True    0.158[0.129,0.193] --   0.030[0.018,0.049] ++
+(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)
+
+## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)
+D     320/4000 = 0.0800 [0.072,0.089]
+P     198/4000 = 0.0495 [0.043,0.057]
+
+## Nulls: abstention / ineligible / duplicate rate (arms E and P when present)
+N1_iid_gaussian                  P  abst=0.0000 inel=0.0000 dup=0.0000
+N2_factor                        P  abst=0.0000 inel=0.0000 dup=0.0000
+N3_garch                         P  abst=0.0000 inel=0.0000 dup=0.0000
+N4_heavy_tails                   P  abst=0.0000 inel=0.0000 dup=0.0000
+N5_persistent                    P  abst=0.0000 inel=0.0000 dup=0.0000
+N6_stambaugh                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N7_redundant                     P  abst=0.0000 inel=0.0000 dup=0.0000
+N8_overlapping_horizon           P  abst=0.0000 inel=0.0000 dup=0.0000
+
+## Alternatives: power_any (Wilson 95%) | power_average | FDR | FWER | mech. recovery
+A1_moderate  (assumption=supported)
+   D     pany=0.054[0.031,0.092] pavg=0.054 fdr=0.062+-0.011 fwer=0.062 rec=0.024 simcov=0.938 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+   P     pany=0.041[0.021,0.075] pavg=0.041 fdr=0.046+-0.009 fwer=0.046 rec=0.018 simcov=0.954 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=222
+A1_weak  (assumption=supported)
+   D     pany=0.006[0.001,0.035] pavg=0.006 fdr=0.076+-0.012 fwer=0.076 rec=0.002 simcov=0.922 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=159
+   P     pany=0.006[0.001,0.035] pavg=0.006 fdr=0.050+-0.010 fwer=0.050 rec=0.002 simcov=0.948 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=159
+A3_redundant_true  (assumption=supported)
+   D     pany=0.054[0.035,0.082] pavg=0.030 fdr=0.056+-0.010 fwer=0.056 rec=0.040 simcov=0.940 dup=0.013 abst=0.000 inel=0.000 falsenull_frozen=368
+   P     pany=0.052[0.033,0.079] pavg=0.027 fdr=0.044+-0.009 fwer=0.044 rec=0.038 simcov=0.952 dup=0.011 abst=0.000 inel=0.000 falsenull_frozen=368
+A6_mixture  (assumption=supported)
+   D     pany=0.057[0.038,0.083] pavg=0.033 fdr=0.065+-0.011 fwer=0.066 rec=0.016 simcov=0.924 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=424
+   P     pany=0.050[0.033,0.075] pavg=0.028 fdr=0.048+-0.010 fwer=0.048 rec=0.014 simcov=0.946 dup=0.000 abst=0.000 inel=0.000 falsenull_frozen=424
+
