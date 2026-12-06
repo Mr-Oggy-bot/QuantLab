@@ -45,7 +45,7 @@ import numpy as np
 import scipy
 
 from . import LAB_VERSION
-from .arms import ARMS, ArmConfig, run_arms
+from .arms import ARMS, PRODUCTION_ARMS, ArmConfig, run_arms
 from .environments import ENVIRONMENTS
 from .metrics import score_outcome, summarize
 
@@ -118,6 +118,60 @@ def provenance_check(sources: dict[str, str]) -> dict:
     }
 
 
+def subject_provenance(expected_commit: str | None) -> dict:
+    """Pin the production subject for configs that request production arms.
+
+    The subject is the checkout whose ``src`` is ``QUANTLAB_SUBJECT_SRC`` (it must also be on
+    PYTHONPATH). Clean means: HEAD equals the config's ``subject_commit``; no modified or
+    untracked files; no git-ignored ``.py`` under ``src`` (the F18 gap); and the imported
+    ``quantlab.falsification.testing`` resolves inside that ``src``."""
+    src = os.environ.get("QUANTLAB_SUBJECT_SRC")
+    info: dict = {"subject_src": src, "subject_commit_expected": expected_commit}
+    problems = []
+    if not src or not expected_commit:
+        problems.append("QUANTLAB_SUBJECT_SRC and config subject_commit are both required")
+    else:
+        repo = Path(src).resolve().parent
+
+        def sg(*args):
+            return subprocess.run(
+                ["git", "-C", str(repo), *args], check=True, capture_output=True, text=True
+            ).stdout
+
+        head = sg("rev-parse", "HEAD").strip()
+        dirty = sg("status", "--porcelain", "--untracked-files=all").splitlines()
+        ignored_py = [
+            f
+            for f in sg(
+                "ls-files", "--others", "--ignored", "--exclude-standard", "--", "src"
+            ).splitlines()
+            if f.endswith(".py")
+        ]
+        tracked = sorted(f for f in sg("ls-files", "--", "src").splitlines() if f)
+        digest = hashlib.sha256()
+        for f in tracked:
+            digest.update(f.encode() + b"\0" + (repo / f).read_bytes() + b"\0")
+        from .adapters.production import load_subject
+
+        module = Path(load_subject().__file__).resolve()
+        info.update(
+            subject_commit=head,
+            subject_dirty_paths=[d for d in dirty if d],
+            subject_ignored_py=ignored_py,
+            subject_src_sha256=digest.hexdigest(),
+            subject_module=str(module),
+        )
+        if head != expected_commit:
+            problems.append(f"subject HEAD {head} != subject_commit {expected_commit}")
+        if info["subject_dirty_paths"] or ignored_py:
+            problems.append("subject checkout is not clean")
+        if not module.is_relative_to(Path(src).resolve()):
+            problems.append(f"imported production module {module} is outside {src}")
+    info["subject_problems"] = problems
+    info["subject_clean"] = not problems
+    return info
+
+
 def append_ledger(event: str, **payload):
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     row = {"event": event, "at": datetime.now(UTC).isoformat(), **payload}
@@ -155,6 +209,11 @@ def run(config_path: str, smoke: bool = False) -> Path:
         for r in range(cfg["replications"])
     ]
     header = {"run_id": run_id, "config_sha256": sha256(path.read_bytes()), "smoke": smoke, **prov}
+    if set(PRODUCTION_ARMS) & set(arms):
+        subject = subject_provenance(cfg.get("subject_commit"))
+        if not smoke and not subject["subject_clean"]:
+            raise SystemExit(f"refused: production subject is not pinned: {subject}")
+        header["subject"] = subject
     if not smoke:
         append_ledger("run_started", **header, tasks=len(tasks))
     wall0, cpu0 = time.perf_counter(), time.process_time()

@@ -1,0 +1,14 @@
+SUBJECT 2db14394016367fbb529188a8b1205baaa4b77cc STATUS 0 changed paths
+LAB_WORKTREE_HEAD 7805346411d7cd55e9c9f0b6259d6bfc51267ba1 (probe files uncommitted at time of run; committed next)
+COMMAND PYTHONPATH=<subject>/src python -m pytest -q -p no:cacheprovider -rxXfs calibration_lab/prereq_tests/test_prereq_m6_assessment.py
+=========================== short test summary info ===========================
+XFAIL calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-discovery] - PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+XFAIL calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[used_signal_rescaled-validation] - PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+XFAIL calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-discovery] - PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+XFAIL calibration_lab/prereq_tests/test_prereq_m6_assessment.py::test_m6_reuse_with_changed_signal_is_refused[extra_signal_column-validation] - PRQ-01 in the M6 path: assess_family relies on the same all-field row fingerprint for unplanned ordinal partitions, so reused labels with a changed signal are assessed (observed at 2db1439)
+3 passed, 4 xfailed in 1.69s
+COMMAND PYTHONPATH=<subject>/src;. python calibration_lab/prereq_tests/show_m6_reuse.py
+discovery used_signal_rescaled inconclusive effect -3.1718 adj_p 1.0
+discovery extra_signal_column inconclusive effect 1.1106 adj_p 0.0125
+validation used_signal_rescaled inconclusive effect -2.8054 adj_p 1.0
+validation extra_signal_column inconclusive effect 0.9235 adj_p 0.0125

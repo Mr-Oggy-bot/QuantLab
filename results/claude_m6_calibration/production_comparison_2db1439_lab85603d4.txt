@@ -1,0 +1,40 @@
+SUBJECT 2db14394016367fbb529188a8b1205baaa4b77cc STATUS 0 changed paths
+LAB_HEAD 85603d40469e7404305b11d2ee7315aa3a81960c STATUS 0 changed lab paths
+PLATFORM Windows Python 3.12.10
+COMMAND PYTHONPATH=<subject>/src python -m calibration_lab.compare_production
+KERNEL CHECKS mismatches=0
+CASE N1_iid_gaussian moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=7.10e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=7.28e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N1_iid_gaussian iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=7.23e-15 OK
+CASE N3_garch moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=2.33e-14 OK
+CASE N3_garch moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=2.32e-14 OK
+CASE N3_garch iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N3_garch iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=2.34e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=5.65e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 romano_wolf: decision=inconclusive rejected=5 worst_rel=5.64e-14 OK
+CASE N8_overlapping_horizon iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=5.64e-14 OK
+CASE A1_moderate moving l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate stationary l=10 q=5 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate moving l=5 q=2 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 romano_wolf: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE A1_moderate iid l=1 q=0 holm: decision=inconclusive rejected=0 worst_rel=3.92e-15 OK
+CASE N8 n=1000 B=999 moving l=10 q=5 romano_wolf: worst_rel=1.45e-14 OK
+RESULT 33 end-to-end cases, 0 mismatches (rtol 1e-12; p-values and index digests exact)
+EXIT 0

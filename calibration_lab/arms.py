@@ -42,6 +42,10 @@ from .oracles import multiple_testing as mt
 from .oracles import resampling as rs
 
 ARMS = ("A", "B", "C", "C_BH", "D", "E")
+# Production arms (lab 0.5.0): the Codex M6 engine through adapters.production, run on the
+# same frozen family as D. Never in the default; a config must request them, and the
+# harness then requires a pinned, clean subject checkout (QUANTLAB_SUBJECT_SRC).
+PRODUCTION_ARMS = ("P", "P_HOLM")
 
 
 @dataclass(frozen=True)
@@ -62,6 +66,12 @@ class ArmConfig:
     # the pilot v1-v3 behaviour) or "circular" (fixed block length l = mean_block, required
     # by the experimental block studentisers).
     resampling: str = "stationary"
+    # Production arms P / P_HOLM: the subject's BootstrapPlan (method "moving", "stationary"
+    # or "iid"; fixed block length; Bartlett lag) and TestPlan.dependence_span.
+    production_method: str = "moving"
+    production_block: int = 10
+    production_lag: int = 5
+    production_span: int = 0
 
     def __post_init__(self):
         if self.resampling not in {"stationary", "circular"}:
@@ -317,6 +327,41 @@ def run_arms(
             oriented = vault.open(sel_e, dir_e)
             out["E"] = _bootstrap_arm("E", oriented, sel_e, dir_e, idx, cfg, prov_e)
         out["E"].seconds = time.process_time() - t0
+    # Production arms last, so their seed draw never changes the D/E index stream.
+    wanted = [a for a in PRODUCTION_ARMS if a in arms]
+    if wanted:
+        from .adapters.production import ProductionEngine
+
+        seed, data_seed = (int(v) for v in rng.integers(0, 2**63, size=2))
+        data_seed += data_seed == seed  # the subject refuses a bootstrap seed among the roots
+        oriented = assess[:, sel] * direction
+        for name in wanted:
+            t0 = time.process_time()
+            if not sel.size:
+                out[name] = _empty(name, "empty_family")
+                continue
+            eng = ProductionEngine(
+                method=cfg.production_method,
+                block=cfg.production_block,
+                lag=cfg.production_lag,
+                adjustment="romano_wolf" if name == "P" else "holm",
+                dependence_span=cfg.production_span,
+            )
+            res = eng.run(
+                oriented, alpha=cfg.alpha, draws=cfg.draws, seed=seed, data_seed=data_seed
+            )
+            status = "ok" if not res.abstained.any() else f"production_{eng.last.decision.value}"
+            out[name] = ArmOutcome(
+                name,
+                sel,
+                direction,
+                res.rejected,
+                res.abstained,
+                np.full(sel.size, np.nan),
+                False,
+                status,
+            )
+            out[name].seconds = time.process_time() - t0 + freeze_seconds
     return out
 
 
