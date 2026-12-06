@@ -192,7 +192,7 @@ def _reuse_cases(r, s):
             marks=pytest.mark.xfail(
                 strict=True,
                 raises=AssertionError,
-                reason="PRQ-01: row fingerprints hash all fields together; a superset that adds one "
+                reason="PRQ-01: row fingerprints hash all fields together; a superset adding one "
                 "signal column reuses every discovery return row undetected",
             ),
         ),
@@ -201,8 +201,8 @@ def _reuse_cases(r, s):
             marks=pytest.mark.xfail(
                 strict=True,
                 raises=AssertionError,
-                reason="PRQ-01: rescaling an input the candidate does not use changes the fingerprint; "
-                "discovery labels are reused undetected",
+                reason="PRQ-01: rescaling an input the candidate does not use changes the "
+                "fingerprint; discovery labels are reused undetected",
             ),
         ),
     ],
@@ -253,7 +253,11 @@ def _python(code: str):
     )
 
 
-CHECK = "from pathlib import Path; from quantlab.reproducibility.manifest import require_tracked_executables as r; r(Path('.'))"
+CHECK = (
+    "from pathlib import Path; "
+    "from quantlab.reproducibility.manifest import require_tracked_executables as r; "
+    "r(Path('.'))"
+)
 
 
 def _write(rel, text="value = 1\n"):
