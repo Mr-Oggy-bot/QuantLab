@@ -7,4 +7,4 @@ a competing production engine: nothing in ``src/`` imports it. It depends only o
 scipy.
 """
 
-LAB_VERSION = "0.1.0"
+LAB_VERSION = "0.2.0"  # 0.2.0: fixed-direction candidates (A5), mechanism filter

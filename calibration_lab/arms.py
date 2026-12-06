@@ -95,15 +95,35 @@ def column_t(x: np.ndarray, kind: str):
     return theta, se, t
 
 
-def rank_by_strength(t: np.ndarray) -> np.ndarray:
-    """Indices ordered by abs(t) descending; degenerate (NaN) candidates last; stable."""
-    key = np.where(np.isfinite(t), -np.abs(t), np.inf)
+def orient(t: np.ndarray, fixed: np.ndarray | None = None):
+    """(strength, direction). Free candidates (fixed 0): strength abs(t), direction sign(t).
+    Fixed-direction candidates: strength t * fixed (negative when the data point the other
+    way), direction = fixed. NaN t stays NaN."""
+    if fixed is None:
+        fixed = np.zeros(t.shape, int)
+    fixed = np.asarray(fixed, int)
+    free = fixed == 0
+    strength = np.where(free, np.abs(t), t * fixed)
+    direction = np.where(free, np.sign(np.nan_to_num(t)), fixed).astype(int)
+    return strength, direction
+
+
+def rank_by_strength(t: np.ndarray, fixed: np.ndarray | None = None) -> np.ndarray:
+    """Indices ordered by strength descending; degenerate (NaN) candidates last; stable."""
+    strength, _ = orient(t, fixed)
+    key = np.where(np.isfinite(t), -strength, np.inf)
     return np.argsort(key, kind="stable")
 
 
-def freeze(t: np.ndarray, m: int, disc: np.ndarray | None = None, dedup_corr: float | None = None):
+def freeze(
+    t: np.ndarray,
+    m: int,
+    disc: np.ndarray | None = None,
+    dedup_corr: float | None = None,
+    fixed: np.ndarray | None = None,
+):
     """Frozen family and direction. With dedup, keep one member per correlation cluster."""
-    order = rank_by_strength(t)
+    order = rank_by_strength(t, fixed)
     selected, provenance = [], []
     corr = None
     if dedup_corr is not None:
@@ -124,7 +144,8 @@ def freeze(t: np.ndarray, m: int, disc: np.ndarray | None = None, dedup_corr: fl
         selected.append(int(j))
         provenance.append({"candidate": int(j), "decision": "frozen", "t": float(t[j])})
     sel = np.array(selected, dtype=int)
-    return sel, np.sign(t[sel]).astype(int), provenance
+    _, direction = orient(t, fixed)
+    return sel, direction[sel], provenance
 
 
 class AssessmentVault:
@@ -176,9 +197,16 @@ def _empty(name, status, provenance=None):
 # Arms
 # ------------------------------------------------------------------------------------------
 def run_arms(
-    scores: np.ndarray, lookback: np.ndarray, cfg: ArmConfig, rng: np.random.Generator, arms=ARMS
+    scores: np.ndarray,
+    lookback: np.ndarray,
+    cfg: ArmConfig,
+    rng: np.random.Generator,
+    arms=ARMS,
+    fixed: np.ndarray | None = None,
 ):
-    """Evaluate the requested arms on one market. Returns {arm: ArmOutcome}."""
+    """Evaluate the requested arms on one market. Returns {arm: ArmOutcome}.
+
+    ``fixed``: per-candidate fixed direction (0 = chosen on the data; see Candidate)."""
     if scores.shape[0] != cfg.periods:
         raise ValueError("market length does not match the arm configuration")
     dwin, awin = cfg.windows()
@@ -190,9 +218,9 @@ def run_arms(
         t0 = time.process_time()
         full = scores[: cfg.periods]
         theta, se, t = column_t(full, "iid")
-        sel = rank_by_strength(t)[: cfg.frozen]
+        sel = rank_by_strength(t, fixed)[: cfg.frozen]
         sel = sel[np.isfinite(t[sel])]
-        direction = np.sign(t[sel]).astype(int)
+        direction = orient(t, fixed)[1][sel]
         p = 2 * norm.sf(np.abs(t[sel]))
         out["A"] = ArmOutcome(
             "A",
@@ -207,7 +235,7 @@ def run_arms(
 
     t0 = time.process_time()
     _, _, t_disc = column_t(disc, "hac")
-    sel, direction, _ = freeze(t_disc, cfg.frozen)
+    sel, direction, _ = freeze(t_disc, cfg.frozen, fixed=fixed)
     freeze_seconds = time.process_time() - t0
 
     if {"B", "C", "C_BH"} & set(arms):
@@ -258,7 +286,7 @@ def run_arms(
         out["D"].seconds = time.process_time() - t0 + freeze_seconds
     if "E" in arms:
         t0 = time.process_time()
-        sel_e, dir_e, prov_e = freeze(t_disc, cfg.frozen, disc, cfg.dedup_corr)
+        sel_e, dir_e, prov_e = freeze(t_disc, cfg.frozen, disc, cfg.dedup_corr, fixed)
         required = int(lookback[sel_e].max()) if sel_e.size else 0
         if cfg.gap < required:
             out["E"] = _empty("E", "ineligible_gap", prov_e)

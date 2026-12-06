@@ -72,13 +72,17 @@ def replicate(task):
     market = env(rng_m, cfg.periods, instruments, pool)
     gen_seconds = time.process_time() - t0
     lookback = np.array([c.lookback for c in market.candidates])
-    outcomes = run_arms(market.scores, lookback, cfg, rng_b, arms)
+    fixed = np.array([c.fixed_direction for c in market.candidates])
+    outcomes = run_arms(market.scores, lookback, cfg, rng_b, arms, fixed)
     return {
         "environment": env_name,
         "replication": rep,
         "generation_seconds": gen_seconds,
         "representable": len(market.representable),
-        "arms": {a: score_outcome(o, market.theta, market.candidates) for a, o in outcomes.items()},
+        "arms": {
+            a: score_outcome(o, market.theta, market.candidates, market.representable)
+            for a, o in outcomes.items()
+        },
     }
 
 

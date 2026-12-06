@@ -222,6 +222,22 @@ MUTANTS = [
         "the assessment window is opened once",
     ),
     (
+        "fixed_direction_ignored",
+        A,
+        "direction = np.where(free, np.sign(np.nan_to_num(t)), fixed).astype(int)",
+        "direction = np.sign(np.nan_to_num(t)).astype(int)",
+        AM + "test_net_of_cost_hypotheses_are_tested_only_as_written",
+        "a one-sided net-of-cost hypothesis must never be sign-flipped (costs become income)",
+    ),
+    (
+        "composite_mechanism_counted",
+        MX,
+        "and (allowed is None or mech[i] in allowed)",
+        "",
+        AM + "test_composite_mechanism_label_is_not_counted_as_recovery",
+        "only representable mechanisms count; recovery is a proportion in [0, 1]",
+    ),
+    (
         "wilson_gate_off_by_one",
         "calibration_lab/design.py",
         "if wilson_upper(mid, n) <= bound:",

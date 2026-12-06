@@ -18,7 +18,8 @@ def _market(name="A6_mixture", seed=0, pool=20, instruments=3, cfg=CFG):
 
 def _run(scores, market, cfg=CFG, seed=1):
     lookback = np.array([c.lookback for c in market.candidates])
-    return am.run_arms(scores, lookback, cfg, np.random.default_rng(seed))
+    fixed = np.array([c.fixed_direction for c in market.candidates])
+    return am.run_arms(scores, lookback, cfg, np.random.default_rng(seed), fixed=fixed)
 
 
 # ------------------------------------------------------------------------------------------
@@ -265,3 +266,51 @@ def test_every_candidate_has_a_provenance_record_including_failures():
     assert len(prov) == len(m.candidates) and prov[0] == "degenerate_in_discovery"
     frozen = [p for p in out["E"].provenance if p["decision"] == "frozen"]
     assert len(frozen) == out["E"].selected.size
+
+
+# ------------------------------------------------------------------------------------------
+# Fixed-direction hypotheses and mechanism labels (pilot v1 defects)
+# ------------------------------------------------------------------------------------------
+def test_fixed_direction_is_never_flipped_and_ranks_by_signed_strength():
+    t = np.array([-5.0, 3.0, 1.0, -2.0])
+    sel, direction, _ = am.freeze(t, 2)
+    assert sel.tolist() == [0, 1] and direction.tolist() == [-1, 1]
+    sel, direction, _ = am.freeze(t, 2, fixed=np.array([1, 0, 0, -1]))
+    # candidate 0 points the wrong way for its one-sided hypothesis (strength -5, ranked
+    # last); candidate 3 is one-sided negative and its t = -2 supports it (strength 2)
+    assert sel.tolist() == [1, 3] and direction.tolist() == [1, -1]
+    sel, direction, _ = am.freeze(t, 2, fixed=np.array([1, 0, 0, 1]))
+    assert sel.tolist() == [1, 2] and direction.tolist() == [1, 1]
+
+
+def test_net_of_cost_hypotheses_are_tested_only_as_written():
+    """A5: every frozen direction is +1 in every arm; the only false null is the slow signal."""
+    cfg = am.ArmConfig(discovery=300, gap=5, assessment=300, frozen=5, draws=99)
+    m = _market("A5_costs", cfg=cfg, pool=12)
+    out = _run(m.scores, m, cfg)
+    for o in out.values():
+        assert np.all(o.direction == 1)
+    names = [c.name for c, f in zip(m.candidates, m.false_null, strict=True) if f]
+    assert names == ["slow_signal_net"]
+
+
+def test_composite_mechanism_label_is_not_counted_as_recovery():
+    cands = (
+        ev.Candidate("x1", 1.0, "M1"),
+        ev.Candidate("x2", 1.0, "M1+M2"),
+        ev.Candidate("x2_perp", 1.0, "M2"),
+    )
+    o = am.ArmOutcome(
+        "D",
+        np.array([0, 1]),
+        np.array([1, 1]),
+        np.array([True, True]),
+        np.zeros(2, bool),
+        np.zeros(2),
+        True,
+    )
+    theta = np.array([1.0, 1.0, 1.0])
+    rec = mx.score_outcome(o, theta, cands, ("M1", "M2"))
+    assert rec["mechanisms_recovered"] == ["M1"] and rec["S"] == 2
+    summary = mx.summarize([rec], 2)
+    assert summary["mechanism_recovery"] == 0.5 <= 1.0

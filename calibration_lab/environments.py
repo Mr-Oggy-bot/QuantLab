@@ -53,6 +53,12 @@ class Candidate:
     theta: float
     mechanism: str | None = None
     lookback: int = 0
+    # 0: the direction is chosen by the sign of the discovery statistic (valid when the score
+    # is linear in the position, so -d is the score of the reversed position).
+    # +1 / -1: the hypothesis is one-sided as written and must never be sign-flipped. Needed
+    # for net-of-cost scores, where -(s r - k|ds|) = -s r + k|ds| turns costs into income
+    # and is the score of no tradable strategy (defect found in pilot v1, A5_costs).
+    fixed_direction: int = 0
 
 
 @dataclass(frozen=True)
@@ -416,6 +422,10 @@ def gen_costs(rng, periods, instruments, pool, ic=0.05, kappa=0.06, phi_fast=0.0
       **vanishes after costs** (gross true, net false);
     * slow (phi = 0.95): sigma (0.05 - 0.06 * 0.2523) = +0.0349 sigma: survives costs;
     * nulls (phi = 0):   -0.0677 sigma.
+
+    Every candidate is one-sided (``fixed_direction = +1``: long the signal as defined). The
+    null H0: theta_net <= 0 is composite and the noise candidates sit strictly inside it, so
+    their rejection rate is expected to be far below alpha.
     """
     total = periods + 1
 
@@ -439,11 +449,18 @@ def gen_costs(rng, periods, instruments, pool, ic=0.05, kappa=0.06, phi_fast=0.0
     cols, cands = [], []
     for j in range(pool - 2):
         cols.append(net(unit_ar(phi_fast)))
-        cands.append(Candidate(f"noise{j}", -kappa * SIGMA * mean_abs_delta(phi_fast), lookback=1))
+        cands.append(
+            Candidate(
+                f"noise{j}",
+                -kappa * SIGMA * mean_abs_delta(phi_fast),
+                lookback=1,
+                fixed_direction=1,
+            )
+        )
     cols += [net(fast), net(slow)]
     cands += [
-        Candidate("fast_signal_net", SIGMA * (ic - kappa * mean_abs_delta(phi_fast)), "fast", 1),
-        Candidate("slow_signal_net", SIGMA * (ic - kappa * mean_abs_delta(phi_slow)), "slow", 1),
+        Candidate("fast_signal_net", SIGMA * (ic - kappa * mean_abs_delta(phi_fast)), "fast", 1, 1),
+        Candidate("slow_signal_net", SIGMA * (ic - kappa * mean_abs_delta(phi_slow)), "slow", 1, 1),
     ]
     return _market(cols, cands, ("fast", "slow"), ("fast", "slow"))
 

@@ -1,0 +1,24 @@
+# EXPLORATORY PILOT v2 (not preregistered, not confirmatory). Main settings.
+# Reruns after two lab defects found in pilot v1 (LAB_VERSION 0.2.0): A5 net-of-cost
+# hypotheses were sign-flippable; A4 counted a composite mechanism label as a recovery.
+# Same root_seed as v1, so markets are identical and only the fixes differ. v1 results stand
+# as recorded (superseded for A4/A5, not deleted).
+name = "pilot_v2_main_a4a5"
+stage = "pilot"
+root_seed = 6062026
+replications = 500
+instruments = 10
+pool = 50
+workers = 2
+environments = ["A4_incremental", "A5_costs"]
+
+[arm]
+discovery = 1000
+gap = 5
+assessment = 1000
+frozen = 20
+alpha = 0.05
+fdr_q = 0.10
+draws = 999
+mean_block = 5.0
+dedup_corr = 0.9

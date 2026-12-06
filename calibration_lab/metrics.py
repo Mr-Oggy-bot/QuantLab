@@ -51,8 +51,12 @@ def wilson(successes: int, n: int, z: float = Z95) -> tuple[float, float]:
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
-def score_outcome(outcome, theta: np.ndarray, candidates) -> dict:
-    """One replication, one arm -> a flat record (JSON-serialisable)."""
+def score_outcome(outcome, theta: np.ndarray, candidates, representable=None) -> dict:
+    """One replication, one arm -> a flat record (JSON-serialisable).
+
+    ``representable``: when given, only these mechanism labels count as recovered. A composite
+    label such as A4's 'M1+M2' is a true discovery (theta > 0) but not the recovery of a
+    distinct mechanism (pilot v1 defect: recovery 1.311 > 1 in A4_incremental)."""
     sel = outcome.selected
     oriented = theta[sel] * outcome.direction
     false_null = oriented > 0
@@ -61,7 +65,14 @@ def score_outcome(outcome, theta: np.ndarray, candidates) -> dict:
     v = int(np.sum(rej & ~false_null))
     s = int(np.sum(rej & false_null))
     mech = [candidates[j].mechanism for j in sel]
-    true_mechs = sorted({mech[i] for i in range(sel.size) if rej[i] and false_null[i] and mech[i]})
+    allowed = None if representable is None else set(representable)
+    true_mechs = sorted(
+        {
+            mech[i]
+            for i in range(sel.size)
+            if rej[i] and false_null[i] and mech[i] and (allowed is None or mech[i] in allowed)
+        }
+    )
     live = ~abst
     lb = outcome.lower_bound
     covered = (lb <= oriented) | ~np.isfinite(lb)
