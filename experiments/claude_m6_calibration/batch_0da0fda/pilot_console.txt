@@ -1,0 +1,21 @@
+CLONE_HEAD 0da0fda535e83743b3e94e8bfed920b3ca886f00
+STATUS 0 changed paths
+Linux MeInnocent 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.12.3
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v2_main_a4a5.toml
+RUN 20261206T025608425320Z_pilot_v2_main_a4a5 REGISTERED tasks=1000 wall=78.9s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025608425320Z_pilot_v2_main_a4a5
+EXIT 0 elapsed_s 81
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v2_a5_gap0.toml
+RUN 20261206T025728277397Z_pilot_v2_a5_gap0 REGISTERED tasks=500 wall=61.0s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025728277397Z_pilot_v2_a5_gap0
+EXIT 0 elapsed_s 63
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v2_a5_gap200.toml
+RUN 20261206T025831403631Z_pilot_v2_a5_gap200 REGISTERED tasks=500 wall=68.0s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025831403631Z_pilot_v2_a5_gap200
+EXIT 0 elapsed_s 70
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v2_a5_block_L1.toml
+RUN 20261206T025941639762Z_pilot_v2_a5_block_L1 REGISTERED tasks=500 wall=62.9s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T025941639762Z_pilot_v2_a5_block_L1
+EXIT 0 elapsed_s 66
+COMMAND /home/wibblebonk/.venvs/quantlab-claude-m3/bin/python -m calibration_lab.harness campaigns/claude_m6_calibration/pilot_v2_a5_block_L20.toml
+RUN 20261206T030046889995Z_pilot_v2_a5_block_L20 REGISTERED tasks=500 wall=62.2s -> /home/wibblebonk/m6cal/repo/experiments/claude_m6_calibration/20261206T030046889995Z_pilot_v2_a5_block_L20
+EXIT 0 elapsed_s 64
+STATUS_AFTER 1 changed paths
+DONE
