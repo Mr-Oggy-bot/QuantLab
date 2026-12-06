@@ -363,4 +363,10 @@ def orient_assessment(candidate: Candidate, score: Score, minimum_ic: float) -> 
             status = "sign_instability"
         else:
             status = "positive_predictability" if direction > 0 else "negative_predictability"
-    return replace(score, direction=direction, oriented_pearson=oriented, directional_status=status)
+    return replace(
+        score,
+        objective=None,
+        direction=direction,
+        oriented_pearson=oriented,
+        directional_status=status,
+    )

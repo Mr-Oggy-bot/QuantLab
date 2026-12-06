@@ -29,13 +29,12 @@ The preregistration covers the ten authorized cases. The integrated runner recor
 candidate outcomes, registered refusals, model fits, weights, decisions and
 independent accounting checks. [Preregistration](../campaigns/m2_m5_integration_v1/prereg.toml)
 
-The campaign and its replay are **NOT EXECUTED**. Automatic approval review
-rejected the requested analysis commit because AGENTS.md requires an explicit
-commit request. Local verification used an overlay in a disposable Linux clone.
-The full regression and integration mutation commands reported `367 passed in
-29.30s` and `INTEGRATION MUTANTS DETECTED: 12/12`. Verification at the original
-M1 checkpoint reproduces the same seven WSL2 hash mismatches as the integration
-checkout. [Acceptance audit](INTEGRATION_ACCEPTANCE_AUDIT.md)
+The initial bridge preflight used a working-tree overlay while the requested
+analysis commit awaited explicit authorization. The owner subsequently
+authorized the pinned remediation checkpoint, and the integrated campaign and
+its replay ran from clean WSL2 clones. Verification at the original M1 checkpoint
+reproduces the same seven WSL2 hash mismatches as the integration checkout.
+[Latest verification and campaign](INTEGRATION_AUDIT_REMEDIATION.md)
 
 Historical negative results remain part of the research record. The M1.6 stress
 failure, M4 dependent-null DM failure and inconclusive iid result, and M5 pure-null

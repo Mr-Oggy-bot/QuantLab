@@ -92,10 +92,13 @@ CASES = (
         "discovery/market.py",
         (
             (
-                "row = view.require(source.kind, series, day)",
+                "row = view.require(source.kind, series, reference_time)",
                 "row = view.history(source.kind, series)[-1]",
             ),
-            ("if row.clock.observation != day:", "if False:"),
+            ("if row.clock.observation != reference_time:", "if False:"),
+            # This mutant reinstates the full stale-value behavior. With only the
+            # original edits, the independent freshness guard still refuses it.
+            ("freshness.require(row.clock.observation, day)", "pass"),
         ),
         "test_m2_cross_section_and_yield_reference_alignment",
     ),

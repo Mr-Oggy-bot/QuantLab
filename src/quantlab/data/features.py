@@ -15,18 +15,24 @@ from quantlab.data.temporal import TemporalIndex, TemporalView, Unavailable, rea
 class Freshness:
     mode: Literal["exact", "carry"]
     max_age: timedelta | None = None
+    expected_reference: datetime | None = None
 
     def __post_init__(self):
         if self.mode not in {"exact", "carry"} or (
             self.max_age is not None and (self.mode != "carry" or self.max_age < timedelta(0))
         ):
             raise ValueError("invalid reference freshness policy")
+        if self.expected_reference is not None:
+            if self.mode != "exact":
+                raise ValueError("a scheduled reference requires exact freshness")
+            object.__setattr__(self, "expected_reference", utc(self.expected_reference))
 
     def require(self, reference: datetime, decision: datetime):
         age = decision - reference
+        expected = self.expected_reference or decision
         if (
             age < timedelta(0)
-            or (self.mode == "exact" and age != timedelta(0))
+            or (self.mode == "exact" and reference != expected)
             or (self.max_age is not None and age > self.max_age)
         ):
             raise Unavailable("latest available observation violates the declared freshness policy")

@@ -77,6 +77,7 @@ def test_assessment_uses_frozen_discovery_direction(tmp_path, discovery_sign, ev
     verify_ledger(path, anchor)
     assert measured.direction == discovery_sign
     assert measured.directional_status == status
+    assert measured.objective is None
 
 
 def test_delayed_fill_changes_earned_label_and_idealized_has_no_economic_class():

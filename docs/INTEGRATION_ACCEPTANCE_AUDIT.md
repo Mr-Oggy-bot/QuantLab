@@ -1,5 +1,9 @@
 # M2–M5 integration acceptance audit
 
+This document records the original bridge preflight. The later authorized
+checkpoint and clean-clone evidence are recorded in the
+[independent audit remediation](INTEGRATION_AUDIT_REMEDIATION.md).
+
 ## Gate status
 
 | Classification | Disposition |

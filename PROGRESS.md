@@ -527,3 +527,38 @@ regressions. The combined focused audit/project recheck returned `147 passed in
 REMEDIATION MUTANTS DETECTED: 8/8`.
 [Original reproduction](results/integration/m2_m5/audit-original-013b0e7.txt),
 [Remediation verification logs](results/integration/m2_m5/remediation/preflight/)
+
+Owner-authorized remediation pin `5e5b763` completed `python -m pytest`
+with `381 passed in 29.28s`, and `python -m pytest -q audit_lab/tests` with
+`78 passed in 2.14s` in a clean clone. The integration and discovery campaigns
+ran from this pin in separate clean WSL2 clones. The scientific replays matched
+all case and trial receipt hashes. The first unchanged M5 mutation run detected
+`11/12`; the surviving stale-reference mutant left a new guard active. The
+strengthened injection detected `12/12` with unchanged test assertions.
+
+The subsequent Claude-authored suite at `5fe0ac2` returned `16 failed, 110
+passed in 9.40s` on the pinned subject when executed with `--runxfail`,
+including old-defect characterizations. Follow-up changes remove the ranking
+objective from assessment receipts and add an explicit exact reference for
+off-close decisions. The focused working-tree command returned `149 passed in
+11.58s`. Compatible expanded assertions returned `29 passed, 14 deselected in
+9.38s`, and the independent fixture sweep agrees when supplied with the declared
+schedule. [Full remediation audit](docs/INTEGRATION_AUDIT_REMEDIATION.md)
+
+The follow-up WSL2 overlay passed Ruff and formatting, with `381 passed in
+29.96s` from `python -m pytest` and `80 passed in 1.87s` from `python -m pytest
+-q audit_lab/tests`. The analysis pin and clean campaign evidence stay at
+`5e5b763`. A second local commit for the follow-ups needs explicit approval.
+Automatic approval review also blocked the separate external Claude Code
+submission pending explicit consent for the selected source and logs. The
+independent Claude-authored suites and archive checks ran locally.
+
+## Final remediation checkpoint authorization
+
+The owner authorized committing the assessment receipt and scheduled-reference
+follow-ups with directly associated tests and documentation. The previous
+premises, thresholds and registrations stand. Claude review will use the
+existing authorized local workspace. The pre-commit WSL2 overlay ran
+`python -m pytest` with `382 passed in 30.76s` and `python -m pytest -q
+audit_lab/tests` with `80 passed in 2.21s`.
+[Pre-commit command logs](results/integration/m2_m5/remediation/final_precommit/)

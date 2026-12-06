@@ -273,6 +273,22 @@ def test_s12_candidates_cannot_improve_rank_by_dropping_comparison_rows():
     assert a.count == b.count and a.pearson == pytest.approx(b.pearson, abs=1e-12)
 
 
+def test_panel_coverage_reports_healthy_cells_and_abstains_for_missing_asset():
+    """Expanded Claude counterexample with the fixed-cohort abstention contract."""
+    rng = np.random.default_rng(11)
+    x = rng.normal(size=(400, 4, 2))
+    x[:, :, 1] = 1
+    x[:, 0, 1] = 0
+    r = 0.01 * rng.normal(size=(400, 4))
+    r[1:, 1:] += 0.006 * x[:-1, 1:, 0]
+    data = market(r, x)
+    masked = Expr("div", (inp("signal0"), inp("signal1")))
+    result = _score(program(masked, data), data, BUDGET)
+    assert result.coverage == 0.75
+    assert [asset.effective for asset in result.assets] == [0, 399, 399, 399]
+    assert result.objective is None and result.status == "missing_on_cohort"
+
+
 # Scenario 15: latent simulator state isolation ---------------------------------------------------
 def test_s15_discovery_accepts_only_observables():
     from quantlab.reproducibility.config import PlantedSignalConfig

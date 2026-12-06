@@ -178,11 +178,12 @@ class MarketData:
                 view = index.at(day)
                 for j, series in enumerate(source.series):
                     if spec.axis == "panel" and freshness.mode == "exact":
+                        reference_time = freshness.expected_reference or day
                         try:
-                            row = view.require(source.kind, series, day)
+                            row = view.require(source.kind, series, reference_time)
                         except Unavailable:
                             continue
-                        if row.clock.observation != day:
+                        if row.clock.observation != reference_time:
                             raise ValueError("panel values require an exact same-origin reference")
                     else:
                         dimension = source.dimension if source.kind == "treasury_yield" else ""
@@ -362,4 +363,7 @@ def _micros(value):
 def _freshness_receipt(policy):
     if policy is None:
         return None
-    return [policy.mode, None if policy.max_age is None else policy.max_age.total_seconds()]
+    receipt = [policy.mode, None if policy.max_age is None else policy.max_age.total_seconds()]
+    if policy.expected_reference is not None:
+        receipt.append(policy.expected_reference.isoformat())
+    return receipt

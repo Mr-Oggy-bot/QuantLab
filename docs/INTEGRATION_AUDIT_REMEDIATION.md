@@ -11,6 +11,9 @@ declared a next-open fill against a close-to-close label. This remediation
 applies to the working tree and the owner-authorized new analysis checkpoint.
 The original audit branch and experimental history remain intact.
 
+The correction checkpoint for every row below is `5e5b763`. Original
+counterexamples come from `c8fa3bc` and the executed `013b0e7` reproduction.
+
 | Finding | Counterexample and cause | Correction and verification | Remaining scope |
 |---|---|---|---|
 | AUD-M5-01 | Swapping a predictive asset into column zero changed IC. Scoring ignored all other assets. | Equal-asset time-series estimand with distinct cross-sectional and pooled summaries. Original permutation assertion, independent Pearson oracle and opposed-sign/constant examples. | No pooled independence assumption or panel significance. |
@@ -43,3 +46,156 @@ DETECTED: 8/8`. [Focused run logs](../results/integration/m2_m5/remediation/pref
 
 Formal M2–M5 acceptance remains open. Re-audit the pinned checkpoint using
 [the handoff](../coordination/CODEX_REMEDIATION_HANDOFF.md).
+
+## Clean-clone verification of `5e5b763`
+
+| Command | Recorded result |
+|---|---|
+| `python -m ruff check src tests` | `All checks passed!` |
+| `python -m ruff format --check src tests` | `118 files already formatted` |
+| `python -m pytest` | `381 passed in 29.28s`, maximum RSS `284828 KiB` |
+| `python -m pytest -q audit_lab/tests` | `78 passed in 2.14s` |
+| `python -m pytest -q tests/test_garch_market.py tests/test_m4_arch.py tests/backtest/test_metrics.py::test_newey_west_matches_statsmodels` | `17 passed in 4.07s` |
+| `python scripts/audit_remediation_mutations.py` | `AUDIT REMEDIATION MUTANTS DETECTED: 8/8` |
+| `python scripts/experiment_provenance.py` | `PROVENANCE INDEX VERIFIED: 5 historical ledgers, 192 chains` |
+| `python scripts/m2_m5_evidence.py --historical` | `402 exact blobs, 3 matching M1 replays, 7 differing, 192 M5 chains`; exit `1` for the same regenerated hash differences present at `c158af4`. |
+
+[Clean-clone command logs](../results/integration/m2_m5/remediation/committed/)
+
+The pinned M1, M2, M3 and M4 mutation runs returned `ALL MUTANTS DETECTED`,
+`M2 MUTANTS DETECTED: 11/11`, `ALL MUTANTS DETECTED`, and `M4 MUTANTS DETECTED:
+11/11`, respectively. The prior cross-component command returned `INTEGRATION
+MUTANTS DETECTED: 12/12`. The original M5 command returned `M5 MUTANTS DETECTED:
+11/12`. Its stale-reference mutant bypassed the exact lookup but left the new
+freshness check intact. The strengthened injection bypasses both guards and
+reruns the same unchanged regression; `python scripts/m5_mutations.py` then
+returned `M5 MUTANTS DETECTED: 12/12`. Both results are retained.
+[Original M5 mutation run](../results/integration/m2_m5/remediation/committed/mutation_m5.txt),
+[Strengthened mutation run](../results/integration/m2_m5/remediation/committed/mutation_m5_strengthened.txt)
+
+The package wheel built and installed in a fresh WSL2 venv. `python -m pip
+check` returned `No broken requirements found.`, and the installed imports ran.
+`python scripts/m3_phantom_alpha.py --replications 2 --tag remediation_ledger`
+created smoke run `20261205T235605103750Z_m3_phantom_alpha_pilot_v2_smoke_remediation_ledger`.
+Its independent event-chain read verified both events, and the root ledger
+digest was identical before and after execution. The smoke classifications
+remain inconclusive under the historical protocol.
+[Build and forward-ledger logs](../results/integration/m2_m5/remediation/closure_checks/)
+
+### Integrated execution campaign
+
+`python scripts/m2_m5_campaign.py <output>` recorded
+`20261205T234709915746Z_m2_m5_integration_v1`. Nine cases completed and the
+missing-price case produced its expected refusal. The separate replay ran as
+`20261205T234710029940Z_m2_m5_integration_v1`. This protocol was pinned with a
+two-session forecast endpoint and delayed closing fill before either run.
+
+The direct predictor fixture had terminal excess return versus synthetic cash
+of approximately `−4.48%` in its zero-cost counterfactual. The paired cost
+fixture had approximately `−6.60%` net after recorded fees and implicit spread
+costs. The pure-null fixture showed a positive single-path terminal return.
+These outcomes are descriptive in their registered synthetic conditions.
+[Integrated run manifest](../experiments/remediation/integration/20261205T234709915746Z_m2_m5_integration_v1/manifest.json),
+[Cost fixture](../experiments/remediation/integration/20261205T234709915746Z_m2_m5_integration_v1/cases/transaction_cost_disturbance.json)
+
+`python scripts/m2_m5_evidence.py --runs <run> <replay>` returned
+`INTEGRATION REPLAY MATCHES ALL CASE HASHES`.
+[Integrated chain verification](../results/integration/m2_m5/remediation/committed/integration_chains.txt)
+
+### Preregistered discovery challenge
+
+`python scripts/m5_discovery_challenge.py <output>` returned `M5 CHALLENGE
+RECORDED` for `20261205T234709927429Z_m5_discovery_challenge_v1`, with `trials=96
+failures=0`. The replay `20261205T234710013320Z_m5_discovery_challenge_v1`
+returned the same trial receipt digests. Verification checked every trial chain
+in both runs and returned `M5 CHALLENGE REPLAY MATCHES ALL TRIAL RECEIPTS`.
+
+| Registered case | Grammar recovery paths | Terminal baseline recovery paths | Other registered outcome |
+|---|---:|---:|---|
+| Interaction | 6/6 | 0/6 | Unoffered interaction alignment recovered by the grammar. |
+| Nonlinear | 6/6 | 0/6 | Unoffered quadratic alignment recovered by the grammar. |
+| Redundant proxies | 6/6 | 6/6 | Grammar reported 15 declared seed/families among 18 selections. The terminal baseline reported 18 among 18. |
+| Persistent | 1/6 | 0/6 | Limited recovery of the lagged driver. |
+| Regime proxy | 6/6 | 0/6 | Conditional forms can use the noisy observable proxy in this design. |
+| Pure null | Ineligible | Ineligible | Each arm produced one false lead. |
+| Unstable effect | Ineligible | Ineligible | Five grammar and one terminal assessment reversed direction above the floor. |
+| Unsupported sine | Ineligible | Ineligible | Grammar reported no directional lead on six paths; terminal baseline on five. |
+
+Per case, the grammar used `921600` deterministic work units and the terminal
+baseline used `13824`. Across the campaign, measured CPU totals from the trial
+records were approximately `24.25 s` and `2.07 s`, respectively. The primary
+command reported `62.00 s` wall time and `111196 KiB` maximum RSS while the
+independent replay and other checks ran concurrently. The added effort and the
+remaining null leads are part of the result. These are descriptive counts from
+the registered synthetic paths and do not calibrate discovery error.
+[Challenge run manifest](../experiments/remediation/challenge/20261205T234709927429Z_m5_discovery_challenge_v1/manifest.json),
+[Challenge chain verification](../results/integration/m2_m5/remediation/committed/challenge_chains.txt)
+
+## Expanded Claude suite and follow-up
+
+Claude's subsequent audit branch `audit/claude-remediation` at `5fe0ac2`
+supplied an expanded, independent suite and read-only evidence verifiers.
+Running its unchanged `audit_lab/run_subject.py <output> 5e5b763 -- -q -rxX
+--runxfail` returned `16 failed, 110 passed in 9.40s`. Some failures are original
+characterizations of the old defects. Two expected-behavior differences are
+intentional fixed-cohort policy: a candidate with only three complete assets
+reports `0.75` coverage and abstains, and an incomplete adversarial copy has no
+ranking objective. The independent tests expect those masked candidates to
+retain numeric objectives. The adopted regressions preserve the data and check
+the documented abstention behavior. The independent archive verifiers returned
+`RESULT PASS` for the integration merge, the preserved M3 ledger and both M5
+historical trial sets. [Unchanged expanded suite and archive checks](../results/integration/m2_m5/remediation/expanded_audit/)
+
+Two findings warranted follow-up corrections. Assessments now omit the
+exploratory ranking objective entirely; the assessment returns the frozen sign,
+signed IC and directional outcome. Exact market freshness now accepts an
+explicit expected reference from a declared session schedule, so pre-close
+decisions can use the last scheduled close without relying on the presence of
+unpublished observations. With the unchanged compatible Claude assertions,
+the follow-up overlay returned `29 passed, 14 deselected in 9.38s`. Applying
+the explicit schedule to the independent freshness fixture reported `136`
+stale rejections, `129` eligible observations, and `35` otherwise unavailable
+cases. The original expanded result remains evidence; this is a documented
+adaptation of its oracle input contract.
+[Compatible assertions and scheduled sweep](../results/integration/m2_m5/remediation/expanded_followup/)
+
+On the follow-up working-tree overlay, `python -m ruff check src tests` returned
+`All checks passed!`, `python -m ruff format --check src tests` returned `118
+files already formatted`, `python -m pytest` returned `381 passed in 29.96s`,
+and `python -m pytest -q audit_lab/tests` returned `80 passed in 1.87s`.
+The follow-up initially awaited commit authorization. The owner subsequently
+authorized the two source repairs and directly associated changes, with Claude
+review through its existing local workspace. [Follow-up full regression logs](../results/integration/m2_m5/remediation/followup_overlay/)
+
+## Final checkpoint scope and expanded audit matrix
+
+The final checkpoint clears the discovery-ranking objective in assessment
+receipts. It retains the `objective` field with JSON `null` and keeps the
+signed IC, frozen orientation and direction status. The challenge scorer now
+uses assessment status to decide whether a score is available for alignment.
+The scheduled-reference correction accepts a caller-declared observation time
+while enforcing publication at the decision cutoff. The M2 adapter records that
+reference when supplied and preserves the existing receipt shape when omitted.
+The existing close-to-close return label grid still requires matching endpoints.
+Neither correction changes a preregistration, scientific threshold, generator
+or execution policy. The changed mutation target reinstates stale fallback by
+bypassing both restored guards. Its regression assertions are unchanged.
+
+| Finding | Original expected-failure test in `5fe0ac2` | Final behavior and comparison |
+|---|---|---|
+| AUD-M5-01 | `test_m5_score_is_permutation_invariant` | Scores use the equal-instrument time-series IC and remain invariant when the first two instruments are swapped. |
+| AUD-M5-01 | `test_m501_score_invariant_under_all_24_instrument_permutations` | The published aggregate covers all instruments; the unchanged test checks every ordering in its four-asset fixture. |
+| AUD-M5-01 | `test_m501_score_matches_a_documented_panel_aggregation` | The main score equals the equal-weight mean of defined within-asset time-series associations under the documented denominator, with pooled and cross-sectional diagnostics separate. |
+| AUD-M5-01/03 | `test_m501_panel_coverage_counts_all_instruments` | The original also requires a ranked score at `0.75` coverage. The adopted counterexample verifies `0.75` coverage and effective counts `[0, 399, 399, 399]`, then abstains because one asset is missing on the fixed cohort. The original assertion and policy difference remain for Claude review. |
+| AUD-M5-02 | `test_search_is_equivariant_to_relabelling_signals` | Generic proposals and input bindings are invariant under inverse relabelling in the original search fixture. |
+| AUD-M5-02 | `test_m502_search_source_is_name_blind` | The unchanged static scan checks for specific `signalN` names hard-coded as string literals in discovery. |
+| AUD-M5-05 | `test_m505_sign_reversal_never_yields_a_positive_assessment_objective` | `assess` carries the frozen discovery sign, records reversal, and sets the assessment objective to `None`, satisfying the original library-level assertion. |
+| AUD-M5-03 | `test_m503_masked_copy_cannot_outrank_its_source_on_common_rows` | The original compares two numeric objectives. The incomplete copy abstains and has no objective, so it cannot enter the ranking. The adopted test checks abstention and equality once both candidates use the same complete support. The original assertion remains for Claude review. |
+| AUD-M2-01 | `test_missing_latest_return_is_rejected_or_flagged` | An unpublished close cannot fall back to the previous day at a close-time decision. The adopted original assertion requires `Unavailable`. |
+| AUD-M2-01 | `test_freshness_no_stale_window_is_returned_unflagged` | The original off-close calls omit a scheduled reference. Exact freshness defaults to the decision instant. Supplying the expected close from the fixture calendar preserves the original oracle's value, observation and stale-rejection checks. The unchanged input contract remains a documented reviewer disposition. |
+| AUD-M3-01 | `test_f08_lot_rounding_reaches_exact_grid_target` | Rational lot sizing reaches the original 29-share target; the adopted test also checks adjacent float inputs. |
+| AUD-M3-01 | `test_lot_rounding_reaches_every_exact_grid_target` | The unchanged independent sweep compares exact grid targets to a `Fraction` oracle. |
+
+AUD-X-01 has counterexamples and timing guards in the handoff and no strict xfail
+in the expanded suite. The remediation retains the explicit delayed-close
+execution mapping and separately records the synthetic accounting outcomes.

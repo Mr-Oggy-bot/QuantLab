@@ -2,7 +2,7 @@
 
 | Open item | Effect | Evidence needed to close |
 |---|---|---|
-| Independent Claude re-audit | Formal integrated acceptance remains withheld. | Independent review of the new pinned source and actual research evidence, with findings retained. [Re-audit handoff](../coordination/CODEX_REMEDIATION_HANDOFF.md) |
+| Independent Claude re-audit | The independent Claude suites ran locally. Formal integrated acceptance remains withheld. | The reviewer will use the existing authorized local workspace to review the exact final commit, fixed-cohort decisions, explicit off-close references, and research receipts. [Re-audit handoff](../coordination/CODEX_REMEDIATION_HANDOFF.md) |
 | Live ALFRED history and terms | M2 real-source criterion remains open. The synthetic vintage parser has no live-source acceptance evidence. | A permitted vintage acquisition, content-addressed source receipts, and a point-in-time validation report. [M2 audit](M2_ACCEPTANCE_AUDIT.md) |
 | Real-market scope and partition approval | Formal data and realized-execution claims remain open. | Owner-approved instruments, licensed source and coverage, approved partition boundaries committed before inspecting real returns. [Partition proposal](M2_PARTITION_PROPOSAL.md) |
 | Execution conditions outside the supported panel | Missing executable marks and unsupported corporate-action or universe changes are refused. Synthetic venue prices, fees and zero cash carry have limited external validity. | Validated source and execution contract for the requested scope. [Unified contract](UNIFIED_FINANCIAL_CONTRACT.md) |

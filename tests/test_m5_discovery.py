@@ -9,6 +9,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
+from quantlab.data.features import Freshness
 from quantlab.data.records import Clock, PriceBar, Provenance, TreasuryYield
 from quantlab.data.storage import DatasetStore, RawSnapshot, canonical, sha256
 from quantlab.discovery.evaluator import evaluate
@@ -227,6 +228,41 @@ def test_m2_cross_section_and_yield_reference_alignment(tmp_path):
     assert np.isnan(evaluate(Hypothesis(Expr("rank", (_input("price"),))), data).values[1]).all()
     spread = evaluate(Hypothesis(Expr("spread", (_input("long"), _input("short")))), data).values
     np.testing.assert_array_equal(spread[:, 0], [2, np.nan, 3])
+
+
+def test_m2_panel_uses_scheduled_reference_and_respects_publication(tmp_path):
+    store, parent, receipt = _m2_store(tmp_path)
+    close = date(1)
+    published = date(3)
+    bar = PriceBar(
+        series="A",
+        venue="TEST",
+        currency="USD",
+        open=10,
+        high=10,
+        low=10,
+        close=10,
+        start=date(0),
+        clock=Clock(observation=close, availability=published, ingestion=date(8)),
+        provenance=receipt,
+    )
+    version = store.publish(
+        name="synthetic schedule",
+        partition="synthetic_ground_truth",
+        transform="test",
+        rows=(bar,),
+        raw_parents=(parent,),
+    )
+    source = M2Input(
+        "price",
+        "bar",
+        ("A",),
+        ValueType("price", "panel", "USD"),
+        freshness=Freshness("exact", expected_reference=close),
+    )
+    data = MarketData.from_m2(store, version, (date(0), date(2), published), ("A",), (source,))
+    np.testing.assert_array_equal(data.field("price").values[:, 0], [np.nan, np.nan, 10])
+    assert data.information_set["feature_freshness"]["price"] == ["exact", None, close.isoformat()]
 
 
 def test_sealed_and_non_synthetic_adapters_are_unreachable(tmp_path, monkeypatch):

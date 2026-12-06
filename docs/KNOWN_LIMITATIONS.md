@@ -298,3 +298,10 @@ The challenge covers specified synthetic mechanisms and an out-of-grammar sine.
 It estimates neither statistical discovery control nor transfer to real data.
 Opening fills require separately defined labels, and no live calendar or cost
 coverage has been approved. Formal acceptance needs an independent re-audit.
+
+Exact market freshness uses the supplied scheduled reference for decisions
+outside the close event. A caller without that reference must explicitly
+declare a carry policy or use the matching close timestamp. Fixed-cohort
+abstention deliberately excludes incomplete candidates even when many assets
+remain eligible. The expanded audit's alternative partial-panel policy has
+not been adopted. The pinned challenge and its replay remain descriptive.

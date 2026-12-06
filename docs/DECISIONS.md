@@ -525,3 +525,12 @@ Forward M3 events use new per-run anchored chains; original ledgers stay exact.
 The owner explicitly authorized the pinned local analysis commit. The new
 preregistered benchmark uses independent paired paths and does not amend prior
 outcomes. See INTEGRATION_AUDIT_REMEDIATION.md.
+
+**D-INT-08, 2026-12-06. Follow the expanded audit's confirmed counterexamples.**
+Remove the discovery-ranking objective from assessment outcomes and preserve
+the frozen signed assessment. Allow the source contract to pin a known
+scheduled reference instead of equating an off-close decision with the market
+event. Retain candidate abstention on a fixed cohort with missing cells.
+Keep the expanded audit's original failures and demonstrate compatible behavior
+with the same counterexamples and explicit calendar metadata. The original
+campaign runs and locked criteria remain in force at their analysis pin.

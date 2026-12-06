@@ -98,7 +98,7 @@ def trial(settings, case, seed, arm, output, commit):
             }
             alignment = (
                 oracle_alignment(candidate, assessment, second, origins)
-                if case not in INELIGIBLE and score.objective is not None
+                if case not in INELIGIBLE and score.status == "scored"
                 else None
             )
             recovered = (

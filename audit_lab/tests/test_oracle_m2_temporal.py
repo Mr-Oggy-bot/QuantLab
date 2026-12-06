@@ -167,6 +167,25 @@ def test_missing_latest_return_is_rejected_or_flagged():
         FeatureCompiler(idx).evaluate(Window(Input("return"), "rolling_return", 2), day(6), "X")
 
 
+def test_exact_policy_for_away_from_close_decisions_uses_declared_schedule():
+    compiler = FeatureCompiler(TemporalIndex(_returns(late_last=True)))
+    before_close = day(6, 20)
+    after_close = day(6, 22)
+    known_close = Freshness("exact", expected_reference=day(5))
+    scheduled_close = Freshness("exact", expected_reference=day(6))
+    got = compiler.evaluate(
+        Window(Input("return", freshness=known_close), "rolling_return", 2), before_close, "X"
+    )
+    assert got.observation == day(5)
+    assert got.witness.freshness == known_close
+    with pytest.raises(Unavailable, match="freshness"):
+        compiler.evaluate(
+            Window(Input("return", freshness=scheduled_close), "rolling_return", 2),
+            after_close,
+            "X",
+        )
+
+
 def test_gap_inside_window_is_rejected():
     recs = [r for r in _returns() if r.clock.observation != day(4)]
     with pytest.raises(Unavailable):
