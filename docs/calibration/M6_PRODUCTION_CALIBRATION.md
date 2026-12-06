@@ -4,7 +4,14 @@
 **Subject:** the Codex M6 engine on `integration/m2-m5`.
 * First examined at `2db1439` ("Record the M6 candidate engine and verification evidence"), contract `m6-v1`. Those sections are kept as recorded.
 * Now examined at the remediated implementation checkpoint `ffeeae8403f1b52ec781c3558501ca663ecaf5cc`, with public calibration API v1. The evidence and handoff checkpoint is `3da9e74`, and the handoff is `coordination/CODEX_M6_CALIBRATION_READY.md`.
-**Status:** **M6 is NOT accepted.** The production engine has been compared exactly against independent recomputation. **It has not been calibrated:** the exploratory production pilots (v5) are designed and committed but **NOT EXECUTED**, because the prerequisite blockers are unresolved (§1). No confirmatory run. M7 not started.
+**Status:** **M6 is NOT accepted.**
+* At `2db1439` the status was: "compared exactly, not calibrated; v5 NOT EXECUTED (blockers unresolved)". That record is kept in §1.A and §5.
+* At `ffeeae8`:
+  * the blockers are independently resolved (§1.0);
+  * the exact comparison passes with shared indices (§3.0);
+  * the P-02 abstention has been measured end-to-end (§3.1);
+  * the **exploratory** v5 production pilots have been run (§5, development seed, R = 500).
+* No confirmatory run. M7 not started. The independent recommendation is in §8.
 
 Every number below cites a recorded command output under `results/claude_m6_calibration/` or a manifest run_id under `experiments/claude_m6_calibration/`.
 
@@ -289,56 +296,198 @@ Row-block resampling keeps whole time rows, so arbitrary cross-sectional and cro
 
 ## 5. Exploratory production calibration (Task 4)
 
-**NOT EXECUTED.** The task conditions the production pilots on the blockers being resolved, and they are not (§1).
+**History.** At `2db1439` this section read "NOT EXECUTED", because PRQ-01, PRQ-03 and PRQ-04 were open. Only a smoke run existed: `results/claude_m6_calibration/smoke/20261206T104546582231Z_smoke_production_arms`, R = 4, not evidence. §1.0 recorded the independent resolution of those blockers at `ffeeae8`, and the v5 configs were then re-pinned without any other change (D-CAL-12).
 
-* **What was run instead:** one **smoke** run (`results/claude_m6_calibration/smoke/20261206T104546582231Z_smoke_production_arms`, R = 4, not evidence). It verifies integration and subject pinning (`subject_clean: True`, commit 2db1439).
-* **Ready to launch** (committed before any run, with predictions): `campaigns/claude_m6_calibration/pilot_v5_{main,l5q2,l25q12,stationary,B499,short}.toml`, run by `calibration_lab/run_production_pilots_wsl.sh LAB_COMMIT 2db1439 OUT CONFIG...`.
-  * Development seed 6062026, R = 500.
-  * N1–N8 plus A1_moderate, A1_weak, A3_redundant_true and A6_mixture.
-  * Arms D and P; main also has C and P_HOLM.
-* **v5 measures:** FWER, FDR and power per family; family abstention (numerical failure) rate; runtime; and peak memory (via `/usr/bin/time -v`). It also covers sensitivity to block length and lag (5/2, 10/5, 25/12), to B (499 vs 999), to n (250 with N = 1 vs 1000 with N = 10) and to the resampling method (moving vs stationary).
-* **Predictions** (recorded in the configs before any run):
-  * **Q1.** P on N1–N7: pooled FWER Wilson upper ≤ 0.08.
-  * **Q2.** P on N8: FWER above 0.05. For (l, q) = (5, 2), the Wilson lower bound exceeds 0.05. For (25, 12), it is closer to 0.05.
-  * **Q3.** P_HOLM power ≤ P power on every alternative.
-  * **Q4.** Numerical-failure rate < 1% on all non-degenerate families.
-* **Derivation of Q2** (population quantities for N8, where ρ_j = 0.9^j(5 − j)/5; LRV = 4.258·γ₀). Each statistic has variance ≈ (target variance)/(probability limit of its denominator).
-  * Original: Var(t) ≈ LRV / HAC_q.
-  * Moving-block world: Var*(t*) ≈ V*_l / HAC*_{q,l}, where V*_l = γ₀(1 + 2Σ(1 − j/l)ρ_j), and the resampled-series HAC sees each autocovariance damped by the block junctions as (1 − j/l)ρ_j.
+### 5.1 What was run
 
-  | (l, q) | Var(t) | Var*(t*) | Approximate marginal size at nominal 0.05 | Approximate FWER (m = 20 independent) |
+* **Command.** `calibration_lab/run_production_pilots_wsl.sh 1bdce9b ffeeae8403f1b52ec781c3558501ca663ecaf5cc <batch> <6 configs>` on Ubuntu 24.04 / WSL2, Python 3.12.3, 2 workers, BLAS threads 1.
+* **Output.** `experiments/claude_m6_calibration/batch_v5_1bdce9b/`: 6 registered runs, all `EXIT 0`, with the console log and ledger. Every manifest records `subject_commit = ffeeae8…`, `subject_clean = True` and no dirty paths.
+* **Status.** **Exploratory.** Development seed 6062026 (already seen), R = 500 per environment. 12 environments: N1–N8, A1_moderate, A1_weak, A3_redundant_true and A6_mixture. m = 20, α = 0.05, declared `dependence_span` 0.
+* **Settings** (moving blocks, B = 999, n = 1000, N = 10 unless stated):
+
+  | Setting | Change | Arms |
+  |---|---|---|
+  | main | l = 10, q = 5 | C, D, P, P_HOLM |
+  | l5q2 | l = 5, q = 2 | D, P |
+  | l25q12 | l = 25, q = 12 | D, P |
+  | stationary | stationary bootstrap, mean block 10, q = 5 | D, P |
+  | B499 | B = 499 | D, P |
+  | short | n = 250, N = 1 | D, P |
+
+* **Common random numbers.** The markets, frozen families and D's draws are shared across the main, l5q2, l25q12 and stationary runs: D's pooled count is 208/3500 in all four. B499 changes D's B, and short changes the market size.
+* **Sources.**
+  * Tables: `results/claude_m6_calibration/pilot_v5_tables_8775f09.txt`.
+  * Per-run lines: `pilot_v5_run_summary.txt` (`python -m calibration_lab.run_summary OUT C,D,P,P_HOLM <6 run dirs>`).
+  * Paired comparisons: `pilot_v5_paired_8775f09.txt` (`python -m calibration_lab.paired`).
+  * Cost: `pilot_v5_cost_b664153.txt`.
+  * C2 plug-in: `c2_plugin_acceptance_b664153.txt`.
+
+### 5.2 Error control (arm P = production Romano–Wolf, per-draw Bartlett HAC)
+
+| Setting | P: N1–N7 pooled FWER [Wilson 95%] | P: N8 | P: highest other family | D: N1–N7 pooled / N8 | P: simultaneous coverage, min (family) |
+|---|---|---|---|---|---|
+| main | 0.0546 [0.0475, 0.0626] | 0.062 [0.044, 0.087] | N2 0.066 | 0.0594 / 0.162 | 0.934 (N2) |
+| l5q2 | 0.0517 [0.0449, 0.0596] | **0.108 [0.084, 0.138]** | N2 0.068 | 0.0594 / 0.162 | 0.892 (N8) |
+| l25q12 | 0.0574 [0.0502, 0.0656] | 0.058 [0.041, 0.082] | N2 0.070 | 0.0594 / 0.162 | 0.930 (N2) |
+| stationary | 0.0534 [0.0465, 0.0614] | 0.066 [0.047, 0.091] | N2 0.064 | 0.0594 / 0.162 | 0.934 (N8) |
+| B499 | 0.0529 [0.0459, 0.0608] | 0.064 [0.046, 0.089] | N2/N5 0.060 | 0.0603 / — | 0.936 (N8) |
+| short | 0.0523 [0.0454, 0.0602] | 0.030 [0.018, 0.049] | **N6 0.110 [0.085, 0.140]** | 0.0689 / 0.158 | 0.890 (N6) |
+
+* **Family abstention and numerical failure: 0.0000 in every family of every setting** (max abstention rate and max ineligible rate, gating nulls and alternatives). The lab's DGPs never produce a degenerate column. See §3.1 for the path where they do.
+* **Main setting, comparators on the same markets.**
+  * N1–N7 pooled FWER: C (Holm, HAC normal) 0.0443; P_HOLM (production Holm on the same bootstrap marginals) 0.0417; D 0.0594.
+  * N8: C **0.122**, D **0.162**, P_HOLM 0.058.
+* **Paired comparisons in the main setting** (per-replication discordance; exact McNemar):
+  * **P vs C, N8:** P errs less, b = 0 and c = 30 (p < 0.001). C's marginal HAC-normal test is the one that fails under serial correlation.
+  * **P vs C, N6 and N7:** P errs more, b = 18 and 22 with c = 0. **P vs P_HOLM:** b = 21 and 21, c = 0. Holm is conservative under strong cross-hypothesis dependence (C N7 0.014, P_HOLM 0.016). Romano–Wolf uses that dependence and sits near nominal (0.064, 0.058). **This is the intended behaviour of a max-T stepdown, not over-size**, but it means that E1 tests P closer to its limit on those families than it tests Holm.
+  * **P vs D:** P errs less often on N1–N5 (b ≤ 2, c up to 8; N5 p = 0.039) and slightly more often on N6 and N7 (b = 4 and 6, c = 1 and 3; not significant). On N8, b = 0 and c = 50. P is never significantly worse than the lab reference on these markets.
+
+### 5.3 Power
+
+* **Main setting** (power_any conditional on a false null being frozen, from the run summary):
+
+  | Alternative | P | P_HOLM | C | D |
   |---|---|---|---|---|
-  | (5, 2) | 1.864 | 1.539 | 0.067 | about 0.10 |
-  | (10, 5) | 1.319 | 1.275 | 0.053 | about 0.057 |
-  | (25, 12) | 1.126 | 1.120 | 0.050 | about 0.05 |
+  | A1_moderate | 0.988 | 0.980 | 0.988 | 0.988 |
+  | A1_weak | 0.188 | 0.177 | 0.186 | 0.195 |
+  | A3_redundant_true | 0.998 | 0.994 | 0.996 | 0.996 |
+  | A6_mixture | 1.000 (mechanism recovery 0.987) | 1.000 (0.968) | 1.000 (0.987) | 1.000 (0.987) |
 
-  * These first-order approximations ignore HAC estimation noise (fixed-b effects; Kiefer & Vogelsang 2005).
-  * They are computed by the inline script in this session's command log. The FWER column uses a per-test critical value of 1 − 0.95^{1/20}.
-  * They are predictions, not results.
+* **Paired P − C** (unconditional power, every alternative): |diff| ≤ 0.002, with at most 3 discordant replications. **P − P_HOLM:** +0.008, +0.010, +0.004 and 0, all non-negative.
+* **Across settings:** P's A1_moderate power is 0.986–0.990 in every n = 1000 setting. A1_weak stays at 0.177–0.188, which is the **preserved weak-signal power limitation** (Decision 7).
+* **Short setting** (n = 250, N = 1): A1_moderate power is 0.041 and A1_weak 0.006, consistent with the declared low-power limitation.
+
+### 5.4 Predictions, judged as written
+
+| Prediction (in the configs before any run) | Outcome |
+|---|---|
+| **Q1.** P on N1–N7: pooled FWER Wilson upper ≤ 0.08 | **Supported in all 6 settings.** The largest upper bound is 0.0656 (l25q12) |
+| **Q2.** P on N8: FWER above 0.05. At (5, 2) the Wilson lower bound exceeds 0.05; at (25, 12) the rate is closer to 0.05 | **(5, 2): supported**, lower bound 0.084. **(25, 12): closer to 0.05** (0.058 against 0.062 in main), but the paired difference is not distinguishable (b = 5, c = 3). **"Above 0.05" at (10, 5):** the point estimate 0.062 is above, but the interval [0.044, 0.087] contains 0.05, so it is **not established** |
+| **Q3.** P_HOLM power ≤ P power on every alternative | **Supported** (main; P_HOLM was run only there). Per replication the dominance is not absolute: on A1_weak, Holm detects in 8 replications where Romano–Wolf does not (b = 13, c = 8). The rationale "stepdown dominance" was too strong as a pointwise claim. Max-T and Holm-on-marginals can reject different sets when the bootstrap marginals of the 20 columns differ |
+| **Q4.** Numerical-failure rate < 1% on all non-degenerate families | **Supported:** 0 in every family and setting |
+
+**P-04 studentisation prediction (§5 derivation, written before running), N8 FWER:**
+
+| (l, q) | predicted (first-order, m = 20 independent) | observed P [Wilson 95%] |
+|---|---|---|
+| (5, 2) | 0.104 | 0.108 [0.084, 0.138] |
+| (10, 5) | 0.058 | 0.062 [0.044, 0.087] |
+| (25, 12) | 0.051 | 0.058 [0.041, 0.082] |
+
+* All three predictions lie inside the observed intervals.
+* The ordering (5, 2) ≫ (10, 5) ≈ (25, 12) is reproduced, and (5, 2) differs from (10, 5) in the paired comparison (b = 0, c = 23).
+* **The derivation, which compares population variance ratios of t and t\* when the resampled series is studentised by a Bartlett HAC, explains the production engine's N8 behaviour to Monte Carlo accuracy at R = 500.** It does not establish second-order properties.
+
+### 5.5 Sensitivity (paired, main as reference; `pilot_v5_paired_8775f09.txt`)
+
+* **B = 499 vs 999:**
+  * no family differs by more than 0.010, and every McNemar p ≥ 0.125;
+  * power differences ≤ 0.010;
+  * CPU per task is 0.30 s against 1.01 s, but main also runs C and P_HOLM; P alone costs 0.23 s against 0.47 s.
+* **Block and lag:**
+  * **only l = 5 matters, and only for N8** (b = 0, c = 23);
+  * l = 25 raises N1 (0.064, b = 2, c = 8, p = 0.109) and the N1–N7 pool (0.0574 against 0.0546). Neither is significant at R = 500;
+  * l = 5 lowers N7 (0.046 against 0.058, b = 6, c = 0, p = 0.031). This is one of 12 comparisons, so it is not a finding.
+* **Moving vs stationary:** no family differs significantly (smallest p = 0.062, N7). Stationary costs about 2.1 times as much (0.97 s against 0.47 s per replication).
+* **n and N (short: n = 250, N = 1):**
+  * **N6 (Stambaugh: φ = 0.98, innovation correlation −0.805) fails: P 0.110 [0.085, 0.140]**, and D 0.108 on the same markets;
+  * N8 is under-sized at 0.030, while N1, N4 and N5 are 0.032–0.038;
+  * in v4's short setting, which used the same root seed and market design (C was not run in v5 short; market identity is not verified by record comparison), the Holm HAC-normal arm C had **N6 0.054**;
+  * a plausible mechanism, **not established**: with n = 250 and a near-unit-root predictor, d_t = s_t·r_{t+1} has highly persistent conditional variance, which blocks of 10 cannot reproduce, so the bootstrap t\* is too thin-tailed. **This finding is new.** It applies to a short single-instrument design, which is not the C2 primary setting, but nothing in C2 would detect it.
+
+### 5.6 What v5 does and does not show
+
+* **It shows**, at the development seed with R = 500 and on supplied difference matrices:
+  * The production engine at `ffeeae8` stays within the C2 tolerances at the main setting, measured on N1–N7 pooled and on every individual family by point estimate (highest 0.066).
+  * It corrects the N8 over-rejection that both the HAC-normal Holm comparator (0.122) and the lab reference D (0.162) show.
+  * Its simultaneous lower bounds have per-setting minimum coverage of 0.930–0.936 (means 0.942–0.946) across the n = 1000 settings, except at (5, 2) on N8 (0.892).
+  * Its power equals C's and slightly exceeds Holm on the same bootstrap.
+  * It never abstains on these DGPs.
+* **It does not show** that a C2 run would pass. Plugging the main-setting per-family point estimates into the exact C2 gate (E1 0.08 per family, E2 0.065 pooled, R = 2000) gives **P(accept) = 0.440**, driven by N2 (point 0.066, P(E1) = 0.661). The other settings give 0.254 (l25q12), 0.466 (stationary), 0.678 (B499), and 0.000 for l5q2 and short (`c2_plugin_acceptance_b664153.txt`).
+  * These plug-ins use R = 500 estimates with SE ≈ 0.010. They illustrate how close the procedure sits to the gate. **They are not predictions, and they must not be used to choose among settings whose paired differences are within Monte Carlo error.**
+* **N2 (factor) is P's highest family in four of the six settings** (0.060–0.070). The settings share markets, so this is **one** observation repeated, not independent replication.
+* **It does not test `assess_family`.** That path is governed by the P-02 policy (§3.1).
 
 ## 6. Computational cost benchmark
 
-TO FILL
+* **Source:** `results/claude_m6_calibration/pilot_v5_cost_b664153.txt` (`python -m calibration_lab.cost`). It reads the v5 manifests and the `/usr/bin/time -v` lines in the console.
+* **Conditions:** WSL2, 2 worker processes, BLAS threads 1. Per-replication seconds are process CPU time per arm, including the shared family freeze. Peak RSS is the parent harness process.
 
-## 7. Prioritised unresolved findings
+| Run | Tasks | Wall (s) | Replication CPU (s) | CPU s/task | Peak RSS (MB) | Mean s/replication per arm |
+|---|---|---|---|---|---|---|
+| main (C, D, P, P_HOLM) | 6000 | 2810.6 | 6032.4 | 1.005 | 192.8 | C 0.0014, D 0.0072, P 0.4657, P_HOLM 0.4649 |
+| l5q2 | 6000 | 2129.4 | 4568.8 | 0.762 | 157.8 | D 0.0072, P 0.6886 |
+| l25q12 | 6000 | 1291.8 | 2726.7 | 0.455 | 158.1 | D 0.0071, P 0.3816 |
+| stationary | 6000 | 2934.1 | 6273.0 | 1.046 | 155.2 | D 0.0071, P 0.9728 |
+| B499 | 6000 | 917.1 | 1793.3 | 0.299 | 158.1 | D 0.0039, P 0.2296 |
+| short (n = 250) | 6000 | 492.6 | 944.5 | 0.157 | 153.2 | D 0.0024, P 0.1424 |
 
-1. **PRQ-05 (High): PRQ-01 in the M6 assessment path** (§1.1). Reused discovery labels with one extra column are assessed and meet α. Codex should fingerprint the labels/returns separately from the signals, or require a `PartitionPlan` for M6 assessment.
-2. **P-02 (High, design): family-wide abstention on a structurally zero column** (§3.1). It is likely to dominate behaviour with few instruments. **Codex/owner decision:** whether a constrained zero fit is a per-hypothesis non-rejection rather than a family numerical failure. Measure it end-to-end before any acceptance.
-3. **PRQ-03 / PRQ-04 (Medium, operational): still open.** Registered production runs are refused on Windows and Ubuntu.
-4. **P-04 (Medium, statistical): per-draw HAC on the concatenated resampled series.** The bootstrap-world denominator differs from the original-world one when q is not small relative to l (§5 derivation). This needs v5's N8 result. Götze & Künsch (1996) require a variance estimator matched to the blocking for second-order correctness; this is verified from the abstract only.
-5. **PRQ-02 (Low):** code exec'd from a string is not seen by F18 (unchanged).
-6. **P-06 (Low):** production accepts no external indices. The replay-and-digest route works but depends on undocumented internals of the index law. Exposing an index-matrix or index-callback test hook would make the comparison contract-level.
-7. **P-07 (Info):** arm P provides no simultaneous lower bounds, so coverage cannot be calibrated.
+* **The production arm costs 54–137 times as much as D per replication.** It scales with the number of blocks per draw (l = 5 is the most expensive moving setting) and roughly linearly with B and n.
+* P_HOLM recomputes the full bootstrap: P and P_HOLM are separate production calls.
+* **Memory is not a constraint.** The peak is under 200 MB, far below the 16 GB guard.
+* **C2 projection** (linear and assumption-laden): 21 environments × 2000 replications = 42 000 tasks at the main setting's 1.005 CPU s/task gives **42 227 CPU s (11.7 h), or about 5.5 h wall** with 2 workers, at the pilot's wall/CPU ratio of 0.466.
+  * Environments not in v5 (A2, A4, A5, A7, A8, S1–S3) were assumed to cost the same. This is not measured.
+
+## 7. Prioritised unresolved findings (at `ffeeae8`)
+
+1. **P-02 (High, design; now measured, §3.1): family-wide abstention on a structurally zero column.**
+   * At T = 300 per partition and k = 20, the null family abstains in 1.000, 0.998, 0.944, 0.462 and 0.026 of replications for A = 1, 2, 3, 5 and 10. Power for a single true signal is 0 for A ≤ 3.
+   * **Owner/Codex decision required** before any acceptance claim for the `assess_family` path: should a constrained zero fit be a per-hypothesis non-rejection rather than a family numerical failure?
+   * C2 as drafted would not detect this, because it calibrates supplied differences.
+2. **P-08 (Medium, statistical, new): short single-instrument Stambaugh over-rejection.**
+   * At n = 250 and N = 1, P has N6 FWER 0.110 [0.085, 0.140]; the v4 HAC-normal Holm arm had 0.054.
+   * This is outside the C2 primary setting. **It would fail E1 if that design were the subject.** It needs either a declared scope limit (minimum n, or persistence) or a C2 secondary setting.
+3. **P-04 (Medium → characterised): block length under serial correlation.**
+   * Per-draw HAC on moving blocks reproduces the first-order variance-ratio derivation. **l = 5 with q = 2 must not be used** for dependence like N8: FWER 0.108.
+   * At l ≥ 10 it is near nominal at R = 500.
+   * The derivation's dependence on the unknown autocorrelation means l must be chosen from a declared dependence span. That is a design obligation for real data, not something v5 settles.
+4. **P-09 (Low/Info, new): N2 factor family is P's highest family at 0.060–0.070 in four of six shared-market settings.**
+   * It is within tolerance by point estimate. Under the C2 gate it is the most likely E1 failure (plug-in P(E1) = 0.661 at main).
+   * The settings share markets, so this is not replicated evidence. It is a candidate for the owner's attention, not a defect.
+5. **PRQ-06 (Low, fail-closed, new):** F18 refuses tracked files reached through a Windows 8.3 short-path alias (§1.0).
+6. **PRQ-02 (Low):** unchanged.
+7. **Resolved since `2db1439`:**
+   * PRQ-01, PRQ-03, PRQ-04 and PRQ-05 (§1.0);
+   * P-06 (external indices; API v1);
+   * P-07 (simultaneous lower bounds; API v1; minimum coverage 0.930–0.936 per n = 1000 setting except (5, 2) on N8).
 8. **Carried forward, unchanged:**
-   * the lab reference D over-rejection (exploratory finding, Decision 1);
-   * per-draw studentisation is experimental (Decision 2);
+   * the lab reference D over-rejection: exploratory finding, Decision 1; in v5 main, D N1–N7 0.0594 and N8 0.162;
+   * per-draw studentisation stays experimental for the lab's reference arms (Decision 2). The production engine's per-draw HAC is the subject being calibrated, not a lab default;
    * the A1_weak power limitation (Decision 7);
-   * all invalidated pilot evidence (v1 A5 and A4) stays recorded.
+   * all invalidated pilot evidence (v1 A5 and A4) and every earlier attempt file stays recorded.
 
-## 8. NOT EXECUTED
+## 8. Independent calibration recommendation
 
-* v5 production pilots: gated on §1.
-* Any confirmatory run.
-* End-to-end measurement of the predictive path (`freeze_family` → `assess_family`) under repeated null and mixed families.
+The recommendation is exploratory and based on development-seed evidence only. It is not an acceptance.
+
+* **Recommendation 1. The production engine (`evaluate_calibration`, moving blocks, per-draw Bartlett HAC, Romano–Wolf) is ready for a C2 confirmatory freeze for supplied-difference calibration, subject to recommendations 2–5.**
+  * The arithmetic is verified exactly: 81 cases, 0 mismatches.
+  * The prerequisite blockers are independently resolved.
+  * In the main setting, every family point estimate is ≤ 0.066, with no abstention.
+  * It corrects the serial-correlation failure of both comparators.
+* **Recommendation 2. Freeze (l, q) = (10, 5) and B = 999.** These follow rules stated before v5:
+  * **(5, 2) is excluded** by the pre-registered Q2 result (N8 0.108; paired significance).
+  * **(25, 12) is not distinguishable from (10, 5)** on any family (paired), and the C2 proposal (§1) named moving blocks with v5 choosing among the three.
+  * **(10, 5) is the setting the derivation and v5 both put near nominal on N8, with the lower cost of the two.**
+  * **B = 999 is retained** by the C2 §5 rule, because the B = 499 difference is within Monte Carlo error.
+  * **The plug-in acceptance probabilities must not be used to prefer B499 or stationary.**
+* **Recommendation 3. Do not loosen E1 or E2.**
+  * The plug-in shows the honest consequence: if P's true rates were its pilot point estimates, C2 would pass with probability about 0.44.
+  * A C2 failure on N2 or N6 would be informative, not a design error.
+  * If the owner considers 0.44 unacceptable, the remedy is a **pre-freeze** decision about what is being claimed, for example a pre-declared per-family bound with its derivation and an ADR. It must not be a change after results.
+* **Recommendation 4. Scope the claim.**
+  * C2 can only support "size and power of `evaluate_calibration` on supplied differences in these DGPs at n = 1000, N = 10".
+  * It cannot support the `assess_family` path while P-02 stands.
+  * It cannot support short single-instrument designs while P-08 stands. Add a short-n secondary setting, report-only, or declare a minimum-n scope.
+* **Recommendation 5. Owner decision on P-02 before any M6 acceptance wording.** Pre-register an end-to-end `assess_family` calibration only after that decision.
+
+## 9. NOT EXECUTED
+
+* Any confirmatory run: not authorised.
+* M7: not started.
+* Stress families S1–S3 and alternatives A2, A4, A5, A7 and A8 under the production engine (not in the v5 design).
+* A declared-span-4 setting for N8.
+* Paired comparison of v5 short against C on verified identical markets (C was not run in v5 short).
 * Review of `economic.py` / SPA.
 * Full-text verification of the literature (abstracts and bibliographic records only).
+* A clean standalone microbenchmark outside the pilot harness. The cost figures come from the pilot runs themselves.
