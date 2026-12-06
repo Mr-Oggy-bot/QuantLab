@@ -13,6 +13,8 @@ import json
 import sys
 from pathlib import Path
 
+from .metrics import wilson
+
 ARMS = ("A", "B", "C", "C_BH", "D", "E")
 CANDIDATE_BOUNDS = (0.07, 0.08)
 
@@ -59,6 +61,16 @@ def tables(run_dir: Path) -> list[str]:
     out += [
         "(gate marks: first char bound 0.07, second 0.08; '+' = Wilson upper <= bound)",
         "",
+        "## Pooled over gating nulls (sum of round(fwer * R); families are independent seeds)",
+    ]
+    gating = [e for e in summary.values() if e["gates_error_control"]]
+    for a in ARMS:
+        x = sum(round(e["arms"][a]["fwer"] * e["arms"][a]["replications"]) for e in gating)
+        n = sum(e["arms"][a]["replications"] for e in gating)
+        if n:
+            out.append(f"{a:<5} {x}/{n} = {x / n:.4f} {_fmt_ci(wilson(x, n))}")
+    out += [
+        "",
         "## Nulls: abstention / ineligible / duplicate rate, arm E",
     ]
     for env, e in sorted(summary.items()):
@@ -83,6 +95,8 @@ def tables(run_dir: Path) -> list[str]:
                 f"pavg={_f(s['power_average'])} fdr={_f(s['fdr'])}+-{_f(s['fdr_mc_se'])} "
                 f"fwer={_f(s['fwer'])} rec={_f(s['mechanism_recovery'])} "
                 f"simcov={_f(s['simultaneous_coverage'])} "
+                f"dup={_f(s['duplicate_rate'])} abst={_f(s['abstention_rate'])} "
+                f"inel={_f(s['ineligible_rate'])} "
                 f"falsenull_frozen={s['replications_with_false_null_frozen']}"
             )
     out.append("")
