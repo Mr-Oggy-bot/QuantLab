@@ -1,42 +1,84 @@
-# QuantLab — Adversarial Quantitative Research Laboratory
+# QuantLab
 
-A local research platform for discovering investment hypotheses and then trying to falsify
-them, measuring their failure boundaries, and deciding whether the evidence can support a
-conclusion at all.
+Can a search procedure distinguish a planted signal from a lucky result?
+QuantLab lets you run that experiment on synthetic markets where the answer
+is known. It records the data available at each decision, the hypotheses a
+search tried and the inputs needed to replay a run.
 
-**Current milestone: M1 completed locally.** M0 remediation and all eight generator
-subgates have evidence, with versioned truth contracts and observable/oracle separation.
-See [final audit](docs/M1_FINAL_AUDIT.md) for checks, commits, failed calibrations and
-remaining limitations. M2 is not started. No real-market profitability or novelty
-claim has been made. Independent human review and remote CI remain unexecuted.
+[Quickstart](#quickstart) · [Contribute](CONTRIBUTING.md) · [Evidence](PROGRESS.md) · [Limitations](docs/KNOWN_LIMITATIONS.md) · [MIT](LICENSE)
 
-## Supported platforms
+## Research status
 
-* Primary: Windows 11, Python 3.12 (tested: 3.12.10).
-* Linux / WSL2: independently executed statistical validation; remote CI is defined but **not yet executed**.
-* CPU only. 16 GB RAM is sufficient (configs above ~2 GB of signal data are refused).
+The repository includes the M2–M5 integration and an **M6 candidate** for
+testing families of hypotheses. Formal M6 acceptance is pending. Production
+size and power calibration and confirmatory trials remain open. See the
+[calibration handoff](coordination/CODEX_M6_CALIBRATION_READY.md) and
+[recorded checks, including failures](PROGRESS.md#clean-checkpoint-verification).
 
-## Setup
+| Question | Where to start |
+|---|---|
+| Can a run be reproduced from its manifest? | Run the quickstart below. |
+| What could the model have known at trade time? | [Integration audit](docs/INTEGRATION_AUDIT_REMEDIATION.md) |
+| Was the planted predictor supplied to the search? | [Discovery challenge](docs/M5_DISCOVERY_CHALLENGE_SPECIFICATION.md) |
+| Which conclusions does the evidence support? | [Scope of scientific claims](docs/UPDATED_SCIENTIFIC_CLAIMS.md) |
 
-```powershell
-py -3.12 -m venv C:\Users\<you>\.venvs\quantlab        # keep venvs out of OneDrive
-C:\Users\<you>\.venvs\quantlab\Scripts\python.exe -m pip install -e ".[dev]"
+Synthetic experiments establish no real-market profitability or novelty.
+
+## Quickstart
+
+Use Git and **Python 3.12** on Windows or Linux / WSL2. A CPU is sufficient.
+Run these commands from a terminal. Keep the checkout outside synced folders.
+
+```sh
+git clone https://github.com/Mr-Oggy-bot/QuantLab.git
+cd QuantLab
 ```
 
-Runtime dependencies: `numpy>=2.0`, `scipy>=1.13`, `pydantic>=2.7`.
-Dev: `pytest`, `hypothesis`, `ruff`. Exact versions tested are in `PROGRESS.md`.
-
-## Use
+**Windows PowerShell**
 
 ```powershell
-python -m pytest                                   # full suite (~2-3 min)
-python -m quantlab run configs/m0_planted_signal_smoke.toml
-python -m quantlab verify experiments/<run_id>/manifest.json
+py -3.12 -m venv "$HOME\.venvs\quantlab"
+& "$HOME\.venvs\quantlab\Scripts\Activate.ps1"
 ```
 
-`run` writes `experiments/<run_id>/manifest.json` (never overwritten) and appends to
-`experiments/ledger.jsonl`. `verify` regenerates the run from the manifest alone and checks
-every content hash.
+**Linux / WSL2**
+
+```sh
+python3.12 -m venv ~/.venvs/quantlab
+source ~/.venvs/quantlab/bin/activate
+```
+
+**Both platforms** — install the package and run the synthetic example.
+
+```sh
+python -m pip install -e .
+python -m quantlab run configs/m0_planted_signal_smoke.toml --no-data
+```
+
+The configuration plants a weak signal at index 0 among 49 decoys. The
+[configuration](configs/m0_planted_signal_smoke.toml) specifies a population
+correlation of 0.03. Sample correlations will vary across seeds.
+
+Copy the path printed after `manifest:` into the next command, replacing
+the entire quoted example path.
+
+```sh
+python -m quantlab verify "experiments/RUN_ID/manifest.json"
+```
+
+Look for `VERIFIED` and inspect any warnings. Verification regenerates the
+market and compares recorded hashes. It says nothing about whether the
+search found the signal. For a control, repeat with
+[`configs/m0_null_market_smoke.toml`](configs/m0_null_market_smoke.toml),
+where no signal has predictive power.
+
+The demo skips array storage. Each run still adds a manifest and a ledger
+entry under `experiments/`. Keep both intact. Runs are exploratory by default.
+Official runs require a clean committed checkout and additional provenance checks.
+
+For a single-command demo in an isolated test directory, install the
+[development dependencies](CONTRIBUTING.md) and run
+`python -m pytest -q -s tests/test_quickstart.py`.
 
 ## Documents
 
@@ -54,16 +96,15 @@ every content hash.
 | `docs/LITERATURE_REVIEW_PLAN.md` | Prior-art plan (references unverified) |
 | `docs/DECISIONS.md` | Architecture decision log |
 
+## Historical validation
 
-## Authorized remediation
-
-Active repository: `C:/Projects/QuantLab`; original OneDrive snapshot retained.
-Use `C:/Users/wibblebonk/.venvs/quantlab/Scripts/python.exe` (the ignored local
-VS Code setting selects it). Original code is MIT; see LICENSE and docs/LICENSING.md.
-`quantlab run CONFIG --official` requires committed, clean Git; normal runs are
-labelled exploratory with source hashes. Do not edit old manifests or ledgers.
-`requirements-lock.txt` records installed versions, not a portable binary lock.
-
+The [M1 audit](docs/M1_FINAL_AUDIT.md) records the original generator
+checks, failed calibrations and remaining limitations. Independent human
+review and remote CI were outstanding at that checkpoint. Windows
+Application Control blocked native pandas imports in the original environment.
+Use the documented Linux oracle environment for those checks. Keep security
+policy intact. The historical `requirements-lock.txt` records installed
+versions and may be platform-specific.
 
 ## M1 statistical validation
 
@@ -80,7 +121,7 @@ python -m pytest -q -p no:cacheprovider
 python scripts/m1_2_arch_pilot.py
 ```
 
-Actual final suite: 200 passed in 80.77s. Full campaign commands, environment,
+Historical M1 suite recorded in the audit: 200 passed in 80.77s. Full campaign commands, environment,
 run IDs and limitations are in docs/M1_FINAL_AUDIT.md and the per-generator
 acceptance reports; CI lists independent Linux campaign steps. Rerunning a
 campaign creates new evidence, never overwrites prior runs. Generator registry

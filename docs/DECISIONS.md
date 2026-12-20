@@ -571,3 +571,9 @@ Windows native Python modules. The public numerical interface accepts shared
 indices for reference checks. Per-draw Bartlett HAC remains the production
 default. Alternative studentisers have explicit exploratory names.
 [Calibration handoff](../coordination/CODEX_M6_CALIBRATION_READY.md)
+
+## Contributor documentation, 2026-12-21 — adopted
+
+Use the existing CLI and smoke configs for onboarding. Isolate test ledgers
+in pytest temporary directories so automated examples leave existing research
+evidence untouched. Keep release notes unreleased pending verification.
