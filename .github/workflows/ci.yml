@@ -1,6 +1,12 @@
-# NOTE: defined in M0 but NOT YET EXECUTED (no remote repository). See PROGRESS.md.
 name: ci
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
