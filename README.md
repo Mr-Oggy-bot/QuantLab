@@ -108,11 +108,8 @@ versions and may be platform-specific.
 
 ## M1 statistical validation
 
-Pinned Linux oracle environment: Python 3.12, requirements-linux-oracle.txt, then
-python -m pip install --no-deps -e . .
-Windows pandas native imports remain blocked
-by Application Control; the authorized existing WSL2 environment runs arch.
-Do not change security policy to run the oracle. In that isolated Linux environment:
+Use the [Linux oracle setup](CONTRIBUTING.md#test-a-change) before
+running the historical pilot. In the activated environment run
 
 ```sh
 python -m ruff check src tests
@@ -123,9 +120,12 @@ python scripts/m1_2_arch_pilot.py
 
 Historical M1 suite recorded in the audit: 200 passed in 80.77s. Full campaign commands, environment,
 run IDs and limitations are in docs/M1_FINAL_AUDIT.md and the per-generator
-acceptance reports; CI lists independent Linux campaign steps. Rerunning a
-campaign creates new evidence, never overwrites prior runs. Generator registry
-is src/quantlab/simulation/__init__.py; truth query API is evaluation/hypotheses.py.
+acceptance reports. The [CI workflow](.github/workflows/ci.yml) runs lint,
+format checks and pytest. Run the pilot separately. Keep earlier evidence
+intact when rerunning a campaign.
+
+Open work includes [historical replay differences](https://github.com/Mr-Oggy-bot/QuantLab/issues/1)
+and [reporting missing array files](https://github.com/Mr-Oggy-bot/QuantLab/issues/2).
 
 ## Integrated synthetic research
 
