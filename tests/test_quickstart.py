@@ -24,4 +24,3 @@ def test_quickstart(tmp_path: Path, market: str) -> None:
     print(result.stdout)
     assert result.returncode == 0, result.stderr or result.stdout
     assert result.stdout.strip().endswith("VERIFIED")
-}
