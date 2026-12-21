@@ -1,0 +1,38 @@
+name: Publish QuantLab v0.0.1
+on:
+  push:
+    branches: [release/publish-v0.0.1]
+    paths: [.github/workflows/publish-v0.0.1.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Mr-Oggy-bot/QuantLab' && github.event.before == '6226816f55a057e266c923d687b6cac41410fa4a'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the merged commit and publish its source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Mr-Oggy-bot/QuantLab
+          TARGET: 6226816f55a057e266c923d687b6cac41410fa4a
+        run: |
+          set -euo pipefail
+          for run in 50698932392 50698932338; do
+            gh api "repos/$GH_REPO/actions/runs/$run" | jq -e --arg sha "$TARGET" '.head_sha == $sha and .conclusion == "success"'
+          done
+          test "$(gh api "repos/$GH_REPO/git/commits/$TARGET" --jq .tree.sha)" = "3ed19b7a7581369f1ea620802317ac812e7abe9c"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          QuantLab is a Python 3.12 research preview for testing hypotheses against synthetic markets. Run the [quickstart](https://github.com/Mr-Oggy-bot/QuantLab/blob/6226816f55a057e266c923d687b6cac41410fa4a/README.md#quickstart) to regenerate a planted signal and a null market from recorded manifests.
+
+          ## What's included
+          - Point-in-time data handling, ledgered hypothesis search and the candidate M6 family assessment interface.
+          - Windows and Linux installation instructions, contribution guidelines and two CLI regression tests.
+          - [Installed wheel verification](https://github.com/Mr-Oggy-bot/QuantLab/actions/runs/50698083658) outside the checkout.
+
+          ## Verification and limits
+          See [Windows and Ubuntu CI](https://github.com/Mr-Oggy-bot/QuantLab/actions/runs/50698932338) and [independent statistical checks](https://github.com/Mr-Oggy-bot/QuantLab/actions/runs/50698932392). The bias benchmark retains the negative naive stress calibration result. Formal M6 acceptance and confirmatory trials remain open. These synthetic experiments establish no real-market profitability.
+
+          Windows and Ubuntu each passed 418 tests. Windows needed one retry on unchanged code after an EGARCH optimizer failure ([#4](https://github.com/Mr-Oggy-bot/QuantLab/issues/4)). The cause is unresolved. Other known issues include historical replay differences (#1) and warnings when stored arrays are missing (#2).
+          NOTES
+          gh release create v0.0.1 --repo "$GH_REPO" --target "$TARGET" --title "QuantLab v0.0.1 — Synthetic research preview" --notes-file "$RUNNER_TEMP/notes.md"
