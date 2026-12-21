@@ -363,3 +363,10 @@ the registered runner. The original PRQ-02 observation is retained. Portability
 on additional Python distributions and platform-specific ownership mechanisms
 requires verification. The seven historical M1 replay hash differences remain
 unresolved.
+
+## Quickstart scope, 2026-12-21
+
+The smoke examples test deterministic regeneration in the current environment.
+They cannot establish cross-platform identity, resolve historical replay
+differences or establish search power. A clean-install replay of the new
+instructions is pending.

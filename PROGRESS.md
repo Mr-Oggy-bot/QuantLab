@@ -691,3 +691,10 @@ distribution-owned startup hook and the Windows base interpreter's native
 extension. The isolated WSL2 wheel import returned `M6 PUBLIC API v1 IMPORTED
 FROM FRESH WHEEL`. No production size or power calibration and no confirmatory
 trials were executed. [Windows final logs](results/m6/blocker_windows_final/)
+
+## Contributor quickstart, 2026-12-21
+
+Aligned the introduction with the M6 candidate handoff. Added contributor
+instructions, preview notes and CLI replay tests for both smoke configs.
+Local Ruff, pytest and demo commands were NOT EXECUTED because the local
+process launcher was unavailable. No milestone status changed.

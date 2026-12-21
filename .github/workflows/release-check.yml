@@ -1,0 +1,30 @@
+name: Installed package smoke test
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install the wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m pip install dist/quantlab-*.whl
+          python -m pip check
+      - name: Replay both examples outside the source checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          for market in null_market planted_signal; do
+            python -m quantlab run "$GITHUB_WORKSPACE/configs/m0_${market}_smoke.toml" --no-data --experiments-dir "$market"
+            python -m quantlab verify "$market"/*/manifest.json
+          done
